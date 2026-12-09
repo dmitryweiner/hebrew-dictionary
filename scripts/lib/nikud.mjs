@@ -178,7 +178,9 @@ export function plene(word) {
       out += besideVav ? 'ו' : 'וו';
     } else if (u.l === 'י' && !u.mater && i > 0 && i < units.length - 1 && (isFull(u.v) || u.dagesh || sounded[i])) {
       // A doubled yod, or one with a sounded sheva, is written double too: סַיְּמִי — סיימי, דַּמְיְנִי — דמייני.
-      const besideYod = (next?.l === 'י' && next.mater) || (prev?.l === 'י' && prev.mater) || u.mark === 'ִ';
+      // Not next to a vowel letter: מִלְיוֹן — מיליון, יׇפְיוֹ — יופיו.
+      const besideYod =
+        (next?.l === 'י' && next.mater) || (prev?.l === 'י' && prev.mater) || (next?.l === 'ו' && next.mater) || u.mark === 'ִ';
       out += besideYod ? 'י' : 'יי';
     } else out += u.l;
     if (u.mater) return;
