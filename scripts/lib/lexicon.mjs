@@ -156,7 +156,7 @@ export function loadLexicon(dl, { verbs } = {}) {
       // with pronoun endings (עָלַי, לִי, אֵינֶנִּי): the pronouns a page lists
       // (הוא → היא, את → אתם, זה → זאת) are words of their own.
       if (kind === 'func' && (f.source !== 'inflection' || !['prep', 'particle'].includes(e.pos))) continue;
-      const plain = [...(f.links ?? []).map(([, target]) => target.replace(/#.*/, ''))];
+      const plain = (f.links ?? []).map(([, target]) => target.replace(/#.*/, ''));
       if (f.source && !f.tags?.includes('romanization') && !/[֑-ׇ]/.test(f.form)) plain.push(f.form);
       for (const p of plain) {
         addForm(key, p);
