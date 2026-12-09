@@ -64,7 +64,9 @@ function extract(e) {
       forms.find((f) => NIKUD.test(f.form) && !f.source && tags.every((t) => f.tags?.includes(t)) && !not.some((t) => f.tags?.includes(t)))
         ?.form,
     );
-  const rootbox = e.etymology_templates?.find((t) => /^he-root(box|-link)?$/u.test(t.name))?.args?.['1'];
+  // A root's template gives it as ג־ד־ל in one parameter, or letter by letter (he-root: ז, נ, ה).
+  const rootArgs = e.etymology_templates?.find((t) => /^he-root(box|-link)?$/u.test(t.name))?.args;
+  const rootbox = rootArgs && [rootArgs['1'], rootArgs['2'], rootArgs['3'], rootArgs['4']].filter(Boolean).join('־');
   const out = {
     pos: e.pos,
     nikud: clean([a.wv, a.head, forms.find((f) => f.tags?.includes('canonical'))?.form].find((x) => x && NIKUD.test(x))?.split(/,\s*/u)[0]),

@@ -137,31 +137,31 @@ rank	id	pos	lemma	keys	note
 136	התכוון	verb	הִתְכַּוֵּן	התכוון|verb	
 137	אחרי	prep	אַחֲרֵי	אחרי|func	
 138	עבר	verb	עָבַר	עבר|verb	
-139	נשאר	verb	נִשְׁאַר	נשאר|verb	
-140	שוב	adv	שׁוּב	שוב|func	
-141	בדיוק	adv	בְּדִיּוּק	בדיוק|func	
-142	שום	pron	שׁוּם	שום|func	
-143	עזב	verb	עָזַב	עזב|verb	
-144	אדם	noun	אָדָם	אדם|noun	homographs: אָדָם אֹדֶם
-145	האמין	verb	הֶאֱמִין	האמין|verb	
-146	היום	adv	הַיּוֹם	היום|func	
-147	אותה	pron	אוֹתָהּ	אותה|func	
-148	קטן	adj	קָטָן	קטן|adj	
-149	אחת	num	אַחַת	אחת|func	by hand: checked
-150	אבא	noun	אַבָּא	אבא|noun	
-151	הכיר	verb	הִכִּיר	הכיר|verb	
-152	תמיד	adv	תָּמִיד	תמיד|func	
-153	אמא	noun	אִמָּא	אמא|noun,אימא|noun	
-154	בגלל	prep	בִּגְלַל	בגלל|func	
-155	כסף	noun	כֶּסֶף	כסף|noun	homographs: כֶּסֶף כַּסָּף
-156	אפילו	adv	אֲפִלּוּ	אפילו|func	by hand: checked
-157	נכנס	verb	נִכְנַס	נכנס|verb	
-158	מדי	adv	מִדַּי	מדי|func	by hand: too (much); מִדֵּי (every) is rarer
-159	בעיה	noun	בְּעָיָה	בעיה|noun	
-160	שלושה	num	שְׁלוֹשָׁה	שלושה|func	
-161	ראשון	adj	רִאשׁוֹן	ראשון|adj	
-162	אח	noun	אָח	אח|noun	
-163	חדש	adj	חָדָשׁ	חדש|adj	
+139	חדש	adj	חָדָשׁ	חדש|adj,חדשה|noun	
+140	נשאר	verb	נִשְׁאַר	נשאר|verb	
+141	שוב	adv	שׁוּב	שוב|func	
+142	בדיוק	adv	בְּדִיּוּק	בדיוק|func	
+143	שום	pron	שׁוּם	שום|func	
+144	עזב	verb	עָזַב	עזב|verb	
+145	אדם	noun	אָדָם	אדם|noun	homographs: אָדָם אֹדֶם
+146	האמין	verb	הֶאֱמִין	האמין|verb	
+147	היום	adv	הַיּוֹם	היום|func	
+148	אותה	pron	אוֹתָהּ	אותה|func	
+149	קטן	adj	קָטָן	קטן|adj	
+150	אחת	num	אַחַת	אחת|func	by hand: checked
+151	אבא	noun	אַבָּא	אבא|noun	
+152	הכיר	verb	הִכִּיר	הכיר|verb	
+153	תמיד	adv	תָּמִיד	תמיד|func	
+154	אמא	noun	אִמָּא	אמא|noun,אימא|noun	
+155	בגלל	prep	בִּגְלַל	בגלל|func	
+156	כסף	noun	כֶּסֶף	כסף|noun	homographs: כֶּסֶף כַּסָּף
+157	אפילו	adv	אֲפִלּוּ	אפילו|func	by hand: checked
+158	נכנס	verb	נִכְנַס	נכנס|verb	
+159	מדי	adv	מִדַּי	מדי|func	by hand: too (much); מִדֵּי (every) is rarer
+160	בעיה	noun	בְּעָיָה	בעיה|noun	
+161	שלושה	num	שְׁלוֹשָׁה	שלושה|func	
+162	ראשון	adj	רִאשׁוֹן	ראשון|adj	
+163	אח	noun	אָח	אח|noun	
 164	שניים	num	שְׁנַיִם	שניים|func	
 165	בת	noun	בַּת	בת|noun	
 166	אדוני	noun	אֲדוֹנִי	אדוני|noun	
@@ -434,7 +434,7 @@ rank	id	pos	lemma	keys	note
 433	אלא	conj	אֶלָּא	אלא|func	
 434	מתוק	adj	מָתוֹק	מתוק|adj	
 435	ענה	verb	עָנָה	ענה|verb	
-436	אל~2	noun	אֵל	אל|noun	homographs: אֵל אַל
+436	אל~2	particle	אַל	אל|noun	by hand: the negation of a command; the noun אֵל (god) is rare in speech
 437	אדיר	adj	אַדִּיר	אדיר|adj	
 438	אקדח	noun	אֶקְדָּח	אקדח|noun	
 439	רחוב	noun	רְחוֹב	רחוב|noun	
@@ -493,509 +493,509 @@ rank	id	pos	lemma	keys	note
 492	הסביר	verb	הִסְבִּיר	הסביר|verb	
 493	אמור	adj	אָמוּר	אמור|verb	by hand: supposed to
 494	שיהיה	intj	שֶׁיִּהְיֶה	שיהיה|func	
-495	חדשה	noun	חֲדָשָׁה	חדשה|noun	by hand: checked
-496	מערכה	noun	מַעֲרָכָה	מערכה|noun	
-497	מפקד	noun	מְפַקֵּד	מפקד|noun	
-498	מצחיק	adj	מַצְחִיק	מצחיק|adj	
-499	סם	noun	סַם	סם|noun	
-500	ליד	prep	לְיַד	ליד|func	
-501	אשמה	noun	אַשְׁמָה	אשמה|noun	
-502	אור	noun	אוֹר	אור|noun	
-503	מטרה	noun	מַטָּרָה	מטרה|noun	
-504	פשע	noun	פֶּשַׁע	פשע|noun	homographs: פֶּשַׁע פֶּשַׂע
-505	ויתר	verb	וִתֵּר	ויתר|verb	
-506	התראה	noun	הַתְרָאָה	התראה|noun	
-507	שחור	adj	שָׁחֹר	שחור|adj	
-508	התמודד	verb	הִתְמוֹדֵד	התמודד|verb	
-509	סוכן	noun	סוֹכֵן	סוכן|noun	
-510	סמך	verb	סָמַךְ	סמך|verb	
-511	הלו	intj	הָלוֹ	הלו|func	by hand: checked
-512	שחרר	verb	שִׁחְרֵר	שחרר|verb	
-513	הודעה	noun	הוֹדָעָה	הודעה|noun	
-514	פגישה	noun	פְּגִישָׁה	פגישה|noun	
-515	מיטה	noun	מִטָּה	מיטה|noun	
-516	מאחורי	prep	מֵאֲחוֹרֵי	מאחורי|func	
-517	בילה	verb	בִּלָּה	בילה|verb	
-518	דירה	noun	דִּירָה	דירה|noun	
-519	אפשרי	adj	אֶפְשָׁרִי	אפשרי|adj	
-520	עקב	verb	עָקַב	עקב|verb	
-521	נפלא	adj	נִפְלָא	נפלא|adj	
-522	פחות	adv	פָּחוֹת	פחות|func	by hand: checked
-523	גבוה	adj	גָּבֹהַ	גבוה|adj	
-524	מגניב	adj	מַגְנִיב	מגניב|adj	
-525	הרגע	adv	הָרֶגַע	הרגע|func	
-526	טעות	noun	טָעוּת	טעות|noun	
-527	שכב	verb	שָׁכַב	שכב|verb	
-528	מין	noun	מִין	מין|noun	
-529	מיליון	num	מִילְיוֹן	מיליון|func	
-530	ביצע	verb	בִּצֵּעַ	ביצע|verb	
-531	ספינה	noun	סְפִינָה	ספינה|noun	
-532	נגמר	verb	נִגְמַר	נגמר|verb	
-533	שווה	adj	שָׁוֶה	שווה|adj	
-534	נשיא	noun	נָשִׂיא	נשיא|noun	
-535	תפקיד	noun	תַּפְקִיד	תפקיד|noun	
-536	תא	noun	תָּא	תא|noun	
-537	ודאי	adv	וַדַּאי	ודאי|func	
-538	הי	intj	הֵי	הי|func	by hand: checked
-539	נעלם	verb	נֶעֱלַם	נעלם|verb	
-540	כרטיס	noun	כַּרְטִיס	כרטיס|noun	
-541	כוכב	noun	כּוֹכָב	כוכב|noun	
-542	נפגש	verb	נִפְגַּשׁ	נפגש|verb	
-543	שבר	verb	שָׁבַר	שבר|verb	
-544	סגר	verb	סָגַר	סגר|verb	
-545	חלום	noun	חֲלוֹם	חלום|noun	
-546	גופה	noun	גּוּפָה	גופה|noun	
-547	ארץ	noun	אֶרֶץ	ארץ|noun	
-548	זכה	verb	זָכָה	זכה|verb	
-549	הופיע	verb	הוֹפִיעַ	הופיע|verb	
-550	משוגע	adj	מְשֻׁגָּע	משוגע|adj	
-551	נו	intj	נוּ	נו|func	
-552	מאה	num	מֵאָה	מאה|func	
-553	רוצח	noun	רוֹצֵחַ	רוצח|noun	
-554	אוכל	noun	אֹכֶל	אוכל|noun	by hand: checked
-555	התחתן	verb	הִתְחַתֵּן	התחתן|verb	
-556	הזכיר	verb	הִזְכִּיר	הזכיר|verb	
-557	שתק	verb	שָׁתַק	שתק|verb	
-558	קרב	noun	קְרָב	קרב|noun	
-559	יחס	noun	יַחַס	יחס|noun	
-560	צהריים	noun	צׇהֳרַיִם	צהריים|noun	
-561	חשבון	noun	חֶשְׁבּוֹן	חשבון|noun	
-562	הסתובב	verb	הִסְתּוֹבֵב	הסתובב|verb	
-563	ישן~2	adj	יָשָׁן	ישן|adj	
-564	כלל~2	noun	כְּלָל	כלל|noun	
-565	אוויר	noun	אֲוִיר	אוויר|noun	
-566	בדיקה	noun	בְּדִיקָה	בדיקה|noun	
-567	טיפש	adj	טִפֵּשׁ	טיפש|adj	by hand: checked
-568	חולה	noun	חוֹלֶה	חולה|noun	
-569	לימד	verb	לִמֵּד	לימד|verb	
-570	לפי	prep	לְפִי	לפי|func	
-571	כעס	verb	כָּעַס	כעס|verb	
-572	מול	prep	מוּל	מול|func	
-573	שאר	noun	שְׁאָר	שאר|noun	homographs: שְׁאָר שְׁאֵר
-574	רוב	noun	רֹב	רוב|noun	
-575	חמוד	adj	חָמוּד	חמוד|adj	
-576	מלך	noun	מֶלֶךְ	מלך|noun	
-577	כיף	noun	כֵּיף	כיף|noun	homographs: כֵּיף כִּיף
-578	הרים	verb	הֵרִים	הרים|verb	
-579	ארוך	adj	אָרֹךְ	ארוך|adj	
-580	זכות	noun	זְכוּת	זכות|noun	homographs: זְכוּת זַכּוּת
-581	הצטרף	verb	הִצְטָרֵף	הצטרף|verb	
-582	לבן	adj	לָבָן	לבן|adj	
-583	קטע	noun	קֶטַע	קטע|noun	
-584	רב~2	noun	רַב	רב|noun	homographs: רַב רֹב
-585	אדון	noun	אָדוֹן	אדון|noun	
-586	הבוקר	adv	הַבֹּקֶר	הבוקר|func	
-587	עץ	noun	עֵץ	עץ|noun	
-588	הזדיין	verb	הִזְדַּיֵּן	הזדיין|verb	
-589	קרוב~2	adv	קָרוֹב	קרוב|func	
-590	סימן	noun	סִימָן	סימן|noun	
-591	גמור	adj	גָּמוּר	גמור|adj	
-592	מחוץ	prep	מִחוּץ	מחוץ|verb	by hand: checked
-593	הרשה	verb	הִרְשָׁה	הרשה|verb	
-594	התנהג	verb	הִתְנַהֵג	התנהג|verb	
-595	מפתח	noun	מַפְתֵּחַ	מפתח|noun	
-596	שיר	noun	שִׁיר	שיר|noun	homographs: שִׁיר שְׁיָר
-597	הסתדר	verb	הִסְתַּדֵּר	הסתדר|verb	
-598	בוס	noun	בּוֹס	בוס|noun	
-599	ניקה	verb	נִקָּה	ניקה|verb	
-600	תור	noun	תּוֹר	תור|noun	
-601	טעה	verb	טָעָה	טעה|verb	
-602	קפה	noun	קָפֶה	קפה|noun	homographs: קָפֶה קֻפָּה
-603	אידיוט	noun	אִידִיוֹט	אידיוט|noun	
-604	מתחת	prep	מִתַּחַת	מתחת|func	
-605	ייתכן	adv	יִתָּכֵן	נתכן|verb	by hand: possible; from Hspell's nifal נִתְכַּן
-606	שקט	noun	שֶׁקֶט	שקט|noun	
-607	חכם	adj	חָכָם	חכם|adj	
-608	ספק	noun	סָפֵק	ספק|noun	homographs: סָפֵק סַפָּק
-609	אישי	adj	אִישִׁי	אישי|adj	
-610	אמצע	noun	אֶמְצַע	אמצע|noun	
-611	הכה	verb	הִכָּה	הכה|verb	
-612	התגעגע	verb	הִתְגַּעְגֵּעַ	התגעגע|verb	
-613	לתוך	prep	לְתוֹךְ	לתוך|func	
-614	התראה~2	verb	הִתְרָאָה	התראה|verb	
-615	מאוחר	adj	מְאֻחָר	מאוחר|adj	
-616	ביי	intj	בַּי	ביי|func	
-617	מעולה	adj	מְעֻלֶּה	מעולה|adj	
-618	קפטן	noun	קַפְּטֵן	קפטן|noun	by hand: checked
-619	עסקה	noun	עִסְקָה	עסקה|noun	
-620	פחד	verb	פָּחַד	פחד|verb	
-621	שולחן	noun	שֻׁלְחָן	שולחן|noun	
-622	הא	intj	הֵא	הא|func	homographs: הֵא הָא
-623	מעט	adv	מְעַט	מעט|func	
-624	תשובה	noun	תְּשׁוּבָה	תשובה|noun	
-625	קפץ	verb	קָפַץ	קפץ|verb	
-626	גמר	verb	גָּמַר	גמר|verb	
-627	רשימה	noun	רְשִׁימָה	רשימה|noun	
-628	חם	adj	חַם	חם|adj	
-629	עלול	adj	עָלוּל	עלול|adj	
-630	הוביל	verb	הוֹבִיל	הוביל|verb	
-631	החליף	verb	הֶחְלִיף	החליף|verb	
-632	מנהל	noun	מְנַהֵל	מנהל|noun	homographs: מְנַהֵל מִנְהָל
-633	כאב	noun	כְּאֵב	כאב|noun	
-634	חנות	noun	חֲנוּת	חנות|noun	
-635	מחדש	adv	מֵחָדָשׁ	מחדש|func	
-636	מעבר	noun	מַעֲבָר	מעבר|noun	
-637	עתיד	noun	עָתִיד	עתיד|noun	
-638	התרחק	verb	הִתְרַחֵק	התרחק|verb	
-639	משימה	noun	מְשִׂימָה	משימה|noun	
-640	מטוס	noun	מָטוֹס	מטוס|noun	
-641	זוג	noun	זוּג	זוג|noun	
-642	קו	noun	קַו	קו|noun	
-643	אסף	verb	אָסַף	אסף|verb	
-644	שיער	noun	שֵׂעָר	שיער|noun	
-645	חומר	noun	חֹמֶר	חומר|noun	
-646	ניהל	verb	נִהֵל	ניהל|verb	
-647	וידא	verb	וִדֵּא	וידא|verb	
-648	כיוון	noun	כִּוּוּן	כיוון|noun	
-649	רגיל	adj	רָגִיל	רגיל|adj	
-650	מתנה	noun	מַתָּנָה	מתנה|noun	
-651	שותף	noun	שֻׁתָּף	שותף|noun	
-652	מצלמה	noun	מַצְלֵמָה	מצלמה|noun	
-653	עף	verb	עָף	עף|verb	
-654	מס	noun	מַס	מס|noun	
-655	התעורר	verb	הִתְעוֹרֵר	התעורר|verb	
-656	פעל	verb	פָּעַל	פעל|verb	
-657	אסור	adj	אָסוּר	אסור|adj	
-658	תיקן	verb	תִּקֵּן	תיקן|verb	
-659	החלטה	noun	הַחְלָטָה	החלטה|noun	
-660	נעים	adj	נָעִים	נעים|adj	
-661	יקר	adj	יָקָר	יקר|adj	
-662	התקרב	verb	הִתְקָרֵב	התקרב|verb	
-663	סוד	noun	סוֹד	סוד|noun	
-664	בגד	noun	בֶּגֶד	בגד|noun	
-665	סבל	verb	סָבַל	סבל|verb	
-666	למרות	prep	לַמְרוֹת	למרות|func	
-667	העריך	verb	הֶעֱרִיךְ	העריך|verb	
-668	הביט	verb	הִבִּיט	הביט|verb	
-669	עובדה	noun	עֻבְדָּה	עובדה|noun	
-670	בערך	adv	בְּעֵרֶךְ	בערך|func	
-671	חלה	verb	חָלָה	חלה|verb	
-672	תכנן	verb	תִּכְנֵן	תכנן|verb	
-673	עונה	noun	עוֹנָה	עונה|noun	
-674	יקיר	noun	יַקִּיר	יקיר|noun	
-675	תחנה	noun	תַּחֲנָה	תחנה|noun	homographs: תַּחֲנָה תְּחִנָּה
-676	סביבה	noun	סְבִיבָה	סביבה|noun	
-677	רצח~2	verb	רָצַח	רצח|verb	
-678	רחוק	adj	רָחוֹק	רחוק|adj	
-679	כה	adv	כֹּה	כה|func	
-680	העדיף	verb	הֶעֱדִיף	העדיף|verb	
-681	רצון	noun	רָצוֹן	רצון|noun	
-682	הפסיד	verb	הִפְסִיד	הפסיד|verb	
-683	צורך	noun	צֹרֶךְ	צורך|noun	
-684	מסוכן	adj	מְסֻכָּן	מסוכן|adj	
-685	פנימה	adv	פְּנִימָה	פנימה|func	
-686	אדמה	noun	אֲדָמָה	אדמה|noun	
-687	תחת~2	prep	תַּחַת	תחת|func	
-688	תרופה	noun	תְּרוּפָה	תרופה|noun	
-689	חופשי	adj	חׇפְשִׁי	חופשי|adj	
-690	הוכיח	verb	הוֹכִיחַ	הוכיח|verb	
-691	תהה	verb	תָּהָה	תהה|verb	
-692	פעולה	noun	פְּעֻלָּה	פעולה|noun	
-693	בושם	noun	בֹּשֶׂם	בושם|noun	
-694	גיל	noun	גִּיל	גיל|noun	
-695	יכולת	noun	יְכֹלֶת	יכולת|noun	
-696	חקירה	noun	חֲקִירָה	חקירה|noun	
-697	אדום	adj	אָדֹם	אדום|adj	
-698	בניין	noun	בִּנְיָן	בניין|noun	
-699	מחשב	noun	מַחְשֵׁב	מחשב|noun	
-700	ברצינות	adv	בִּרְצִינוּת	ברצינות|func	
-701	מפני	prep	מִפְּנֵי	מפני|func	
-702	ניתוח	noun	נִתּוּחַ	ניתוח|noun	
-703	בחירה	noun	בְּחִירָה	בחירה|noun	
-704	נזהר	verb	נִזְהַר	נזהר|verb	
-705	כאב~2	verb	כָּאַב	כאב|verb	
-706	נורא	adj	נוֹרָא	נורא|adj	
-707	השתנה	verb	הִשְׁתַּנָּה	השתנה|verb	
-708	מתוך	prep	מִתּוֹךְ	מתוך|func	
-709	פנה	verb	פָּנָה	פנה|verb	
-710	מלון	noun	מָלוֹן	מלון|noun	homographs: מָלוֹן מִלּוֹן מֶלוֹן
-711	בכה	verb	בָּכָה	בכה|verb	
-712	בנה	verb	בָּנָה	בנה|verb	
-713	שרד	verb	שָׂרַד	שרד|verb	
-714	מסר	verb	מָסַר	מסר|verb	
-715	כלי	noun	כְּלִי	כלי|noun	
-716	טלוויזיה	noun	טֶלֶוִיזְיָה	טלוויזיה|noun	
-717	אצבע	noun	אֶצְבַּע	אצבע|noun	
-718	דוקטור	noun	דּוֹקְטוֹר	דוקטור|noun	
-719	זיהה	verb	זִהָה	זיהה|verb	
-720	שלט	verb	שָׁלַט	שלט|verb	
-721	בזבז	verb	בִּזְבֵּז	בזבז|verb	
-722	בלש	noun	בַּלָּשׁ	בלש|noun	
-723	שתי	num	שְׁתֵּי	שתי|func	by hand: checked
-724	בפני	prep	בִּפְנֵי	בפני|func	
-725	לקוח	noun	לָקוֹחַ	לקוח|noun	
-726	ניסיון	noun	נִסָּיוֹן	ניסיון|noun	
-727	זין	noun	זַיִן	זין|noun	homographs: זַיִן זַיָּן
-728	חשש	verb	חָשַׁשׁ	חשש|verb	
-729	הפריע	verb	הִפְרִיעַ	הפריע|verb	
-730	המון	noun	הָמוֹן	המון|noun	
-731	שליטה	noun	שְׁלִיטָה	שליטה|noun	
-732	מהיר	adj	מָהִיר	מהיר|adj	
-733	חתונה	noun	חֲתֻנָּה	חתונה|noun	
-734	כלשהו	pron	כׇּלְשֶׁהוּ	כלשהו|func	
-735	במקרה	adv	בְּמִקְרֶה	במקרה|func	
-736	נשבע	verb	נִשְׁבַּע	נשבע|verb	
-737	שטח	noun	שֶׁטַח	שטח|noun	
-738	מבט	noun	מַבָּט	מבט|noun	
-739	ביצה	noun	בֵּיצָה	ביצה|noun	homographs: בֵּיצָה בִּצָּה
-740	הודיע	verb	הוֹדִיעַ	הודיע|verb	
-741	קשור	adj	קָשׁוּר	קשור|adj	
-742	צבא	noun	צָבָא	צבא|noun	
-743	התקדם	verb	הִתְקַדֵּם	התקדם|verb	
-744	מועדון	noun	מוֹעֲדוֹן	מועדון|noun	
-745	אלף	num	אֶלֶף	אלף|func	
-746	טיפול	noun	טִפּוּל	טיפול|noun	
-747	טעם	noun	טַעַם	טעם|noun	
-748	נישואים	noun	נִשּׂוּאִים	נישואים|noun	
-749	יחידה	noun	יְחִידָה	יחידה|noun	
-750	שטות	noun	שְׁטוּת	שטות|noun	
-751	מצוין	adj	מְצֻיָּן	מצוין|adj	
-752	שיעור	noun	שִׁעוּר	שיעור|noun	
-753	כלבה	noun	כַּלְבָּה	כלבה|noun	
-754	סוס	noun	סוּס	סוס|noun	
-755	דפק	verb	דָּפַק	דפק|verb	
-756	חייל	noun	חַיָּל	חייל|noun	
-757	סקס	noun	סֶקְס	סקס|noun	by hand: checked
-758	אי~2	noun	אִי	אי|noun	
-759	הגנה	noun	הֲגָנָה	הגנה|noun	
-760	נשא	verb	נָשָׂא	נשא|verb	
-761	נושא	noun	נוֹשֵׂא	נושא|noun	
-762	עמוק	adj	עָמֹק	עמוק|adj	
-763	שינוי	noun	שִׁנּוּי	שינוי|noun	
-764	רקד	verb	רָקַד	רקד|verb	
-765	הולדת	noun	הֻלֶּדֶת	הולדת|noun	
-766	נעל	noun	נַעַל	נעל|noun	
-767	רדף	verb	רָדַף	רדף|verb	
-768	לפה	adv	לְפֹה	לפה|func	
-769	האשים	verb	הֶאֱשִׁים	האשים|verb	
-770	היטב	adv	הֵיטֵב	היטב|func	
-771	בירה	noun	בִּירָה	בירה|noun	
-772	פתוח	adj	פָּתוּחַ	פתוח|adj	
-773	חיה	noun	חַיָּה	חיה|noun	
-774	משקה	noun	מַשְׁקֶה	משקה|noun	
-775	אפשרות	noun	אֶפְשָׁרוּת	אפשרות|noun	
-776	מסוים	adj	מְסֻיָּם	מסוים|adj	
-777	תאונה	noun	תְּאֻנָּה	תאונה|noun	
-778	גבירה	noun	גְּבִירָה	גבירה|noun	
-779	ידיד	noun	יָדִיד	ידיד|noun	
-780	שייך	adj	שַׁיָּךְ	שייך|adj	
-781	מחשבה	noun	מַחְשָׁבָה	מחשבה|noun	
-782	בחינה	noun	בְּחִינָה	בחינה|noun	
-783	קצר	adj	קָצָר	קצר|adj	
-784	אחראי	adj	אַחְרָאִי	אחראי|adj	
-785	דחף	verb	דָּחַף	דחף|verb	
-786	צרה	noun	צָרָה	צרה|noun	
-787	חיבב	verb	חִבֵּב	חיבב|verb	
-788	מאושר	adj	מְאֻשָּׁר	מאושר|adj	
-789	הלא	particle	הֲלֹא	הלא|func	
-790	תוצאה	noun	תּוֹצָאָה	תוצאה|noun	
-791	רגש	noun	רֶגֶשׁ	רגש|noun	
-792	בר	noun	בָּר	בר|noun	homographs: בָּר בַּר
-793	צעד	noun	צַעַד	צעד|noun	
-794	משך	verb	מָשַׁךְ	משך|verb	
-795	כוס	noun	כּוֹס	כוס|noun	homographs: כּוֹס כּוּס
-796	סידר	verb	סִדֵּר	סידר|verb	
-797	הגיוני	adj	הֶגְיוֹנִי	הגיוני|adj	
-798	ביטחון	noun	בִּטָּחוֹן	ביטחון|noun	
-799	ביקר	verb	בִּקֵּר	ביקר|verb	
-800	מכתב	noun	מִכְתָּב	מכתב|noun	
-801	מחלקה	noun	מַחְלָקָה	מחלקה|noun	
-802	רכבת	noun	רַכֶּבֶת	רכבת|noun	
-803	הלוואי	particle	הַלְוַאי	הלוואי|func	
-804	הצעה	noun	הַצָּעָה	הצעה|noun	
-805	חתך	verb	חָתַךְ	חתך|verb	
-806	מדובר	adj	מְדֻבָּר	דובר|verb	by hand: (it is) about; from Hspell's pual דֻּבַּר
-807	חלון	noun	חַלּוֹן	חלון|noun	homographs: חַלּוֹן חִלּוּן
-808	העמיד	verb	הֶעֱמִיד	העמיד|verb	
-809	תוך	prep	תּוֹךְ	תווך|noun	by hand: within; its tokens are תוך
-810	שש	num	שֵׁשׁ	שש|func	by hand: checked
-811	הפחיד	verb	הִפְחִיד	הפחיד|verb	
-812	מחיר	noun	מְחִיר	מחיר|noun	
-813	ראיה	noun	רְאָיָה	ראיה|noun	homographs: רְאָיָה רְאִיָּה
-814	לחץ	noun	לַחַץ	לחץ|noun	
-815	דוד	noun	דּוֹד	דוד|noun	homographs: דּוֹד דּוּד
-816	קבע	verb	קָבַע	קבע|verb	
-817	בפנים	adv	בִּפְנִים	בפנים|func	
-818	קיים	adj	קַיָּם	קיים|adj	
-819	התאים	verb	הִתְאִים	התאים|verb	
-820	קורבן	noun	קׇרְבָּן	קורבן|noun	
-821	התנצל	verb	הִתְנַצֵּל	התנצל|verb	
-822	מורה	noun	מוֹרֶה	מורה|noun	
-823	חטף	verb	חָטַף	חטף|verb	
-824	סביב	adv	סָבִיב	סביב|func	homographs: סָבִיב סְבִיב
-825	קר	adj	קַר	קר|adj	
-826	צבע	noun	צֶבַע	צבע|noun	homographs: צֶבַע צַבָּע
-827	מילא	verb	מִלֵּא	מילא|verb	
-828	מכונה	noun	מְכוֹנָה	מכונה|noun	
-829	מעמד	noun	מַעֲמָד	מעמד|noun	
-830	עדיף	adj	עָדִיף	עדיף|adj	
-831	לחץ~2	verb	לָחַץ	לחץ|verb	
-832	מאיפה	adv	מֵאֵיפֹה	מאיפה|func	
-833	הרוויח	verb	הִרְוִיחַ	הרוויח|verb	
-834	נעל~2	verb	נָעַל	נעל|verb	
-835	לחלוטין	adv	לַחֲלוּטִין	לחלוטין|func	
-836	הציג	verb	הִצִּיג	הציג|verb	
-837	קם	verb	קָם	קם|verb	
-838	שמונה	num	שְׁמוֹנָה	שמונה|func	
-839	עשר	num	עָשָׂר	עשר|func	
-840	כוונה	noun	כַּוָּנָה	כוונה|noun	
-841	אנא	adv	אָנָּא	אנא|func	
-842	חוף	noun	חוֹף	חוף|noun	
-843	כינס	verb	כִּנֵּס	כינס|verb	
-844	יין	noun	יַיִן	יין|noun	
-845	שד	noun	שָׁד	שד|noun	homographs: שָׁד שֵׁד שֹׁד
-846	ההוא	pron	הַהוּא	ההוא|func	
-847	שמש	noun	שֶׁמֶשׁ	שמש|noun	homographs: שֶׁמֶשׁ שַׁמָּשׁ
-848	נפגע	verb	נִפְגַּע	נפגע|verb	
-849	הוגן	adj	הוֹגֵן	הוגן|adj	by hand: checked
-850	שלב	noun	שָׁלָב	שלב|noun	
-851	נקי	adj	נָקִי	נקי|adj	
-852	שן	noun	שֵׁן	שן|noun	
-853	בגד~2	verb	בָּגַד	בגד|verb	
-854	מרכז	noun	מֶרְכָּז	מרכז|noun	homographs: מֶרְכָּז מְרַכֵּז
-855	עור	noun	עוֹר	עור|noun	homographs: עוֹר עִוֵּר
-856	פספס	verb	פִסְפֵס	פספס|verb	
-857	דרש	verb	דָּרַשׁ	דרש|verb	
-858	תקופה	noun	תְּקוּפָה	תקופה|noun	
-859	בירך	verb	בֵּרֵךְ	בירך|verb	
-860	בנק	noun	בַּנְק	בנק|noun	
-861	חתם	verb	חָתַם	חתם|verb	
-862	צילם	verb	צִלֵּם	צילם|verb	
-863	פרטי	adj	פְּרָטִי	פרטי|adj	
-864	נשם	verb	נָשַׁם	נשם|verb	
-865	בטח~2	verb	בָּטַח	בטח|verb	
-866	פיטר	verb	פִּטֵּר	פיטר|verb	
-867	ניחש	verb	נִחֵשׁ	ניחש|verb	
-868	מתאים	adj	מַתְאִים	מתאים|adj	
-869	נפרד	verb	נִפְרַד	נפרד|verb	
-870	שער	noun	שַׁעַר	שער|noun	homographs: שַׁעַר שֵׂעָר
-871	זיין	verb	זִיֵּן	זיין|verb	
-872	שדה	noun	שָׂדֶה	שדה|noun	homographs: שָׂדֶה שֵׁדָה שַׁדָּה שִׁדָּה
-873	נשמע	verb	נִשְׁמַע	נשמע|verb	
-874	איחר	verb	אִחֵר	איחר|verb	
-875	נשמה	noun	נְשָׁמָה	נשמה|noun	
-876	הסתיר	verb	הִסְתִּיר	הסתיר|verb	
-877	עורך	noun	עוֹרֵךְ	עורך|noun	
-878	מרחק	noun	מֶרְחָק	מרחק|noun	
-879	מנע	verb	מָנַע	מנע|verb	
-880	תקף	verb	תָּקַף	תקף|verb	
-881	היריון	noun	הֵרָיוֹן	היריון|noun	
-882	עד~2	noun	עֵד	עד|noun	by hand: a witness
-883	הסתיים	verb	הִסְתַּיֵּם	הסתיים|verb	
-884	מנה	noun	מָנֶה	מנה|noun	homographs: מָנֶה מָנָה
-885	חג	noun	חַג	חג|noun	
-886	דמיין	verb	דִּמְיֵן	דמיין|verb	
-887	נוח	adj	נוֹחַ	נוח|adj	
-888	הלאה	adv	הָלְאָה	הלאה|func	homographs: הָלְאָה הָלְאָה!
-889	בדיחה	noun	בְּדִיחָה	בדיחה|noun	
-890	הפעיל	verb	הִפְעִיל	הפעיל|verb	
-891	תקווה	noun	תִּקְוָה	תקווה|noun	
-892	כיתה	noun	כִּתָּה	כיתה|noun	
-893	מוכרח	adj	מֻכְרָח	הוכרח|verb	by hand: must; from Hspell's hufal הֻכְרַח
-894	אבטחה	noun	אַבְטָחָה	אבטחה|noun	
-895	קיר	noun	קִיר	קיר|noun	
-896	אכן	adv	אָכֵן	אכן|func	
-897	חור	noun	חֹר	חור|noun	homographs: חֹר חוּר חַוָּר
-898	אויב	noun	אוֹיֵב	אויב|noun	
-899	פצצה	noun	פְּצָצָה	פצצה|noun	
-900	פרץ	verb	פָּרַץ	פרץ|verb	
-901	שר	verb	שָׁר	שר|verb	
-902	שבט	noun	שֵׁבֶט	שבט|noun	
-903	בלעדי	prep	בִּלְעֲדֵי	בלעדי|func	
-904	שישה	num	שִׁישָּׁה	שישה|func	
-905	זיכרון	noun	זִכָּרוֹן	זיכרון|noun	
-906	היסטוריה	noun	הִיסְטוֹרְיָה	היסטוריה|noun	
-907	בשר	noun	בָּשָׂר	בשר|noun	
-908	אנושי	adj	אֱנוֹשִׁי	אנושי|adj	
-909	אירוע	noun	אֵרוּעַ	אירוע|noun	
-910	שחקן	noun	שַׂחְקָן	שחקן|noun	
-911	כביש	noun	כְּבִישׁ	כביש|noun	
-912	ערך	verb	עָרַךְ	ערך|verb	
-913	קסם	noun	קֶסֶם	קסם|noun	
-914	מעניין	adj	מְעַנְיֵן	מעניין|adj	
-915	מעשה	noun	מַעֲשֶׂה	מעשה|noun	
-916	שקר	noun	שֶׁקֶר	שקר|noun	
-917	דומה	adj	דּוֹמֶה	דומה|adj	
-918	חקר	verb	חָקַר	חקר|verb	
-919	זקן	adj	זָקֵן	זקן|adj	
-920	מקור	noun	מָקוֹר	מקור|noun	homographs: מָקוֹר מַקּוֹר
-921	אף~2	noun	אַף	אף|noun	
-922	סגן	noun	סְגָן	סגן|noun	homographs: סְגָן סֶגֶן
-923	דג	noun	דָּג	דג|noun	
-924	ברכה	noun	בְּרָכָה	ברכה|noun	homographs: בְּרָכָה בְּרֵכָה
-925	בעצם	adv	בְּעֶצֶם	בעצם|func	
-926	רשם	verb	רָשַׁם	רשם|verb	
-927	נולד	verb	נוֹלַד	נולד|verb	
-928	רשות	noun	רְשׁוּת	רשות|noun	homographs: רְשׁוּת רָשׁוּת רִשּׁוּת
-929	לאט	adv	לְאַט	לאט|func	
-930	מוקדם	adv	מֻקְדָּם	מוקדם|func	
-931	נערה	noun	נַעֲרָה	נערה|noun	
-932	הספיק	verb	הִסְפִּיק	הספיק|verb	
-933	מכה	noun	מַכָּה	מכה|noun	
-934	סמל	noun	סֵמֶל	סמל|noun	homographs: סֵמֶל סַמָּל
-935	טס	verb	טָס	טס|verb	
-936	שלם	adj	שָׁלֵם	שלם|adj	
-937	הצביע	verb	הִצְבִּיעַ	הצביע|verb	
-938	גדל	verb	גָּדַל	גדל|verb	
-939	בטן	noun	בֶּטֶן	בטן|noun	homographs: בֶּטֶן בֹּטֶן
-940	ציד	noun	צַיִד	ציד|noun	homographs: צַיִד צַיָּד
-941	עצוב	adj	עָצוּב	עצוב|adj	
-942	נפטר	verb	נִפְטַר	נפטר|verb	
-943	קושי	noun	קֹשִׁי	קושי|noun	
-944	גאה	adj	גֵּאֶה	גאה|adj	
-945	ממשלה	noun	מֶמְשָׁלָה	ממשלה|noun	
-946	גן	noun	גַּן	גן|noun	homographs: גַּן גֶּן
-947	מזוין	adj	מְזֻיָּן	זוין|verb	by hand: vulgar: fucking; from Hspell's pual
-948	סכנה	noun	סַכָּנָה	סכנה|noun	
-949	גיבור	noun	גִּבּוֹר	גיבור|noun	
-950	גישה	noun	גִּישָׁה	גישה|noun	
-951	ארור	adj	אָרוּר	ארור|adj	
-952	נורא~2	adv	נוֹרָא	נורא|func	
-953	לאחרונה	adv	לָאַחֲרוֹנָה	לאחרונה|func	
-954	התחלה	noun	הַתְחָלָה	התחלה|noun	
-955	רמה	noun	רָמָה	רמה|noun	
-956	אחור	adv	אָחוֹר	אחור|func	by hand: checked
-957	הפתעה	noun	הַפְתָּעָה	הפתעה|noun	
-958	גבול	noun	גְּבוּל	גבול|noun	
-959	דפוק	adj	דָּפוּק	דפוק|verb	by hand: slang: broken, screwed up
-960	צעק	verb	צָעַק	צעק|verb	
-961	פרט	noun	פְּרָט	פרט|noun	
-962	טבעת	noun	טַבַּעַת	טבעת|noun	
-963	טיסה	noun	טִיסָה	טיסה|noun	
-964	הריח	verb	הֵרִיחַ	הריח|verb	
-965	במיוחד	adv	בִּמְיֻחָד	במיוחד|func	
-966	כיצד	adv	כֵּיצַד	כיצד|func	
-967	אחורה	adv	אָחוֹרָה	אחורה|func	
-968	מעלה	noun	מַעֲלָה	מעלה|noun	homographs: מַעֲלָה מַעֲלֶה
-969	שפה	noun	שָׂפָה	שפה|noun	
-970	כיבה	verb	כִּבָּה	כיבה|verb	
-971	טען	verb	טָעַן	טען|verb	
-972	חולצה	noun	חֻלְצָה	חולצה|noun	
-973	סיפק	verb	סִפֵּק	סיפק|verb	
-974	הרגשה	noun	הַרְגָּשָׁה	הרגשה|noun	
-975	שינה~2	noun	שֵׁנָה	שינה|noun	
-976	חן	noun	חֵן	חן|noun	
-977	נעשה	verb	נַעֲשָׂה	נעשה|verb	
-978	סירה	noun	סִירָה	סירה|noun	
-979	הסתלק	verb	הִסְתַּלֵּק	הסתלק|verb	
-980	אהה	intj	אֲהָהּ	אהה|func	
-981	זהב	noun	זָהָב	זהב|noun	
-982	אהוב	adj	אָהוּב	אהוב|adj	
-983	חתול	noun	חָתוּל	חתול|noun	homographs: חָתוּל חִתּוּל
-984	נישק	verb	נִשֵּׁק	נישק|verb	
-985	כחול	adj	כָּחֹל	כחול|adj	
-986	הוד	noun	הוֹד	הוד|noun	
-987	ביטל	verb	בִּטֵּל	ביטל|verb	
-988	איתר	verb	אִתֵּר	איתר|verb	
-989	מבחן	noun	מִבְחָן	מבחן|noun	
-990	שמח~2	verb	שָׂמַח	שמח|verb	
-991	פחד~2	noun	פַּחַד	פחד|noun	
-992	חיים	noun	חַיִּים	חיים|noun	
-993	אורח	noun	אוֹרֵחַ	אורח|noun	homographs: אוֹרֵחַ אֹרַח
-994	הגיש	verb	הִגִּישׁ	הגיש|verb	
-995	קלט	verb	קָלַט	קלט|verb	
-996	מסע	noun	מַסָּע	מסע|noun	
-997	גידל	verb	גִּדֵּל	גידל|verb	
-998	המתין	verb	הִמְתִּין	המתין|verb	
-999	פתר	verb	פָּתַר	פתר|verb	
-1000	מוזיקה	noun	מוּזִיקָה	מוזיקה|noun	
+495	מערכה	noun	מַעֲרָכָה	מערכה|noun	
+496	מפקד	noun	מְפַקֵּד	מפקד|noun	
+497	מצחיק	adj	מַצְחִיק	מצחיק|adj	
+498	סם	noun	סַם	סם|noun	
+499	ליד	prep	לְיַד	ליד|func	
+500	אשמה	noun	אַשְׁמָה	אשמה|noun	
+501	אור	noun	אוֹר	אור|noun	
+502	מטרה	noun	מַטָּרָה	מטרה|noun	
+503	פשע	noun	פֶּשַׁע	פשע|noun	homographs: פֶּשַׁע פֶּשַׂע
+504	ויתר	verb	וִתֵּר	ויתר|verb	
+505	התראה	noun	הַתְרָאָה	התראה|noun	
+506	שחור	adj	שָׁחֹר	שחור|adj	
+507	התמודד	verb	הִתְמוֹדֵד	התמודד|verb	
+508	סוכן	noun	סוֹכֵן	סוכן|noun	
+509	סמך	verb	סָמַךְ	סמך|verb	
+510	הלו	intj	הָלוֹ	הלו|func	by hand: checked
+511	שחרר	verb	שִׁחְרֵר	שחרר|verb	
+512	הודעה	noun	הוֹדָעָה	הודעה|noun	
+513	פגישה	noun	פְּגִישָׁה	פגישה|noun	
+514	מיטה	noun	מִטָּה	מיטה|noun	
+515	מאחורי	prep	מֵאֲחוֹרֵי	מאחורי|func	
+516	בילה	verb	בִּלָּה	בילה|verb	
+517	דירה	noun	דִּירָה	דירה|noun	
+518	אפשרי	adj	אֶפְשָׁרִי	אפשרי|adj	
+519	עקב	verb	עָקַב	עקב|verb	
+520	נפלא	adj	נִפְלָא	נפלא|adj	
+521	פחות	adv	פָּחוֹת	פחות|func	by hand: checked
+522	גבוה	adj	גָּבֹהַ	גבוה|adj	
+523	מגניב	adj	מַגְנִיב	מגניב|adj	
+524	הרגע	adv	הָרֶגַע	הרגע|func	
+525	טעות	noun	טָעוּת	טעות|noun	
+526	שכב	verb	שָׁכַב	שכב|verb	
+527	מין	noun	מִין	מין|noun	
+528	מיליון	num	מִילְיוֹן	מיליון|func	
+529	ביצע	verb	בִּצֵּעַ	ביצע|verb	
+530	ספינה	noun	סְפִינָה	ספינה|noun	
+531	נגמר	verb	נִגְמַר	נגמר|verb	
+532	שווה	adj	שָׁוֶה	שווה|adj	
+533	נשיא	noun	נָשִׂיא	נשיא|noun	
+534	תפקיד	noun	תַּפְקִיד	תפקיד|noun	
+535	תא	noun	תָּא	תא|noun	
+536	ודאי	adv	וַדַּאי	ודאי|func	
+537	הי	intj	הֵי	הי|func	by hand: checked
+538	נעלם	verb	נֶעֱלַם	נעלם|verb	
+539	כרטיס	noun	כַּרְטִיס	כרטיס|noun	
+540	כוכב	noun	כּוֹכָב	כוכב|noun	
+541	נפגש	verb	נִפְגַּשׁ	נפגש|verb	
+542	שבר	verb	שָׁבַר	שבר|verb	
+543	סגר	verb	סָגַר	סגר|verb	
+544	חלום	noun	חֲלוֹם	חלום|noun	
+545	גופה	noun	גּוּפָה	גופה|noun	
+546	ארץ	noun	אֶרֶץ	ארץ|noun	
+547	זכה	verb	זָכָה	זכה|verb	
+548	הופיע	verb	הוֹפִיעַ	הופיע|verb	
+549	משוגע	adj	מְשֻׁגָּע	משוגע|adj	
+550	נו	intj	נוּ	נו|func	
+551	מאה	num	מֵאָה	מאה|func	
+552	רוצח	noun	רוֹצֵחַ	רוצח|noun	
+553	אוכל	noun	אֹכֶל	אוכל|noun	by hand: checked
+554	התחתן	verb	הִתְחַתֵּן	התחתן|verb	
+555	הזכיר	verb	הִזְכִּיר	הזכיר|verb	
+556	שתק	verb	שָׁתַק	שתק|verb	
+557	קרב	noun	קְרָב	קרב|noun	
+558	יחס	noun	יַחַס	יחס|noun	
+559	צהריים	noun	צׇהֳרַיִם	צהריים|noun	
+560	חשבון	noun	חֶשְׁבּוֹן	חשבון|noun	
+561	הסתובב	verb	הִסְתּוֹבֵב	הסתובב|verb	
+562	ישן~2	adj	יָשָׁן	ישן|adj	
+563	כלל~2	noun	כְּלָל	כלל|noun	
+564	אוויר	noun	אֲוִיר	אוויר|noun	
+565	בדיקה	noun	בְּדִיקָה	בדיקה|noun	
+566	טיפש	adj	טִפֵּשׁ	טיפש|adj	by hand: checked
+567	חולה	noun	חוֹלֶה	חולה|noun	
+568	לימד	verb	לִמֵּד	לימד|verb	
+569	לפי	prep	לְפִי	לפי|func	
+570	כעס	verb	כָּעַס	כעס|verb	
+571	מול	prep	מוּל	מול|func	
+572	שאר	noun	שְׁאָר	שאר|noun	homographs: שְׁאָר שְׁאֵר
+573	רוב	noun	רֹב	רוב|noun	
+574	חמוד	adj	חָמוּד	חמוד|adj	
+575	מלך	noun	מֶלֶךְ	מלך|noun	
+576	כיף	noun	כֵּיף	כיף|noun	homographs: כֵּיף כִּיף
+577	הרים	verb	הֵרִים	הרים|verb	
+578	ארוך	adj	אָרֹךְ	ארוך|adj	
+579	זכות	noun	זְכוּת	זכות|noun	homographs: זְכוּת זַכּוּת
+580	הצטרף	verb	הִצְטָרֵף	הצטרף|verb	
+581	לבן	adj	לָבָן	לבן|adj	
+582	קטע	noun	קֶטַע	קטע|noun	
+583	רב~2	noun	רַב	רב|noun	homographs: רַב רֹב
+584	אדון	noun	אָדוֹן	אדון|noun	
+585	הבוקר	adv	הַבֹּקֶר	הבוקר|func	
+586	עץ	noun	עֵץ	עץ|noun	
+587	הזדיין	verb	הִזְדַּיֵּן	הזדיין|verb	
+588	קרוב~2	adv	קָרוֹב	קרוב|func	
+589	סימן	noun	סִימָן	סימן|noun	
+590	גמור	adj	גָּמוּר	גמור|adj	
+591	מחוץ	prep	מִחוּץ	מחוץ|verb	by hand: checked
+592	הרשה	verb	הִרְשָׁה	הרשה|verb	
+593	התנהג	verb	הִתְנַהֵג	התנהג|verb	
+594	מפתח	noun	מַפְתֵּחַ	מפתח|noun	
+595	שיר	noun	שִׁיר	שיר|noun	homographs: שִׁיר שְׁיָר
+596	הסתדר	verb	הִסְתַּדֵּר	הסתדר|verb	
+597	בוס	noun	בּוֹס	בוס|noun	
+598	ניקה	verb	נִקָּה	ניקה|verb	
+599	תור	noun	תּוֹר	תור|noun	
+600	טעה	verb	טָעָה	טעה|verb	
+601	קפה	noun	קָפֶה	קפה|noun	homographs: קָפֶה קֻפָּה
+602	אידיוט	noun	אִידִיוֹט	אידיוט|noun	
+603	מתחת	prep	מִתַּחַת	מתחת|func	
+604	ייתכן	adv	יִתָּכֵן	נתכן|verb	by hand: possible; from Hspell's nifal נִתְכַּן
+605	שקט	noun	שֶׁקֶט	שקט|noun	
+606	חכם	adj	חָכָם	חכם|adj	
+607	ספק	noun	סָפֵק	ספק|noun	homographs: סָפֵק סַפָּק
+608	אישי	adj	אִישִׁי	אישי|adj	
+609	אמצע	noun	אֶמְצַע	אמצע|noun	
+610	הכה	verb	הִכָּה	הכה|verb	
+611	התגעגע	verb	הִתְגַּעְגֵּעַ	התגעגע|verb	
+612	לתוך	prep	לְתוֹךְ	לתוך|func	
+613	התראה~2	verb	הִתְרָאָה	התראה|verb	
+614	מאוחר	adj	מְאֻחָר	מאוחר|adj	
+615	ביי	intj	בַּי	ביי|func	
+616	מעולה	adj	מְעֻלֶּה	מעולה|adj	
+617	קפטן	noun	קַפְּטֵן	קפטן|noun	by hand: checked
+618	עסקה	noun	עִסְקָה	עסקה|noun	
+619	פחד	verb	פָּחַד	פחד|verb	
+620	שולחן	noun	שֻׁלְחָן	שולחן|noun	
+621	הא	intj	הֵא	הא|func	homographs: הֵא הָא
+622	מעט	adv	מְעַט	מעט|func	
+623	תשובה	noun	תְּשׁוּבָה	תשובה|noun	
+624	קפץ	verb	קָפַץ	קפץ|verb	
+625	גמר	verb	גָּמַר	גמר|verb	
+626	רשימה	noun	רְשִׁימָה	רשימה|noun	
+627	חם	adj	חַם	חם|adj	
+628	עלול	adj	עָלוּל	עלול|adj	
+629	הוביל	verb	הוֹבִיל	הוביל|verb	
+630	החליף	verb	הֶחְלִיף	החליף|verb	
+631	מנהל	noun	מְנַהֵל	מנהל|noun	homographs: מְנַהֵל מִנְהָל
+632	כאב	noun	כְּאֵב	כאב|noun	
+633	חנות	noun	חֲנוּת	חנות|noun	
+634	מחדש	adv	מֵחָדָשׁ	מחדש|func	
+635	מעבר	noun	מַעֲבָר	מעבר|noun	
+636	עתיד	noun	עָתִיד	עתיד|noun	
+637	התרחק	verb	הִתְרַחֵק	התרחק|verb	
+638	משימה	noun	מְשִׂימָה	משימה|noun	
+639	מטוס	noun	מָטוֹס	מטוס|noun	
+640	זוג	noun	זוּג	זוג|noun	
+641	קו	noun	קַו	קו|noun	
+642	אסף	verb	אָסַף	אסף|verb	
+643	שיער	noun	שֵׂעָר	שיער|noun	
+644	חומר	noun	חֹמֶר	חומר|noun	
+645	ניהל	verb	נִהֵל	ניהל|verb	
+646	וידא	verb	וִדֵּא	וידא|verb	
+647	כיוון	noun	כִּוּוּן	כיוון|noun	
+648	רגיל	adj	רָגִיל	רגיל|adj	
+649	מתנה	noun	מַתָּנָה	מתנה|noun	
+650	שותף	noun	שֻׁתָּף	שותף|noun	
+651	מצלמה	noun	מַצְלֵמָה	מצלמה|noun	
+652	עף	verb	עָף	עף|verb	
+653	מס	noun	מַס	מס|noun	
+654	התעורר	verb	הִתְעוֹרֵר	התעורר|verb	
+655	פעל	verb	פָּעַל	פעל|verb	
+656	אסור	adj	אָסוּר	אסור|adj	
+657	תיקן	verb	תִּקֵּן	תיקן|verb	
+658	החלטה	noun	הַחְלָטָה	החלטה|noun	
+659	נעים	adj	נָעִים	נעים|adj	
+660	יקר	adj	יָקָר	יקר|adj	
+661	התקרב	verb	הִתְקָרֵב	התקרב|verb	
+662	סוד	noun	סוֹד	סוד|noun	
+663	בגד	noun	בֶּגֶד	בגד|noun	
+664	סבל	verb	סָבַל	סבל|verb	
+665	למרות	prep	לַמְרוֹת	למרות|func	
+666	העריך	verb	הֶעֱרִיךְ	העריך|verb	
+667	הביט	verb	הִבִּיט	הביט|verb	
+668	עובדה	noun	עֻבְדָּה	עובדה|noun	
+669	בערך	adv	בְּעֵרֶךְ	בערך|func	
+670	חלה	verb	חָלָה	חלה|verb	
+671	תכנן	verb	תִּכְנֵן	תכנן|verb	
+672	עונה	noun	עוֹנָה	עונה|noun	
+673	יקיר	noun	יַקִּיר	יקיר|noun	
+674	תחנה	noun	תַּחֲנָה	תחנה|noun	homographs: תַּחֲנָה תְּחִנָּה
+675	סביבה	noun	סְבִיבָה	סביבה|noun	
+676	רצח~2	verb	רָצַח	רצח|verb	
+677	רחוק	adj	רָחוֹק	רחוק|adj	
+678	כה	adv	כֹּה	כה|func	
+679	העדיף	verb	הֶעֱדִיף	העדיף|verb	
+680	רצון	noun	רָצוֹן	רצון|noun	
+681	הפסיד	verb	הִפְסִיד	הפסיד|verb	
+682	צורך	noun	צֹרֶךְ	צורך|noun	
+683	מסוכן	adj	מְסֻכָּן	מסוכן|adj	
+684	פנימה	adv	פְּנִימָה	פנימה|func	
+685	אדמה	noun	אֲדָמָה	אדמה|noun	
+686	תחת~2	prep	תַּחַת	תחת|func	
+687	תרופה	noun	תְּרוּפָה	תרופה|noun	
+688	חופשי	adj	חׇפְשִׁי	חופשי|adj	
+689	הוכיח	verb	הוֹכִיחַ	הוכיח|verb	
+690	תהה	verb	תָּהָה	תהה|verb	
+691	פעולה	noun	פְּעֻלָּה	פעולה|noun	
+692	בושם	noun	בֹּשֶׂם	בושם|noun	
+693	גיל	noun	גִּיל	גיל|noun	
+694	יכולת	noun	יְכֹלֶת	יכולת|noun	
+695	חקירה	noun	חֲקִירָה	חקירה|noun	
+696	אדום	adj	אָדֹם	אדום|adj	
+697	בניין	noun	בִּנְיָן	בניין|noun	
+698	מחשב	noun	מַחְשֵׁב	מחשב|noun	
+699	ברצינות	adv	בִּרְצִינוּת	ברצינות|func	
+700	מפני	prep	מִפְּנֵי	מפני|func	
+701	ניתוח	noun	נִתּוּחַ	ניתוח|noun	
+702	בחירה	noun	בְּחִירָה	בחירה|noun	
+703	נזהר	verb	נִזְהַר	נזהר|verb	
+704	כאב~2	verb	כָּאַב	כאב|verb	
+705	נורא	adj	נוֹרָא	נורא|adj	
+706	השתנה	verb	הִשְׁתַּנָּה	השתנה|verb	
+707	מתוך	prep	מִתּוֹךְ	מתוך|func	
+708	פנה	verb	פָּנָה	פנה|verb	
+709	מלון	noun	מָלוֹן	מלון|noun	homographs: מָלוֹן מִלּוֹן מֶלוֹן
+710	בכה	verb	בָּכָה	בכה|verb	
+711	בנה	verb	בָּנָה	בנה|verb	
+712	שרד	verb	שָׂרַד	שרד|verb	
+713	מסר	verb	מָסַר	מסר|verb	
+714	כלי	noun	כְּלִי	כלי|noun	
+715	טלוויזיה	noun	טֶלֶוִיזְיָה	טלוויזיה|noun	
+716	אצבע	noun	אֶצְבַּע	אצבע|noun	
+717	דוקטור	noun	דּוֹקְטוֹר	דוקטור|noun	
+718	זיהה	verb	זִהָה	זיהה|verb	
+719	שלט	verb	שָׁלַט	שלט|verb	
+720	בזבז	verb	בִּזְבֵּז	בזבז|verb	
+721	בלש	noun	בַּלָּשׁ	בלש|noun	
+722	שתי	num	שְׁתֵּי	שתי|func	by hand: checked
+723	בפני	prep	בִּפְנֵי	בפני|func	
+724	לקוח	noun	לָקוֹחַ	לקוח|noun	
+725	ניסיון	noun	נִסָּיוֹן	ניסיון|noun	
+726	זין	noun	זַיִן	זין|noun	homographs: זַיִן זַיָּן
+727	חשש	verb	חָשַׁשׁ	חשש|verb	
+728	הפריע	verb	הִפְרִיעַ	הפריע|verb	
+729	המון	noun	הָמוֹן	המון|noun	
+730	שליטה	noun	שְׁלִיטָה	שליטה|noun	
+731	מהיר	adj	מָהִיר	מהיר|adj	
+732	חתונה	noun	חֲתֻנָּה	חתונה|noun	
+733	כלשהו	pron	כׇּלְשֶׁהוּ	כלשהו|func	
+734	במקרה	adv	בְּמִקְרֶה	במקרה|func	
+735	נשבע	verb	נִשְׁבַּע	נשבע|verb	
+736	שטח	noun	שֶׁטַח	שטח|noun	
+737	מבט	noun	מַבָּט	מבט|noun	
+738	ביצה	noun	בֵּיצָה	ביצה|noun	homographs: בֵּיצָה בִּצָּה
+739	הודיע	verb	הוֹדִיעַ	הודיע|verb	
+740	קשור	adj	קָשׁוּר	קשור|adj	
+741	צבא	noun	צָבָא	צבא|noun	
+742	התקדם	verb	הִתְקַדֵּם	התקדם|verb	
+743	מועדון	noun	מוֹעֲדוֹן	מועדון|noun	
+744	אלף	num	אֶלֶף	אלף|func	
+745	טיפול	noun	טִפּוּל	טיפול|noun	
+746	טעם	noun	טַעַם	טעם|noun	
+747	נישואים	noun	נִשּׂוּאִים	נישואים|noun	
+748	יחידה	noun	יְחִידָה	יחידה|noun	
+749	שטות	noun	שְׁטוּת	שטות|noun	
+750	מצוין	adj	מְצֻיָּן	מצוין|adj	
+751	שיעור	noun	שִׁעוּר	שיעור|noun	
+752	כלבה	noun	כַּלְבָּה	כלבה|noun	
+753	סוס	noun	סוּס	סוס|noun	
+754	דפק	verb	דָּפַק	דפק|verb	
+755	חייל	noun	חַיָּל	חייל|noun	
+756	סקס	noun	סֶקְס	סקס|noun	by hand: checked
+757	אי~2	noun	אִי	אי|noun	
+758	הגנה	noun	הֲגָנָה	הגנה|noun	
+759	נשא	verb	נָשָׂא	נשא|verb	
+760	נושא	noun	נוֹשֵׂא	נושא|noun	
+761	עמוק	adj	עָמֹק	עמוק|adj	
+762	שינוי	noun	שִׁנּוּי	שינוי|noun	
+763	רקד	verb	רָקַד	רקד|verb	
+764	הולדת	noun	הֻלֶּדֶת	הולדת|noun	
+765	נעל	noun	נַעַל	נעל|noun	
+766	רדף	verb	רָדַף	רדף|verb	
+767	לפה	adv	לְפֹה	לפה|func	
+768	האשים	verb	הֶאֱשִׁים	האשים|verb	
+769	היטב	adv	הֵיטֵב	היטב|func	
+770	בירה	noun	בִּירָה	בירה|noun	
+771	פתוח	adj	פָּתוּחַ	פתוח|adj	
+772	חיה	noun	חַיָּה	חיה|noun	
+773	משקה	noun	מַשְׁקֶה	משקה|noun	
+774	אפשרות	noun	אֶפְשָׁרוּת	אפשרות|noun	
+775	מסוים	adj	מְסֻיָּם	מסוים|adj	
+776	תאונה	noun	תְּאֻנָּה	תאונה|noun	
+777	גבירה	noun	גְּבִירָה	גבירה|noun	
+778	ידיד	noun	יָדִיד	ידיד|noun	
+779	שייך	adj	שַׁיָּךְ	שייך|adj	
+780	מחשבה	noun	מַחְשָׁבָה	מחשבה|noun	
+781	בחינה	noun	בְּחִינָה	בחינה|noun	
+782	קצר	adj	קָצָר	קצר|adj	
+783	אחראי	adj	אַחְרָאִי	אחראי|adj	
+784	דחף	verb	דָּחַף	דחף|verb	
+785	צרה	noun	צָרָה	צרה|noun	
+786	חיבב	verb	חִבֵּב	חיבב|verb	
+787	מאושר	adj	מְאֻשָּׁר	מאושר|adj	
+788	הלא	particle	הֲלֹא	הלא|func	
+789	תוצאה	noun	תּוֹצָאָה	תוצאה|noun	
+790	רגש	noun	רֶגֶשׁ	רגש|noun	
+791	בר	noun	בָּר	בר|noun	homographs: בָּר בַּר
+792	צעד	noun	צַעַד	צעד|noun	
+793	משך	verb	מָשַׁךְ	משך|verb	
+794	כוס	noun	כּוֹס	כוס|noun	homographs: כּוֹס כּוּס
+795	סידר	verb	סִדֵּר	סידר|verb	
+796	הגיוני	adj	הֶגְיוֹנִי	הגיוני|adj	
+797	ביטחון	noun	בִּטָּחוֹן	ביטחון|noun	
+798	ביקר	verb	בִּקֵּר	ביקר|verb	
+799	מכתב	noun	מִכְתָּב	מכתב|noun	
+800	מחלקה	noun	מַחְלָקָה	מחלקה|noun	
+801	רכבת	noun	רַכֶּבֶת	רכבת|noun	
+802	הלוואי	particle	הַלְוַאי	הלוואי|func	
+803	הצעה	noun	הַצָּעָה	הצעה|noun	
+804	חתך	verb	חָתַךְ	חתך|verb	
+805	מדובר	adj	מְדֻבָּר	דובר|verb	by hand: (it is) about; from Hspell's pual דֻּבַּר
+806	חלון	noun	חַלּוֹן	חלון|noun	homographs: חַלּוֹן חִלּוּן
+807	העמיד	verb	הֶעֱמִיד	העמיד|verb	
+808	תוך	prep	תּוֹךְ	תווך|noun	by hand: within; its tokens are תוך
+809	שש	num	שֵׁשׁ	שש|func	by hand: checked
+810	הפחיד	verb	הִפְחִיד	הפחיד|verb	
+811	מחיר	noun	מְחִיר	מחיר|noun	
+812	ראיה	noun	רְאָיָה	ראיה|noun	homographs: רְאָיָה רְאִיָּה
+813	לחץ	noun	לַחַץ	לחץ|noun	
+814	דוד	noun	דּוֹד	דוד|noun	homographs: דּוֹד דּוּד
+815	קבע	verb	קָבַע	קבע|verb	
+816	בפנים	adv	בִּפְנִים	בפנים|func	
+817	קיים	adj	קַיָּם	קיים|adj	
+818	התאים	verb	הִתְאִים	התאים|verb	
+819	קורבן	noun	קׇרְבָּן	קורבן|noun	
+820	התנצל	verb	הִתְנַצֵּל	התנצל|verb	
+821	מורה	noun	מוֹרֶה	מורה|noun	
+822	חטף	verb	חָטַף	חטף|verb	
+823	סביב	adv	סָבִיב	סביב|func	homographs: סָבִיב סְבִיב
+824	קר	adj	קַר	קר|adj	
+825	צבע	noun	צֶבַע	צבע|noun	homographs: צֶבַע צַבָּע
+826	מילא	verb	מִלֵּא	מילא|verb	
+827	מכונה	noun	מְכוֹנָה	מכונה|noun	
+828	מעמד	noun	מַעֲמָד	מעמד|noun	
+829	עדיף	adj	עָדִיף	עדיף|adj	
+830	לחץ~2	verb	לָחַץ	לחץ|verb	
+831	מאיפה	adv	מֵאֵיפֹה	מאיפה|func	
+832	הרוויח	verb	הִרְוִיחַ	הרוויח|verb	
+833	נעל~2	verb	נָעַל	נעל|verb	
+834	לחלוטין	adv	לַחֲלוּטִין	לחלוטין|func	
+835	הציג	verb	הִצִּיג	הציג|verb	
+836	קם	verb	קָם	קם|verb	
+837	שמונה	num	שְׁמוֹנָה	שמונה|func	
+838	עשר	num	עָשָׂר	עשר|func	
+839	כוונה	noun	כַּוָּנָה	כוונה|noun	
+840	אנא	adv	אָנָּא	אנא|func	
+841	חוף	noun	חוֹף	חוף|noun	
+842	כינס	verb	כִּנֵּס	כינס|verb	
+843	יין	noun	יַיִן	יין|noun	
+844	שד	noun	שָׁד	שד|noun	homographs: שָׁד שֵׁד שֹׁד
+845	ההוא	pron	הַהוּא	ההוא|func	
+846	שמש	noun	שֶׁמֶשׁ	שמש|noun	homographs: שֶׁמֶשׁ שַׁמָּשׁ
+847	נפגע	verb	נִפְגַּע	נפגע|verb	
+848	הוגן	adj	הוֹגֵן	הוגן|adj	by hand: checked
+849	שלב	noun	שָׁלָב	שלב|noun	
+850	נקי	adj	נָקִי	נקי|adj	
+851	שן	noun	שֵׁן	שן|noun	
+852	בגד~2	verb	בָּגַד	בגד|verb	
+853	מרכז	noun	מֶרְכָּז	מרכז|noun	homographs: מֶרְכָּז מְרַכֵּז
+854	עור	noun	עוֹר	עור|noun	homographs: עוֹר עִוֵּר
+855	פספס	verb	פִסְפֵס	פספס|verb	
+856	דרש	verb	דָּרַשׁ	דרש|verb	
+857	תקופה	noun	תְּקוּפָה	תקופה|noun	
+858	בירך	verb	בֵּרֵךְ	בירך|verb	
+859	בנק	noun	בַּנְק	בנק|noun	
+860	חתם	verb	חָתַם	חתם|verb	
+861	צילם	verb	צִלֵּם	צילם|verb	
+862	פרטי	adj	פְּרָטִי	פרטי|adj	
+863	נשם	verb	נָשַׁם	נשם|verb	
+864	בטח~2	verb	בָּטַח	בטח|verb	
+865	פיטר	verb	פִּטֵּר	פיטר|verb	
+866	ניחש	verb	נִחֵשׁ	ניחש|verb	
+867	מתאים	adj	מַתְאִים	מתאים|adj	
+868	נפרד	verb	נִפְרַד	נפרד|verb	
+869	שער	noun	שַׁעַר	שער|noun	homographs: שַׁעַר שֵׂעָר
+870	זיין	verb	זִיֵּן	זיין|verb	
+871	שדה	noun	שָׂדֶה	שדה|noun	homographs: שָׂדֶה שֵׁדָה שַׁדָּה שִׁדָּה
+872	נשמע	verb	נִשְׁמַע	נשמע|verb	
+873	איחר	verb	אִחֵר	איחר|verb	
+874	נשמה	noun	נְשָׁמָה	נשמה|noun	
+875	הסתיר	verb	הִסְתִּיר	הסתיר|verb	
+876	עורך	noun	עוֹרֵךְ	עורך|noun	
+877	מרחק	noun	מֶרְחָק	מרחק|noun	
+878	מנע	verb	מָנַע	מנע|verb	
+879	תקף	verb	תָּקַף	תקף|verb	
+880	היריון	noun	הֵרָיוֹן	היריון|noun	
+881	עד~2	noun	עֵד	עד|noun	by hand: a witness
+882	הסתיים	verb	הִסְתַּיֵּם	הסתיים|verb	
+883	מנה	noun	מָנֶה	מנה|noun	homographs: מָנֶה מָנָה
+884	חג	noun	חַג	חג|noun	
+885	דמיין	verb	דִּמְיֵן	דמיין|verb	
+886	נוח	adj	נוֹחַ	נוח|adj	
+887	הלאה	adv	הָלְאָה	הלאה|func	homographs: הָלְאָה הָלְאָה!
+888	בדיחה	noun	בְּדִיחָה	בדיחה|noun	
+889	הפעיל	verb	הִפְעִיל	הפעיל|verb	
+890	תקווה	noun	תִּקְוָה	תקווה|noun	
+891	כיתה	noun	כִּתָּה	כיתה|noun	
+892	מוכרח	adj	מֻכְרָח	הוכרח|verb	by hand: must; from Hspell's hufal הֻכְרַח
+893	אבטחה	noun	אַבְטָחָה	אבטחה|noun	
+894	קיר	noun	קִיר	קיר|noun	
+895	אכן	adv	אָכֵן	אכן|func	
+896	חור	noun	חֹר	חור|noun	homographs: חֹר חוּר חַוָּר
+897	אויב	noun	אוֹיֵב	אויב|noun	
+898	פצצה	noun	פְּצָצָה	פצצה|noun	
+899	פרץ	verb	פָּרַץ	פרץ|verb	
+900	שר	verb	שָׁר	שר|verb	
+901	שבט	noun	שֵׁבֶט	שבט|noun	
+902	בלעדי	prep	בִּלְעֲדֵי	בלעדי|func	
+903	שישה	num	שִׁישָּׁה	שישה|func	
+904	זיכרון	noun	זִכָּרוֹן	זיכרון|noun	
+905	היסטוריה	noun	הִיסְטוֹרְיָה	היסטוריה|noun	
+906	בשר	noun	בָּשָׂר	בשר|noun	
+907	אנושי	adj	אֱנוֹשִׁי	אנושי|adj	
+908	אירוע	noun	אֵרוּעַ	אירוע|noun	
+909	שחקן	noun	שַׂחְקָן	שחקן|noun	
+910	כביש	noun	כְּבִישׁ	כביש|noun	
+911	ערך	verb	עָרַךְ	ערך|verb	
+912	קסם	noun	קֶסֶם	קסם|noun	
+913	מעניין	adj	מְעַנְיֵן	מעניין|adj	
+914	מעשה	noun	מַעֲשֶׂה	מעשה|noun	
+915	שקר	noun	שֶׁקֶר	שקר|noun	
+916	דומה	adj	דּוֹמֶה	דומה|adj	
+917	חקר	verb	חָקַר	חקר|verb	
+918	זקן	adj	זָקֵן	זקן|adj	
+919	מקור	noun	מָקוֹר	מקור|noun	homographs: מָקוֹר מַקּוֹר
+920	אף~2	noun	אַף	אף|noun	
+921	סגן	noun	סְגָן	סגן|noun	homographs: סְגָן סֶגֶן
+922	דג	noun	דָּג	דג|noun	
+923	ברכה	noun	בְּרָכָה	ברכה|noun	homographs: בְּרָכָה בְּרֵכָה
+924	בעצם	adv	בְּעֶצֶם	בעצם|func	
+925	רשם	verb	רָשַׁם	רשם|verb	
+926	נולד	verb	נוֹלַד	נולד|verb	
+927	רשות	noun	רְשׁוּת	רשות|noun	homographs: רְשׁוּת רָשׁוּת רִשּׁוּת
+928	לאט	adv	לְאַט	לאט|func	
+929	מוקדם	adv	מֻקְדָּם	מוקדם|func	
+930	נערה	noun	נַעֲרָה	נערה|noun	
+931	הספיק	verb	הִסְפִּיק	הספיק|verb	
+932	מכה	noun	מַכָּה	מכה|noun	
+933	סמל	noun	סֵמֶל	סמל|noun	homographs: סֵמֶל סַמָּל
+934	טס	verb	טָס	טס|verb	
+935	שלם	adj	שָׁלֵם	שלם|adj	
+936	הצביע	verb	הִצְבִּיעַ	הצביע|verb	
+937	גדל	verb	גָּדַל	גדל|verb	
+938	בטן	noun	בֶּטֶן	בטן|noun	homographs: בֶּטֶן בֹּטֶן
+939	ציד	noun	צַיִד	ציד|noun	homographs: צַיִד צַיָּד
+940	עצוב	adj	עָצוּב	עצוב|adj	
+941	נפטר	verb	נִפְטַר	נפטר|verb	
+942	קושי	noun	קֹשִׁי	קושי|noun	
+943	גאה	adj	גֵּאֶה	גאה|adj	
+944	ממשלה	noun	מֶמְשָׁלָה	ממשלה|noun	
+945	גן	noun	גַּן	גן|noun	homographs: גַּן גֶּן
+946	מזוין	adj	מְזֻיָּן	זוין|verb	by hand: vulgar: fucking; from Hspell's pual
+947	סכנה	noun	סַכָּנָה	סכנה|noun	
+948	גיבור	noun	גִּבּוֹר	גיבור|noun	
+949	גישה	noun	גִּישָׁה	גישה|noun	
+950	ארור	adj	אָרוּר	ארור|adj	
+951	נורא~2	adv	נוֹרָא	נורא|func	
+952	לאחרונה	adv	לָאַחֲרוֹנָה	לאחרונה|func	
+953	התחלה	noun	הַתְחָלָה	התחלה|noun	
+954	רמה	noun	רָמָה	רמה|noun	
+955	אחור	adv	אָחוֹר	אחור|func	by hand: checked
+956	הפתעה	noun	הַפְתָּעָה	הפתעה|noun	
+957	גבול	noun	גְּבוּל	גבול|noun	
+958	דפוק	adj	דָּפוּק	דפוק|verb	by hand: slang: broken, screwed up
+959	צעק	verb	צָעַק	צעק|verb	
+960	פרט	noun	פְּרָט	פרט|noun	
+961	טבעת	noun	טַבַּעַת	טבעת|noun	
+962	טיסה	noun	טִיסָה	טיסה|noun	
+963	הריח	verb	הֵרִיחַ	הריח|verb	
+964	במיוחד	adv	בִּמְיֻחָד	במיוחד|func	
+965	כיצד	adv	כֵּיצַד	כיצד|func	
+966	אחורה	adv	אָחוֹרָה	אחורה|func	
+967	מעלה	noun	מַעֲלָה	מעלה|noun	homographs: מַעֲלָה מַעֲלֶה
+968	שפה	noun	שָׂפָה	שפה|noun	
+969	כיבה	verb	כִּבָּה	כיבה|verb	
+970	טען	verb	טָעַן	טען|verb	
+971	חולצה	noun	חֻלְצָה	חולצה|noun	
+972	סיפק	verb	סִפֵּק	סיפק|verb	
+973	הרגשה	noun	הַרְגָּשָׁה	הרגשה|noun	
+974	שינה~2	noun	שֵׁנָה	שינה|noun	
+975	חן	noun	חֵן	חן|noun	
+976	נעשה	verb	נַעֲשָׂה	נעשה|verb	
+977	סירה	noun	סִירָה	סירה|noun	
+978	הסתלק	verb	הִסְתַּלֵּק	הסתלק|verb	
+979	אהה	intj	אֲהָהּ	אהה|func	
+980	זהב	noun	זָהָב	זהב|noun	
+981	אהוב	adj	אָהוּב	אהוב|adj	
+982	חתול	noun	חָתוּל	חתול|noun	homographs: חָתוּל חִתּוּל
+983	נישק	verb	נִשֵּׁק	נישק|verb	
+984	כחול	adj	כָּחֹל	כחול|adj	
+985	הוד	noun	הוֹד	הוד|noun	
+986	ביטל	verb	בִּטֵּל	ביטל|verb	
+987	איתר	verb	אִתֵּר	איתר|verb	
+988	מבחן	noun	מִבְחָן	מבחן|noun	
+989	שמח~2	verb	שָׂמַח	שמח|verb	
+990	פחד~2	noun	פַּחַד	פחד|noun	
+991	חיים	noun	חַיִּים	חיים|noun	
+992	אורח	noun	אוֹרֵחַ	אורח|noun	homographs: אוֹרֵחַ אֹרַח
+993	הגיש	verb	הִגִּישׁ	הגיש|verb	
+994	קלט	verb	קָלַט	קלט|verb	
+995	מסע	noun	מַסָּע	מסע|noun	
+996	גידל	verb	גִּדֵּל	גידל|verb	
+997	המתין	verb	הִמְתִּין	המתין|verb	
+998	פתר	verb	פָּתַר	פתר|verb	
+999	מוזיקה	noun	מוּזִיקָה	מוזיקה|noun	
+1000	קופסה	noun	קֻפְסָה	קופסה|noun	

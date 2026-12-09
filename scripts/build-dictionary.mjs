@@ -124,7 +124,8 @@ for (const w of words) {
     };
     entry.gender = w.pos === 'noun' ? gender(wk.gender) : undefined;
     const own = roots.get(w.id);
-    entry.root = rootLetters(wk.root ?? (own && own !== '-' ? [...own] : undefined));
+    // A root of data/roots.tsv wins: Wiktionary errs at times (גַּב under ג־נ־ב).
+    entry.root = rootLetters(own ? (own === '-' ? undefined : [...own]) : wk.root);
     if (own === '-') entry.noRoot = true;
     if (w.pos === 'noun') {
       const hint = hints.get(w.id)?.sg3ms;
