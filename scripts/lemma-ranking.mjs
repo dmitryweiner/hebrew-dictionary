@@ -6,16 +6,18 @@
 // DictaBERT's lemma is a hint, not the key: it lemmatizes a present-tense
 // verb to the participle (יודעת → יודע), the dictionary to the past 3ms
 // (ידע). So a form's analysis — its prefix, lemma and part of speech — is
-// resolved to the dictionary's lemmas (scripts/lib/lexicon.mjs) of that part
-// of speech whose form the word is without its prefix, and DictaBERT's lemma
-// picks among them when there are several; where the parts of speech
+// resolved to the dictionary's lemmas (scripts/lib/lexicon.mjs, with the
+// verbs of hebrew-verbs) of that part of speech whose form the word is
+// without its prefix; DictaBERT's lemma picks among them when there are
+// several (not among verbs: its participle רוצה spells the rare pual רוּצָה
+// too), else each gets a share by the weight of its own unshared forms; where the parts of speech
 // disagree (יש is a VERB for the model), the dictionaries' lemma of that
 // spelling wins. A lemma no dictionary knows
 // (אוקיי) is kept with source "d". Proper nouns go nowhere. A form the
 // sample never had, or had fewer than three times, falls back (wholly or in
 // part) to the dictionaries alone, as in scripts/probe/lemma-frequency.mjs.
 //
-//   node scripts/lemma-ranking.mjs [--detail ידע] [--new 100]
+//   node scripts/lemma-ranking.mjs [--detail ידע] [--new 100] [--verbs ../hebrew-verbs/src/data/verbs.json]
 //
 // Inputs: .cache/dl/ (scripts/fetch-sources.sh), .cache/dicta/part-*.tsv.
 // Writes .cache/lemma-ranking.tsv: rank, key, count, per million, sources
@@ -32,7 +34,11 @@ import { HEBREW, analyse, compareWithMarkin, loadCounts, loadLexicon, loadMarkin
 const root = resolve(import.meta.dirname, '..');
 const dl = resolve(root, '.cache/dl');
 const { values: args } = parseArgs({
-  options: { detail: { type: 'string' }, new: { type: 'string', default: '0' } },
+  options: {
+    detail: { type: 'string' },
+    new: { type: 'string', default: '0' },
+    verbs: { type: 'string', default: resolve(root, '../hebrew-verbs/src/data/verbs.json') },
+  },
 });
 
 // Universal Dependencies tags → coarse parts of speech; null — not a lemma.
@@ -50,23 +56,42 @@ const coarse = (pos) => (pos in COARSE ? COARSE[pos] : 'func');
 const CONFIDENT = 3; // sample occurrences from which the model alone decides
 
 const { counts, total } = loadCounts(dl);
-const lex = loadLexicon(dl);
+const lex = loadLexicon(dl, { verbs: args.verbs });
+
+// A lemma's weight when a form could be several: what its own forms, shared
+// with no other lemma, bring (+1). רוצה is רָצָה's present and the past of the
+// rare pual רוּצָה: רָצָה has רציתי, רצינו… of its own, the pual almost nothing.
+const own = new Map();
+for (const [token, n] of counts) {
+  const keys = new Set(analyse(lex, token).map((x) => x.key));
+  if (keys.size === 1) {
+    const [key] = keys;
+    own.set(key, (own.get(key) ?? 0) + n);
+  }
+}
+const weight = (key) => (own.get(key) ?? 0) + 1;
 
 /** form → Map(key → sample count); key '' — a proper noun or junk */
 const model = new Map();
 const dictaOnly = new Set();
-function resolveKey(form, prefix, lemma, pos) {
+function resolveKey(form, prefix, modelLemma, pos) {
   const kind = coarse(pos);
   if (!kind) return [''];
+  const lemma = modelLemma === '[BLANK]' ? '' : modelLemma;
   const ofKind = (keys) => [...(keys ?? [])].filter((k) => k.endsWith(`|${kind}`));
   const base = prefix && form.startsWith(prefix) ? form.slice(prefix.length) : form;
+  // A form the model split a prefix off is not taken whole again (שיש is ש + יש, not שָׂשׂ).
   let cands = ofKind(lex.formIndex.get(base));
-  if (!cands.length) cands = ofKind(lex.formIndex.get(form));
+  if (!cands.length && !prefix) cands = ofKind(lex.formIndex.get(form));
   const hinted = `${lemma}|${kind}`;
-  if (cands.includes(hinted)) return [hinted];
+  // A verb's lemma from the model is its participle in the present (רוצה),
+  // which may spell a rare verb's past: among verbs only the weights decide.
+  if (kind !== 'verb' && cands.includes(hinted)) return [hinted];
   if (kind === 'func' && lex.lemmas.has(hinted)) return [hinted]; // שלו → של
-  const named = cands.filter((k) => k.startsWith(`${lemma}|`));
-  if (named.length) return named;
+  if (kind !== 'verb') {
+    const named = cands.filter((k) => k.startsWith(`${lemma}|`));
+    if (named.length) return named;
+  }
   if (cands.length) return cands;
   if (lex.lemmas.has(hinted)) return [hinted];
   const viaLemma = ofKind(lex.formIndex.get(lemma)); // the lemma is a known form: יודע → ידע
@@ -89,7 +114,8 @@ for (const file of parts) {
     const keys = resolveKey(form, prefix, lemma, pos);
     let m = model.get(form);
     if (!m) model.set(form, (m = new Map()));
-    for (const k of keys) m.set(k, (m.get(k) ?? 0) + Number(n) / keys.length);
+    const sum = keys.reduce((s, k) => s + weight(k), 0);
+    for (const k of keys) m.set(k, (m.get(k) ?? 0) + (Number(n) * weight(k)) / sum);
   }
 }
 
@@ -100,7 +126,8 @@ function dictSplit(token) {
   if (!keys.length) return new Map();
   const func = a.some((x) => x.prefix === '') ? keys.filter((k) => k.endsWith('|func')) : [];
   const chosen = func.length ? func : keys;
-  return new Map(chosen.map((k) => [k, 1 / chosen.length]));
+  const sum = chosen.reduce((s, k) => s + weight(k), 0);
+  return new Map(chosen.map((k) => [k, weight(k) / sum]));
 }
 
 const freq = new Map();
