@@ -43,11 +43,14 @@ for (const file of ['wolig-forms.txt']) {
 /** Are the root's letters in the word in their order, weak ones allowed to be missing? */
 function rootFits(letters, word) {
   const w = base(word);
+  // Hebrew letters only, one code unit each: split('') is safe.
+  const rootLetters = base(letters).split('');
   let at = 0;
-  for (const l of base(letters)) {
+  for (const [i, l] of rootLetters.entries()) {
     const found = w.indexOf(l, at);
     if (found >= 0) at = found + 1;
-    else if (!'יוהאנ'.includes(l)) return false;
+    // A weak letter may be missing, and the second of a doubled pair: דקק in דַּקָּה, סבב in סִבָּה.
+    else if (!'יוהאנ'.includes(l) && l !== rootLetters[i - 1]) return false;
   }
   return true;
 }

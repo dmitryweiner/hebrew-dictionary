@@ -5,6 +5,7 @@
 // scripts/merge-batch.mjs checks and merges it.
 //
 //   node scripts/batch-input.mjs --from 1 --to 100 [--out .cache/batches/batch-001.txt]
+//   node scripts/batch-input.mjs --next 100   # the next 100 words without examples, by rank
 //
 // A line: rank, id, part of speech, the headword with nikud, gender, root,
 // Wiktionary's English glosses, the Russian a verb already has (hebrew-verbs:
@@ -19,11 +20,21 @@ import { parseArgs } from 'node:util';
 
 const root = resolve(import.meta.dirname, '..');
 const { values: args } = parseArgs({
-  options: { from: { type: 'string', default: '1' }, to: { type: 'string', default: '100' }, out: { type: 'string' } },
+  options: {
+    from: { type: 'string', default: '1' },
+    to: { type: 'string', default: '100' },
+    next: { type: 'string' },
+    out: { type: 'string' },
+  },
 });
-const from = Number(args.from);
-const to = Number(args.to);
-const out = args.out ?? resolve(root, `.cache/batches/batch-${String(from).padStart(4, '0')}.txt`);
+const examplesDone = new Set(
+  existsSync(resolve(root, 'data/examples.tsv'))
+    ? readFileSync(resolve(root, 'data/examples.tsv'), 'utf8')
+        .split('\n')
+        .filter((l) => l && !l.startsWith('#'))
+        .map((l) => l.split('\t')[0])
+    : [],
+);
 
 const json = (file, fallback) => (existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : fallback);
 const words = readFileSync(resolve(root, 'data/words.tsv'), 'utf8')
@@ -32,7 +43,10 @@ const words = readFileSync(resolve(root, 'data/words.tsv'), 'utf8')
   .slice(1)
   .map((l) => l.split('\t'))
   .map(([rank, id, pos, lemma]) => ({ rank: Number(rank), id, pos, lemma }))
-  .filter((w) => w.rank >= from && w.rank <= to);
+  .filter((w) => (args.next ? !examplesDone.has(w.id) : w.rank >= Number(args.from) && w.rank <= Number(args.to)))
+  .slice(0, args.next ? Number(args.next) : undefined);
+const from = words[0]?.rank ?? Number(args.from);
+const out = args.out ?? resolve(root, `.cache/batches/batch-${String(from).padStart(4, '0')}.txt`);
 const verbs = new Map(json(resolve(root, 'data/verbs.json'), []).map((v) => [v.id, v]));
 const wiktionary = json(resolve(root, 'data/wiktionary.json'), {});
 const pictures = json(resolve(root, '../hebrew-verbs/src/data/pictures.json'), {});

@@ -194,6 +194,8 @@ if (args.detail) {
 const pct = (x) => `${(100 * x).toFixed(1)} %`;
 console.log(`parts: ${parts.length}, forms the model saw: ${model.size}`);
 console.log(`tokens: ${total}; decided by the model ${pct(fromModel / total)}, counted for a lemma ${pct(explained / total)}`);
+// Occurrences counted: a token with prefixes counts once per prefix too, so this exceeds the tokens.
+const counted = ranked.reduce((sum, [, n]) => sum + n, 0);
 for (const k of [1000, 3000, 10000]) {
   if (k > ranked.length) break;
   const cover = ranked.slice(0, k).reduce((s, [, n]) => s + n, 0);
@@ -202,7 +204,7 @@ for (const k of [1000, 3000, 10000]) {
     kinds[sources(key) === 'd' ? 'dicta-only' : key.split('|')[1]] =
       (kinds[sources(key) === 'd' ? 'dicta-only' : key.split('|')[1]] ?? 0) + 1;
   console.log(
-    `top ${k}: ${pct(cover / total)} of tokens, last ${((ranked[k - 1][1] / total) * 1e6).toFixed(2)} ipm`,
+    `top ${k}: ${pct(cover / counted)} of the counted lemmas' occurrences, last ${((ranked[k - 1][1] / total) * 1e6).toFixed(2)} ipm`,
     JSON.stringify(kinds),
   );
 }
