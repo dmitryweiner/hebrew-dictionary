@@ -13,7 +13,8 @@
 // 3ms hint of data/forms.tsv; an adjective's from Wiktionary; a
 // preposition's or particle's table with pronoun endings from Wiktionary.
 // Only words with a sense are written (until wave 1 has its senses: the
-// verbs, from hebrew-verbs).
+// verbs, from hebrew-verbs). Roots are plain letters. The result passes the
+// app's parseDictionary (src/dictionary.ts) before it is written.
 //
 //   node scripts/build-dictionary.mjs [--check]
 //
@@ -25,6 +26,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { parseDictionary } from '../src/dictionary.ts';
 import { plene, stressFrom, translit } from './lib/nikud.mjs';
 import { possessives } from './lib/nouns.mjs';
 
@@ -83,6 +85,9 @@ function stressInfinitive(f) {
   const at = vowels[vowels.length - (segolate || furtive ? 2 : 1)].index + 1;
   return { ...f, translit: f.translit.slice(0, at) + STRESS + f.translit.slice(at) };
 }
+const FINAL = { ך: 'כ', ם: 'מ', ן: 'נ', ף: 'פ', ץ: 'צ' };
+/** A root as plain letters: no shin's dot (Wiktionary writes שׁ־נ־ה), no final forms (מ־שׁ־ך). */
+const rootLetters = (letters) => (letters ? [...letters.join('').replace(/[^\u05D0-\u05EA]/gu, '')].map((l) => FINAL[l] ?? l) : undefined);
 const gender = (g) =>
   !g ? undefined : g.startsWith('m') && g.includes('f') ? 'mf' : g.startsWith('m') ? 'm' : g.startsWith('f') ? 'f' : undefined;
 const compact = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
@@ -99,7 +104,7 @@ for (const w of words) {
     entry.lemma = v.infinitive ? stressInfinitive(v.lemma) : stressInfinitive(v.past['3ms']);
     if (v.infinitive)
       entry.dict = { ...v.past['3ms'], translit: wk.tr ? stressFrom(wk.tr, v.past['3ms'].translit) : v.past['3ms'].translit };
-    entry.root = v.root;
+    entry.root = rootLetters(v.root);
     entry.binyan = v.binyan;
     entry.forms = compact({
       kind: 'verb',
@@ -119,7 +124,7 @@ for (const w of words) {
     };
     entry.gender = w.pos === 'noun' ? gender(wk.gender) : undefined;
     const own = roots.get(w.id);
-    entry.root = wk.root ?? (own && own !== '-' ? [...own] : undefined);
+    entry.root = rootLetters(wk.root ?? (own && own !== '-' ? [...own] : undefined));
     if (own === '-') entry.noRoot = true;
     if (w.pos === 'noun') {
       const hint = hints.get(w.id)?.sg3ms;
@@ -155,6 +160,8 @@ for (const w of words) {
 const body = built.map((w) => JSON.stringify(w)).join(',\n');
 const version = createHash('sha256').update(body).digest('hex').slice(0, 12);
 const text = `{"version":"${version}","words":[\n${body}\n]}\n`;
+// The app's own check: a file it would refuse is never written.
+parseDictionary(JSON.parse(text));
 if (args.check) {
   const current = existsSync(OUT) ? readFileSync(OUT, 'utf8') : '';
   if (current !== text) {
