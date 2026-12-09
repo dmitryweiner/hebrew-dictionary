@@ -164,7 +164,7 @@
 "בת": {"pos":"noun","nikud":"בַּת","tr":"bat","gender":"f","en":["daughter","a direct female descendant","a girl, a gal","Used in expressing the age of a woman, a girl, or the referent of a feminine noun: age, aged."],"pl":"בָּנוֹת","cons":"בַּת","plcons":"בְּנוֹת","f":"בַּת","possSg":{"1s":"בִּתִּי","1p":"בִּתֵּנוּ","2ms":"בִּתְּךָ","2fs":"בִּתֵּךְ","2mp":"בִּתְּכֶם","2fp":"בִּתְּכֶן","3ms":"בִּתּוֹ","3fs":"בִּתָּהּ","3mp":"בִּתָּם","3fp":"בִּתָּן"},"possPl":{"1s":"בְּנוֹתַי","1p":"בְּנוֹתֵינוּ","2ms":"בְּנוֹתֶיךָ","2fs":"בְּנוֹתַיִךְ","2mp":"בְּנוֹתֵיכֶם","2fp":"בְּנוֹתֵיכֶן","3ms":"בְּנוֹתָיו","3fs":"בְּנוֹתֶיהָ","3mp":"בְּנוֹתָם","3fp":"בְּנוֹתָן"}},
 "שעה": {"pos":"noun","nikud":"שָׁעָה","tr":"sha'á","gender":"f","en":["hour (a unit of time of one twenty-fourth of a day (sixty minutes))","time"],"pl":"שָׁעוֹת","dual":"שְׁעָתַיִם","cons":"שְׁעַת","plcons":"שְׁעוֹת","f":"שָׁעָה"},
 "מוכן": {"pos":"adj","nikud":"מוּכָן","tr":"mukhán","en":["Ready, prepared.","Willing, prepared."],"fs":"מוּכָנָה","mp":"מוּכָנִים","fp":"מוּכָנוֹת"},
-"בל": {"pos":"particle","nikud":"בַּל","tr":"bal","en":["Expresses a warning not to do something: don't, let's not","not"]},
+"בלי": {"pos":"prep","nikud":"בְּלִי","tr":"b'lí","pattern":"קֶטֶל","en":["without"]},
 "בטח": {"pos":"adv","nikud":"בֶּטַח","tr":"bétakh","pattern":"קֶטֶל","en":["for sure, definitely","sure, of course, naturally","peacefully, securely"]},
 "הפסיק": {"pos":"verb","nikud":"הִפְסִיק","tr":"hifsík","root":["פ","ס","ק"],"en":["To stop, to cease, to desist, to terminate. (See usage note below.)"]},
 "זכר": {"pos":"verb","nikud":"זָכַר","tr":"zakhár","en":["to remember"]},

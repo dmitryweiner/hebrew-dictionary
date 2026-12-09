@@ -168,7 +168,7 @@ rank	id	pos	lemma	keys	note
 167	בת	noun	בַּת	בת|noun	
 168	שעה	noun	שָׁעָה	שעה|noun	
 169	מוכן	adj	מוּכָן	מוכן|verb,הוכן|verb,מוכן|adj	by hand: ready; Hspell's hufal הוּכַן is its source
-170	בל	particle	בַּל	בל|func	
+170	בלי	prep	בְּלִי	בל|func	by hand: its tokens are בלי (and בלתי); the bookish בַּל is rare
 171	בטח	adv	בֶּטַח	בטח|func	
 172	הפסיק	verb	הִפְסִיק	הפסיק|verb	
 173	זכר	verb	זָכַר	זכר|verb	
