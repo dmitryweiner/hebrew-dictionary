@@ -89,7 +89,16 @@ function markMatres(units) {
         prev.mark = 'ֻ';
         prev.male = true;
       } else u.mater = false;
-    } else if (u.l === 'י' && u.v === '' && !u.dagesh && prev && ['i', 'e'].includes(prev.v) && prev.mark !== 'ֶ') {
+    } else if (
+      u.l === 'י' &&
+      u.v === '' &&
+      !u.dagesh &&
+      prev &&
+      ['i', 'e'].includes(prev.v) &&
+      prev.mark !== 'ֶ' &&
+      // Before a holam or shuruk vav the yod is a consonant: אִידִיוֹט — идиот.
+      !(units[i + 1]?.l === 'ו' && (units[i + 1].v === 'o' || (units[i + 1].dagesh && units[i + 1].v === '')))
+    ) {
       u.mater = true; // hiriq male, tsere yod
       prev.male = true;
       prev.ei = prev.mark === 'ֵ';
@@ -263,6 +272,8 @@ export function translit(word) {
       // A consonantal yod before a vowel: я, е, йо, ю, йи.
       // A word-initial יִ is just и: יִהְיֶה — иhье.
       if (!started && v === 'i') out += 'и';
+      // After и the yod of йо is heard in the и: אִידִיוֹט — идиот.
+      else if (afterVowel && out.endsWith('и') && v === 'o') out += 'о';
       else out += afterVowel || !started ? IOTATED[v] : 'ь' + AFTER_SOFT[v];
       afterVowel = true;
       started = true;

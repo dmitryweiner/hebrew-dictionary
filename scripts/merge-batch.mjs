@@ -40,19 +40,24 @@ for (const file of ['wolig-forms.txt']) {
   if (existsSync(path)) for (const line of readFileSync(path, 'utf8').split('\n')) hspell.add(line.split(' ')[0]);
 }
 
-/** Are the root's letters in the word in their order, weak ones allowed to be missing? */
+/**
+ * Are the root's letters in the word in their order? A weak letter may be
+ * missing, and the second of a doubled pair (דקק in דַּקָּה). Every place of a
+ * letter is tried, not only the first: נתן in מַתָּנָה has its נ missing, not
+ * at the word's end.
+ */
 function rootFits(letters, word) {
   const w = base(word);
   // Hebrew letters only, one code unit each: split('') is safe.
   const rootLetters = base(letters).split('');
-  let at = 0;
-  for (const [i, l] of rootLetters.entries()) {
-    const found = w.indexOf(l, at);
-    if (found >= 0) at = found + 1;
-    // A weak letter may be missing, and the second of a doubled pair: דקק in דַּקָּה, סבב in סִבָּה.
-    else if (!'יוהאנ'.includes(l) && l !== rootLetters[i - 1]) return false;
-  }
-  return true;
+  const fits = (i, at) => {
+    if (i === rootLetters.length) return true;
+    const l = rootLetters[i];
+    for (let found = w.indexOf(l, at); found >= 0; found = w.indexOf(l, found + 1)) if (fits(i + 1, found + 1)) return true;
+    const mayLack = 'יוהאנ'.includes(l) || l === rootLetters[i - 1];
+    return mayLack && fits(i + 1, at);
+  };
+  return fits(0, 0);
 }
 
 const rows = { ru: [], examples: [], pictures: [], roots: [], forms: [] };
