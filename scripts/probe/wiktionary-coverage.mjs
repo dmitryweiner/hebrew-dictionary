@@ -4,9 +4,11 @@
 // transliteration, English glosses.
 //
 //   node scripts/probe/wiktionary-coverage.mjs [--top 10000] [--missing noun --band 3]
+//     [--ranking .cache/lemma-ranking.tsv] [--verbs ../hebrew-verbs/src/data/verbs.json]
 //
-// Reads .cache/lemma-ranking.tsv (scripts/probe/lemma-frequency.mjs) and
-// .cache/dl/kaikki-he.jsonl. Prints a table per part of speech; --missing
+// Reads the ranking (scripts/lemma-ranking.mjs; the dictionaries-only one is
+// .cache/lemma-ranking-dict.tsv) and .cache/dl/kaikki-he.jsonl. Prints a
+// table per part of speech and how many verbs hebrew-verbs has; --missing
 // lists the lemmas of a part of speech and band (1 = ranks 1–1000, 2 = up to
 // 3000, 3 = up to --top) that have no entry. Writes .cache/wiktionary-lemmas.json:
 // the matched entries (key → entries) for the next probes.
@@ -22,6 +24,8 @@ const { values: args } = parseArgs({
     top: { type: 'string', default: '10000' },
     missing: { type: 'string' },
     band: { type: 'string', default: '3' },
+    ranking: { type: 'string', default: resolve(root, '.cache/lemma-ranking.tsv') },
+    verbs: { type: 'string', default: resolve(root, '../hebrew-verbs/src/data/verbs.json') },
   },
 });
 const TOP = Number(args.top);
@@ -34,7 +38,7 @@ const NIKUD = /[֑-ׇ]/;
 const KPOS = { noun: 'noun', adj: 'adj', verb: 'verb' };
 const SKIP = new Set(['name', 'root', 'character', 'suffix', 'symbol', 'punct', 'proverb', 'phrase']);
 
-const ranking = readFileSync(resolve(root, '.cache/lemma-ranking.tsv'), 'utf8')
+const ranking = readFileSync(args.ranking, 'utf8')
   .split('\n')
   .slice(1, TOP + 1)
   .filter(Boolean)
@@ -116,3 +120,13 @@ for (const [pos, checks] of Object.entries(BY_POS)) {
 }
 const homographs = Object.values(matched).filter((l) => l.length > 1).length;
 console.log(`\nmatched keys: ${Object.keys(matched).length}, with several entries (homographs): ${homographs}`);
+
+// The verbs hebrew-verbs already has whole (forms, translations, pictures).
+const done = new Set(JSON.parse(readFileSync(args.verbs, 'utf8')).map((v) => v.id));
+BANDS.forEach(([a, b], i) => {
+  const verbs = ranking.filter(({ rank, key }) => rank >= a && rank <= b && key.endsWith('|verb'));
+  const have = verbs.filter(({ key }) => done.has(key.split('|')[0])).length;
+  console.log(`verbs ${bandName[i]}: ${have}/${verbs.length} in hebrew-verbs`);
+});
+const ours = new Set(ranking.map(({ key }) => key));
+console.log(`hebrew-verbs' ${done.size} verbs in our top ${TOP}: ${[...done].filter((id) => ours.has(`${id}|verb`)).length}`);

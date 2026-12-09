@@ -33,7 +33,11 @@ const HEAVY_SG = { '2mp': 'ְכֶם', '2fp': 'ְכֶן' };
 const PL_LIGHT = { '1s': 'ַי', '1p': 'ֵינוּ', '2ms': 'ֶיךָ', '2fs': 'ַיִךְ', '3ms': 'ָיו', '3fs': 'ֶיהָ' };
 const PL_HEAVY = { '2mp': 'ֵיכֶם', '2fp': 'ֵיכֶן', '3mp': 'ֵיהֶם', '3fp': 'ֵיהֶן' };
 
-const clean = (s) => s.normalize('NFC').replace(/[ֽ־־-]+$/g, '').replace(/ֽ/g, '');
+const clean = (s) =>
+  s
+    .normalize('NFC')
+    .replace(/[ֽ־־-]+$/g, '')
+    .replace(/ֽ/g, '');
 /** The word with its last letter in its non-final shape. */
 const unfinal = (s) => s.replace(/([ךםןףץ])([֑-ׇ]*)$/, (_, l, m) => FINAL[l] + m);
 /** Removes a suffix given in nikud, or returns null. */
@@ -70,13 +74,13 @@ export function possessives(k) {
   const cons = clean(k.cons ?? k.sg);
   let stem = k.sg3ms ? strip(k.sg3ms, 'וֹ') : null;
   if (!stem) {
-    if (/ַת$/.test(cons.normalize('NFD').replace(/ּ/g, '')) && /ָה$/.test(sg.normalize('NFD'))) {
+    if (cons.normalize('NFD').replace(/ּ/g, '').endsWith(`${PATAH}ת`) && sg.normalize('NFD').endsWith(`${KAMATZ}ה`)) {
       // מַלְכָּה, cons מַלְכַּת → מַלְכָּת־
       const d = cons.normalize('NFD');
       const i = d.lastIndexOf(PATAH);
       stem = (d.slice(0, i) + KAMATZ + d.slice(i + 1)).normalize('NFC');
-    } else if (/[וי][֑-ׇ]*ת$/.test(sg) || /ת$/.test(sg)) {
-      stem = sg; // חֲנוּת → חֲנוּתִי, תַּרְבּוּת
+    } else if (sg.endsWith('ת')) {
+      stem = sg; // חֲנוּת → חֲנוּתִי, תַּרְבּוּת, מַחְבֶּרֶת (wrong: מַחְבַּרְתִּי needs the hint)
     } else if (k.pl && strip(k.pl, 'ִים')) {
       stem = strip(k.pl, 'ִים'); // דְּבָרִים → דְּבָר
     } else stem = unfinal(sg);
@@ -98,7 +102,8 @@ export function possessives(k) {
     out.pl = {};
     for (const p of PERSONS) {
       if (PL_LIGHT[p]) out.pl[p] = (light + PL_LIGHT[p]).normalize('NFC');
-      else if (!masc && (p === '3mp' || p === '3fp')) out.pl[p] = (plcons + SG_SUFFIX[p]).normalize('NFC'); // כַּלְבוֹתָם
+      else if (!masc && (p === '3mp' || p === '3fp'))
+        out.pl[p] = (plcons + SG_SUFFIX[p]).normalize('NFC'); // כַּלְבוֹתָם
       else out.pl[p] = (heavyPl + PL_HEAVY[p]).normalize('NFC');
     }
   }

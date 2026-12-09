@@ -20,10 +20,40 @@ import { resolve } from 'node:path';
 const NIKUD = /[֑-ׇ]/g;
 export const HEBREW = /^[א-ת][א-ת'"״׳-]*$/;
 export const PREFIXES = [
-  'ו', 'ה', 'ב', 'ל', 'מ', 'כ', 'ש',
-  'וה', 'וב', 'ול', 'ומ', 'וכ', 'וש',
-  'שה', 'שב', 'של', 'שמ', 'שכ', 'כש', 'מה', 'בכ', 'לכ', 'מש',
-  'וכש', 'ושה', 'ושב', 'ושל', 'ושמ', 'כשה', 'כשב', 'כשל', 'וכשה', 'לכש', 'מכ',
+  'ו',
+  'ה',
+  'ב',
+  'ל',
+  'מ',
+  'כ',
+  'ש',
+  'וה',
+  'וב',
+  'ול',
+  'ומ',
+  'וכ',
+  'וש',
+  'שה',
+  'שב',
+  'של',
+  'שמ',
+  'שכ',
+  'כש',
+  'מה',
+  'בכ',
+  'לכ',
+  'מש',
+  'וכש',
+  'ושה',
+  'ושב',
+  'ושל',
+  'ושמ',
+  'כשה',
+  'כשב',
+  'כשל',
+  'וכשה',
+  'לכש',
+  'מכ',
 ];
 const KPOS = { noun: 'noun', adj: 'adj', verb: 'verb' };
 const SKIP = new Set(['root', 'character', 'suffix', 'symbol', 'punct', 'proverb', 'phrase']);
@@ -189,7 +219,7 @@ export function compareWithMarkin(ranked, markin) {
   // Rank agreement on the words both lists have: Spearman's rho over Markin's top 3000.
   const both = markin.filter((m) => ourRank(m) < Infinity);
   const ours = both.map((m) => ourRank(m));
-  const order = [...ours].sort((a, b) => a - b);
+  const order = ours.toSorted((a, b) => a - b);
   const r2 = new Map(order.map((r, i) => [r, i + 1]));
   const n = both.length;
   const d2 = both.reduce((s, m, i) => s + (i + 1 - r2.get(ours[i])) ** 2, 0);

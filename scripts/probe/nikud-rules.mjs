@@ -93,11 +93,7 @@ report(
 
 // 3. Wiktionary's Latin transliteration of headwords, roughly in Cyrillic.
 function latinToCyr(tr) {
-  let s = tr
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/['ʼʻ]/g, '');
+  let s = tr.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/['ʼʻ]/g, '');
   const map = [
     ['kh', 'х'],
     ['sh', 'ш'],

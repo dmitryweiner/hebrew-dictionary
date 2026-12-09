@@ -51,9 +51,7 @@ for (const [token, a] of analyses) {
   }
   explained += n;
   const func = a.some((x) => x.prefix === '') ? keys.filter((k) => k.endsWith('|func')) : [];
-  const weights = keys.map((k) =>
-    func.length ? (func.includes(k) ? 1 : 0) : args.split === 'unshared' ? (unshared.get(k) ?? 0) : 1,
-  );
+  const weights = keys.map((k) => (func.length ? (func.includes(k) ? 1 : 0) : args.split === 'unshared' ? (unshared.get(k) ?? 0) : 1));
   const sum = weights.reduce((s, w) => s + w, 0);
   keys.forEach((k, i) => {
     const share = sum ? (n * weights[i]) / sum : n / keys.length;
@@ -63,11 +61,11 @@ for (const [token, a] of analyses) {
   });
 }
 
-const ranked = [...freq].sort((a, b) => b[1] - a[1]);
+const ranked = [...freq].toSorted((a, b) => b[1] - a[1]);
 const top = (k) =>
   contrib
     .get(k)
-    .sort((a, b) => b[1] - a[1])
+    .toSorted((a, b) => b[1] - a[1])
     .slice(0, 5)
     .map(([t, s]) => `${t}:${Math.round(s)}`)
     .join(' ');
@@ -91,5 +89,12 @@ for (const k of [1000, 3000, 10000]) {
   console.log(`top ${k}: ${pct(cover / total)} of tokens, last ${((ranked[k - 1][1] / total) * 1e6).toFixed(2)} ipm`);
 }
 compareWithMarkin(ranked, loadMarkin(dl));
-unexplained.sort((a, b) => b[1] - a[1]);
-console.log('frequent tokens no lemma explains:', unexplained.slice(0, 60).map(([t]) => t).join(' '));
+
+console.log(
+  'frequent tokens no lemma explains:',
+  unexplained
+    .toSorted((a, b) => b[1] - a[1])
+    .slice(0, 60)
+    .map(([t]) => t)
+    .join(' '),
+);

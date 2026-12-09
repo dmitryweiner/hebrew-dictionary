@@ -63,6 +63,8 @@ for (const line of readFileSync(resolve(root, '.cache/dl/kaikki-he.jsonl'), 'utf
   });
 }
 
+const pct = (a, b) => `${((100 * a) / b).toFixed(1)} %`;
+
 function run(name, withHint) {
   const stats = { forms: 0, exact: 0, lene: 0, nounsAll: 0, nouns: 0, first: 0 };
   const misses = [];
@@ -88,7 +90,6 @@ function run(name, withHint) {
     if (all) stats.nounsAll++;
     if (noLene(got.sg['1s']) === noLene(n.want.sg['1s'])) stats.first++;
   }
-  const pct = (a, b) => `${((100 * a) / b).toFixed(1)} %`;
   console.log(`\n${name}: ${stats.nouns} nouns, ${stats.forms} forms`);
   console.log(`  forms exact ${pct(stats.exact, stats.forms)}, ignoring dagesh lene ${pct(stats.lene, stats.forms)}`);
   console.log(`  nouns with every form right ${pct(stats.nounsAll, stats.nouns)}; "my …" right ${pct(stats.first, stats.nouns)}`);

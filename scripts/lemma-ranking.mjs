@@ -124,11 +124,11 @@ for (const [token, n] of counts) {
   }
 }
 
-const ranked = [...freq].sort((a, b) => b[1] - a[1]);
+const ranked = [...freq].toSorted((a, b) => b[1] - a[1]);
 const top = (k) =>
   contrib
     .get(k)
-    .sort((a, b) => b[1] - a[1])
+    .toSorted((a, b) => b[1] - a[1])
     .slice(0, 5)
     .map(([t, s]) => `${t}:${Math.round(s)}`)
     .join(' ');
@@ -152,7 +152,9 @@ for (const k of [1000, 3000, 10000]) {
   if (k > ranked.length) break;
   const cover = ranked.slice(0, k).reduce((s, [, n]) => s + n, 0);
   const kinds = {};
-  for (const [key] of ranked.slice(0, k)) kinds[sources(key) === 'd' ? 'dicta-only' : key.split('|')[1]] = (kinds[sources(key) === 'd' ? 'dicta-only' : key.split('|')[1]] ?? 0) + 1;
+  for (const [key] of ranked.slice(0, k))
+    kinds[sources(key) === 'd' ? 'dicta-only' : key.split('|')[1]] =
+      (kinds[sources(key) === 'd' ? 'dicta-only' : key.split('|')[1]] ?? 0) + 1;
   console.log(
     `top ${k}: ${pct(cover / total)} of tokens, last ${((ranked[k - 1][1] / total) * 1e6).toFixed(2)} ipm`,
     JSON.stringify(kinds),

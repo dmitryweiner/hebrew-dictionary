@@ -107,7 +107,14 @@ function markMatres(units) {
       !(units[i + 1]?.l === 'ו' && (units[i + 1].dagesh || units[i + 1].v === 'o'))
     ) {
       u.mater = true; // a quiescent alef: רֹאשׁ, מָצָאתִי; not before a shuruk or holam: רָאוּ, בָּאוֹת
-    } else if (u.l === 'י' && u.v === '' && prev?.mark === 'ָ' && units[i + 1]?.l === 'ו' && !units[i + 1].dagesh && i + 1 === units.length - 1) {
+    } else if (
+      u.l === 'י' &&
+      u.v === '' &&
+      prev?.mark === 'ָ' &&
+      units[i + 1]?.l === 'ו' &&
+      !units[i + 1].dagesh &&
+      i + 1 === units.length - 1
+    ) {
       u.mater = true; // -ָיו
     }
   });
@@ -145,7 +152,8 @@ function soundedShevas(units) {
       out[i] = GUTTURAL.includes(next.l) || next.l === u.l || 'ילמנר'.includes(u.l);
       return;
     }
-    if (prev?.v === ':' && !out[cons[k - 1]]) out[i] = true; // the second of two: יִכְתְּבוּ
+    if (prev?.v === ':' && !out[cons[k - 1]])
+      out[i] = true; // the second of two: יִכְתְּבוּ
     else if (next.l === u.l) out[i] = true; // הִנְנִי
   });
   return out;
@@ -158,8 +166,11 @@ export function plene(word) {
   units.forEach((u, i) => {
     const prev = units[i - 1];
     const next = units[i + 1];
+    // After a one-letter prefix (הַיּוֹם, וְיֵשׁ) the letter starts the stem: not doubled.
+    const stemStart = i === 1 && 'הובכלמש'.includes(units[0].l) && units[0].v !== '' && (u.dagesh || units[0].v === ':');
     // Consonantal vav and yod inside a word are doubled, unless next to a vowel letter.
-    if (u.l === 'ו' && !u.mater && i > 0 && i < units.length - 1 && !u.shuruk) {
+    if (stemStart && (u.l === 'ו' || u.l === 'י')) out += u.l;
+    else if (u.l === 'ו' && !u.mater && i > 0 && i < units.length - 1 && !u.shuruk) {
       const besideVav = (next?.l === 'ו' && next.mater) || (prev?.l === 'ו' && prev.mater);
       out += besideVav ? 'ו' : 'וו';
     } else if (u.l === 'י' && !u.mater && i > 0 && i < units.length - 1 && isFull(u.v)) {
@@ -174,7 +185,10 @@ export function plene(word) {
     } else if (u.mark === 'ָ' && kamatzKatan(units, i)) out += 'ו';
     else if (u.v === 'u' && !u.male && !u.shuruk) out += 'ו';
     else if (u.mark === 'ִ' && !u.male && next) {
-      const closed = next.v === ':' && !soundedShevas(units)[i + 1];
+      // A closed syllable takes no yod: מִכְתָּב, and a final letter without a vowel: אִם, עִם.
+      const final = i + 1 === units.length - 1 && next.v === '' && !next.mater;
+      // A sheva under a doubled letter does not close it for spelling: בִּקְּשׁוּ — ביקשו.
+      const closed = final || (next.v === ':' && !next.dagesh && !soundedShevas(units)[i + 1]);
       if (!closed && next.l !== 'י') out += 'י';
     }
   });
