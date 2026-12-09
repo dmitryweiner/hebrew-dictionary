@@ -13,7 +13,8 @@
 // too), else each gets a share by the weight of its own unshared forms; where the parts of speech
 // disagree (יש is a VERB for the model), the dictionaries' lemma of that
 // spelling wins. A lemma no dictionary knows
-// (אוקיי) is kept with source "d". Proper nouns go nowhere. A form the
+// (אוקיי) is kept with source "d". Proper nouns go nowhere. The prefixes
+// the model splits off (ו, ה, ב, ל, מ, כ, ש) count as words of their own. A form the
 // sample never had, or had fewer than three times, falls back (wholly or in
 // part) to the dictionaries alone, as in scripts/probe/lemma-frequency.mjs.
 //
@@ -73,6 +74,9 @@ const weight = (key) => (own.get(key) ?? 0) + 1;
 
 /** form → Map(key → sample count); key '' — a proper noun or junk */
 const model = new Map();
+/** form → Map(prefix letter → sample count): ו, ה, ב… are words of the dictionary too */
+const prefixes = new Map();
+const PREFIX_LETTERS = new Set(['ו', 'ה', 'ב', 'ל', 'מ', 'כ', 'ש']);
 const dictaOnly = new Set();
 function resolveKey(form, prefix, modelLemma, pos) {
   const kind = coarse(pos);
@@ -86,9 +90,12 @@ function resolveKey(form, prefix, modelLemma, pos) {
   const hinted = `${lemma}|${kind}`;
   // A verb's lemma from the model is its participle in the present (רוצה),
   // which may spell a rare verb's past: among verbs only the weights decide.
-  if (kind !== 'verb' && cands.includes(hinted)) return [hinted];
-  if (kind === 'func' && lex.lemmas.has(hinted)) return [hinted]; // שלו → של
-  if (kind !== 'verb') {
+  // A preposition's form (לו: to him) is not the word of its spelling the
+  // model may name (לוּ: if only): there the weights decide too.
+  const tableForm = kind === 'func' && lex.tableForms.has(base);
+  if (kind !== 'verb' && !tableForm && cands.includes(hinted)) return [hinted];
+  if (kind === 'func' && !tableForm && lex.lemmas.has(hinted)) return [hinted]; // שלו → של
+  if (kind !== 'verb' && !tableForm) {
     const named = cands.filter((k) => k.startsWith(`${lemma}|`));
     if (named.length) return named;
   }
@@ -110,12 +117,22 @@ const parts = readdirSync(resolve(root, '.cache/dicta')).filter((f) => /^part-\d
 for (const file of parts) {
   for (const line of readFileSync(resolve(root, '.cache/dicta', file), 'utf8').split('\n')) {
     if (!line) continue;
-    const [form, prefix, lemma, pos, n] = line.split('\t');
-    const keys = resolveKey(form, prefix, lemma, pos);
+    const [form, split, lemma, pos, n] = line.split('\t');
+    // A form that is itself a function word of the dictionaries is that word,
+    // however the model splits it: בסדר, בבקשה, למה, לכן — not ב + סדר.
+    const whole = split ? [...(lex.formIndex.get(form) ?? [])].filter((k) => k === `${form}|func`) : [];
+    const prefix = whole.length ? '' : split;
+    const keys = whole.length ? whole : resolveKey(form, prefix, lemma, pos);
     let m = model.get(form);
     if (!m) model.set(form, (m = new Map()));
     const sum = keys.reduce((s, k) => s + weight(k), 0);
     for (const k of keys) m.set(k, (m.get(k) ?? 0) + (Number(n) * weight(k)) / sum);
+    for (const letter of prefix) {
+      if (!PREFIX_LETTERS.has(letter)) continue;
+      if (!prefixes.has(form)) prefixes.set(form, new Map());
+      const p = prefixes.get(form);
+      p.set(letter, (p.get(letter) ?? 0) + Number(n));
+    }
   }
 }
 
@@ -142,6 +159,8 @@ for (const [token, n] of counts) {
   if (m) for (const [k, c] of m) shares.set(k, (shares.get(k) ?? 0) + (w * c) / seen);
   if (w < 1) for (const [k, s] of dictSplit(token)) shares.set(k, (shares.get(k) ?? 0) + (1 - w) * s);
   fromModel += n * w;
+  // Each prefix of the token is a word of its own on top of the token's lemma.
+  for (const [letter, c] of prefixes.get(token) ?? []) shares.set(`${letter}|func`, (shares.get(`${letter}|func`) ?? 0) + (w * c) / seen);
   for (const [k, s] of shares) {
     if (!k) continue;
     explained += n * s;

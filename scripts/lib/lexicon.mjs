@@ -12,7 +12,8 @@
 //
 // Three clean-ups: a function word Hspell lists apart that is an inflected
 // form of a preposition in Wiktionary's tables (לי, שלו, בו) is that form,
-// not a lemma; a Wiktionary verb page of an infinitive (להיות) is a form of
+// not a lemma (a function word's only forms are that table: the pronouns a
+// page lists, הוא → היא, are words of their own); a Wiktionary verb page of an infinitive (להיות) is a form of
 // its verb; the verbs of hebrew-verbs bring their forms (יכול, which Hspell
 // lacks).
 //
@@ -66,7 +67,7 @@ const SKIP = new Set(['root', 'character', 'suffix', 'symbol', 'punct', 'proverb
 
 /**
  * @typedef {{ sources: Set<string>, kpos: Set<string>, forms: Set<string> }} Lemma
- * @typedef {{ lemmas: Map<string, Lemma>, formIndex: Map<string, Set<string>>, names: Set<string> }} Lexicon
+ * @typedef {{ lemmas: Map<string, Lemma>, formIndex: Map<string, Set<string>>, names: Set<string>, tableForms: Set<string> }} Lexicon
  * @param {string} dl the downloads folder (scripts/fetch-sources.sh)
  * @param {{ verbs?: string }} [options] verbs: hebrew-verbs' src/data/verbs.json
  * @returns {Lexicon}
@@ -129,6 +130,8 @@ export function loadLexicon(dl, { verbs } = {}) {
 
   /** [form, its lemmas' spellings, coarse part of speech] of the form pages */
   const formPages = [];
+  /** the forms of prepositions' and particles' tables with pronoun endings (לי, עליו, אינני) */
+  const tableForms = new Set();
   for (const line of readFileSync(resolve(dl, 'kaikki-he.jsonl'), 'utf8').split('\n')) {
     if (!line) continue;
     const e = JSON.parse(line);
@@ -144,15 +147,26 @@ export function loadLexicon(dl, { verbs } = {}) {
       formPages.push([word, formOf, KPOS[e.pos] ?? 'func']);
       continue;
     }
-    const key = `${word}|${KPOS[e.pos] ?? 'func'}`;
+    const kind = KPOS[e.pos] ?? 'func';
+    const key = `${word}|${kind}`;
     lemma(key, 'k').kpos.add(e.pos);
     addForm(key, word);
     for (const f of e.forms ?? []) {
-      for (const [, target] of f.links ?? []) addForm(key, target.replace(/#.*/, ''));
-      if (f.source && !f.tags?.includes('romanization') && !/[֑-ׇ]/.test(f.form)) addForm(key, f.form);
+      // A function word's forms are only a preposition's or a particle's table
+      // with pronoun endings (עָלַי, לִי, אֵינֶנִּי): the pronouns a page lists
+      // (הוא → היא, את → אתם, זה → זאת) are words of their own.
+      if (kind === 'func' && (f.source !== 'inflection' || !['prep', 'particle'].includes(e.pos))) continue;
+      const plain = [...(f.links ?? []).map(([, target]) => target.replace(/#.*/, ''))];
+      if (f.source && !f.tags?.includes('romanization') && !/[֑-ׇ]/.test(f.form)) plain.push(f.form);
+      for (const p of plain) {
+        addForm(key, p);
+        if (kind === 'func') tableForms.add(p);
+      }
     }
   }
+  // A function word's form page (זאת → זה) stays a word of its own.
   for (const [form, lemmaWords, kind] of formPages) {
+    if (kind === 'func') continue;
     for (const w of lemmaWords) if (lemmas.has(`${w}|${kind}`)) addForm(`${w}|${kind}`, form);
   }
   if (verbs) {
@@ -170,9 +184,8 @@ export function loadLexicon(dl, { verbs } = {}) {
     lemmas.delete(key);
   };
   for (const key of listed) {
-    const word = key.split('|')[0];
-    const owner = [...(formIndex.get(word) ?? [])].some((k) => k !== key && k.endsWith('|func') && lemmas.get(k).sources.has('k'));
-    if (owner) drop(key); // לי — a form of the preposition ל
+    if (lemmas.get(key).sources.size > 1) continue; // Wiktionary has it as a lemma too: עם
+    if (tableForms.has(key.split('|')[0])) drop(key); // לי — a form of the preposition ל
   }
   // להיות — a form of היה. Collected first: the loop would delete from the map it walks.
   const infinitives = [];
@@ -184,7 +197,7 @@ export function loadLexicon(dl, { verbs } = {}) {
   for (const key of infinitives) drop(key);
   // A spelling that is also a lemma's form is not only a name.
   for (const form of formIndex.keys()) names.delete(form);
-  return { lemmas, formIndex, names };
+  return { lemmas, formIndex, names, tableForms };
 }
 
 /**

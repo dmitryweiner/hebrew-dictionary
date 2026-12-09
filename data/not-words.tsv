@@ -1,0 +1,28 @@
+# Ranking keys that are no words of their own: key, reason, the key it merges into (empty: dropped).
+כול|func	the Academy's plene spelling of כל	כל|noun
+כול|noun	the Academy's plene spelling of כל	כל|noun
+צרך|verb	צריכה is צריך's feminine; the model took it for a verb	צריך|adj
+פעם|verb	artifact: פעם (a time) tagged a verb	
+לעזאזל|noun	the interjection	לעזאזל|func
+אימא|noun	the Academy's spelling of אמא	אמא|noun
+שימח|verb	artifact: forms of the adjective שמח	
+תורגם|verb	subtitle credits (תורגם ע״י)	
+שנה|verb	artifact: שונה is the adjective	
+חייה|verb	artifact	
+ג|noun	a fragment of ג'ק, ג'ון	
+ערב|verb	artifact: ערב (evening)	
+טוב|noun	the adjective	טוב|adj
+ביניים|func	its tokens are בין's forms (בינינו, ביניהם)	בין|func
+ג|func	a fragment of ג'ק, ג'ון	
+ד|func	a fragment	
+ר|noun	a fragment	
+י|func	a fragment	
+סונכרן|verb	subtitle credits (סונכרן ע״י)	
+איווה|verb	artifact: the interjection אוו	
+לוג|noun	artifact: fragments ג, לג	
+החיה|verb	artifact: חי's future (אחיה, יחיה)	חי|verb
+פישר|verb	artifact: אפשר	אפשר|func
+לזה|func	ל + זה, not a word	זה|func
+אינו|func	a form of אין	אין|func
+קשה|verb	artifact: the adjective קשה	קשה|adj
+ע|func	a fragment	
