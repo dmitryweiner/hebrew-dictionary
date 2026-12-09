@@ -205,8 +205,9 @@ export function compareWithMarkin(ranked, markin) {
     const w = k.split('|')[0];
     if (!firstOfWord.has(w)) firstOfWord.set(w, i + 1);
   });
-  // Same spelling, another part of speech counts too (Markin's "func" vs our noun).
-  const ourRank = (m) => rankOf.get(m.key) ?? firstOfWord.get(m.word) ?? Infinity;
+  // The best rank of the spelling: the two lists tag parts of speech their own
+  // ways (יש, צריך are verbs for Markin, a function word and an adjective here).
+  const ourRank = (m) => Math.min(rankOf.get(m.key) ?? Infinity, firstOfWord.get(m.word) ?? Infinity);
   for (const [upto, within] of [
     [1000, 3000],
     [1000, 10000],
