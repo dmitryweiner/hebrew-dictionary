@@ -63,6 +63,21 @@ their results there. A fresh clone first runs `sh scripts/fetch-sources.sh`.
   over lemmas in the proportions DictaBERT gave each form, resolved to the
   dictionaries' lemmas; compared with Markin's list. Writes
   `.cache/lemma-ranking.tsv`.
+- `scripts/word-list.mjs` — drafts and refreshes the word list `data/words.tsv`
+  (the source of truth: rank, id, part of speech, citation form, ranking
+  keys, note) from the ranking; keeps a person's rows (`by hand:`), which
+  claim their keys first; `data/not-words.tsv` drops or merges keys;
+  `--count 1000`.
+- `scripts/import-verbs.mjs` — the list's verbs from hebrew-verbs (forms,
+  Russian) with the imperative from Wiktionary into `data/verbs.json`.
+- `scripts/extract-wiktionary.mjs` — what the build takes from Wiktionary for
+  the list's words into `data/wiktionary.json` (headword, transcription with
+  stress, gender, root, plural, constructs, possessive and preposition
+  tables, adjective forms, English glosses).
+- `scripts/build-dictionary.mjs` — the app's data `src/data/dictionary.json`
+  from `data/` alone; only words with senses; `--check` fails on a stale
+  file (`build-dictionary.test.mjs`, part of `npm test`). Rerun after any
+  change of `data/`.
 - `scripts/lib/lexicon.mjs` — the lemmas Hspell and Wiktionary know and their
   plain forms, a token's analyses, the counts and Markin's list.
 - `scripts/lib/nikud.mjs` — nikud → plene spelling (the Academy's rules) and
@@ -80,6 +95,7 @@ their results there. A fresh clone first runs `sh scripts/fetch-sources.sh`.
 
 What costs what: `fetch-sources.sh` ~11 s (network, 80 MB);
 `fetch-subtitle-sample.sh` ~2 min (network, streams 956 MB);
+`word-list.mjs` ~1 s; `import-verbs.mjs` ~1 s; `extract-wiktionary.mjs` ~1 s; `build-dictionary.mjs` ~0.2 s;
 `lemmatize-sample.py` 120–350 lines/s on an M1 Max (MPS), the 821k distinct
 lines of the sample ~1.5–3 h (slower while other work runs); `lemma-ranking.mjs`
 ~5 s; `probe/lemma-frequency.mjs` ~5 s; `probe/wiktionary-coverage.mjs`

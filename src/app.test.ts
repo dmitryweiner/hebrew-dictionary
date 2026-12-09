@@ -6,7 +6,7 @@ import { startApp } from './app';
 import type { Database, DatabaseStatus } from './database';
 import { parseDictionary, type Dictionary } from './dictionary';
 import { loadSettings, type KeyValueStorage } from './storage';
-import { texts } from './texts';
+import { counted, texts } from './texts';
 
 const html = readFileSync(resolve(import.meta.dirname, '../index.html'), 'utf8');
 const body = html.slice(html.indexOf('<body>') + 6, html.indexOf('</body>'));
@@ -176,7 +176,7 @@ describe('the settings', () => {
     const fake = fakeDatabase({ saved: SAMPLE });
     await start(fake.db);
     await go('#/settings');
-    expect($('.db-info')?.textContent).toBe('14 слов на этом устройстве.');
+    expect($('.db-info')?.textContent).toBe(`${counted(SAMPLE.words.length, texts.words)} на этом устройстве.`);
     click('button.reset');
     expect($('.reset-confirm')?.hidden).toBe(false);
     expect($('.reset-confirm p')?.textContent).toBe(texts.settings.removeAsk);

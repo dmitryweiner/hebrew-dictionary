@@ -3,7 +3,16 @@ import { CACHE_NAME, openDatabase, type CacheLike, type CacheStorageLike, type D
 
 const DICT = JSON.stringify({
   version: 'v2',
-  words: [{ id: 'ספר', rank: 1, pos: 'noun', lemma: { nikud: 'סֵפֶר', plain: 'ספר', translit: 'се́фер' }, ru: ['книга'] }],
+  words: [
+    {
+      id: 'ספר',
+      rank: 1,
+      pos: 'noun',
+      lemma: { nikud: 'סֵפֶר', plain: 'ספר', translit: 'се́фер' },
+      senses: [{ ru: ['книга'] }],
+      examples: [],
+    },
+  ],
 });
 const OLD = DICT.replace('"v2"', '"v1"');
 const URL_V1 = 'https://example.org/app/assets/dictionary-v1.json';
