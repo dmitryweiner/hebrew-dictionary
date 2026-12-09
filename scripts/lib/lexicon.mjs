@@ -174,11 +174,14 @@ export function loadLexicon(dl, { verbs } = {}) {
     const owner = [...(formIndex.get(word) ?? [])].some((k) => k !== key && k.endsWith('|func') && lemmas.get(k).sources.has('k'));
     if (owner) drop(key); // לי — a form of the preposition ל
   }
-  for (const [key, l] of [...lemmas]) {
+  // להיות — a form of היה. Collected first: the loop would delete from the map it walks.
+  const infinitives = [];
+  for (const [key, l] of lemmas) {
     const word = key.split('|')[0];
     if (!key.endsWith('|verb') || !word.startsWith('ל') || l.sources.has('h') || l.sources.has('v')) continue;
-    if ([...formIndex.get(word)].some((k) => k !== key && k.endsWith('|verb'))) drop(key); // להיות — a form of היה
+    if ([...formIndex.get(word)].some((k) => k !== key && k.endsWith('|verb'))) infinitives.push(key);
   }
+  for (const key of infinitives) drop(key);
   // A spelling that is also a lemma's form is not only a name.
   for (const form of formIndex.keys()) names.delete(form);
   return { lemmas, formIndex, names };
