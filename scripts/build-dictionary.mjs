@@ -56,6 +56,8 @@ for (const [id, , ru, note] of tsv(data('ru.tsv'))) {
   if (!senses.has(id)) senses.set(id, []);
   senses.get(id).push({ ru: ru.split(/,\s*/u).slice(0, 3), ...(note && { note }) });
 }
+/** id → root letters, or '-' for none (data/roots.tsv: the roots Wiktionary does not give) */
+const roots = new Map(tsv(data('roots.tsv')).map(([id, letters]) => [id, letters]));
 /** id → examples (data/examples.tsv: id, Hebrew with nikud, Russian) */
 const examples = new Map();
 for (const [id, he, ru] of tsv(data('examples.tsv'))) {
@@ -116,7 +118,9 @@ for (const w of words) {
       translit: w.pos === 'prefix' ? (PREFIX_TRANSLIT[plain] ?? rules) : wk.tr ? stressFrom(wk.tr, rules) : rules,
     };
     entry.gender = w.pos === 'noun' ? gender(wk.gender) : undefined;
-    entry.root = wk.root;
+    const own = roots.get(w.id);
+    entry.root = wk.root ?? (own && own !== '-' ? [...own] : undefined);
+    if (own === '-') entry.noRoot = true;
     if (w.pos === 'noun') {
       const hint = hints.get(w.id)?.sg3ms;
       const generated = hint ? possessives({ sg: w.lemma, sg3ms: hint, cons: wk.cons, pl: wk.dual ?? wk.pl, plcons: wk.plcons }) : {};
@@ -138,7 +142,8 @@ for (const w of words) {
   }
   const fromVerbs = verbs.get(w.id)?.ru;
   const own = senses.get(w.id) ?? (fromVerbs ? [{ ru: fromVerbs.slice(0, 3) }] : undefined);
-  if (['noun', 'adj', 'verb'].includes(w.pos) && !entry.root) lacking.root.push(w.id);
+  if (['noun', 'adj', 'verb'].includes(w.pos) && !entry.root && !entry.noRoot) lacking.root.push(w.id);
+  delete entry.noRoot;
   if (!examples.get(w.id)?.length) lacking.examples.push(w.id);
   if (!own) {
     lacking.senses.push(w.id);

@@ -1,0 +1,130 @@
+// Checks a batch of senses, examples, pictures, roots and key forms
+// (docs/data.md, "The batches") and merges it into data/: ru.tsv,
+// examples.tsv, pictures.tsv, roots.tsv, forms.tsv — a word's earlier lines
+// in them are replaced. A line that fails a check is not merged; a doubt
+// (a "his" form Hspell does not know) is merged and printed.
+//
+//   node scripts/merge-batch.mjs .cache/batches/batch-0001.jsonl [--dry]
+//
+// Checks: the word is in data/words.tsv; one to three senses of one to three
+// Russian words; exactly two examples with nikud and Cyrillic; up to three
+// emoji; a root's letters in the word in their order (a weak letter — י ו ה
+// א נ — may be missing); a "his" form with nikud.
+// Example: node scripts/merge-batch.mjs .cache/batches/batch-0001.jsonl --dry
+
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { parseArgs } from 'node:util';
+import { plene } from './lib/nikud.mjs';
+
+const root = resolve(import.meta.dirname, '..');
+const { values: args, positionals } = parseArgs({ options: { dry: { type: 'boolean', default: false } }, allowPositionals: true });
+const NIKUD = /[ְ-ּ]/u;
+const HEBREW = /[א-ת]/u;
+const CYRILLIC = /[а-яё]/iu;
+const EMOJI = /\p{Extended_Pictographic}/gu;
+const FINAL = { ך: 'כ', ם: 'מ', ן: 'נ', ף: 'פ', ץ: 'צ' };
+const base = (s) => [...s.replace(/[^א-ת]/gu, '')].map((c) => FINAL[c] ?? c).join('');
+
+const words = new Map(
+  readFileSync(resolve(root, 'data/words.tsv'), 'utf8')
+    .trim()
+    .split('\n')
+    .slice(1)
+    .map((l) => l.split('\t'))
+    .map(([, id, pos, lemma]) => [id, { pos, lemma }]),
+);
+const hspell = new Set();
+for (const file of ['wolig-forms.txt']) {
+  const path = resolve(root, '.cache/dl', file);
+  if (existsSync(path)) for (const line of readFileSync(path, 'utf8').split('\n')) hspell.add(line.split(' ')[0]);
+}
+
+/** Are the root's letters in the word in their order, weak ones allowed to be missing? */
+function rootFits(letters, word) {
+  const w = base(word);
+  let at = 0;
+  for (const l of base(letters)) {
+    const found = w.indexOf(l, at);
+    if (found >= 0) at = found + 1;
+    else if (!'יוהאנ'.includes(l)) return false;
+  }
+  return true;
+}
+
+const rows = { ru: [], examples: [], pictures: [], roots: [], forms: [] };
+const errors = [];
+const doubts = [];
+const ids = new Set();
+for (const [n, line] of readFileSync(positionals[0], 'utf8').split('\n').entries()) {
+  if (!line.trim()) continue;
+  let x;
+  try {
+    x = JSON.parse(line);
+  } catch {
+    errors.push(`line ${n + 1}: not JSON`);
+    continue;
+  }
+  const w = words.get(x.id);
+  const fail = (why) => errors.push(`${x.id ?? `line ${n + 1}`}: ${why}`);
+  if (!w) {
+    fail('not in data/words.tsv');
+    continue;
+  }
+  const before = errors.length;
+  if (x.senses !== undefined) {
+    if (!Array.isArray(x.senses) || x.senses.length < 1 || x.senses.length > 3) fail('one to three senses');
+    else
+      for (const s of x.senses)
+        if (
+          !Array.isArray(s.ru) ||
+          s.ru.length < 1 ||
+          s.ru.length > 3 ||
+          !s.ru.every((r) => typeof r === 'string' && CYRILLIC.test(r) && !r.includes('\t'))
+        )
+          fail(`a sense of one to three Russian words: ${JSON.stringify(s)}`);
+  }
+  if (x.examples !== undefined) {
+    if (!Array.isArray(x.examples) || x.examples.length !== 2) fail('exactly two examples');
+    else
+      for (const e of x.examples)
+        if (!(typeof e.he === 'string' && HEBREW.test(e.he) && NIKUD.test(e.he) && typeof e.ru === 'string' && CYRILLIC.test(e.ru)))
+          fail(`an example with nikud and its Russian: ${JSON.stringify(e)}`);
+  }
+  if (x.emoji !== undefined && (typeof x.emoji !== 'string' || (x.emoji.match(EMOJI) ?? []).length > 3)) fail('up to three emoji');
+  if (x.root !== undefined && x.root !== '-' && !(typeof x.root === 'string' && /^[א-ת]{2,4}$/u.test(x.root) && rootFits(x.root, w.lemma)))
+    fail(`a root whose letters are in ${w.lemma}: ${x.root}`);
+  if (x.sg3ms !== undefined && x.sg3ms !== '' && !(typeof x.sg3ms === 'string' && NIKUD.test(x.sg3ms))) fail('a "his" form with nikud');
+  if (errors.length > before) continue;
+  ids.add(x.id);
+  x.senses?.forEach((s, k) => rows.ru.push([x.id, k + 1, s.ru.join(', '), s.note ?? '']));
+  for (const e of x.examples ?? []) rows.examples.push([x.id, e.he.trim(), e.ru.trim()]);
+  if (x.emoji !== undefined) rows.pictures.push([x.id, x.emoji || 'none']);
+  if (x.root !== undefined) rows.roots.push([x.id, x.root]);
+  if (x.sg3ms) {
+    rows.forms.push([x.id, 'sg3ms', x.sg3ms]);
+    if (hspell.size && !hspell.has(plene(x.sg3ms))) doubts.push(`${x.id}: Hspell does not know ${plene(x.sg3ms)} (${x.sg3ms})`);
+  }
+}
+
+const HEADERS = {
+  ru: '# id, sense number, Russian words (", "), note',
+  examples: '# id, Hebrew with nikud, Russian',
+  pictures: '# id, emoji (up to three) or none',
+  roots: '# id, root letters or - (none)',
+  forms: '# id, slot, nikud',
+};
+for (const [name, add] of Object.entries(rows)) {
+  if (!add.length) continue;
+  const file = resolve(root, `data/${name}.tsv`);
+  const kept = existsSync(file)
+    ? readFileSync(file, 'utf8')
+        .split('\n')
+        .filter((l) => l && !l.startsWith('#') && !ids.has(l.split('\t')[0]))
+    : [];
+  const lines = [HEADERS[name], ...kept, ...add.map((r) => r.join('\t'))];
+  if (!args.dry) writeFileSync(file, lines.join('\n') + '\n');
+}
+console.log(`${args.dry ? 'would merge' : 'merged'} ${ids.size} words; rejected: ${errors.length}; doubts: ${doubts.length}`);
+if (errors.length) console.log(errors.join('\n'));
+if (doubts.length) console.log(doubts.join('\n'));
