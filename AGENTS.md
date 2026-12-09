@@ -74,6 +74,15 @@ their results there. A fresh clone first runs `sh scripts/fetch-sources.sh`.
   the list's words into `data/wiktionary.json` (headword, transcription with
   stress, gender, root, plural, constructs, possessive and preposition
   tables, adjective forms, English glosses).
+- `scripts/batch-input.mjs` — a batch's words with what to write (`--from
+--to`), for a subagent; the rules of its answer: `docs/data.md`, "The
+  batches" (decision 24: each batch is started with the user's permission).
+- `scripts/merge-batch.mjs` — checks a batch's answer and merges it into
+  `data/` (`ru.tsv`, `examples.tsv`, `pictures.tsv`, `roots.tsv`,
+  `forms.tsv`); `--dry` only checks.
+- `scripts/check-examples.mjs` + `scripts/vocalize.py` — the examples' nikud
+  against Dicta's nikud model: `--prepare`, then the model, then
+  `--compare` lists the words it reads otherwise.
 - `scripts/build-dictionary.mjs` — the app's data `src/data/dictionary.json`
   from `data/` alone; only words with senses; `--check` fails on a stale
   file (`build-dictionary.test.mjs`, part of `npm test`). Rerun after any
