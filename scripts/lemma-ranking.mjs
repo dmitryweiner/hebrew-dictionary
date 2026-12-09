@@ -1,0 +1,172 @@
+// Ranks Hebrew lemmas by frequency in subtitles: the full OpenSubtitles
+// counts (FrequencyWords) spread over lemmas in the proportions DictaBERT
+// gave each word form in context (scripts/lemmatize-sample.py) — Markin's
+// method, on subtitles only.
+//
+// DictaBERT's lemma is a hint, not the key: it lemmatizes a present-tense
+// verb to the participle (יודעת → יודע), the dictionary to the past 3ms
+// (ידע). So a form's analysis — its prefix, lemma and part of speech — is
+// resolved to the dictionary's lemmas (scripts/lib/lexicon.mjs) of that part
+// of speech whose form the word is without its prefix, and DictaBERT's lemma
+// picks among them when there are several; where the parts of speech
+// disagree (יש is a VERB for the model), the dictionaries' lemma of that
+// spelling wins. A lemma no dictionary knows
+// (אוקיי) is kept with source "d". Proper nouns go nowhere. A form the
+// sample never had, or had fewer than three times, falls back (wholly or in
+// part) to the dictionaries alone, as in scripts/probe/lemma-frequency.mjs.
+//
+//   node scripts/lemma-ranking.mjs [--detail ידע] [--new 100]
+//
+// Inputs: .cache/dl/ (scripts/fetch-sources.sh), .cache/dicta/part-*.tsv.
+// Writes .cache/lemma-ranking.tsv: rank, key, count, per million, sources
+// (h — Hspell, k — Wiktionary, d — DictaBERT only), the tokens that give the
+// most. Prints the coverage, the comparison with Markin's list and, with
+// --new, the most frequent lemmas only DictaBERT knows.
+// Example: node scripts/lemma-ranking.mjs --detail עבד
+
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { parseArgs } from 'node:util';
+import { HEBREW, analyse, compareWithMarkin, loadCounts, loadLexicon, loadMarkin } from './lib/lexicon.mjs';
+
+const root = resolve(import.meta.dirname, '..');
+const dl = resolve(root, '.cache/dl');
+const { values: args } = parseArgs({
+  options: { detail: { type: 'string' }, new: { type: 'string', default: '0' } },
+});
+
+// Universal Dependencies tags → coarse parts of speech; null — not a lemma.
+const COARSE = {
+  NOUN: 'noun',
+  VERB: 'verb',
+  AUX: 'verb',
+  ADJ: 'adj',
+  PROPN: null,
+  X: null,
+  PUNCT: null,
+  SYM: null,
+};
+const coarse = (pos) => (pos in COARSE ? COARSE[pos] : 'func');
+const CONFIDENT = 3; // sample occurrences from which the model alone decides
+
+const { counts, total } = loadCounts(dl);
+const lex = loadLexicon(dl);
+
+/** form → Map(key → sample count); key '' — a proper noun or junk */
+const model = new Map();
+const dictaOnly = new Set();
+function resolveKey(form, prefix, lemma, pos) {
+  const kind = coarse(pos);
+  if (!kind) return [''];
+  const ofKind = (keys) => [...(keys ?? [])].filter((k) => k.endsWith(`|${kind}`));
+  const base = prefix && form.startsWith(prefix) ? form.slice(prefix.length) : form;
+  let cands = ofKind(lex.formIndex.get(base));
+  if (!cands.length) cands = ofKind(lex.formIndex.get(form));
+  const hinted = `${lemma}|${kind}`;
+  if (cands.includes(hinted)) return [hinted];
+  if (kind === 'func' && lex.lemmas.has(hinted)) return [hinted]; // שלו → של
+  const named = cands.filter((k) => k.startsWith(`${lemma}|`));
+  if (named.length) return named;
+  if (cands.length) return cands;
+  if (lex.lemmas.has(hinted)) return [hinted];
+  const viaLemma = ofKind(lex.formIndex.get(lemma)); // the lemma is a known form: יודע → ידע
+  if (viaLemma.length) return viaLemma;
+  // The parts of speech disagree (יש: VERB for the model, a function word
+  // for Hspell): the dictionaries' lemma of that spelling, whatever its kind.
+  const any = [...(lex.formIndex.get(base) ?? [])];
+  const sameWord = any.filter((k) => k.startsWith(`${lemma}|`));
+  if (sameWord.length) return sameWord;
+  if (any.length === 1) return any;
+  if (!HEBREW.test(lemma)) return [''];
+  dictaOnly.add(hinted);
+  return [hinted];
+}
+const parts = readdirSync(resolve(root, '.cache/dicta')).filter((f) => /^part-\d+\.tsv$/.test(f));
+for (const file of parts) {
+  for (const line of readFileSync(resolve(root, '.cache/dicta', file), 'utf8').split('\n')) {
+    if (!line) continue;
+    const [form, prefix, lemma, pos, n] = line.split('\t');
+    const keys = resolveKey(form, prefix, lemma, pos);
+    let m = model.get(form);
+    if (!m) model.set(form, (m = new Map()));
+    for (const k of keys) m.set(k, (m.get(k) ?? 0) + Number(n) / keys.length);
+  }
+}
+
+/** The dictionaries' split of a token, as in the baseline probe. */
+function dictSplit(token) {
+  const a = analyse(lex, token);
+  const keys = [...new Set(a.map((x) => x.key))];
+  if (!keys.length) return new Map();
+  const func = a.some((x) => x.prefix === '') ? keys.filter((k) => k.endsWith('|func')) : [];
+  const chosen = func.length ? func : keys;
+  return new Map(chosen.map((k) => [k, 1 / chosen.length]));
+}
+
+const freq = new Map();
+const contrib = new Map();
+let fromModel = 0;
+let explained = 0;
+for (const [token, n] of counts) {
+  const m = model.get(token);
+  const seen = m ? [...m.values()].reduce((s, x) => s + x, 0) : 0;
+  const w = Math.min(1, seen / CONFIDENT);
+  const shares = new Map();
+  if (m) for (const [k, c] of m) shares.set(k, (shares.get(k) ?? 0) + (w * c) / seen);
+  if (w < 1) for (const [k, s] of dictSplit(token)) shares.set(k, (shares.get(k) ?? 0) + (1 - w) * s);
+  fromModel += n * w;
+  for (const [k, s] of shares) {
+    if (!k) continue;
+    explained += n * s;
+    freq.set(k, (freq.get(k) ?? 0) + n * s);
+    if (!contrib.has(k)) contrib.set(k, []);
+    contrib.get(k).push([token, n * s]);
+  }
+}
+
+const ranked = [...freq].sort((a, b) => b[1] - a[1]);
+const top = (k) =>
+  contrib
+    .get(k)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5)
+    .map(([t, s]) => `${t}:${Math.round(s)}`)
+    .join(' ');
+const sources = (k) => (lex.lemmas.has(k) ? [...lex.lemmas.get(k).sources].join('') : 'd');
+const out = ['rank\tkey\tcount\tipm\tsources\ttop'];
+ranked.forEach(([key, n], i) => {
+  out.push([i + 1, key, Math.round(n), ((n / total) * 1e6).toFixed(2), sources(key), top(key)].join('\t'));
+});
+writeFileSync(resolve(root, '.cache/lemma-ranking.tsv'), out.join('\n') + '\n');
+
+if (args.detail) {
+  ranked.forEach(([key, n], i) => {
+    if (key.startsWith(`${args.detail}|`)) console.log(key, 'rank', i + 1, 'count', Math.round(n), '\n  ', top(key));
+  });
+  process.exit(0);
+}
+const pct = (x) => `${(100 * x).toFixed(1)} %`;
+console.log(`parts: ${parts.length}, forms the model saw: ${model.size}`);
+console.log(`tokens: ${total}; decided by the model ${pct(fromModel / total)}, counted for a lemma ${pct(explained / total)}`);
+for (const k of [1000, 3000, 10000]) {
+  if (k > ranked.length) break;
+  const cover = ranked.slice(0, k).reduce((s, [, n]) => s + n, 0);
+  const kinds = {};
+  for (const [key] of ranked.slice(0, k)) kinds[sources(key) === 'd' ? 'dicta-only' : key.split('|')[1]] = (kinds[sources(key) === 'd' ? 'dicta-only' : key.split('|')[1]] ?? 0) + 1;
+  console.log(
+    `top ${k}: ${pct(cover / total)} of tokens, last ${((ranked[k - 1][1] / total) * 1e6).toFixed(2)} ipm`,
+    JSON.stringify(kinds),
+  );
+}
+compareWithMarkin(ranked, loadMarkin(dl));
+if (Number(args.new)) {
+  console.log(
+    'DictaBERT-only lemmas:',
+    ranked
+      .map(([k], i) => [k, i + 1])
+      .filter(([k]) => dictaOnly.has(k) && !lex.lemmas.has(k))
+      .slice(0, Number(args.new))
+      .map(([k, r]) => `${r}.${k}`)
+      .join(' '),
+  );
+}
