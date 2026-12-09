@@ -167,13 +167,16 @@ export function plene(word) {
     const prev = units[i - 1];
     const next = units[i + 1];
     // After a one-letter prefix (הַיּוֹם, וְיֵשׁ) the letter starts the stem: not doubled.
-    const stemStart = i === 1 && 'הובכלמש'.includes(units[0].l) && units[0].v !== '' && (u.dagesh || units[0].v === ':');
+    // (The article's ה has patah, kamatz or segol; a nifal's הִ is no prefix: הִוָּלֵד — היוולד.)
+    const prefixVowel = units[0].l === 'ה' ? units[0].v === 'a' || units[0].v === 'e' : units[0].v !== '';
+    const stemStart = i === 1 && 'הובכלמש'.includes(units[0].l) && prefixVowel && (u.dagesh || units[0].v === ':');
     // Consonantal vav and yod inside a word are doubled, unless next to a vowel letter.
     if (stemStart && (u.l === 'ו' || u.l === 'י')) out += u.l;
     else if (u.l === 'ו' && !u.mater && i > 0 && i < units.length - 1 && !u.shuruk) {
       const besideVav = (next?.l === 'ו' && next.mater) || (prev?.l === 'ו' && prev.mater);
       out += besideVav ? 'ו' : 'וו';
-    } else if (u.l === 'י' && !u.mater && i > 0 && i < units.length - 1 && isFull(u.v)) {
+    } else if (u.l === 'י' && !u.mater && i > 0 && i < units.length - 1 && (isFull(u.v) || u.dagesh)) {
+      // A doubled yod is written double with a sheva too: סַיְּמִי — סיימי.
       const besideYod = (next?.l === 'י' && next.mater) || (prev?.l === 'י' && prev.mater) || u.mark === 'ִ';
       out += besideYod ? 'י' : 'יי';
     } else out += u.l;
