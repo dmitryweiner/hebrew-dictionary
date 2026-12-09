@@ -1,0 +1,37 @@
+{
+  "version": "sample",
+  "words": [
+    { "id": "לא", "rank": 1, "pos": "particle", "lemma": { "nikud": "לֹא", "plain": "לא", "translit": "ло" }, "ru": ["не", "нет"] },
+    { "id": "אני", "rank": 2, "pos": "pron", "lemma": { "nikud": "אֲנִי", "plain": "אני", "translit": "ани́" }, "ru": ["я"] },
+    { "id": "זה", "rank": 3, "pos": "pron", "lemma": { "nikud": "זֶה", "plain": "זה", "translit": "зе" }, "ru": ["это", "этот"] },
+    { "id": "מה", "rank": 4, "pos": "pron", "lemma": { "nikud": "מָה", "plain": "מה", "translit": "ма" }, "ru": ["что"] },
+    { "id": "כן", "rank": 5, "pos": "particle", "lemma": { "nikud": "כֵּן", "plain": "כן", "translit": "кен" }, "ru": ["да"] },
+    { "id": "על", "rank": 6, "pos": "prep", "lemma": { "nikud": "עַל", "plain": "על", "translit": "аль" }, "ru": ["на", "о, про"] },
+    {
+      "id": "היה",
+      "rank": 7,
+      "pos": "verb",
+      "lemma": { "nikud": "הָיָה", "plain": "היה", "translit": "hая́" },
+      "ru": ["быть", "происходить"]
+    },
+    { "id": "טוב", "rank": 8, "pos": "adj", "lemma": { "nikud": "טוֹב", "plain": "טוב", "translit": "тов" }, "ru": ["хороший"] },
+    { "id": "יום", "rank": 9, "pos": "noun", "lemma": { "nikud": "יוֹם", "plain": "יום", "translit": "йом" }, "ru": ["день"] },
+    { "id": "בית", "rank": 10, "pos": "noun", "lemma": { "nikud": "בַּיִת", "plain": "בית", "translit": "ба́йит" }, "ru": ["дом"] },
+    {
+      "id": "איש",
+      "rank": 11,
+      "pos": "noun",
+      "lemma": { "nikud": "אִישׁ", "plain": "איש", "translit": "иш" },
+      "ru": ["человек", "мужчина"]
+    },
+    {
+      "id": "אישה",
+      "rank": 12,
+      "pos": "noun",
+      "lemma": { "nikud": "אִשָּׁה", "plain": "אישה", "translit": "иша́" },
+      "ru": ["женщина", "жена"]
+    },
+    { "id": "ספר", "rank": 13, "pos": "noun", "lemma": { "nikud": "סֵפֶר", "plain": "ספר", "translit": "се́фер" }, "ru": ["книга"] },
+    { "id": "כלב", "rank": 14, "pos": "noun", "lemma": { "nikud": "כֶּלֶב", "plain": "כלב", "translit": "ке́лев" }, "ru": ["собака"] }
+  ]
+}

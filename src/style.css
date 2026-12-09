@@ -1,0 +1,293 @@
+/* Mobile first: base rules are for a phone, min-width queries add room.
+   Logical properties (inline/block) mirror the layout for RTL by themselves. */
+
+:root {
+  --bg: #f4f6fb;
+  --fg: #16203a;
+  --muted: #56627e;
+  --accent: #2b4fa0;
+  --accent-fg: #fff;
+  --surface: #fff;
+  --focus: #e6af00;
+  --line: #d6dcea;
+  --bad: #b3261e;
+  --tabs-h: 60px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10141f;
+    --fg: #e5eaf6;
+    --muted: #98a3bd;
+    --accent: #8fb0ff;
+    --accent-fg: #0b1224;
+    --surface: #1a2031;
+    --line: #2e364d;
+    --bad: #ff9c92;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+/* hidden wins over a display of a class. */
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  /* Room for the bottom panel of tabs on a phone. */
+  padding-block-end: calc(var(--tabs-h) + env(safe-area-inset-bottom));
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+header,
+main,
+footer {
+  inline-size: 100%;
+  max-inline-size: 720px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 8px;
+}
+.brand {
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+}
+.settings-link {
+  display: grid;
+  place-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  color: inherit;
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+/* The four tabs: a panel at the bottom of a phone's screen, links in the header on a wide one. */
+.tabs {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  block-size: calc(var(--tabs-h) + env(safe-area-inset-bottom));
+  padding-block-end: env(safe-area-inset-bottom);
+  background: var(--surface);
+  border-block-start: 1px solid var(--line);
+}
+.tabs a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-inline-size: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+.tabs a[aria-current='page'] {
+  color: var(--accent);
+  font-weight: 600;
+}
+.tab-icon {
+  font-size: 1.375rem;
+  line-height: 1;
+}
+@media (min-width: 720px) {
+  body {
+    padding-block-end: 0;
+  }
+  .tabs {
+    position: static;
+    display: flex;
+    gap: 4px;
+    block-size: auto;
+    padding: 0;
+    margin-inline-start: auto;
+    background: none;
+    border: 0;
+  }
+  .tabs a {
+    flex-direction: row;
+    gap: 6px;
+    min-block-size: 44px;
+    padding-inline: 8px;
+    font-size: 1rem;
+  }
+  .tabs a[aria-current='page'] {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  .tab-icon {
+    font-size: 1.125rem;
+  }
+}
+
+main {
+  flex: 1;
+  padding-block: 16px 32px;
+}
+h1 {
+  margin-block: 8px;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+h2 {
+  margin-block: 24px 8px;
+  font-size: 1.25rem;
+}
+footer {
+  padding-block: 16px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+footer a {
+  color: inherit;
+}
+.status,
+.hint {
+  color: var(--muted);
+}
+a {
+  color: var(--accent);
+}
+
+button {
+  min-block-size: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+}
+button.danger {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* The dictionary's download (decision 3). */
+.download-panel {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.download-panel.outdated {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-block-end: 16px;
+}
+.download-panel.outdated p {
+  margin: 0;
+  flex: 1 1 200px;
+}
+.download-size {
+  font-weight: 600;
+}
+.download-panel progress {
+  display: block;
+  inline-size: 100%;
+  block-size: 12px;
+  margin-block-start: 16px;
+  accent-color: var(--accent);
+}
+.download-status {
+  min-block-size: 1.5em;
+  margin-block: 8px 0;
+  color: var(--muted);
+}
+.download-status.error {
+  color: var(--bad);
+}
+
+/* The search. */
+.search-label {
+  display: block;
+  margin-block-end: 6px;
+  font-weight: 600;
+}
+.search {
+  inline-size: 100%;
+  min-block-size: 48px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 1.125rem;
+  unicode-bidi: plaintext;
+}
+
+/* Settings. */
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 44px;
+}
+.toggle input {
+  inline-size: 20px;
+  block-size: 20px;
+  accent-color: var(--accent);
+}
+.reset-confirm p {
+  margin-block: 12px 8px;
+}
+
+/* A Hebrew word inside Russian text (src/dom.ts). */
+.he {
+  unicode-bidi: isolate;
+  /* A word or a root (כ־ת־ב) never breaks at its maqaf. */
+  white-space: nowrap;
+}
+.word {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+.translit {
+  color: var(--muted);
+  font-size: 0.875rem;
+}

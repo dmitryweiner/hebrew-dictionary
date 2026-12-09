@@ -1,0 +1,139 @@
+// Browser smoke of the real app: the dictionary's download by the user's
+// click and its progress, the search field after it, the four tabs at the
+// bottom of a phone and in the header of a desktop, the dictionary kept over
+// a reload and removed in the settings, no horizontal scroll, no console
+// errors. With --preview it runs against a fresh production build and also
+// checks that the app and the downloaded dictionary work offline, that the
+// service worker does not precache the dictionary, and that a new deploy
+// reaches an open page and keeps the dictionary.
+//
+//   npm run smoke               # dev server (port 5399)
+//   npm run smoke -- --preview  # production build + offline check (port 4399)
+//   npm run smoke -- --shots    # also saves shots/<viewport>-<screen>.png
+//
+// Prints one line per step; exits 1 on the first failed step or on any
+// console error. New checks are new steps here, not new scripts.
+
+import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { check, launch, parseArgs, VIEWPORTS } from './lib/harness.mjs';
+
+const flags = parseArgs(process.argv.slice(2));
+const preview = flags.has('preview');
+const shots = flags.has('shots');
+const app = await launch({ preview });
+
+async function step(name, fn) {
+  app.label(name);
+  await fn();
+  console.log(`ok  ${name}`);
+}
+
+/** Downloads the dictionary from its panel and waits for the search field. */
+async function download(page) {
+  await page.locator('button.download').click();
+  await page.locator('#search').waitFor({ timeout: 10_000 });
+}
+
+async function noHorizontalScroll(page, viewport, shot) {
+  const width = await page.evaluate(() => document.documentElement.scrollWidth);
+  check(width <= viewport.width, `${shot}: the page is ${width}px wide`);
+  if (shots) await page.screenshot({ path: `shots/${shot}.png`, fullPage: true });
+}
+
+try {
+  await step('the download panel, its progress, then the search (phone)', async () => {
+    const { page, context } = await app.open({ viewport: VIEWPORTS.phone });
+    await page.locator('.download-panel').waitFor();
+    check((await page.locator('h1').textContent()) === 'Словарь ещё не скачан', 'no download panel');
+    check(/слов, файл \d/u.test((await page.locator('.download-size').textContent()) ?? ''), 'no word count and size');
+    await noHorizontalScroll(page, VIEWPORTS.phone, 'phone-download');
+    await download(page);
+    check((await page.locator('.hint').textContent())?.includes('Ищите слово'), 'no search hint under an empty query');
+    await noHorizontalScroll(page, VIEWPORTS.phone, 'phone-search');
+
+    // The tabs: a panel at the bottom of the screen.
+    const tabs = await page.locator('.tabs').boundingBox();
+    check(tabs !== null && tabs.y + tabs.height >= VIEWPORTS.phone.height - 2, 'the tabs are not at the bottom of a phone');
+    await page.locator('.tabs a[data-tab="cards"]').click();
+    check((await page.locator('h1').textContent()) === 'Карточки', 'the cards tab did not open');
+    check((await page.locator('.tabs a[aria-current="page"]').getAttribute('data-tab')) === 'cards', 'the cards tab is not marked');
+
+    // The dictionary stays over a reload, from Cache Storage.
+    await page.locator('.tabs a[data-tab="dictionary"]').click();
+    await page.reload();
+    await page.locator('#search').waitFor();
+
+    // The settings remove it after asking.
+    await page.locator('.settings-link').click();
+    check((await page.locator('.db-info').textContent()).includes('слов на этом устройстве'), 'the settings do not tell the dictionary');
+    await noHorizontalScroll(page, VIEWPORTS.phone, 'phone-settings');
+    await page.locator('button.reset').click();
+    await page.locator('button.reset-yes').click();
+    await page.locator('.db-info', { hasText: 'Словарь не скачан.' }).waitFor();
+    await page.locator('.tabs a[data-tab="dictionary"]').click();
+    await page.locator('.download-panel').waitFor();
+    await context.close();
+  });
+
+  await step('the tabs in the header, no horizontal scroll (desktop)', async () => {
+    const { page, context } = await app.open({ viewport: VIEWPORTS.desktop });
+    await page.locator('.download-panel').waitFor();
+    const tabs = await page.locator('.tabs').boundingBox();
+    check(tabs !== null && tabs.y < 80, 'the tabs are not in the header on a desktop');
+    await noHorizontalScroll(page, VIEWPORTS.desktop, 'desktop-download');
+    await page.goto(`${app.base}#/about`);
+    await page.locator('.version').waitFor();
+    await noHorizontalScroll(page, VIEWPORTS.desktop, 'desktop-about');
+    await context.close();
+  });
+
+  if (preview) {
+    await step('works offline after the download; the worker does not precache the dictionary', async () => {
+      const { page, context } = await app.open({ viewport: VIEWPORTS.phone });
+      await page.evaluate(() => navigator.serviceWorker.ready);
+      await download(page);
+      const precached = await page.evaluate(async () => {
+        const names = await caches.keys();
+        const worker = names.filter((n) => n.startsWith('hebrew-dictionary-'));
+        const files = (await Promise.all(worker.map(async (n) => (await caches.open(n)).keys()))).flat().map((r) => r.url);
+        return { names, files };
+      });
+      check(precached.names.includes('hebrew-dictionary:dictionary'), 'the dictionary is not in its own cache');
+      check(precached.files.length > 0 && !precached.files.some((u) => u.includes('dictionary-')), 'the worker precached the dictionary');
+      await context.setOffline(true);
+      await page.reload();
+      await page.locator('#search').waitFor({ timeout: 5000 });
+      await context.close();
+    });
+
+    await step('a new deploy reaches an already open page and keeps the dictionary', async () => {
+      const { page, context } = await app.open({ viewport: VIEWPORTS.phone });
+      await page.evaluate(() => navigator.serviceWorker.ready);
+      await download(page);
+      await page.evaluate(() => (window.oldPage = true));
+      // A changed sw.js is what a deploy looks like to the browser.
+      const worker = 'dist/sw.js';
+      const original = readFileSync(worker, 'utf8');
+      appendFileSync(worker, `\n// deploy ${Date.now()}\n`);
+      try {
+        const reloaded = page.waitForEvent('load', { timeout: 10_000 }).catch(() => null);
+        // What a phone does when the user returns to a suspended page.
+        await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+        check((await reloaded) !== null, 'the open page never switched to the new version');
+        check((await page.evaluate(() => window.oldPage)) === undefined, 'the page was not reloaded');
+        await page.locator('#search').waitFor({ timeout: 5000 });
+      } finally {
+        writeFileSync(worker, original);
+      }
+      await context.close();
+    });
+  }
+
+  check(app.errors.length === 0, `console errors:\n${app.errors.join('\n')}`);
+  console.log(`smoke passed (${preview ? 'preview' : 'dev'})`);
+} catch (error) {
+  console.error(`FAIL ${error instanceof Error ? error.message : String(error)}`);
+  process.exitCode = 1;
+} finally {
+  await app.close();
+}

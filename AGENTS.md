@@ -1,0 +1,176 @@
+# Agents guide
+
+Словарь иврита — a frequency dictionary of modern Hebrew for Russian
+speakers: the ~10 000 most frequent words of subtitles with nikud, forms,
+roots, examples and pictures; search by Hebrew, Russian or root, the bush of
+a root, the binyanim's menorah, the learner's own cards and four games. A
+static, offline-capable web app: TypeScript + Vite, no framework, tests on
+Vitest (node and jsdom) and a Playwright smoke. The interface is in Russian
+only. Deployed to GitHub Pages. A sibling of `~/projects/hebrew-verbs`,
+whose code and verb data it borrows.
+
+The shared conventions behind this setup are in `~/projects/CLAUDE.md` and
+`~/projects/_conventions/`; this file is what holds for this repository.
+
+## Plans
+
+- `plans/2026-12-09-hebrew-dictionary.md` — the app plan: decisions,
+  stages 0–7.
+- `plans/2026-12-09-stage0-report.md` — stage 0: the data sources checked
+  (ranking, Wiktionary, noun forms, spelling and transliteration rules, size).
+
+## Commands
+
+Node.js — the version in `.node-version` (`fnm use`; check `node -v`).
+
+- `npm ci` — install dependencies.
+- `npm run dev` — dev server.
+- `npm run check` — typecheck + oxlint + prettier + unit tests. Must pass before
+  any work is called done.
+- `npm run smoke` — browser smoke on the dev server (port 5399): the download
+  panel, its progress and the search on a phone, the tabs at the bottom of a
+  phone and in the header of a desktop, the dictionary kept over a reload and
+  removed in the settings, no horizontal scroll; `-- --preview` builds and
+  also checks offline mode after the download, that the service worker does
+  not precache the dictionary, and that a new deploy reaches an open page and
+  keeps the dictionary (port 4399); `-- --shots` saves
+  `shots/<viewport>-<screen>.png`.
+- `npm run build` — typecheck and build into `dist/`.
+- `npm run format` — prettier.
+- `npm run icons` — render the PWA PNG icons from `public/icon.svg`.
+
+CI (`.github/workflows/ci.yml`) runs `check` and the preview smoke on every
+push and PR; a push to `main` publishes `dist/` to GitHub Pages.
+
+## Data scripts
+
+Run with Node (Python for the model), no npm script; each file's header says
+how. They read the downloaded sources in `.cache/` (git-ignored) and write
+their results there. A fresh clone first runs `sh scripts/fetch-sources.sh`.
+
+- `scripts/fetch-sources.sh` — FrequencyWords (OpenSubtitles 2018 counts),
+  Hspell (its generators' forms in UTF-8), en.wiktionary's Hebrew entries
+  (kaikki.org extract), Igor Markin's top 3000 (CC BY-NC: its lemmas and
+  parts of speech are used as facts only) into `.cache/dl/`.
+- `scripts/fetch-subtitle-sample.sh` — every 80th line of the OpenSubtitles
+  2018 Hebrew text, for the lemmatizer.
+- `scripts/lemmatize-sample.py` — DictaBERT-joint (Dicta, CC BY 4.0, pinned
+  revision; it runs its own code from HuggingFace, decision 13) over the
+  sample's distinct lines: each word's prefix, lemma and part of speech in
+  context, by parts into `.cache/dicta/`, resumable. Its header sets up the
+  venv and the model.
+- `scripts/lemma-ranking.mjs` — the lemmas' ranking: the full counts spread
+  over lemmas in the proportions DictaBERT gave each form, resolved to the
+  dictionaries' lemmas; compared with Markin's list. Writes
+  `.cache/lemma-ranking.tsv`.
+- `scripts/lib/lexicon.mjs` — the lemmas Hspell and Wiktionary know and their
+  plain forms, a token's analyses, the counts and Markin's list.
+- `scripts/lib/nikud.mjs` — nikud → plene spelling (the Academy's rules) and
+  → Cyrillic transliteration as spoken.
+- `scripts/lib/nouns.mjs` — a noun's 20 possessive forms from its key forms.
+- `scripts/probe/lemma-frequency.mjs` — the dictionaries-only ranking, the
+  baseline (`.cache/lemma-ranking-dict.tsv`).
+- `scripts/probe/wiktionary-coverage.mjs` — how much of the ranking
+  Wiktionary covers, by band and part of speech; how many verbs
+  `hebrew-verbs` has; `--missing <pos> --band <n>` lists the gaps.
+- `scripts/probe/nikud-rules.mjs` — `lib/nikud.mjs` against the verbs of
+  `hebrew-verbs`, Wiktionary's titles, Hspell and Wiktionary's transcription.
+- `scripts/probe/noun-forms.mjs` — `lib/nouns.mjs` against Wiktionary's
+  possessive tables, with and without the 3ms hint.
+
+What costs what: `fetch-sources.sh` ~11 s (network, 80 MB);
+`fetch-subtitle-sample.sh` ~2 min (network, streams 956 MB);
+`lemmatize-sample.py` 120–350 lines/s on an M1 Max (MPS), the 821k distinct
+lines of the sample ~1.5–3 h (slower while other work runs); `lemma-ranking.mjs`
+~5 s; `probe/lemma-frequency.mjs` ~5 s; `probe/wiktionary-coverage.mjs`
+~1 s; `probe/nikud-rules.mjs` ~1.5 s; `probe/noun-forms.mjs` ~0.6 s;
+`npm run check` ~3 s; `npm run smoke` ~10 s, `-- --preview` ~20 s with the
+build.
+
+## Test-driven development is mandatory
+
+Every behaviour change goes red → green → refactor:
+
+1. Write a failing test that describes the new behaviour or reproduces the bug.
+   Run it and see it fail for the expected reason.
+2. Write the minimal code that makes it pass.
+3. Refactor with the tests green.
+
+Pure logic → `*.test.ts` in node; anything touching the DOM → jsdom
+(`// @vitest-environment jsdom`, the real `index.html`); what needs a real
+browser (service worker, Cache Storage, layout) → a step in
+`scripts/smoke.mjs`.
+
+## Layout
+
+- `src/main.ts` — entry: starts the app with the browser's storage, its
+  Cache Storage and fetch for the dictionary, the build's version; registers
+  the service worker in production.
+- `src/app.ts` — reads the saved dictionary, keeps the settings, shows the
+  view of the hash route and marks its tab; `src/routes.ts` — the routes
+  (`#/`, `#/?q=…`, `#/cards`, `#/games`, `#/menorah`, `#/settings`,
+  `#/about`) and the four tabs.
+- `src/database.ts` — the dictionary file downloaded by the user's click
+  (decision 3): progress, a shape check, Cache Storage under a name of its
+  own, an older build's file read until updated.
+- `src/dictionary.ts` — the dictionary's types and `parseDictionary` (a
+  shape check, so the data is read without casts); `src/data/dictionary.json`
+  — the data (a sample of 14 words until stage 2).
+- `src/views/` — `dictionary.ts` (the download panel, then the search),
+  `download.ts` (the panel), `settings.ts`, `about.ts`, `soon.ts` (a tab whose
+  stage has not come), `reset.ts` (an action asked again under its button);
+  `context.ts` — what a view gets from the app; `src/dom.ts` — element
+  builder, a Hebrew word and the Hebrew runs of a Russian text isolated.
+- `src/texts.ts` — every interface text (Russian), Russian plurals, sizes.
+- `src/storage.ts` — versioned, validated settings in localStorage
+  (version 1: the transliteration).
+- `src/sw-plugin.ts` — Vite plugin emitting `sw.js` that precaches the build
+  but the dictionary; `src/pwa.ts` — its registration, an update check on
+  every return to the page and a reload when a new version takes control
+  (`_conventions/pwa.md`).
+- `src/style.css` — mobile first, logical properties, light and dark; the
+  tabs a panel at the bottom of a phone, links in the header from 720 px.
+- `public/` — manifest, icons (`icon.svg` is the source).
+- `scripts/lib/harness.mjs` — Playwright plumbing; `scripts/smoke.mjs` — the
+  smoke; `scripts/icons.mjs` — icon rendering.
+- `docs/` — user and design docs; `plans/` — plans and reports (Russian).
+
+## Invariants
+
+- **No i18n**: the interface is Russian only, deliberately. Every text lives
+  in `src/texts.ts`; `index.html` repeats only what shows before the script
+  runs, and a test keeps them equal.
+- **The dictionary is downloaded by the user** (decision 3): never precached
+  by the service worker (`exclude` in `vite.config.ts`), kept in the cache
+  `hebrew-dictionary:dictionary` — not `hebrew-dictionary-…`, which the
+  service worker deletes when a new version activates. A new build's
+  dictionary has a new file name: the old one is read until the user updates.
+- Hebrew inside Russian text is isolated (`dir`/`unicode-bidi`), see the RTL
+  lessons in `~/projects/CLAUDE.md`: views build a Hebrew word with
+  `hebrewWord` and a mixed text with `withHebrew` (`src/dom.ts`).
+- Data licences: the dictionary's data is CC BY-SA 4.0 (Wiktionary,
+  FrequencyWords, hebrew-verbs), the code GPL-3.0-or-later. Hspell (AGPL),
+  Markin's list (CC BY-NC) and the Dicta models are used by build scripts
+  only; nothing of them ships.
+
+## Conventions
+
+- Code comments, docs and README in English; plans in Russian.
+- Pure logic lives in modules without the DOM; time, randomness, storage,
+  Cache Storage and fetch are parameters so tests can replace them.
+- The package name in `package.json` is the app id: Vite injects it as
+  `__APP_ID__`, the storage key and the caches' prefix. All apps on
+  `<user>.github.io` share one origin, so it must be unique. Vite also injects
+  the version, the date of the last commit that changed what ships
+  (`__APP_DATE__`) and the dictionary's sizes (`__DB__`).
+- Do not change the stored format without bumping `VERSION` in
+  `src/storage.ts` and a test for the reset or migration.
+- No `as` casts in app code; a disabled lint rule carries its reason.
+- Scripts import the app's pure modules straight from `src/*.ts` where they
+  need them (Node 24 strips the types); such a module keeps to erasable
+  TypeScript.
+- A helper script that may be needed again goes to `scripts/` with a header
+  comment and a line in this file. A new check is a flag on an existing
+  script or a step in `scripts/smoke.mjs`, not a new file.
+- Stages 0–1 go straight to `main`; from stage 2 on, each stage gets its own
+  branch and a pull request.

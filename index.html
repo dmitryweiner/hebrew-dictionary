@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Частотный словарь иврита: десять тысяч самых частых слов с формами, примерами и играми." />
+    <title>Словарь иврита</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#2b4fa0" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#/">Словарь иврита</a>
+      <nav class="tabs">
+        <a href="#/" data-tab="dictionary"><span class="tab-icon" aria-hidden="true">📖</span><span class="tab-label">Словарь</span></a>
+        <a href="#/cards" data-tab="cards"><span class="tab-icon" aria-hidden="true">🗂️</span><span class="tab-label">Карточки</span></a>
+        <a href="#/games" data-tab="games"><span class="tab-icon" aria-hidden="true">🎯</span><span class="tab-label">Игры</span></a>
+        <a href="#/menorah" data-tab="menorah"><span class="tab-icon" aria-hidden="true">🕎</span><span class="tab-label">Биньяны</span></a>
+      </nav>
+      <a class="settings-link" href="#/settings" aria-label="Настройки" title="Настройки">⚙</a>
+    </header>
+    <main id="app"><p class="status">Загрузка…</p></main>
+    <footer>
+      <a class="about-link" href="#/about">Источники и лицензии</a>
+      · <a href="https://github.com/dmitryweiner/hebrew-dictionary">Исходный код</a>
+    </footer>
+  </body>
+</html>
