@@ -48,8 +48,10 @@ if (args.prepare) {
   console.log(`${resolve(dir, 'input.tsv')}: ${lines.length} examples`);
 }
 
+/** Two spellings sound the same when their transliterations do (э and е alike). */
+const norm = (s) => translit(s).replace(/э/gu, 'е');
+
 if (args.compare) {
-  const norm = (s) => translit(s).replace(/э/gu, 'е');
   let words = 0;
   let same = 0;
   const report = [];
