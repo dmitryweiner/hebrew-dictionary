@@ -59,6 +59,7 @@
 "זמן": {"pos":"noun","nikud":"זְמַן","tr":"zmán","gender":"m","en":["time (inevitable passing of events)","a time (duration of time)","a time (measurement of a quantity of time)","a tense (verb form distinguishing time)"],"pl":"זְמַנִּים","cons":"זְמַן","plcons":"זְמַנֵּי","possSg":{"1s":"זְמַנִּי","1p":"זְמַנֵּנוּ","2ms":"זְמַנְּךָ","2fs":"זְמַנֵּךְ","2mp":"זְמַנְּכֶם","2fp":"זְמַנְּכֶן","3ms":"זְמַנּוֹ","3fs":"זְמַנָּהּ","3mp":"זְמַנָּם","3fp":"זְמַנָּן"},"possPl":{"1s":"זְמַנַּי","1p":"זְמַנֵּינוּ","2ms":"זְמַנֶּיךָ","2fs":"זְמַנַּיִךְ","2mp":"זְמַנֵּיכֶם","2fp":"זְמַנֵּיכֶן","3ms":"זְמַנָּיו","3fs":"זְמַנֶּיהָ","3mp":"זְמַנֵּיהֶם","3fp":"זְמַנֵּיהֶן"}},
 "מי": {"pos":"pron","nikud":"מִי","tr":"mí","en":["who, what person or persons","the person or persons that"]},
 "לקח": {"pos":"verb","nikud":"לָקַח","tr":"lakákh","en":["to take (grasp with the hands)","to take (carry somewhere, remove)","to take (get possession of)","to take (last or expend an amount of time)"]},
+"תודה": {"pos":"intj","nikud":"תּוֹדָה","tr":"todá","root":["י","ד","ה"],"en":["thank you, thanks, ta"]},
 "מצא": {"pos":"verb","nikud":"מָצָא","tr":"matsá","root":["מ","צ","א"],"en":["to find"]},
 "כמה": {"pos":"det","nikud":"כַּמָּה","tr":"káma","en":["How much, how many.","several, a few, some; (uncountable referents) some"]},
 "אולי": {"pos":"adv","nikud":"אוּלַי","tr":"ulái","en":["maybe"]},
@@ -66,7 +67,6 @@
 "גם": {"pos":"adv","nikud":"גַּם","tr":"gam","root":["ג","מ","ם"],"en":["Also, too, additionally; used to connect details in a list.","Also, additionally, in addition, further, besides, on top of that.","Even (though, if); despite the fact that."]},
 "כדי": {"pos":"adv","nikud":"כְּדֵי","tr":"k'dei","en":["in order: specifies a purpose"]},
 "הגיע": {"pos":"verb","nikud":"הִגִּיעַ","tr":"higía","en":["to arrive, to get, to reach","to be deserved, to serve someone right"]},
-"תודה~2": {"pos":"noun","nikud":"תּוֹדָה","tr":"todá","gender":"f","pattern":"תַּקְטָלָה","root":["י","ד","ה"],"en":["gratitude"],"pl":"תּוֹדוֹת","f":"תּוֹדָה"},
 "אהב": {"pos":"verb","nikud":"אָהַב","tr":"aháv","root":["א","ה","ב"],"en":["to love"]},
 "עוד": {"pos":"adv","nikud":"עוֹד","tr":"od","pattern":"קֶטֶל","root":["ע","ו","ד"],"en":["still, longer, more; no longer, no more, any longer (signifies that an action which began in the past is uninterruptedly ongoing in the present situation)","again, once more (sometimes preceded by הוֹסִיף in Biblical Hebrew)","again and again, repeatedly","also, additionally, furthermore"]},
 "אותו": {"pos":"det","nikud":"אוֹתוֹ","tr":"otó","gender":"m","en":["The same."]},
@@ -415,7 +415,6 @@
 "מיד": {"pos":"adv","nikud":"מִיָּד","tr":"miyád","en":["defective spelling of מייד"]},
 "ענה": {"pos":"verb","nikud":"עָנָה","tr":"ʿanáh","en":["to answer, to reply","to respond, to react","to speak"]},
 "מושג": {"pos":"noun","nikud":"מֻשָּׂג","tr":"muság","gender":"m","en":["A concept","A notion","An idea"],"cons":"מושג","possSg":{"1s":"מֻשָּׂגִי","1p":"מֻשָּׂגֵנוּ","2ms":"מֻשָּׂגְךָ","2fs":"מֻשָּׂגֵךְ","2mp":"מֻשַּׂגְכֶם","2fp":"מֻשַּׂגְכֶן","3ms":"מֻשָּׂגוֹ","3fs":"מֻשָּׂגָהּ","3mp":"מֻשָּׂגָם","3fp":"מֻשָּׂגָן"},"possPl":{"1s":"מֻשָּׂגַי","1p":"מֻשָּׂגֵינוּ","2ms":"מֻשָּׂגֶיךָ","2fs":"מֻשָּׂגַיִךְ","2mp":"מֻשְּׂגֵיכֶם","2fp":"מֻשְּׂגֵיכֶן","3ms":"מֻשָּׂגָיו","3fs":"מֻשָּׂגֶיהָ","3mp":"מֻשְּׂגֵיהֶם","3fp":"מֻשְּׂגֵיהֶן"}},
-"תודה": {"pos":"intj","nikud":"תּוֹדָה","tr":"todá","root":["י","ד","ה"],"en":["thank you, thanks, ta"]},
 "שונה": {"pos":"adj","nikud":"שׁוֹנֶה","tr":"shoné","en":["Different (from): not the same (as).; With explicit point of comparison.","Different (from): not the same (as).; With implicit point of comparison.","Different (from): not the same (as).; Various: with plural subject, the elements of the subject being compared to each other."],"fs":"שׁוֹנָה","mp":"שׁוֹנִים","fp":"שׁוֹנוֹת"},
 "הזמין": {"pos":"verb","nikud":"הִזְמִין","tr":"hizmín","en":["To invite.","To order: to request a product or service."]},
 "צורה": {"pos":"noun","nikud":"צוּרָה","tr":"tsurá","gender":"f","pattern":"קֻטְלָה","root":["צ","ו","ר"],"en":["shape (appearance or outline), form, figure","way, method, fashion"],"pl":"צוּרוֹת","cons":"צוּרַת","plcons":"צוּרוֹת","f":"צוּרָה"},
@@ -973,5 +972,6 @@
 "רשת": {"pos":"noun","nikud":"רֶשֶׁת","tr":"réshet","gender":"f","pattern":"קֶטֶל","root":["ר","שׁ","ת"],"en":["a net (a mesh of string or the like)","a chain (series of stores or businesses with the same brand name)","a network (a group of people working together and communicating informally.)","a network (an interconnected group or system)."],"pl":"רְשָׁתוֹת","f":"רֶשֶׁת"},
 "חיים": {"pos":"noun","nikud":"חַיִּים","tr":"khayím","gender":"m-p","en":["life (period during which one is alive)","life (state of being alive)","life (the process of life, all biological life)"],"plcons":"חַיֵּי","possSg":{"1s":"חַיַּי","1p":"חַיֵּינוּ","2ms":"חַיֶּיךָ","2fs":"חַיַּיִךְ","2mp":"חַיֵּיכֶם","2fp":"חַיֵּיכֶן","3ms":"חַיָּיו","3fs":"חַיֶּיהָ","3mp":"חַיֵּיהֶם","3fp":"חַיֵּיהֶן"}},
 "המתין": {"pos":"verb","nikud":"הִמְתִּין","tr":"himtín","en":["to wait"]},
-"קרע": {"pos":"verb","nikud":"קָרַע","tr":"qaráʿ","root":["ק","ר","ע"],"en":["To tear, to rip, to rend; to tear apart.","To overwhelmingly beat (someone or something).","To extremely tire or exhaust.","To cause much laughter, to amuse."]}
+"קרע": {"pos":"verb","nikud":"קָרַע","tr":"qaráʿ","root":["ק","ר","ע"],"en":["To tear, to rip, to rend; to tear apart.","To overwhelmingly beat (someone or something).","To extremely tire or exhaust.","To cause much laughter, to amuse."]},
+"שרף": {"pos":"verb","nikud":"שָׂרַף","tr":"saráf","en":["to burn","to use up, waste"]}
 }
