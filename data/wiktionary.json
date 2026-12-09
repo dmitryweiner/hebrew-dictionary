@@ -175,6 +175,7 @@
 "הניח": {"pos":"verb","nikud":"הֵנִיחַ","tr":"heníakh","en":["To suppose, to assume [with ש־ (sh')].","To put, to place [with את (et)]."]},
 "עמד": {"pos":"verb","nikud":"עָמַד","tr":"amád","root":["ע","מ","ד"],"en":["to stand (to support oneself on the feet in an erect position)","to stand, to be located","to stand still, stop (to cease moving, remain motionless)","to arise, appear (to come into action, being, or notice)"]},
 "אפשר": {"pos":"adv","nikud":"אֶפְשָׁר","tr":"efshár","root":["א","פ","שׁ","ר"],"en":["perhaps, maybe"]},
+"רב": {"pos":"adj","nikud":"רַב","tr":"ráv","root":["ר","ב","ב"],"en":["Many, much.","Great.","Enough: more than is needed."],"fs":"רַבָּה","mp":"רַבִּים","fp":"רַבּוֹת"},
 "שם~2": {"pos":"verb","nikud":"שָׂם","tr":"sam","root":["שׂ","י","ם"],"en":["to put, place","to turn on (music, television, radio, etc.)","to put on, don (gloves)"]},
 "עבור": {"pos":"prep","nikud":"עֲבוּר","tr":"avúr","root":["ע","ב","ר"],"en":["because of, for, for the sake of, in order to"],"table":{"1s":"עֲבוּרִי","1p":"עֲבוּרֵנוּ","2ms":"עֲבוּרְךָ","2fs":"עֲבוּרֵךְ","2mp":"עֲבוּרְכֶם","2fp":"עֲבוּרְכֶן","3ms":"עֲבוּרוֹ","3fs":"עֲבוּרָהּ","3mp":"עֲבוּרָם","3fp":"עֲבוּרָן"}},
 "הקשיב": {"pos":"verb","nikud":"הִקְשִׁיב","tr":"hikshív","en":["to listen","to pay attention"]},
@@ -225,7 +226,6 @@
 "הפך": {"pos":"verb","nikud":"הָפַךְ","tr":"hafákh","en":["To turn about, to turn over, to invert, to flip, to change.","To become."]},
 "יחד": {"pos":"adv","nikud":"יַחַד","tr":"yákhad","en":["together"]},
 "כאילו": {"pos":"conj","nikud":"כְּאִלּוּ","tr":"k'ílu","en":["as if, as though","like, kind of","really!","meaning/ I mean"]},
-"רב": {"pos":"adj","nikud":"רַב","tr":"ráv","root":["ר","ב","ב"],"en":["Many, much.","Great.","Enough: more than is needed."],"fs":"רַבָּה","mp":"רַבִּים","fp":"רַבּוֹת"},
 "פגש": {"pos":"verb","nikud":"פָּגַשׁ","tr":"pagásh","root":["פ","ג","שׁ"],"en":["To meet.; To meet for the first time.","To meet.; To meet by chance.","To meet.; To meet intentionally: to have a meeting with."]},
 "נחמד": {"pos":"adj","nikud":"נֶחְמָד","tr":"nekhmád","en":["nice, pleasant, lovely","nice, kind, friendly, pleasant"],"fs":"נֶחְמָדָה","mp":"נֶחְמָדִים","fp":"נֶחְמָדוֹת"},
 "תפס": {"pos":"verb","nikud":"תָּפַס","tr":"tafás","en":["to catch (something)","to comprehend, to grasp (someone)","to apprehend","to occupy"]},
@@ -572,7 +572,6 @@
 "הצטרף": {"pos":"verb","nikud":"הִצְטָרֵף","tr":"hitstaréf","en":["join"]},
 "לבן": {"pos":"adj","nikud":"לָבָן","tr":"laván","pattern":"קָטָל","root":["ל","ב","ן"],"en":["white (color)","white, White (race)"],"fs":"לְבָנָה","mp":"לְבָנִים","fp":"לְבָנוֹת"},
 "קטע": {"pos":"noun","nikud":"קֶטַע","tr":"kéta","gender":"m","en":["excerpt, extract, section, portion, piece","thing"],"pl":"קְטָעִים","cons":"קֶטַע","plcons":"קִטְעֵי"},
-"רב~2": {"pos":"noun","nikud":"רַב","tr":"ráv","gender":"m","pattern":"קֶטֶל","root":["ר","ב","ב"],"en":["A rabbi."],"pl":"רַבָּנִים","f":"רַבָּה"},
 "אדון": {"pos":"noun","nikud":"אָדוֹן","tr":"adón","gender":"m","en":["lord","Mr."],"pl":"אֲדוֹנִים","cons":"אֲדוֹן","plcons":"אֲדוֹנֵי","possSg":{"1s":"אֲדוֹנִי","1p":"אֲדוֹנֵנוּ","2ms":"אֲדוֹנְךָ","2fs":"אֲדוֹנֵךְ","2mp":"אֲדוֹנְכֶם","2fp":"אֲדוֹנְכֶן","3ms":"אֲדוֹנוֹ","3fs":"אֲדוֹנָהּ","3mp":"אֲדוֹנָם","3fp":"אֲדוֹנָן"},"possPl":{"1s":"אֲדוֹנַי","1p":"אֲדוֹנֵינוּ","2ms":"אֲדוֹנֶיךָ","2fs":"אֲדוֹנַיִךְ","2mp":"אֲדוֹנֵיכֶם","2fp":"אֲדוֹנֵיכֶן","3ms":"אֲדוֹנָיו","3fs":"אֲדוֹנֶיהָ","3mp":"אֲדוֹנֵיהֶם","3fp":"אֲדוֹנֵיהֶן"}},
 "הבוקר": {"pos":"adv","nikud":"הַבֹּקֶר","tr":"habóker","en":["this morning"]},
 "עץ": {"pos":"noun","nikud":"עֵץ","tr":"ʿēṣ/ets","gender":"m","en":["tree","wood","heads, the side of the coin reverse to the minted value."],"pl":"עֵצִים","cons":"עֵץ","plcons":"עֲצֵי","possSg":{"1s":"עֵצִי","1p":"עֵצֵנוּ","2ms":"עֵצְךָ","2fs":"עֵצֵךְ","2mp":"עֵצְכֶם","2fp":"עֵצְכֶן","3ms":"עֵצוֹ","3fs":"עֵצָהּ","3mp":"עֵצָם","3fp":"עֵצָן"},"possPl":{"1s":"עֵצַי","1p":"עֵצֵינוּ","2ms":"עֵצֶיךָ","2fs":"עֵצַיִךְ","2mp":"עֲצֵיכֶם","2fp":"עֲצֵיכֶן","3ms":"עֵצָיו","3fs":"עֵצֶיהָ","3mp":"עֲצֵיהֶם","3fp":"עֲצֵיהֶן"}},
@@ -975,5 +974,6 @@
 "המתין": {"pos":"verb","nikud":"הִמְתִּין","tr":"himtín","en":["to wait"]},
 "פתר": {"pos":"verb","nikud":"פָּתַר","tr":"patár","en":["to solve"]},
 "מוזיקה": {"pos":"noun","nikud":"מוּזִיקָה","tr":"múzika","gender":"f","en":["music (an art form, created by organizing pitch, rhythm, and sounds made using musical instruments and/or singing)"],"cons":"מוּזִיקַת","f":"מוּזִיקָה"},
-"קופסה": {"pos":"noun","nikud":"קֻפְסָה","tr":"kufsá","gender":"f","en":["A box or other container or receptacle for storage or transport."],"pl":"קֻפְסָאוֹת","cons":"קופסת","plcons":"קופסאות","f":"קֻפְסָה","possSg":{"1s":"קֻפְסָתִי","1p":"קֻפְסָתֵנוּ","2ms":"קֻפְסָתְךָ","2fs":"קֻפְסָתֵךְ","2mp":"קֻפְסַתְכֶם","2fp":"קֻפְסַתְכֶן","3ms":"קֻפְסָתוֹ","3fs":"קֻפְסָתָהּ","3mp":"קֻפְסָתָם","3fp":"קֻפְסָתָן"},"possPl":{"1s":"קֻפְסָאוֹתַי","1p":"קֻפְסָאוֹתֵינוּ","2ms":"קֻפְסָאוֹתֶיךָ","2fs":"קֻפְסָאוֹתַיִךְ","2mp":"קֻפְסָאוֹתֵיכֶם","2fp":"קֻפְסָאוֹתֵיכֶן","3ms":"קֻפְסָאוֹתָיו","3fs":"קֻפְסָאוֹתֶיהָ","3mp":"קֻפְסָאוֹתָם","3fp":"קֻפְסָאוֹתָן"}}
+"קופסה": {"pos":"noun","nikud":"קֻפְסָה","tr":"kufsá","gender":"f","en":["A box or other container or receptacle for storage or transport."],"pl":"קֻפְסָאוֹת","cons":"קופסת","plcons":"קופסאות","f":"קֻפְסָה","possSg":{"1s":"קֻפְסָתִי","1p":"קֻפְסָתֵנוּ","2ms":"קֻפְסָתְךָ","2fs":"קֻפְסָתֵךְ","2mp":"קֻפְסַתְכֶם","2fp":"קֻפְסַתְכֶן","3ms":"קֻפְסָתוֹ","3fs":"קֻפְסָתָהּ","3mp":"קֻפְסָתָם","3fp":"קֻפְסָתָן"},"possPl":{"1s":"קֻפְסָאוֹתַי","1p":"קֻפְסָאוֹתֵינוּ","2ms":"קֻפְסָאוֹתֶיךָ","2fs":"קֻפְסָאוֹתַיִךְ","2mp":"קֻפְסָאוֹתֵיכֶם","2fp":"קֻפְסָאוֹתֵיכֶן","3ms":"קֻפְסָאוֹתָיו","3fs":"קֻפְסָאוֹתֶיהָ","3mp":"קֻפְסָאוֹתָם","3fp":"קֻפְסָאוֹתָן"}},
+"מחלה": {"pos":"noun","nikud":"מַחֲלָה","tr":"makhalá","gender":"f","root":["ח","ל","ה"],"en":["disease (an abnormal condition of the body causing discomfort or dysfunction)"],"pl":"מַחֲלוֹת","cons":"מַחֲלַת","plcons":"מַחֲלוֹת","f":"מַחֲלָה"}
 }
