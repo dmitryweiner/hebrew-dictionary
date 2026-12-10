@@ -84,6 +84,9 @@ describe('the tabs', () => {
     expect(currentTabs()).toEqual(['models']);
     await go('#/binyan/piel');
     expect(currentTabs()).toEqual(['menorah']);
+    await go('#/menorah/piel');
+    expect(currentTabs()).toEqual(['menorah']);
+    expect(text('h1')).toBe(texts.menorah.heading);
     await go('#/word/%D7%A1%D7%A4%D7%A8');
     expect(currentTabs()).toEqual(['dictionary']);
     await go('#/settings');

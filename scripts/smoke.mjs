@@ -3,7 +3,10 @@
 // bottom of a phone and in the header of a desktop, the dictionary kept over
 // a reload and removed in the settings; the search by a form and by a model,
 // a word's card (a noun's possessives, a verb's tenses), a root's bush, the
-// models and a model's page; no horizontal scroll, no console errors. With --preview it runs against a fresh production build and also
+// models and a model's page; the menorah without the dictionary, its
+// flames over their arms, a binyan's card, an example leading to its card
+// after the download; no horizontal scroll, no console errors. With
+// --preview it runs against a fresh production build and also
 // checks that the app and the downloaded dictionary work offline, that the
 // service worker does not precache the dictionary, and that a new deploy
 // reaches an open page and keeps the dictionary.
@@ -121,12 +124,53 @@ try {
     await context.close();
   });
 
+  await step('the menorah without the dictionary, its flames over their arms; an example leads to its card (phone)', async () => {
+    const phone = VIEWPORTS.phone;
+    const { page, context } = await app.open({ viewport: phone });
+    await page.locator('.download-panel').waitFor();
+    await page.locator('.tabs a[data-tab="menorah"]').click();
+    await page.locator('.menorah .branch').first().waitFor();
+    check((await page.locator('.menorah .branch').count()) === 7, 'the menorah has not seven branches');
+    // Each flame stands over the top of its arm: the columns and the SVG share one grid.
+    const offsets = await page.evaluate(() => {
+      const svg = document.querySelector('.menorah-arms');
+      const box = svg.getBoundingClientRect();
+      const scale = box.width / 700;
+      return [...document.querySelectorAll('.menorah .flame')].map((flame, i) => {
+        const r = flame.getBoundingClientRect();
+        return Math.abs(r.left + r.width / 2 - (box.left + (50 + 100 * i) * scale)) + Math.abs(box.top - r.bottom);
+      });
+    });
+    check(
+      offsets.every((d) => d < 12),
+      `the flames miss their arms by ${offsets.map((d) => Math.round(d)).join(', ')} px`,
+    );
+    await page.locator('.menorah .branch[href="#/menorah/piel"]').click();
+    await page.locator('.binyan-forms').waitFor();
+    check((await page.locator('.binyan-card h2 .he').textContent()) === 'פִּעֵל', 'the card is not of piel');
+    check((await page.locator('.binyan-examples a').count()) === 0, 'the examples link their cards before the download');
+    await noHorizontalScroll(page, phone, 'phone-menorah');
+
+    // The binyan's verbs ask for the download; then the examples link their cards.
+    await page.locator('.binyan-verbs a').click();
+    await page.locator('button.download').click();
+    await page.locator('.results .word-item').first().waitFor({ timeout: 10_000 });
+    await page.locator('a.menorah-link').click();
+    await page.locator('.binyan-examples a').first().click();
+    await page.locator('.card h1').waitFor();
+    check((await page.locator('.card h1 .he').textContent()) === 'לְדַבֵּר', 'the first example of piel is not לדבר');
+    await context.close();
+  });
+
   await step('the tabs in the header, no horizontal scroll (desktop)', async () => {
     const { page, context } = await app.open({ viewport: VIEWPORTS.desktop });
     await page.locator('.download-panel').waitFor();
     const tabs = await page.locator('.tabs').boundingBox();
     check(tabs !== null && tabs.y < 80, 'the tabs are not in the header on a desktop');
     await noHorizontalScroll(page, VIEWPORTS.desktop, 'desktop-download');
+    await page.goto(`${app.base}#/menorah/hitpael`);
+    await page.locator('.binyan-forms').waitFor();
+    await noHorizontalScroll(page, VIEWPORTS.desktop, 'desktop-menorah');
     await page.goto(`${app.base}#/about`);
     await page.locator('.version').waitFor();
     await noHorizontalScroll(page, VIEWPORTS.desktop, 'desktop-about');

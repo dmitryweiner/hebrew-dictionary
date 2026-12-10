@@ -1,6 +1,6 @@
 // A binyan's frequent verbs (decision 39): its name, how many verbs of it
-// the dictionary has, the first 100 by frequency, and a link to the
-// menorah, which tells about the binyan (stage 4).
+// the dictionary has, the first 100 by frequency, and a link to its branch
+// of the menorah, which tells about the binyan (decision 43).
 
 import { BINYAN_HEBREW } from '../binyanim';
 import type { Binyan } from '../dictionary';
@@ -19,7 +19,7 @@ export function binyanView(binyan: Binyan) {
     root.replaceChildren(
       h('h1', {}, `${texts.binyanim[binyan]} · `, h('span', { class: 'he', lang: 'he', dir: 'rtl' }, BINYAN_HEBREW[binyan])),
       h('p', { class: 'binyan-count' }, fill(texts.binyan.count, { n: verbs.length })),
-      h('p', {}, h('a', { class: 'menorah-link', href: hashOf({ page: 'menorah' }) }, texts.binyan.menorah)),
+      h('p', {}, h('a', { class: 'menorah-link', href: hashOf({ page: 'menorah', binyan }) }, texts.binyan.menorah)),
       h('ul', { class: 'results' }, ...verbs.slice(0, SHOWN).map((w) => wordItem(w, he))),
     );
     return () => {};

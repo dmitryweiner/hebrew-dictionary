@@ -17,6 +17,7 @@ describe('routes', () => {
     ['#/cards', { page: 'cards' }],
     ['#/games', { page: 'games' }],
     ['#/menorah', { page: 'menorah' }],
+    ['#/menorah/piel', { page: 'menorah', binyan: 'piel' }],
     ['#/settings', { page: 'settings' }],
     ['#/about', { page: 'about' }],
   ])('%s is a route and back', (hash, route) => {
@@ -29,8 +30,9 @@ describe('routes', () => {
       expect(routeOf(hash)).toEqual({ page: 'dictionary', query: '', model: '' });
   });
 
-  it('takes an unknown model for the models list or no model', () => {
+  it('takes an unknown model for the models list or no model, an unknown binyan for the menorah', () => {
     expect(routeOf('#/models/abc')).toEqual({ page: 'models' });
+    expect(routeOf('#/menorah/kal')).toEqual({ page: 'menorah' });
     expect(routeOf('#/?q=x&model=kal')).toEqual({ page: 'dictionary', query: 'x', model: '' });
   });
 
@@ -52,6 +54,7 @@ describe('routes', () => {
     expect(tabOf({ page: 'cards' })).toBe('cards');
     expect(tabOf({ page: 'games' })).toBe('games');
     expect(tabOf({ page: 'menorah' })).toBe('menorah');
+    expect(tabOf({ page: 'menorah', binyan: 'hifil' })).toBe('menorah');
     expect(tabOf({ page: 'binyan', binyan: 'paal' })).toBe('menorah');
     expect(tabOf({ page: 'models' })).toBe('models');
     expect(tabOf({ page: 'model', model: '־ִי' })).toBe('models');

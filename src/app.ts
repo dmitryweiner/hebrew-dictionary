@@ -12,6 +12,7 @@ import { aboutView } from './views/about';
 import { binyanView } from './views/binyan';
 import type { AppContext, Build, View } from './views/context';
 import { dictionaryView } from './views/dictionary';
+import { menorahView } from './views/menorah';
 import { modelsView, modelView } from './views/models';
 import { rootView } from './views/root';
 import { settingsView } from './views/settings';
@@ -39,7 +40,7 @@ function viewOf(route: Route): View {
   if (route.page === 'model') return modelView(route.model);
   if (route.page === 'cards') return soonView(texts.tabs.cards);
   if (route.page === 'games') return soonView(texts.tabs.games);
-  if (route.page === 'menorah') return soonView(texts.tabs.menorah);
+  if (route.page === 'menorah') return menorahView(route.binyan);
   if (route.page === 'settings') return settingsView;
   if (route.page === 'about') return aboutView;
   return dictionaryView(route.query, route.model);

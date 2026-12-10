@@ -2,9 +2,10 @@
 // #/ and #/?q=…&model=… — the search, its query and model (a binyan or a
 // pattern of src/models.ts); #/word/<id> — a word's card; #/root/<letters>
 // — a root's bush; #/binyan/<binyan> — its frequent verbs; #/models and
-// #/models/<pattern>; #/cards, #/games, #/menorah, #/settings, #/about. The
-// five tabs of the bottom panel are the dictionary, cards, games, menorah
-// (the binyanim) and models.
+// #/models/<pattern>; #/menorah and #/menorah/<binyan> — the menorah of the
+// binyanim, with that binyan's card (plans/2026-12-10-stage4-menorah.md);
+// #/cards, #/games, #/settings, #/about. The five tabs of the bottom panel
+// are the dictionary, cards, games, menorah (the binyanim) and models.
 
 import { BINYANIM, type Binyan } from './dictionary.ts';
 import { isModel } from './models.ts';
@@ -18,7 +19,7 @@ export type Route =
   | { page: 'model'; model: string }
   | { page: 'cards' }
   | { page: 'games' }
-  | { page: 'menorah' }
+  | { page: 'menorah'; binyan?: Binyan }
   | { page: 'settings' }
   | { page: 'about' };
 
@@ -45,6 +46,7 @@ export function hashOf(route: Route): string {
   if (route.page === 'root') return `#/root/${encodeURIComponent(route.root)}`;
   if (route.page === 'binyan') return `#/binyan/${route.binyan}`;
   if (route.page === 'model') return `#/models/${encodeURIComponent(route.model)}`;
+  if (route.page === 'menorah' && route.binyan) return `#/menorah/${route.binyan}`;
   return `#/${route.page}`;
 }
 
@@ -80,6 +82,7 @@ export function routeOf(hash: string): Route {
     const model = value.normalize('NFC');
     return isModel(model) ? { page: 'model', model } : { page: 'models' };
   }
+  if (page === 'menorah') return isBinyan(value) ? { page, binyan: value } : { page };
   return SEARCH;
 }
 

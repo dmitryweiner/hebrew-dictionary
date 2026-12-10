@@ -1,10 +1,11 @@
 // @vitest-environment jsdom
 // The dictionary's pages (plans/2026-12-10-stage3-dictionary.md): the
 // search with its model, a word's card, a root's bush, a binyan's verbs, the
-// models and a model's page.
+// models and a model's page; the menorah (plans/2026-12-10-stage4-menorah.md).
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { BINYAN_HEBREW, MENORAH } from './binyanim';
 import { hashOf } from './routes';
-import { $, $$, button, click, fakeSpeaker, field, go, MemoryStorage, start, text, type } from './testing';
+import { $, $$, button, click, fakeDatabase, fakeSpeaker, field, go, MemoryStorage, SAMPLE, start, text, type } from './testing';
 import { texts } from './texts';
 
 const items = () => $$('.results .word-item');
@@ -16,6 +17,7 @@ const select = (selector: string, value: string) => {
   el.dispatchEvent(new Event('change'));
 };
 const word = (id: string) => hashOf({ page: 'word', id });
+const examples = () => $$('.binyan-examples .word-item');
 
 let stop: () => void = () => {};
 beforeEach(async () => {
@@ -196,7 +198,71 @@ describe("a binyan's verbs", () => {
     await go(hashOf({ page: 'binyan', binyan: 'paal' }));
     expect(text('h1')).toBe('пааль · פָּעַל');
     expect(items()).toHaveLength(100);
-    expect($('a.menorah-link')?.getAttribute('href')).toBe('#/menorah');
+    expect($('a.menorah-link')?.getAttribute('href')).toBe(hashOf({ page: 'menorah', binyan: 'paal' }));
+  });
+});
+
+describe('the menorah', () => {
+  it("shows seven branches in the menorah's order and asks to choose one, without the dictionary too", async () => {
+    stop = await start({ db: fakeDatabase().db });
+    await go('#/menorah');
+    expect(text('h1')).toBe(texts.menorah.heading);
+    expect($$('.menorah .branch .he').map((b) => b.textContent)).toEqual(MENORAH.map((b) => BINYAN_HEBREW[b]));
+    expect(text('.menorah-page > .hint')).toBe(texts.menorah.choose);
+    expect($('.binyan-card')).toBeNull();
+  });
+
+  it("opens a branch's binyan: its kind, meaning, pair, features and model forms", async () => {
+    stop = await start();
+    await go(hashOf({ page: 'menorah', binyan: 'piel' }));
+    expect($('.branch[aria-current="page"]')?.getAttribute('href')).toBe('#/menorah/piel');
+    expect(text('.binyan-card h2')).toBe('пиэль פִּעֵל');
+    expect(text('.binyan-card .kind')).toBe(texts.menorah.kinds.active);
+    expect($('.binyan-card .pair a')?.getAttribute('href')).toBe('#/menorah/pual');
+    expect($$('.binyan-card .meaning .he').map((he) => he.textContent)).toEqual(['לָמַד', 'לִמֵּד', 'דִּבֵּר']);
+    expect($$('.binyan-card .features li')).toHaveLength(texts.menorah.binyanim.piel.features.length);
+    expect($$('.binyan-forms th').map((th) => th.textContent)).toEqual(['Инфинитив', 'Настоящее', 'Прошедшее', 'Будущее']);
+    expect($$('.binyan-forms .he').map((he) => he.textContent)).toContain('מְפַעֵל');
+  });
+
+  it('links its examples to their cards and its verbs, with their count', async () => {
+    stop = await start();
+    await go(hashOf({ page: 'menorah', binyan: 'piel' }));
+    expect(examples()).toHaveLength(5);
+    expect(examples()[0]?.getAttribute('href')).toBe(word('דיבר'));
+    expect(examples()[0]?.textContent).toContain('לְדַבֵּר');
+    expect(examples()[0]?.textContent).toContain('говорить');
+    const verbs = $('.binyan-verbs a');
+    expect(verbs?.getAttribute('href')).toBe(hashOf({ page: 'binyan', binyan: 'piel' }));
+    expect(verbs?.textContent).toMatch(/^Глаголов этого биньяна в словаре: \d+$/u);
+  });
+
+  it('shows its examples without links before the download, the verbs without a count', async () => {
+    stop = await start({ db: fakeDatabase().db });
+    await go(hashOf({ page: 'menorah', binyan: 'piel' }));
+    expect(examples()).toHaveLength(5);
+    expect($$('.binyan-examples a')).toEqual([]);
+    expect(text('.binyan-verbs a')).toBe(texts.menorah.verbs);
+  });
+
+  it('tells a binyan the dictionary has no verbs of yet; pual has no infinitive', async () => {
+    const saved = { ...SAMPLE, words: SAMPLE.words.filter((w) => w.binyan !== 'pual') };
+    stop = await start({ db: fakeDatabase({ saved }).db });
+    await go(hashOf({ page: 'menorah', binyan: 'pual' }));
+    expect(text('.binyan-forms')).toContain(texts.menorah.noInfinitive);
+    expect(examples().length).toBeGreaterThan(0);
+    expect($$('.binyan-examples a')).toEqual([]);
+    expect($('.binyan-verbs a')).toBeNull();
+    expect(text('.binyan-verbs')).toBe(texts.menorah.none);
+  });
+
+  it('shows the transliteration as set', async () => {
+    const storage = new MemoryStorage();
+    storage.setItem('hebrew-dictionary', JSON.stringify({ version: 1, settings: { translit: false } }));
+    stop = await start({ storage });
+    await go(hashOf({ page: 'menorah', binyan: 'paal' }));
+    expect($$('.binyan-forms .he').length).toBeGreaterThan(0);
+    expect($('.binyan-card .translit')).toBeNull();
   });
 });
 
