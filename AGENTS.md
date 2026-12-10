@@ -20,6 +20,9 @@ The shared conventions behind this setup are in `~/projects/CLAUDE.md` and
   first thousand), decisions 22–26, open items.
 - `plans/2026-12-09-stage0-report.md` — stage 0: the data sources checked
   (ranking, Wiktionary, noun forms, spelling and transliteration rules, size).
+- `plans/2026-12-10-models.md` — the words' models (mishkalim) the users
+  asked for: what a model is, the data of wave 1, the card, the tab and the
+  search filter (stage 3); decisions 27–32.
 
 ## Commands
 
