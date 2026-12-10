@@ -4,7 +4,11 @@
 // in them are replaced. A line that fails a check is not merged; a doubt
 // (a "his" form Hspell does not know) is merged and printed.
 //
-//   node scripts/merge-batch.mjs .cache/batches/batch-0001.jsonl [--dry] [--words]
+//   node scripts/merge-batch.mjs .cache/batches/batch-0001.answer.txt [--dry] [--words]
+//
+// The answer: plain text (*.answer.txt, scripts/lib/batch-answer.mjs) or
+// JSON lines (*.jsonl); either way NFC and only the fields the batch's input
+// (batch-0001.txt next to it) asks for are taken.
 //
 // --words also lists the examples' words whose nikud no source knows: not
 // a vocalized form of Wiktionary (kaikki.org extract), data/verbs.json, the
@@ -21,6 +25,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { needsOf, parseAnswer } from './lib/batch-answer.mjs';
 import { plene } from './lib/nikud.mjs';
 
 const root = resolve(import.meta.dirname, '..');
@@ -73,13 +78,36 @@ const rows = { ru: [], examples: [], pictures: [], roots: [], forms: [] };
 const errors = [];
 const doubts = [];
 const ids = new Set();
-for (const [n, line] of readFileSync(positionals[0], 'utf8').split('\n').entries()) {
-  if (!line.trim()) continue;
-  let x;
-  try {
-    x = JSON.parse(line);
-  } catch {
-    errors.push(`line ${n + 1}: not JSON`);
+/** The answer's words: text (*.answer.txt) or JSON lines, NFC, only the fields its input asks for. */
+function answerWords(file) {
+  const input = file.replace(/\.answer\.txt$|\.jsonl$/u, '.txt');
+  const needs = input !== file && existsSync(input) ? needsOf(readFileSync(input, 'utf8')) : undefined;
+  const text = readFileSync(file, 'utf8');
+  if (file.endsWith('.answer.txt')) return parseAnswer(text, needs);
+  return text
+    .split('\n')
+    .filter((l) => l.trim())
+    .map((l, n) => {
+      try {
+        const x = JSON.parse(l.normalize('NFC'));
+        const keep = needs?.get(x.id);
+        return keep ? Object.fromEntries(Object.entries(x).filter(([k]) => k === 'id' || keep.has(k))) : x;
+      } catch {
+        return { id: undefined, error: `line ${n + 1}: not JSON` };
+      }
+    });
+}
+
+let answer;
+try {
+  answer = answerWords(positionals[0]);
+} catch (error) {
+  console.error(`${positionals[0]}: ${error instanceof Error ? error.message : String(error)}`);
+  process.exit(1);
+}
+for (const [n, x] of answer.entries()) {
+  if (x.error) {
+    errors.push(x.error);
     continue;
   }
   const w = words.get(x.id);

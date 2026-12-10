@@ -42,22 +42,26 @@ a person's decision: `word-list.mjs` keeps it.
 A batch is 100 words: `node scripts/batch-input.mjs --from 1 --to 100` writes
 its input to `.cache/batches/batch-0001.txt`, a line a word — rank, id, part
 of speech, headword, gender, root, Wiktionary's English glosses, what a verb
-already has from hebrew-verbs (`keep`) and `need:` — what to write. The
-writer answers in `.cache/batches/batch-0001.jsonl`, one JSON object a word,
-only the fields of its `need:`:
+already has from hebrew-verbs (`keep`), its forms with nikud (`forms:`)
+and `need:` — what to write. The writer answers in plain text,
+`.cache/batches/batch-0001.answer.txt` — no quotes or escapes to get wrong
+(`scripts/lib/batch-answer.mjs` reads it; fields beyond the word's `need:`
+are dropped, the text is normalized to NFC):
 
-```json
-{
-  "id": "ספר",
-  "senses": [{ "ru": ["книга"] }, { "ru": ["том"], "note": "книжн." }],
-  "examples": [
-    { "he": "קָרָאתִי סֵפֶר מְעַנְיֵן.", "ru": "Я прочитал интересную книгу." },
-    { "he": "יֵשׁ לָנוּ הַרְבֵּה סְפָרִים בַּבַּיִת.", "ru": "У нас дома много книг." }
-  ],
-  "emoji": "📖",
-  "sg3ms": "סִפְרוֹ"
-}
 ```
+@ספר
+ru: книга
+ru: том | книжн.
+ex: קָרָאתִי סֵפֶר מְעַנְיֵן. = Я прочитал интересную книгу.
+ex: יֵשׁ לָנוּ הַרְבֵּה סְפָרִים בַּבַּיִת. = У нас дома много книг.
+emoji: 📖
+sg3ms: סִפְרוֹ
+```
+
+A word starts with `@` and its id; a `ru:` line is a sense (Russian words by
+commas, a note after `|`), an `ex:` line an example (Hebrew `=`
+Russian); `emoji:` may be empty. JSON lines (`*.jsonl`, the fields below)
+are read too.
 
 - `senses` — one to three senses, the most frequent in speech first; each one
   to three Russian words or short phrases, the most usual first (the first
@@ -78,7 +82,7 @@ only the fields of its `need:`:
 - `sg3ms` — a noun's "his …" with nikud (סִפְרוֹ, כַּלְבּוֹ, מַלְכָּתוֹ): the
   stem the possessive forms are built on (`scripts/lib/nouns.mjs`).
 
-`node scripts/merge-batch.mjs .cache/batches/batch-0001.jsonl` checks a batch
+`node scripts/merge-batch.mjs .cache/batches/batch-0001.answer.txt` checks a batch
 (shape, nikud in examples, the root's letters in the word, the "his" form's
 spelling against Hspell) and writes it into `data/`, replacing the batch's
 words' earlier lines; then `node scripts/build-dictionary.mjs`.
