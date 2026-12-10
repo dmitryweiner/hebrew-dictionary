@@ -99,8 +99,12 @@ their results there. A fresh clone first runs `sh scripts/fetch-sources.sh`.
   otherwise.
 - `scripts/build-dictionary.mjs` — the app's data `src/data/dictionary.json`
   from `data/` alone; only words with senses; `--check` fails on a stale
-  file (`build-dictionary.test.mjs`, part of `npm test`). Rerun after any
+  file (`build-dictionary.test.mjs`, part of `npm test`); `--models` lists
+  the models a person still decides in `data/models.tsv`. Rerun after any
   change of `data/`.
+- `scripts/lib/models.mjs` — a word's model checked strictly against the
+  word (strong roots only), Wiktionary's spelling of a model as
+  `src/models.ts` writes it.
 - `scripts/lib/lexicon.mjs` — the lemmas Hspell and Wiktionary know and their
   plain forms, a token's analyses, the counts and Markin's list.
 - `scripts/lib/nikud.mjs` — nikud → plene spelling (the Academy's rules) and
@@ -157,7 +161,9 @@ browser (service worker, Cache Storage, layout) → a step in
   (decision 3): progress, a shape check, Cache Storage under a name of its
   own, an older build's file read until updated.
 - `src/dictionary.ts` — the dictionary's types and `parseDictionary` (a
-  shape check, so the data is read without casts); `src/data/dictionary.json`
+  shape check, so the data is read without casts); `src/models.ts` — the
+  closed list of the words' models (mishkalim), their meanings in
+  `src/texts.ts`; `src/data/dictionary.json`
   — the data, built by `scripts/build-dictionary.mjs` (the first thousand
   words since stage 2).
 - `src/views/` — `dictionary.ts` (the download panel, then the search),

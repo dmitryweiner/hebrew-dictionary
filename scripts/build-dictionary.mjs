@@ -12,14 +12,19 @@
 // Wiktionary's table, else built (scripts/lib/nouns.mjs) only from a
 // 3ms hint of data/forms.tsv; an adjective's from Wiktionary; a
 // preposition's or particle's table with pronoun endings from Wiktionary.
+// A model (decision 32): a person's of data/models.tsv, else Wiktionary's
+// where scripts/lib/models.mjs confirms it strictly; a verb's is its binyan.
 // Only words with a sense are written (until wave 1 has its senses: the
 // verbs, from hebrew-verbs). Roots are plain letters. The result passes the
 // app's parseDictionary (src/dictionary.ts) before it is written.
 //
-//   node scripts/build-dictionary.mjs [--check]
+//   node scripts/build-dictionary.mjs [--check] [--models]
 //
 // --check: exits 1 when src/data/dictionary.json is not what data/ builds.
-// Prints what words still lack: senses, examples, forms, a root.
+// --models: lists the models a person decides in data/models.tsv —
+// Wiktionary's the check did not confirm, the nouns and adjectives with a
+// root and no model, a person's the check refutes and no note explains.
+// Prints what words still lack: senses, examples, forms, a root, a model.
 // Example: node scripts/build-dictionary.mjs
 
 import { createHash } from 'node:crypto';
@@ -27,12 +32,15 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { parseDictionary } from '../src/dictionary.ts';
+import { canonical, strict } from './lib/models.mjs';
 import { plene, stressFrom, translit } from './lib/nikud.mjs';
 import { possessives } from './lib/nouns.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const data = (file) => resolve(root, 'data', file);
-const { values: args } = parseArgs({ options: { check: { type: 'boolean', default: false } } });
+const { values: args } = parseArgs({
+  options: { check: { type: 'boolean', default: false }, models: { type: 'boolean', default: false } },
+});
 const OUT = resolve(root, 'src/data/dictionary.json');
 
 const tsv = (file) =>
@@ -60,6 +68,8 @@ for (const [id, , ru, note] of tsv(data('ru.tsv'))) {
 }
 /** id → root letters, or '-' for none (data/roots.tsv: the roots Wiktionary does not give) */
 const roots = new Map(tsv(data('roots.tsv')).map(([id, letters]) => [id, letters]));
+/** id → a person's model: a pattern of src/models.ts or '-' for none, a note on one the check refutes (data/models.tsv) */
+const models = new Map(tsv(data('models.tsv')).map(([id, model, note]) => [id, { model: model.normalize('NFC'), note }]));
 /** id → examples (data/examples.tsv: id, Hebrew with nikud, Russian) */
 const examples = new Map();
 for (const [id, he, ru] of tsv(data('examples.tsv'))) {
@@ -106,7 +116,9 @@ const gender = (g) =>
   !g ? undefined : g.startsWith('m') && g.includes('f') ? 'mf' : g.startsWith('m') ? 'm' : g.startsWith('f') ? 'f' : undefined;
 const compact = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
 
-const lacking = { senses: [], examples: [], possessives: [], root: [] };
+const lacking = { senses: [], examples: [], possessives: [], root: [], model: [] };
+/** What --models lists for a person: Wiktionary's models not confirmed, words without one, a person's refuted. */
+const toDecide = { wiktionary: [], none: [], refuted: [] };
 const built = [];
 for (const w of words) {
   const wk = wiktionary[w.id] ?? {};
@@ -143,6 +155,18 @@ for (const w of words) {
     // A root of data/roots.tsv wins: Wiktionary errs at times (גַּב under ג־נ־ב).
     entry.root = rootLetters(own ? (own === '-' ? undefined : [...own]) : wk.root);
     if (own === '-') entry.noRoot = true;
+    const { model: person, note } = models.get(w.id) ?? {};
+    const fromWiktionary = canonical(wk.pattern);
+    if (person && person !== '-') {
+      entry.model = person;
+      if (!note && strict(person, entry.root, w.lemma) === false) toDecide.refuted.push(`${w.id}\t${w.lemma}\t${person}`);
+    } else if (!person && fromWiktionary && strict(fromWiktionary, entry.root, w.lemma)) entry.model = fromWiktionary;
+    else if (!person && wk.pattern)
+      toDecide.wiktionary.push(
+        `${w.id}\t${w.lemma}\t${entry.root?.join('') ?? ''}\t${fromWiktionary ?? `${wk.pattern} (not in the list)`}`,
+      );
+    else if (!person && ['noun', 'adj'].includes(w.pos) && entry.root) toDecide.none.push(`${w.id}\t${w.lemma}\t${entry.root.join('')}`);
+    if (!entry.model && !person && ['noun', 'adj'].includes(w.pos) && entry.root) lacking.model.push(w.id);
     if (w.pos === 'noun') {
       const hint = hints.get(w.id)?.sg3ms;
       // On the plural, not the dual (שָׁעוֹת, not שְׁעָתַיִם): a paired body part (יָדַיִם) has Wiktionary's table anyway.
@@ -196,3 +220,8 @@ if (args.check) {
 } else writeFileSync(OUT, text);
 console.log(`src/data/dictionary.json: ${built.length} of ${words.length} words (version ${version})`);
 for (const [what, ids] of Object.entries(lacking)) console.log(`without ${what}: ${ids.length}`);
+if (args.models)
+  for (const [what, lines] of Object.entries(toDecide)) {
+    console.log(`\nmodels to decide — ${what}: ${lines.length}`);
+    for (const line of lines) console.log(line);
+  }

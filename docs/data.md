@@ -14,6 +14,7 @@ ranking + a person ─word-list.mjs─▶ data/words.tsv, data/not-words.tsv
 hebrew-verbs + Wiktionary ─import-verbs.mjs─▶ data/verbs.json
 Wiktionary ─extract-wiktionary.mjs─▶ data/wiktionary.json
 batches (subagents, decision 24) ─merge-batch.mjs─▶ data/ru.tsv, examples.tsv, pictures.tsv, roots.tsv, forms.tsv
+a person (models, decision 32) ─▶ data/models.tsv
 all of data/ ─build-dictionary.mjs─▶ src/data/dictionary.json (the app reads only this)
 ```
 
@@ -34,6 +35,7 @@ runs from `data/` alone.
 | `data/roots.tsv`       | the roots Wiktionary does not give: id, letters or `-` (none)                                            | batches                        |
 | `data/forms.tsv`       | key forms: id, slot, nikud — `sg3ms` for the possessives, any other slot over Wiktionary's (`pl`, `mp`…) | batches, a person              |
 | `data/review.tsv`      | the user's review of a sample: id, `ok` or `fix`, comment                                                | `review-words.mjs`             |
+| `data/models.tsv`      | a word's model: id, a pattern of `src/models.ts` or `-` (none), a note on one the strict check refutes   | a person                       |
 
 A row of `data/words.tsv` whose note starts with `by hand:` or `checked:` is
 a person's decision: `word-list.mjs` keeps it.
@@ -191,8 +193,45 @@ bookkeeping and the checking.
   82.5 % of the built forms' spellings (92 % of Wiktionary's tables');
 - the headword's stress comes from Wiktionary's transcription, an
   infinitive's by rule;
+- a model (see "The models"): a person's of `data/models.tsv`, else
+  Wiktionary's where the strict check confirms it;
 - the result passes the app's own `parseDictionary`; `--check` (part of
   `npm test`) fails when the file is stale.
+
+## The models
+
+A noun's or adjective's model (mishkal) is a pattern on ק־ט־ל from the
+closed list of `src/models.ts` (what each means — `src/texts.ts`), a
+participle's or a verbal noun's with its binyan, or a suffix (־ִי, ־וּת,
+־ִית); a verb's model is its binyan. The plan and its decisions 27–32:
+`plans/2026-12-10-models.md`.
+
+A word gets a model only where a learner sees it (decision 28): the root
+put into the pattern gives the word, with the usual changes of a guttural
+(מַעֲבָר — מִקְטָל, נַעַר — קֶטֶל), an assimilated נ (מַצָּב — מַקְטָל), a
+root's last ה turned ־ֶה (מִקְרֶה — מִקְטָל, חוֹלֶה — קוֹטֵל), and the stressed
+syllable of the pattern stays. Not: a contraction that hides it (בַּיִת,
+יוֹם — no קֶטֶל; מָקוֹם, מָלוֹן — no מַקְטָל), a monosyllable of a doubled root
+(לֵב, יָם), a primary word without a pattern (אָב, אִישׁ), a loanword, a
+function word. A suffix is a model where the word is a base or a root plus
+it: אִישִׁי (־ִי), אֶפְשָׁרוּת and זְכוּת (־וּת), מְכוֹנִית (־ִית). A word has one
+model: the pattern where the whole word is the root in one (קַטְלָן), else
+the suffix.
+
+`scripts/lib/models.mjs` checks a model strictly where every root letter
+is strong (no א ה ח ע ר ו י נ, no doubled or four-letter root): the root in
+the pattern must be the word, vowel by vowel; elsewhere a person decides.
+The build takes a person's row of `data/models.tsv` first, else
+Wiktionary's model if the check confirms it; `node
+scripts/build-dictionary.mjs --models` lists what a person still decides:
+Wiktionary's models the check left open, nouns and adjectives with a root
+and no row, a person's model the check refutes without a note.
+
+Wave 1: 307 of the 1000 words have a model, in 50 models; 458 rows of
+`data/models.tsv` are a person's, 26 models are Wiktionary's confirmed by
+the check. A new model enters the list with its words, its translit and its
+meaning (a test keeps every model's text). From wave 2 on the batches write
+`model:` (plan, step 7 of the models).
 
 ## The review
 

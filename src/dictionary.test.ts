@@ -42,6 +42,10 @@ describe('parseDictionary', () => {
     expect(d.words[1]?.dict?.nikud).toBe('כָּתַב');
   });
 
+  it("reads a word's model, a pattern of the list", () => {
+    expect(parseDictionary(dict({ ...NOUN, model: 'קֵטֶל' })).words[0]?.model).toBe('קֵטֶל');
+  });
+
   it('reads a word with no forms, root or examples', () => {
     const word = { id: 'לא', rank: 3, pos: 'adv', lemma: f('לֹא', 'לא', 'ло'), senses: [{ ru: ['не', 'нет'] }], examples: [] };
     expect(parseDictionary(dict(word)).words[0]?.forms).toBeUndefined();
@@ -54,6 +58,7 @@ describe('parseDictionary', () => {
     ['a root of words', { ...NOUN, root: ['סע', 'פ'] }, 'bad root'],
     ['an unknown binyan', { ...VERB, binyan: 'qal' }, 'bad binyan'],
     ['an unknown gender', { ...NOUN, gender: 'n' }, 'bad gender'],
+    ['a model not in the list', { ...NOUN, model: 'מִקְטוּלִית' }, 'bad model'],
     ['an unknown kind of forms', { ...NOUN, forms: { kind: 'other' } }, 'unknown forms'],
     ['a form without its plain spelling', { ...NOUN, forms: { kind: 'noun', pl: { nikud: 'סְפָרִים', translit: 'x' } } }, 'not a form'],
     ['a bad form in a table', { ...NOUN, forms: { kind: 'noun', possSg: { '1s': 'סִפְרִי' } } }, 'not a form'],

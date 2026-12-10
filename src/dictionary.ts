@@ -3,6 +3,8 @@
 // downloaded file without casts. Plan, section 2.3; the forms by part of
 // speech — section 2.4.
 
+import { isModel } from './models.ts';
+
 export const POS = ['noun', 'verb', 'adj', 'adv', 'prep', 'conj', 'pron', 'num', 'intj', 'particle', 'prefix'] as const;
 export type Pos = (typeof POS)[number];
 export const BINYANIM = ['paal', 'nifal', 'piel', 'pual', 'hifil', 'hufal', 'hitpael'] as const;
@@ -79,6 +81,8 @@ export interface Word {
   gender?: Gender;
   root?: string[];
   binyan?: Binyan;
+  /** A noun's or adjective's model, a pattern of src/models.ts (מִקְטָל, ־ִי); a verb's is its binyan. */
+  model?: string;
   forms?: Forms;
   senses: Sense[];
   examples: Example[];
@@ -149,7 +153,7 @@ function example(v: unknown, where: string): Example {
 function word(v: unknown, i: number): Word {
   const where = `word ${i}`;
   if (!isRecord(v)) throw new Error(`${where}: not an object`);
-  const { id, rank, pos, lemma, dict, gender, root, binyan, senses, examples } = v;
+  const { id, rank, pos, lemma, dict, gender, root, binyan, model, senses, examples } = v;
   if (!isText(id)) throw new Error(`${where}: no id`);
   if (!Number.isSafeInteger(rank) || Number(rank) < 1) throw new Error(`${id}: bad rank`);
   if (!isPos(pos)) throw new Error(`${id}: bad part of speech`);
@@ -157,6 +161,7 @@ function word(v: unknown, i: number): Word {
   if (!Array.isArray(examples)) throw new Error(`${id}: no examples`);
   if (gender !== undefined && !isGender(gender)) throw new Error(`${id}: bad gender`);
   if (binyan !== undefined && !isBinyan(binyan)) throw new Error(`${id}: bad binyan`);
+  if (model !== undefined && !isModel(model)) throw new Error(`${id}: bad model`);
   if (root !== undefined && !(Array.isArray(root) && root.every((l) => typeof l === 'string' && /^[א-ת]$/u.test(l))))
     throw new Error(`${id}: bad root`);
   return {
@@ -168,6 +173,7 @@ function word(v: unknown, i: number): Word {
     ...(gender !== undefined && { gender }),
     ...(root !== undefined && { root }),
     ...(binyan !== undefined && { binyan }),
+    ...(model !== undefined && { model }),
     ...(v.forms !== undefined && { forms: forms(v.forms, `${id}.forms`) }),
     senses: senses.map((s, k) => sense(s, `${id}.senses.${k}`)),
     examples: examples.map((e, k) => example(e, `${id}.examples.${k}`)),
