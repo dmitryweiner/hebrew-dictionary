@@ -49,7 +49,7 @@ const words = tsv(data('words.tsv'))
   .map(([rank, id, pos, lemma]) => ({ rank: Number(rank), id, pos, lemma }));
 const verbs = new Map(json(data('verbs.json'), []).map((v) => [v.id, v]));
 const wiktionary = json(data('wiktionary.json'), {});
-/** id → { sg3ms } hints for the possessives (data/forms.tsv: id, form, nikud) */
+/** id → key forms by slot (data/forms.tsv: id, slot, nikud): sg3ms for the possessives; pl, cons, fs, mp… over Wiktionary's */
 const hints = new Map();
 for (const [id, slot, nikud] of tsv(data('forms.tsv'))) hints.set(id, { ...hints.get(id), [slot]: nikud });
 /** id → senses (data/ru.tsv: id, sense number, Russian words separated by ", ", note) */
@@ -110,6 +110,8 @@ const lacking = { senses: [], examples: [], possessives: [], root: [] };
 const built = [];
 for (const w of words) {
   const wk = wiktionary[w.id] ?? {};
+  // A key form of data/forms.tsv wins over Wiktionary's (אֱנוֹשִׁיִּים, not its אֱנוֹשִׁים).
+  const keyForm = (slot) => hints.get(w.id)?.[slot] ?? wk[slot];
   const plain = w.id.replace(/~\d+$/u, '');
   const entry = { id: w.id, rank: w.rank, pos: w.pos };
   if (w.pos === 'verb') {
@@ -149,18 +151,23 @@ for (const w of words) {
       const generated = hint ? possessives({ sg: w.lemma, sg3ms: hint, cons: wk.cons, pl, plcons }) : {};
       const forms = compact({
         kind: 'noun',
-        pl: wk.pl && form(wk.pl),
-        dual: wk.dual && form(wk.dual),
-        cons: wk.cons && form(wk.cons),
-        plcons: wk.plcons && form(wk.plcons),
+        pl: keyForm('pl') && form(keyForm('pl')),
+        dual: keyForm('dual') && form(keyForm('dual')),
+        cons: keyForm('cons') && form(keyForm('cons')),
+        plcons: keyForm('plcons') && form(keyForm('plcons')),
         possSg: formTable(wk.possSg ?? generated.sg),
         possPl: pluralPossessives(formTable(wk.possPl ?? generated.pl)),
       });
       if (!forms.possSg) lacking.possessives.push(w.id);
       if (Object.keys(forms).length > 1) entry.forms = forms;
     }
-    if (w.pos === 'adj' && (wk.fs || wk.mp || wk.fp))
-      entry.forms = compact({ kind: 'adj', fs: wk.fs && form(wk.fs), mp: wk.mp && form(wk.mp), fp: wk.fp && form(wk.fp) });
+    if (w.pos === 'adj' && (keyForm('fs') || keyForm('mp') || keyForm('fp')))
+      entry.forms = compact({
+        kind: 'adj',
+        fs: keyForm('fs') && form(keyForm('fs')),
+        mp: keyForm('mp') && form(keyForm('mp')),
+        fp: keyForm('fp') && form(keyForm('fp')),
+      });
     if (wk.table) entry.forms = { kind: 'table', persons: formTable(wk.table) };
   }
   const fromVerbs = verbs.get(w.id)?.ru;

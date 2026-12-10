@@ -212,10 +212,14 @@ const HEADERS = {
 for (const [name, add] of Object.entries(rows)) {
   if (!add.length) continue;
   const file = resolve(root, `data/${name}.tsv`);
+  // forms.tsv is replaced by (id, slot): a batch writes sg3ms, a person's
+  // other slots of the word (אנושי mp) stay. The other files by id.
+  const replaced = new Set(add.map((r) => (name === 'forms' ? [r[0], r[1]].map(String).join('\t') : String(r[0]))));
+  const keyOf = (l) => (name === 'forms' ? l.split('\t').slice(0, 2).join('\t') : l.split('\t')[0]);
   const kept = existsSync(file)
     ? readFileSync(file, 'utf8')
         .split('\n')
-        .filter((l) => l && !l.startsWith('#') && !ids.has(l.split('\t')[0]))
+        .filter((l) => l && !l.startsWith('#') && !replaced.has(keyOf(l)) && !(name !== 'forms' && ids.has(keyOf(l))))
     : [];
   const lines = [HEADERS[name], ...kept, ...add.map((r) => r.join('\t'))];
   if (!args.dry) writeFileSync(file, lines.join('\n') + '\n');

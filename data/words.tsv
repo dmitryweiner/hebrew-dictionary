@@ -900,7 +900,7 @@ rank	id	pos	lemma	keys	note
 899	שר	verb	שָׁר	שר|verb	
 900	שבט	noun	שֵׁבֶט	שבט|noun	
 901	בלעדי	prep	בִּלְעֲדֵי	בלעדי|func	
-902	שישה	num	שִׁישָּׁה	שישה|func	
+902	שישה	num	שִׁשָּׁה	שישה|func	by hand: שִׁשָּׁה (the input had a vowel letter with the dagesh)
 903	זיכרון	noun	זִכָּרוֹן	זיכרון|noun	
 904	היסטוריה	noun	הִיסְטוֹרְיָה	היסטוריה|noun	
 905	בשר	noun	בָּשָׂר	בשר|noun	
