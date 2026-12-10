@@ -1,17 +1,23 @@
-// Settings: the transliteration, the Hebrew voice (its name, or how to
-// install one), the downloaded dictionary (its word count, its removal asked
-// again under the button) and a link to the about page.
+// Settings: the transliteration, the nikud, moving on after a right answer,
+// the rude words in the games (decisions 54–55), the Hebrew voice (its name,
+// or how to install one), the downloaded dictionary (its word count, its
+// removal asked again under the button), the games' progress reset (the
+// cards stay, decision 53) and a link to the about page.
 
 import { h } from '../dom';
 import { hashOf } from '../routes';
 import { counted, fill, texts } from '../texts';
+import type { Settings } from '../storage';
 import type { AppContext } from './context';
 import { resetBox } from './reset';
 
 export function settingsView(root: HTMLElement, ctx: AppContext): () => void {
-  const translit = h('input', { type: 'checkbox', name: 'translit' });
-  translit.checked = ctx.settings().translit;
-  translit.addEventListener('change', () => ctx.saveSettings({ ...ctx.settings(), translit: translit.checked }));
+  const toggle = (name: keyof Settings, label: string) => {
+    const box = h('input', { type: 'checkbox', name });
+    box.checked = ctx.settings()[name];
+    box.addEventListener('change', () => ctx.saveSettings({ ...ctx.settings(), [name]: box.checked }));
+    return h('label', { class: 'toggle' }, box, h('span', {}, label));
+  };
 
   const voice = h('div', { class: 'voice-status', 'aria-live': 'polite' });
   const showVoice = () => {
@@ -32,7 +38,8 @@ export function settingsView(root: HTMLElement, ctx: AppContext): () => void {
   const dictionary = ctx.dictionary();
   root.replaceChildren(
     h('h1', {}, texts.settings.title),
-    h('label', { class: 'toggle' }, translit, h('span', {}, texts.settings.translit)),
+    toggle('translit', texts.settings.translit),
+    toggle('nikud', texts.settings.nikud),
     h('h2', {}, texts.settings.voice),
     voice,
     h('h2', {}, texts.settings.db),
@@ -45,9 +52,22 @@ export function settingsView(root: HTMLElement, ctx: AppContext): () => void {
       label: texts.settings.remove,
       question: texts.settings.removeAsk,
       done: '',
+      name: 'db-remove',
       disabled: !dictionary,
       onReset: () => void ctx.db.remove(),
     }),
+    h('h2', {}, texts.settings.games),
+    toggle('autoNext', texts.settings.autoNext),
+    toggle('rude', texts.settings.rude),
+    resetBox({
+      label: texts.settings.resetGames,
+      question: texts.settings.resetGamesAsk,
+      done: texts.settings.resetGamesDone,
+      yes: texts.settings.reset,
+      name: 'games-reset',
+      onReset: () => ctx.learner.reset(),
+    }),
+    h('p', {}, h('a', { class: 'progress-link', href: hashOf({ page: 'progress' }) }, texts.games.progress)),
     h('p', {}, h('a', { class: 'about-link', href: hashOf({ page: 'about' }) }, texts.settings.about)),
   );
   return stopVoice;

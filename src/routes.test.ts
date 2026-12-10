@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { hashOf, routeOf, tabOf, type Route } from './routes';
+import { hashOf, isExercise, routeOf, tabOf, type Route } from './routes';
 
 describe('routes', () => {
   it.each<[string, Route]>([
@@ -16,6 +16,10 @@ describe('routes', () => {
     ['#/models/%D6%BE%D6%B4%D7%99', { page: 'model', model: '־ִי' }],
     ['#/cards', { page: 'cards' }],
     ['#/games', { page: 'games' }],
+    ['#/games/meet', { page: 'meet' }],
+    ['#/games/he-ru', { page: 'game', game: 'he-ru' }],
+    ['#/games/write', { page: 'game', game: 'write' }],
+    ['#/games/progress', { page: 'progress' }],
     ['#/menorah', { page: 'menorah' }],
     ['#/menorah/piel', { page: 'menorah', binyan: 'piel' }],
     ['#/settings', { page: 'settings' }],
@@ -28,6 +32,10 @@ describe('routes', () => {
   it('takes an empty or unknown hash for the dictionary', () => {
     for (const hash of ['', '#', '#/nowhere', '#/cards/1', '#/word/', '#/word/%E0%A4%A', '#/binyan/kal', '#/root/abc', '#/root/כ'])
       expect(routeOf(hash)).toEqual({ page: 'dictionary', query: '', model: '' });
+  });
+
+  it('takes an unknown game for the games', () => {
+    expect(routeOf('#/games/present-form')).toEqual({ page: 'games' });
   });
 
   it('takes an unknown model for the models list or no model, an unknown binyan for the menorah', () => {
@@ -53,6 +61,9 @@ describe('routes', () => {
     expect(tabOf({ page: 'root', root: 'ספר' })).toBe('dictionary');
     expect(tabOf({ page: 'cards' })).toBe('cards');
     expect(tabOf({ page: 'games' })).toBe('games');
+    expect(tabOf({ page: 'meet' })).toBe('games');
+    expect(tabOf({ page: 'game', game: 'ru-he' })).toBe('games');
+    expect(tabOf({ page: 'progress' })).toBe('games');
     expect(tabOf({ page: 'menorah' })).toBe('menorah');
     expect(tabOf({ page: 'menorah', binyan: 'hifil' })).toBe('menorah');
     expect(tabOf({ page: 'binyan', binyan: 'paal' })).toBe('menorah');
@@ -60,5 +71,12 @@ describe('routes', () => {
     expect(tabOf({ page: 'model', model: '־ִי' })).toBe('models');
     expect(tabOf({ page: 'settings' })).toBeNull();
     expect(tabOf({ page: 'about' })).toBeNull();
+  });
+
+  it('tells a game and a meeting, which hide the tabs (plan, section 3)', () => {
+    expect(isExercise({ page: 'game', game: 'write' })).toBe(true);
+    expect(isExercise({ page: 'meet' })).toBe(true);
+    expect(isExercise({ page: 'games' })).toBe(false);
+    expect(isExercise({ page: 'progress' })).toBe(false);
   });
 });

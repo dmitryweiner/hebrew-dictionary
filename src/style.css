@@ -11,6 +11,9 @@
   --focus: #e6af00;
   --line: #d6dcea;
   --bad: #b3261e;
+  --bad-bg: #fbe7e5;
+  --good: #1d7a3a;
+  --good-bg: #e3f4e8;
   /* The menorah's kinds of binyan, as in hebrew-verbs: action, passive, reflexive. */
   --active: #16725f;
   --passive: #2c5fa8;
@@ -28,6 +31,9 @@
     --surface: #1a2031;
     --line: #2e364d;
     --bad: #ff9c92;
+    --bad-bg: #3d1d1a;
+    --good: #7ad992;
+    --good-bg: #173322;
     --active: #4fcfac;
     --passive: #8db6f2;
     --reflexive: #f0ae55;
@@ -207,6 +213,33 @@ button.primary {
 button.danger {
   border-color: var(--bad);
   color: var(--bad);
+}
+/* A link that looks like a button. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+}
+.button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+}
+/* A game and a meeting hide the tabs and the settings (plan, section 3). */
+.exercise {
+  padding-block-end: 0;
+}
+.exercise .tabs,
+.exercise .settings-link {
+  display: none;
 }
 .actions {
   display: flex;
@@ -755,5 +788,464 @@ a.model-item:hover {
   }
   .branch .name {
     font-size: 0.875rem;
+  }
+}
+
+/* The learner's cards (decision 51) and the star that adds one. */
+.card-actions {
+  margin-block: 8px;
+}
+.star[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.star.compact {
+  min-inline-size: 44px;
+  padding: 4px;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.known-mark {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  color: var(--muted);
+}
+.cards-count {
+  color: var(--muted);
+}
+/* A card in the list: its row, the star beside it. */
+.card-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-list .word-item {
+  flex: 1;
+  min-inline-size: 0;
+}
+/* Under the translation, as a search's hit. */
+.learned-dots,
+.not-in-games {
+  display: block;
+  font-size: 0.875rem;
+}
+.learned-dots {
+  color: var(--good);
+  letter-spacing: 2px;
+}
+.not-in-games {
+  color: var(--muted);
+}
+
+/* The games tab: where the words come from, the meeting and the games. */
+.source {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 12px 0;
+  padding: 8px 12px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.source legend {
+  padding-inline: 4px;
+  font-weight: 600;
+}
+.source label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 44px;
+}
+.source input {
+  inline-size: 20px;
+  block-size: 20px;
+  accent-color: var(--accent);
+}
+.source-note {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.games {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.game-link,
+.meet-link {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+}
+a.game-link:hover,
+a.meet-link:hover {
+  border-color: var(--accent);
+}
+.game-name {
+  font-weight: 600;
+}
+.game-progress,
+.meet-progress {
+  color: var(--muted);
+}
+/* The meeting stands first, its name in the accent colour. */
+.meet-link .game-name {
+  color: var(--accent);
+}
+.to-progress {
+  margin-block: 24px 0;
+}
+
+/* A game or a meeting (after hebrew-verbs). */
+.game-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.quit {
+  color: inherit;
+}
+.game-title {
+  font-weight: 600;
+}
+.count {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.game-head progress {
+  inline-size: 100%;
+  block-size: 8px;
+  accent-color: var(--accent);
+}
+.task-card {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  margin-block: 16px 8px;
+  padding: 20px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  text-align: center;
+}
+.task-card p {
+  margin: 0;
+}
+.big-word {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.big-word .he {
+  font-size: 2rem;
+}
+/* A centred word with its 🔊: the word in the middle, the 🔊 beside it in a
+   column as wide as an empty one on the other side. */
+.task-card > .big-word {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  justify-self: stretch;
+}
+.task-card > .big-word > .word {
+  grid-column: 2;
+}
+.task-card > .big-word > .listen {
+  justify-self: start;
+}
+.prompt {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+.prompt-note {
+  color: var(--muted);
+}
+.task {
+  margin-block: 12px 8px;
+  color: var(--muted);
+  text-align: center;
+}
+.options {
+  display: grid;
+  gap: 8px;
+}
+/* The answer's card in place of the right option, the width of the options. */
+.options > .feedback {
+  grid-column: 1 / -1;
+}
+.option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-block-size: 56px;
+  text-align: center;
+}
+.option .he {
+  font-size: 1.375rem;
+}
+.option.wrong {
+  border-color: var(--bad);
+  background: var(--bad-bg);
+}
+.option:disabled {
+  color: inherit;
+}
+.option:disabled:not(.wrong) {
+  opacity: 0.75;
+}
+.reveal {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+/* The write game: the field and its buttons, after a mistake the field and the answer's card. */
+.answer,
+.write {
+  display: grid;
+  gap: 8px;
+}
+.answer-input {
+  inline-size: 100%;
+  min-block-size: 52px;
+  padding: 8px 12px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 1.5rem;
+  text-align: center;
+}
+.answer-input.wrong {
+  border-color: var(--bad);
+}
+.write-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+/* After an answer: centred like the task's card, its colour in a band on top; the verdict stays
+   on it, as the wrong pick may be off the screen. */
+.feedback {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 16px 16px 20px;
+  border: 1px solid var(--line);
+  border-block-start: 4px solid var(--good);
+  border-radius: 16px;
+  background: var(--surface);
+  text-align: center;
+}
+.feedback.bad {
+  border-block-start-color: var(--bad);
+}
+.feedback p {
+  margin: 0;
+}
+.verdict {
+  padding: 2px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.good .verdict {
+  background: var(--good-bg);
+  color: var(--good);
+}
+.bad .verdict {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+/* A word in a game: its picture, the headword with 🔊, what it means. */
+.word-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.word-text {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  text-align: start;
+}
+/* Without a picture the headword stands in the middle. */
+.word-text:only-child {
+  justify-items: center;
+  text-align: center;
+}
+.word-text .word-meta {
+  margin: 0;
+  font-size: 0.875rem;
+}
+.remark {
+  max-inline-size: 32em;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.next {
+  justify-self: stretch;
+}
+
+/* A word met: its senses and first example, then "Понятно", "Уже знаю" and the star. */
+.meet-label {
+  margin-block: 16px 0;
+  color: var(--muted);
+  text-align: center;
+}
+.meet-card .senses {
+  justify-self: stretch;
+  margin-block: 8px 0;
+  text-align: start;
+}
+.meet-example {
+  justify-self: stretch;
+  margin-block-start: 8px;
+  padding-block-start: 8px;
+  border-block-start: 1px solid var(--line);
+  text-align: start;
+}
+.meet-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-block-start: 12px;
+}
+.meet-actions .meet-next {
+  grid-column: 1 / -1;
+}
+
+/* The results of a round or a meeting. */
+.score {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.skipped {
+  color: var(--muted);
+}
+.round-results {
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+.round-results li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+}
+.round-results .mark {
+  font-weight: 700;
+}
+.round-results .good .mark {
+  color: var(--good);
+}
+.round-results .bad .mark {
+  color: var(--bad);
+}
+.round-results .to-card {
+  color: inherit;
+}
+.round-results .ru {
+  flex: 1 1 8em;
+  color: var(--muted);
+}
+
+/* The progress page: a card per game, its tiles, its hardest words, its reset. */
+.meeting-progress {
+  color: var(--muted);
+}
+.game-stats {
+  margin-block-end: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.game-stats h2 {
+  margin-block: 0 8px;
+  font-size: 1.0625rem;
+}
+.game-stats h2 a {
+  color: inherit;
+}
+.game-stats h3 {
+  margin-block: 16px 8px;
+  font-size: 1rem;
+}
+.game-stats .note {
+  margin: 0;
+  color: var(--muted);
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.tile {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--bg);
+}
+.tile dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.tile dd {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.hardest {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hardest .word-item {
+  background: var(--bg);
+}
+.hardest .ru {
+  flex: 1 1 8em;
+}
+.mistakes {
+  margin-inline-start: auto;
+  color: var(--bad);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.game-stats .reset-box {
+  margin-block: 16px 0;
+}
+
+@media (min-width: 600px) {
+  .tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .options {
+    grid-template-columns: 1fr 1fr;
+    /* The card spans a row: an option after it fills the cell it leaves. */
+    grid-auto-flow: row dense;
+  }
+  .next {
+    justify-self: center;
+    min-inline-size: 240px;
   }
 }

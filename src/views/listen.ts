@@ -15,7 +15,8 @@ export interface Listening {
   stop: () => void;
 }
 
-export function listening(ctx: AppContext): Listening {
+/** `onListen` runs at every 🔊 pressed: a game keeps the answer's card on screen then. */
+export function listening(ctx: AppContext, onListen?: () => void): Listening {
   const buttons = new Set<HTMLButtonElement>();
   const notices = new Set<HTMLElement>();
   const hasVoice = () => ctx.speaker.voice() !== null;
@@ -37,7 +38,10 @@ export function listening(ctx: AppContext): Listening {
     listen(text) {
       const button = h('button', { type: 'button', class: 'listen', 'aria-label': texts.card.listen, title: texts.card.listen }, '🔊');
       button.disabled = !hasVoice();
-      button.addEventListener('click', () => ctx.speaker.say(text));
+      button.addEventListener('click', () => {
+        onListen?.();
+        ctx.speaker.say(text);
+      });
       buttons.add(button);
       return button;
     },

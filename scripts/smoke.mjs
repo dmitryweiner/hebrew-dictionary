@@ -5,7 +5,9 @@
 // a word's card (a noun's possessives, a verb's tenses), a root's bush, the
 // models and a model's page; the menorah without the dictionary, its
 // flames over their arms, a binyan's card, an example leading to its card
-// after the download; no horizontal scroll, no console errors. With
+// after the download; the games: a meeting without the tabs, a star into
+// my cards, a round of he-ru and of write, the progress; no horizontal
+// scroll, no console errors. With
 // --preview it runs against a fresh production build and also
 // checks that the app and the downloaded dictionary work offline, that the
 // service worker does not precache the dictionary, and that a new deploy
@@ -71,8 +73,8 @@ try {
     await page.locator('.settings-link').click();
     check((await page.locator('.db-info').textContent()).includes('слов на этом устройстве'), 'the settings do not tell the dictionary');
     await noHorizontalScroll(page, VIEWPORTS.phone, 'phone-settings');
-    await page.locator('button.reset').click();
-    await page.locator('button.reset-yes').click();
+    await page.locator('.db-remove button.reset').click();
+    await page.locator('.db-remove button.reset-yes').click();
     await page.locator('.db-info', { hasText: 'Словарь не скачан.' }).waitFor();
     await page.locator('.tabs a[data-tab="dictionary"]').click();
     await page.locator('.download-panel').waitFor();
@@ -159,6 +161,56 @@ try {
     await page.locator('.binyan-examples a').first().click();
     await page.locator('.card h1').waitFor();
     check((await page.locator('.card h1 .he').textContent()) === 'לְדַבֵּר', 'the first example of piel is not לדבר');
+    await context.close();
+  });
+
+  await step('the games: a meeting without the tabs, a star into my cards, two rounds, the progress (phone)', async () => {
+    const phone = VIEWPORTS.phone;
+    const { page, context } = await app.open({ viewport: phone });
+    await page.locator('.download-panel').waitFor();
+    await download(page);
+    await page.locator('.tabs a[data-tab="games"]').click();
+    await page.locator('a.game-link').first().waitFor();
+    check((await page.locator('a.game-link').count()) === 3, 'the games tab has not three games');
+    await noHorizontalScroll(page, phone, 'phone-games');
+
+    // The meeting: ten words, the tabs hidden; the first one starred.
+    await page.locator('a.meet-link').click();
+    await page.locator('.meet-card').waitFor();
+    check(!(await page.locator('.tabs').isVisible()), 'the tabs show in a meeting');
+    await noHorizontalScroll(page, phone, 'phone-meeting');
+    await page.locator('.meet-actions button.star').click();
+    for (let i = 1; i <= 10; i++) {
+      await page.locator('.game-head .count', { hasText: `${i} / 10` }).waitFor();
+      await page.locator('button.meet-next').click();
+    }
+    await page.locator('.summary a.check').click();
+
+    // The words met are asked at once: four options, the answer's card in place of the right one.
+    await page.locator('.options button.option').first().waitFor();
+    check((await page.locator('.options button.option').count()) === 4, 'a he-ru task has not four options');
+    await noHorizontalScroll(page, phone, 'phone-game');
+    await page.locator('.options button.option').first().click();
+    await page.locator('.feedback').waitFor();
+    await noHorizontalScroll(page, phone, 'phone-answer');
+
+    await page.goto(`${app.base}#/games/write`);
+    await page.locator('input.answer-input').waitFor();
+    await page.locator('button.dont-know').click();
+    await page.locator('.feedback.bad').waitFor();
+    await noHorizontalScroll(page, phone, 'phone-write');
+
+    await page.locator('a.quit').click();
+    await page.locator('a.game-link').first().waitFor();
+    check(await page.locator('.tabs').isVisible(), 'the tabs did not come back after the game');
+    await page.locator('.tabs a[data-tab="cards"]').click();
+    await page.locator('.card-list li').first().waitFor();
+    check((await page.locator('.card-list li').count()) === 1, 'the starred word is not in my cards');
+    await noHorizontalScroll(page, phone, 'phone-cards');
+
+    await page.goto(`${app.base}#/games/progress`);
+    await page.locator('.game-stats[data-game="he-ru"] .tiles').waitFor();
+    await noHorizontalScroll(page, phone, 'phone-progress');
     await context.close();
   });
 

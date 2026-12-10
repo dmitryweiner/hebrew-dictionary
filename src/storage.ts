@@ -1,39 +1,121 @@
 // The app's state in localStorage: one versioned key, every field checked
-// when read (~/projects/_conventions/storage.md). Version 1: the settings.
+// when read (~/projects/_conventions/storage.md). Version 2
+// (plans/2026-12-10-stage5-games.md, decision 54): the settings, where the
+// games take their words, the learner's cards, the words met and known, the
+// games' statistics. Version 1 held the settings only; they are kept.
+
+import { isGameId, isSource, type GameId, type Source } from './games';
+import { START_OPEN, type GameStats, type WordStat } from './stats';
 
 export interface Settings {
   /** Cyrillic transliteration under Hebrew words. */
   translit: boolean;
+  /** Hebrew with nikud, else the plene spelling (decision 54). */
+  nikud: boolean;
+  /** Move to the next task by itself after a right answer. */
+  autoNext: boolean;
+  /** Let the rude words into the games (decision 55). */
+  rude: boolean;
+}
+
+/** Statistics by game; a game never played is absent. */
+export type Stats = Partial<Record<GameId, GameStats>>;
+
+export interface SavedState {
+  settings: Settings;
+  /** Where the games take their words (decision 47). */
+  source: Source;
+  /** The learner's cards, word ids in the order added. */
+  cards: string[];
+  /** Words met ("Понятно", decision 48), in the order met. */
+  met: string[];
+  /** Words the learner already knows ("Уже знаю"): the games skip them. */
+  known: string[];
+  stats: Stats;
 }
 
 export type KeyValueStorage = Pick<Storage, 'getItem' | 'setItem'>;
 
 export const STORAGE_KEY = __APP_ID__;
-const VERSION = 1;
+const VERSION = 2;
 
-export const DEFAULT_SETTINGS: Settings = { translit: true };
+export const DEFAULT_SETTINGS: Settings = { translit: true, nikud: true, autoNext: false, rude: false };
+
+export function emptyState(): SavedState {
+  return { settings: { ...DEFAULT_SETTINGS }, source: 'frequency', cards: [], met: [], known: [], stats: {} };
+}
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
+const isCount = (value: unknown): value is number => typeof value === 'number' && Number.isInteger(value) && value >= 0;
 
-/** Saved settings; unreadable data is replaced with defaults, field by field. */
-export function loadSettings(storage: KeyValueStorage | null): Settings {
+function parseSettings(value: unknown): Settings {
+  if (!isRecord(value)) return { ...DEFAULT_SETTINGS };
+  const flag = (key: keyof Settings) => {
+    const v = value[key];
+    return typeof v === 'boolean' ? v : DEFAULT_SETTINGS[key];
+  };
+  return { translit: flag('translit'), nikud: flag('nikud'), autoNext: flag('autoNext'), rude: flag('rude') };
+}
+
+/** Word ids: strings, each once. */
+const parseIds = (value: unknown): string[] =>
+  Array.isArray(value) ? [...new Set(value.filter((id): id is string => typeof id === 'string' && id !== ''))] : [];
+
+function parseStat(value: unknown): WordStat | undefined {
+  if (!isRecord(value)) return undefined;
+  const { shown, correct, wrong, streak, lastSeen } = value;
+  if (!isCount(shown) || !isCount(correct) || !isCount(wrong) || !isCount(streak)) return undefined;
+  if (correct + wrong !== shown || streak > correct) return undefined;
+  if (lastSeen !== null && !(typeof lastSeen === 'number' && Number.isFinite(lastSeen))) return undefined;
+  return { shown, correct, wrong, streak, lastSeen };
+}
+
+function parseStats(value: unknown): Stats {
+  if (!isRecord(value)) return {};
+  const stats: Stats = {};
+  for (const [game, entry] of Object.entries(value)) {
+    if (!isGameId(game) || !isRecord(entry)) continue;
+    const words: Record<string, WordStat> = {};
+    if (isRecord(entry.words))
+      for (const [id, raw] of Object.entries(entry.words)) {
+        const stat = parseStat(raw);
+        if (stat) words[id] = stat;
+      }
+    stats[game] = { open: isCount(entry.open) && entry.open > 0 ? entry.open : START_OPEN, words };
+  }
+  return stats;
+}
+
+/** The saved state; unreadable data is replaced with defaults, field by field. */
+export function loadState(storage: KeyValueStorage | null): SavedState {
   try {
     const raw = storage?.getItem(STORAGE_KEY);
-    if (!raw) return { ...DEFAULT_SETTINGS };
+    if (!raw) return emptyState();
     const data: unknown = JSON.parse(raw);
-    if (!isRecord(data) || data.version !== VERSION || !isRecord(data.settings)) return { ...DEFAULT_SETTINGS };
-    const { translit } = data.settings;
-    return { translit: typeof translit === 'boolean' ? translit : DEFAULT_SETTINGS.translit };
+    if (!isRecord(data) || !isRecord(data.settings)) return emptyState();
+    if (data.version === 1) return { ...emptyState(), settings: parseSettings(data.settings) };
+    if (data.version !== VERSION) return emptyState();
+    return {
+      settings: parseSettings(data.settings),
+      source: isSource(data.source) ? data.source : 'frequency',
+      cards: parseIds(data.cards),
+      met: parseIds(data.met),
+      known: parseIds(data.known),
+      stats: parseStats(data.stats),
+    };
   } catch {
-    return { ...DEFAULT_SETTINGS };
+    return emptyState();
   }
 }
 
-export function saveSettings(storage: KeyValueStorage | null, settings: Settings): void {
+/** Saves the state; false when storage is unavailable or full (the app keeps working without saving). */
+export function saveState(storage: KeyValueStorage | null, state: SavedState): boolean {
+  if (!storage) return false;
   try {
-    storage?.setItem(STORAGE_KEY, JSON.stringify({ version: VERSION, settings }));
+    storage.setItem(STORAGE_KEY, JSON.stringify({ version: VERSION, ...state }));
+    return true;
   } catch {
-    // Private mode or full storage: the app keeps working without saving.
+    return false;
   }
 }
 

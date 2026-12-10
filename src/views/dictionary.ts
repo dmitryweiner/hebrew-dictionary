@@ -13,7 +13,7 @@ import { describeHits, ofModel, search, type Found } from '../search';
 import { counted, fill, texts } from '../texts';
 import type { AppContext } from './context';
 import { downloadPanel } from './download';
-import { heOf, needsDictionary, pagedList, wordItem } from './items';
+import { heOf, needsDictionary, pagedList, spellingOf, wordItem } from './items';
 
 const KINDS: readonly ModelKind[] = ['pattern', 'participle', 'suffix'];
 
@@ -47,6 +47,7 @@ function modelSelect(words: readonly Word[], model: string): HTMLSelectElement {
 export function dictionaryView(query: string, model: string) {
   return needsDictionary((root, ctx: AppContext, { dictionary, index }) => {
     const he = heOf(ctx);
+    const spelling = spellingOf(ctx);
     const input = h('input', {
       type: 'search',
       id: 'search',
@@ -74,7 +75,7 @@ export function dictionaryView(query: string, model: string) {
             'span',
             { class: 'hit' },
             prefix && `${prefix}־ + `,
-            h('span', { class: 'he', lang: 'he', dir: 'rtl' }, form.nikud),
+            h('span', { class: 'he', lang: 'he', dir: 'rtl' }, form[spelling]),
             label && ` · ${label}`,
           ),
         ),

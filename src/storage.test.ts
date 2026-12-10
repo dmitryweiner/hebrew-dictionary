@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_SETTINGS, loadSettings, saveSettings, STORAGE_KEY, type KeyValueStorage } from './storage';
+import { DEFAULT_SETTINGS, emptyState, loadState, saveState, STORAGE_KEY, type KeyValueStorage, type SavedState } from './storage';
 
 class MemoryStorage implements KeyValueStorage {
   data = new Map<string, string>();
@@ -20,40 +20,89 @@ const broken: KeyValueStorage = {
   },
 };
 
-describe('settings storage', () => {
+const stored = (data: unknown) => {
+  const storage = new MemoryStorage();
+  storage.setItem(STORAGE_KEY, JSON.stringify(data));
+  return loadState(storage);
+};
+const stat = { shown: 3, correct: 2, wrong: 1, streak: 1, lastSeen: 1_700_000_000_000 };
+const full: SavedState = {
+  settings: { translit: false, nikud: false, autoNext: true, rude: true },
+  source: 'cards',
+  cards: ['ספר', 'כתב'],
+  met: ['אני', 'זה'],
+  known: ['לא'],
+  stats: { 'he-ru': { open: 30, words: { ספר: stat } }, write: { open: 20, words: {} } },
+};
+
+describe('the saved state', () => {
   it('uses the package name as the key', () => {
     expect(STORAGE_KEY).toBe('hebrew-dictionary');
   });
 
-  it('returns defaults when nothing is saved or storage is unavailable', () => {
-    expect(loadSettings(new MemoryStorage())).toEqual(DEFAULT_SETTINGS);
-    expect(loadSettings(null)).toEqual(DEFAULT_SETTINGS);
-    expect(loadSettings(broken)).toEqual(DEFAULT_SETTINGS);
+  it('starts empty: the default settings, words by frequency, no cards, nothing met, known or played', () => {
+    expect(emptyState()).toEqual({ settings: DEFAULT_SETTINGS, source: 'frequency', cards: [], met: [], known: [], stats: {} });
+    expect(DEFAULT_SETTINGS).toEqual({ translit: true, nikud: true, autoNext: false, rude: false });
+    expect(loadState(new MemoryStorage())).toEqual(emptyState());
+    expect(loadState(null)).toEqual(emptyState());
+    expect(loadState(broken)).toEqual(emptyState());
   });
 
-  it('saves and loads settings', () => {
+  it('saves and loads everything', () => {
     const storage = new MemoryStorage();
-    const settings = { translit: false };
-    saveSettings(storage, settings);
-    expect(loadSettings(storage)).toEqual(settings);
+    expect(saveState(storage, full)).toBe(true);
+    expect(loadState(storage)).toEqual(full);
   });
 
-  it('ignores write errors', () => {
-    expect(() => saveSettings(broken, DEFAULT_SETTINGS)).not.toThrow();
-    expect(() => saveSettings(null, DEFAULT_SETTINGS)).not.toThrow();
+  it('tells when it cannot save', () => {
+    expect(saveState(broken, full)).toBe(false);
+    expect(saveState(null, full)).toBe(false);
   });
 
-  it.each(['not json', '[]', '{"version":2,"settings":{"translit":false}}', '{"version":1}'])('resets unreadable data: %s', (raw) => {
+  it('keeps the settings of version 1 (settings only)', () => {
+    expect(stored({ version: 1, settings: { translit: false } })).toEqual({
+      ...emptyState(),
+      settings: { ...DEFAULT_SETTINGS, translit: false },
+    });
+  });
+
+  it.each(['not json', '[]', '{"version":3,"settings":{"translit":false}}', '{"version":2}'])('resets unreadable data: %s', (raw) => {
     const storage = new MemoryStorage();
     storage.setItem(STORAGE_KEY, raw);
-    expect(loadSettings(storage)).toEqual(DEFAULT_SETTINGS);
+    expect(loadState(storage)).toEqual(emptyState());
   });
 
-  it('replaces bad fields with defaults one by one', () => {
-    const storage = new MemoryStorage();
-    storage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, settings: { translit: 'no' } }));
-    expect(loadSettings(storage)).toEqual(DEFAULT_SETTINGS);
-    storage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, settings: { translit: false, extra: 1 } }));
-    expect(loadSettings(storage)).toEqual({ translit: false });
+  it('replaces bad fields one by one', () => {
+    expect(
+      stored({
+        version: 2,
+        settings: { translit: 'no', nikud: false, extra: 1 },
+        source: 'radio',
+        cards: ['ספר', 7, '', 'ספר', 'כתב'],
+        met: 'אני',
+        known: [null, 'לא'],
+        stats: {
+          'present-form': { open: 20, words: {} },
+          'he-ru': {
+            open: -1,
+            words: {
+              ספר: stat,
+              uneven: { ...stat, correct: 5 },
+              streaky: { ...stat, streak: 3 },
+              when: { ...stat, lastSeen: 'yesterday' },
+              never: { ...stat, lastSeen: null },
+            },
+          },
+          write: 'played',
+        },
+      }),
+    ).toEqual({
+      settings: { ...DEFAULT_SETTINGS, nikud: false },
+      source: 'frequency',
+      cards: ['ספר', 'כתב'],
+      met: [],
+      known: ['לא'],
+      stats: { 'he-ru': { open: 20, words: { ספר: stat, never: { ...stat, lastSeen: null } } } },
+    });
   });
 });

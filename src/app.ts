@@ -1,28 +1,37 @@
-// The app: reads the saved dictionary, keeps the settings and the last
-// search, and shows the view of the current hash route (src/routes.ts),
-// marking its tab in the panel.
+// The app: reads the saved dictionary, keeps the settings, the learner's
+// cards and games and the last search, and shows the view of the current
+// hash route (src/routes.ts), marking its tab in the panel; a game and a
+// meeting hide the tabs.
 
 import type { Database, DatabaseStatus } from './database';
 import type { Dictionary } from './dictionary';
-import { routeOf, tabOf, type Route } from './routes';
+import { frequencyPool, gameWords } from './games';
+import { isExercise, routeOf, tabOf, type Route } from './routes';
+import { answer, type Random } from './selection';
 import type { Speaker } from './speech';
-import { loadSettings, saveSettings, type KeyValueStorage } from './storage';
-import { texts } from './texts';
+import { emptyGameStats } from './stats';
+import { loadState, saveState, type KeyValueStorage } from './storage';
 import { aboutView } from './views/about';
 import { binyanView } from './views/binyan';
+import { cardsView } from './views/cards';
 import type { AppContext, Build, View } from './views/context';
 import { dictionaryView } from './views/dictionary';
+import { gameView } from './views/game';
+import { gamesView } from './views/games';
+import { meetingView } from './views/meeting';
 import { menorahView } from './views/menorah';
 import { modelsView, modelView } from './views/models';
+import { progressView } from './views/progress';
 import { rootView } from './views/root';
 import { settingsView } from './views/settings';
-import { soonView } from './views/soon';
 import { wordView } from './views/word';
 
 export interface AppOptions {
   storage: KeyValueStorage | null;
   database: Database;
   speaker: Speaker;
+  now?: () => number;
+  random?: Random;
   build: Build;
 }
 
@@ -38,8 +47,11 @@ function viewOf(route: Route): View {
   if (route.page === 'binyan') return binyanView(route.binyan);
   if (route.page === 'models') return modelsView;
   if (route.page === 'model') return modelView(route.model);
-  if (route.page === 'cards') return soonView(texts.tabs.cards);
-  if (route.page === 'games') return soonView(texts.tabs.games);
+  if (route.page === 'cards') return cardsView();
+  if (route.page === 'games') return gamesView();
+  if (route.page === 'meet') return meetingView();
+  if (route.page === 'game') return gameView(route.game);
+  if (route.page === 'progress') return progressView();
   if (route.page === 'menorah') return menorahView(route.binyan);
   if (route.page === 'settings') return settingsView;
   if (route.page === 'about') return aboutView;
@@ -47,10 +59,11 @@ function viewOf(route: Route): View {
 }
 
 /** Starts the app on the current page; returns a function that clears it. */
-export function startApp({ storage, database, speaker, build }: AppOptions): () => void {
+export function startApp({ storage, database, speaker, now = Date.now, random = Math.random, build }: AppOptions): () => void {
   const root = required('#app', HTMLElement);
   const tabs = [...document.querySelectorAll<HTMLAnchorElement>('.tabs a[data-tab]')];
-  let settings = loadSettings(storage);
+  const state = loadState(storage);
+  const save = () => saveState(storage, state);
   let dictionary: Dictionary | null = null;
   let status: DatabaseStatus = 'missing';
   let lastSearch = '#/';
@@ -78,16 +91,58 @@ export function startApp({ storage, database, speaker, build }: AppOptions): () 
         show();
       },
     },
-    settings: () => settings,
+    settings: () => state.settings,
     saveSettings(next) {
-      settings = next;
-      saveSettings(storage, settings);
+      state.settings = next;
+      save();
+    },
+    learner: {
+      source: () => state.source,
+      setSource(source) {
+        state.source = source;
+        save();
+      },
+      cards: () => state.cards,
+      setCard(id, on) {
+        state.cards = [...state.cards.filter((x) => x !== id), ...(on ? [id] : [])];
+        save();
+      },
+      met: () => new Set(state.met),
+      meet(id) {
+        if (state.met.includes(id)) return;
+        state.met = [...state.met, id];
+        save();
+      },
+      known: () => new Set(state.known),
+      setKnown(id, on) {
+        state.known = [...state.known.filter((x) => x !== id), ...(on ? [id] : [])];
+        save();
+      },
+      stats: () => state.stats,
+      gameStats: (game) => state.stats[game] ?? emptyGameStats(),
+      answer(game, word, correct) {
+        // Every answer moves the frequency pool's frontier, a card's too (decision 50).
+        const pool = frequencyPool(gameWords(dictionary?.words ?? [], state.settings.rude), new Set(state.known));
+        state.stats[game] = answer(pool, state.stats[game] ?? emptyGameStats(), word.id, correct, now());
+        save();
+      },
+      reset(game) {
+        if (game) delete state.stats[game];
+        else {
+          state.stats = {};
+          state.met = [];
+          state.known = [];
+        }
+        save();
+      },
     },
     lastSearch: () => lastSearch,
     setLastSearch(hash) {
       lastSearch = hash;
     },
     speaker,
+    now,
+    random,
     build,
   };
 
@@ -95,6 +150,7 @@ export function startApp({ storage, database, speaker, build }: AppOptions): () 
     if (!ready || stopped) return;
     const route = routeOf(window.location.hash);
     const tab = tabOf(route);
+    document.body.classList.toggle('exercise', isExercise(route));
     for (const link of tabs) {
       if (link.dataset.tab === tab) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');

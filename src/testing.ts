@@ -8,6 +8,7 @@ import { vi } from 'vitest';
 import { startApp } from './app';
 import type { Database, DatabaseStatus } from './database';
 import { parseDictionary, type Dictionary } from './dictionary';
+import { seededRandom, type Random } from './selection';
 import type { Speaker } from './speech';
 import type { KeyValueStorage } from './storage';
 
@@ -110,14 +111,19 @@ export function type(selector: string, value: string) {
   input.dispatchEvent(new Event('input'));
 }
 
+/** The tests' clock: 2026-12-10, noon UTC. */
+export const NOW = Date.UTC(2026, 11, 10, 12);
+
 /** Starts the app on index.html's body; returns a function that stops it and clears the page. */
 export async function start({
   db = fakeDatabase({ saved: SAMPLE }).db,
   storage = new MemoryStorage(),
   speaker = fakeSpeaker().speaker,
-}: { db?: Database; storage?: KeyValueStorage; speaker?: Speaker } = {}): Promise<() => void> {
+  now = () => NOW,
+  random = seededRandom(1),
+}: { db?: Database; storage?: KeyValueStorage; speaker?: Speaker; now?: () => number; random?: Random } = {}): Promise<() => void> {
   document.body.innerHTML = BODY;
-  const stop = startApp({ storage, database: db, speaker, build: { version: '1.2.3', date: '2026-12-09' } });
+  const stop = startApp({ storage, database: db, speaker, now, random, build: { version: '1.2.3', date: '2026-12-09' } });
   await settle();
   return () => {
     stop();

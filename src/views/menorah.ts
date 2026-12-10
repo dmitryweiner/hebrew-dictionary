@@ -60,7 +60,8 @@ const nameOf = (b: Binyan) => [`${texts.binyanim[b]} `, h('span', { class: 'he',
 
 export function menorahView(binyan: Binyan | undefined): View {
   return (root, ctx) => {
-    const he = heOf(ctx);
+    // The menorah's nikud is the point of its models: shown whatever the setting (decision 54).
+    const he = heOf(ctx, 'nikud');
     const dictionary = ctx.dictionary();
 
     const branches = MENORAH.map((b) =>

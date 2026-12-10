@@ -4,7 +4,8 @@
 speakers: the ~10 000 most frequent words of subtitles with nikud, forms,
 roots, models, examples and pictures; search by Hebrew (any form), Russian,
 root or model, the bush of a root, the words of a model, the binyanim's
-menorah, the learner's own cards and four games. A
+menorah, the learner's own cards, a meeting with the words and three
+games. A
 static, offline-capable web app: TypeScript + Vite, no framework, tests on
 Vitest (node and jsdom) and a Playwright smoke. The interface is in Russian
 only. Deployed to GitHub Pages. A sibling of `~/projects/hebrew-verbs`,
@@ -28,6 +29,9 @@ The shared conventions behind this setup are in `~/projects/CLAUDE.md` and
   card, a root's bush, a binyan's verbs, the models tab; decisions 33–40.
 - `plans/2026-12-10-stage4-menorah.md` — stage 4: the menorah of the
   binyanim from hebrew-verbs, without the dictionary; decisions 41–45.
+- `plans/2026-12-10-stage5-games.md` — stage 5: my cards, the meeting,
+  three games from hebrew-verbs, the progress, the nikud and rude-words
+  settings; decisions 46–55.
 
 ## Commands
 
@@ -43,7 +47,9 @@ Node.js — the version in `.node-version` (`fnm use`; check `node -v`).
   reload and removed in the settings; the search by a form and by a model, a
   noun's and a verb's card, a root's bush, the models and a model's page;
   the menorah without the dictionary, its flames over their arms, a
-  binyan's card, an example leading to its card; no horizontal scroll; `-- --preview` builds and also checks offline mode
+  binyan's card, an example leading to its card; the games tab, the
+  meeting without the tabs, a star into my cards, a round of he-ru and of
+  write, the progress; no horizontal scroll; `-- --preview` builds and also checks offline mode
   after the download, that the service worker does not precache the
   dictionary, and that a new deploy reaches an open page and keeps the
   dictionary (port 4399); `-- --shots` saves `shots/<viewport>-<screen>.png`.
@@ -140,8 +146,9 @@ A batch of 100 words: `batch-input.mjs` ~0.1 s; the lean subagent
 `check-examples.mjs` with `vocalize.py` ~10 s for its 200 examples, the
 model's load included. Probes: `probe/lemma-frequency.mjs` ~5 s,
 `probe/wiktionary-coverage.mjs` ~1 s, `probe/nikud-rules.mjs` ~1.5 s,
-`probe/noun-forms.mjs` ~0.6 s. `npm run check` ~3.5 s; `npm run smoke`
-~3 s, `-- --preview` ~5 s with the build. In the app: the search index of
+`probe/noun-forms.mjs` ~0.6 s. `npm run check` ~3.5 s (the tasks of all
+992 words in both spellings ~0.15 s); `npm run smoke` ~4 s, `-- --preview`
+~5.5 s with the build. In the app: the search index of
 the first thousand words ~25 ms (M1 Max), a query a few ms; measure again on
 a phone before wave 3 (plan, section 5: a Worker above ~300 ms).
 
@@ -164,12 +171,14 @@ browser (service worker, Cache Storage, layout) → a step in
 - `src/main.ts` — entry: starts the app with the browser's storage, its
   Cache Storage and fetch for the dictionary, its speech, the build's
   version; registers the service worker in production.
-- `src/app.ts` — reads the saved dictionary, keeps the settings and the last
-  search, shows the view of the hash route and marks its tab;
+- `src/app.ts` — reads the saved dictionary, keeps the settings, the
+  learner's cards and games and the last search, shows the view of the hash
+  route and marks its tab, hides the tabs in a game and the meeting;
   `src/routes.ts` — the routes (`#/`, `#/?q=…&model=…`, `#/word/<id>`,
   `#/root/<letters>`, `#/binyan/<binyan>`, `#/models`, `#/models/<pattern>`,
-  `#/menorah`, `#/menorah/<binyan>`, `#/cards`, `#/games`, `#/settings`,
-  `#/about`) and the five tabs.
+  `#/menorah`, `#/menorah/<binyan>`, `#/cards`, `#/games`, `#/games/meet`,
+  `#/games/<game>`, `#/games/progress`, `#/settings`, `#/about`) and the
+  five tabs.
 - `src/database.ts` — the dictionary file downloaded by the user's click
   (decision 3): progress, a shape check, Cache Storage under a name of its
   own, an older build's file read until updated.
@@ -186,21 +195,35 @@ browser (service worker, Cache Storage, layout) → a step in
   names, the menorah's branches and pairs, the model forms on פ־ע־ל and the
   cards' examples, all without the dictionary (`docs/menorah.md`);
   `src/speech.ts` — the Hebrew voice.
+- The cards and games (`docs/games.md`): `src/games.ts` — the three games,
+  the words they ask (no prefixes, rude words by the setting), translations
+  compared, the frequency and cards pools; `src/stats.ts` — a game's
+  statistics, learned, weights; `src/selection.ts` — the open words, the
+  frontier, a round's words, seeded randomness; `src/meeting.ts` — the
+  words to meet; `src/questions.ts` — a task and its distractors;
+  `src/round.ts` — a round, its mistakes; `src/answer.ts` — a typed answer;
+  `src/progress.ts` — a game's progress, the games a word is learned in.
 - `src/views/` — `dictionary.ts` (the download panel, then the search with
   its model), `word.ts` (a word's card), `root.ts` (a root's bush),
   `binyan.ts` (a binyan's verbs), `models.ts` (the models tab and a model's
   page), `menorah.ts` (the menorah and a binyan's card), `items.ts` (a page
   that needs the dictionary, the index, a word's row, a list 50 at a time),
   `listen.ts` (🔊), `download.ts` (the panel), `settings.ts` (with the
-  voice), `about.ts`, `soon.ts` (a tab whose stage has not come), `reset.ts`
-  (an action asked again under its button);
+  voice and the games' reset), `about.ts`, `reset.ts` (an action asked again
+  under its button); `cards.ts` (my cards), `star.ts` (the star of a
+  card), `games.ts` (the games tab), `meeting.ts` and `meet-card.ts` (the
+  meeting), `game.ts` (a round and its results), `head.ts` (a game's head),
+  `progress.ts` (the progress page), `study.ts` (the games' words, pools
+  and open words);
   `context.ts` — what a view gets from the app; `src/dom.ts` — element
   builder, a Hebrew word and the Hebrew runs of a Russian text isolated.
 - `src/testing.ts` — what the jsdom tests share: index.html, the real
-  dictionary, fakes of the storage, database and speech, navigation.
+  dictionary, fakes of the storage, database and speech, a fixed clock and
+  seeded randomness, navigation.
 - `src/texts.ts` — every interface text (Russian), Russian plurals, sizes.
-- `src/storage.ts` — versioned, validated settings in localStorage
-  (version 1: the transliteration).
+- `src/storage.ts` — the versioned, validated state in localStorage
+  (version 2: the settings, the games' source, cards, words met and known,
+  statistics; version 1's settings are kept).
 - `src/sw-plugin.ts` — Vite plugin emitting `sw.js` that precaches the build
   but the dictionary; `src/pwa.ts` — its registration, an update check on
   every return to the page and a reload when a new version takes control
@@ -225,6 +248,13 @@ browser (service worker, Cache Storage, layout) → a step in
 - **The menorah needs no dictionary** (plan, 2.6; decision 41): its model
   forms, examples and texts are in the code (`src/binyanim.ts`,
   `src/texts.ts`), and a test keeps the examples equal to the dictionary.
+- **The learner's statistics are kept by word id** (decision 50), one per
+  (game, word) whichever the source: a word's id must stay stable across
+  waves, or its cards and progress are lost.
+- **Exactly one option of a task is right as shown** (decision 49): no
+  distractor shares a translation (any sense, without brackets, case and ё)
+  or the shown spelling with the answer; `src/questions.test.ts` builds a
+  task for every word of the games in both spellings.
 - Hebrew inside Russian text is isolated (`dir`/`unicode-bidi`), see the RTL
   lessons in `~/projects/CLAUDE.md`: views build a Hebrew word with
   `hebrewWord` and a mixed text with `withHebrew` (`src/dom.ts`).

@@ -3,7 +3,8 @@
 // speech, gender and rank; the senses; the root (a link to its bush), the
 // binyan (to its verbs), the model (to its page, with what it means); the
 // forms in tables with their sound, a noun's possessives folded; the
-// examples with their sound.
+// examples with their sound. The star adds it to the learner's cards; a word
+// marked "Уже знаю" says so, and the mark can be taken off (decision 52).
 
 import { BINYAN_HEBREW } from '../binyanim';
 import type { Form, Word } from '../dictionary';
@@ -14,8 +15,9 @@ import type { SearchIndex } from '../search';
 import { hashOf } from '../routes';
 import { counted, fill, formatNumber, texts } from '../texts';
 import type { AppContext } from './context';
-import { heOf, needsDictionary } from './items';
+import { heOf, needsDictionary, posAndGender, spellingOf } from './items';
 import { listening } from './listen';
+import { starButton } from './star';
 
 const hebrew = (text: string, cls = 'he') => h('span', { class: cls, lang: 'he', dir: 'rtl' }, text);
 const table = (rows: HTMLElement[], caption?: string) =>
@@ -128,7 +130,14 @@ export function wordView(id: string) {
       return [];
     }
 
-    const meta = [texts.pos[word.pos], word.gender && texts.genders[word.gender]].filter(Boolean).join(', ');
+    const known = ctx.learner.known().has(word.id);
+    const knownMark = h('p', { class: 'known-mark' }, `${texts.known.mark} `);
+    const undo = h('button', { type: 'button', class: 'known-undo' }, texts.known.undo);
+    undo.addEventListener('click', () => {
+      ctx.learner.setKnown(word.id, false);
+      knownMark.remove();
+    });
+    knownMark.append(undo);
     root.replaceChildren(
       h(
         'article',
@@ -142,11 +151,14 @@ export function wordView(id: string) {
             'div',
             { class: 'headword-text' },
             h('h1', {}, he(word.lemma), listen(word.lemma.nikud)),
-            h('p', { class: 'spelling' }, hebrew(word.lemma.plain, 'he plain')),
+            // Without nikud the headword is the plene spelling already.
+            spellingOf(ctx) === 'nikud' && h('p', { class: 'spelling' }, hebrew(word.lemma.plain, 'he plain')),
             word.dict && h('p', { class: 'dict-form' }, `${texts.card.dictForm}: `, he(word.dict)),
           ),
         ),
-        h('p', { class: 'word-meta' }, `${meta} · ${fill(texts.card.rank, { rank: formatNumber(word.rank) })}`),
+        h('p', { class: 'word-meta' }, `${posAndGender(word)} · ${fill(texts.card.rank, { rank: formatNumber(word.rank) })}`),
+        h('div', { class: 'card-actions' }, starButton(ctx, word)),
+        known && knownMark,
         h(
           'ol',
           { class: 'senses' },

@@ -4,10 +4,13 @@
 // — a root's bush; #/binyan/<binyan> — its frequent verbs; #/models and
 // #/models/<pattern>; #/menorah and #/menorah/<binyan> — the menorah of the
 // binyanim, with that binyan's card (plans/2026-12-10-stage4-menorah.md);
-// #/cards, #/games, #/settings, #/about. The five tabs of the bottom panel
-// are the dictionary, cards, games, menorah (the binyanim) and models.
+// #/cards, #/games, #/settings, #/about; #/games/meet, #/games/<game> and
+// #/games/progress — the meeting, a game and the progress
+// (plans/2026-12-10-stage5-games.md). The five tabs of the bottom panel are
+// the dictionary, cards, games, menorah (the binyanim) and models.
 
 import { BINYANIM, type Binyan } from './dictionary.ts';
+import { isGameId, type GameId } from './games.ts';
 import { isModel } from './models.ts';
 
 export type Route =
@@ -19,6 +22,9 @@ export type Route =
   | { page: 'model'; model: string }
   | { page: 'cards' }
   | { page: 'games' }
+  | { page: 'meet' }
+  | { page: 'game'; game: GameId }
+  | { page: 'progress' }
   | { page: 'menorah'; binyan?: Binyan }
   | { page: 'settings' }
   | { page: 'about' };
@@ -47,6 +53,8 @@ export function hashOf(route: Route): string {
   if (route.page === 'binyan') return `#/binyan/${route.binyan}`;
   if (route.page === 'model') return `#/models/${encodeURIComponent(route.model)}`;
   if (route.page === 'menorah' && route.binyan) return `#/menorah/${route.binyan}`;
+  if (route.page === 'meet' || route.page === 'progress') return `#/games/${route.page}`;
+  if (route.page === 'game') return `#/games/${route.game}`;
   return `#/${route.page}`;
 }
 
@@ -83,6 +91,10 @@ export function routeOf(hash: string): Route {
     return isModel(model) ? { page: 'model', model } : { page: 'models' };
   }
   if (page === 'menorah') return isBinyan(value) ? { page, binyan: value } : { page };
+  if (page === 'games') {
+    if (value === 'meet' || value === 'progress') return { page: value };
+    return isGameId(value) ? { page: 'game', game: value } : { page };
+  }
   return SEARCH;
 }
 
@@ -91,5 +103,9 @@ export function tabOf(route: Route): Tab | null {
   if (route.page === 'word' || route.page === 'root') return 'dictionary';
   if (route.page === 'binyan') return 'menorah';
   if (route.page === 'model') return 'models';
+  if (route.page === 'meet' || route.page === 'game' || route.page === 'progress') return 'games';
   return TABS.find((tab) => tab === route.page) ?? null;
 }
+
+/** A game or a meeting: the tabs and the header's links hide (plan, section 3). */
+export const isExercise = (route: Route): boolean => route.page === 'game' || route.page === 'meet';

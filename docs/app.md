@@ -34,24 +34,29 @@ Five tabs — Словарь, Карточки, Игры, Биньяны, Мод
 bottom of a phone's screen and as links in the header from 720 px; the
 settings (⚙) are in the header. Every page has its hash (`src/routes.ts`):
 
-| Hash                   | Page                               | Tab     |
-| ---------------------- | ---------------------------------- | ------- |
-| `#/`, `#/?q=…&model=…` | the search, its query and model    | Словарь |
-| `#/word/<id>`          | a word's card                      | Словарь |
-| `#/root/<letters>`     | a root's bush                      | Словарь |
-| `#/binyan/<binyan>`    | a binyan's 100 most frequent verbs | Биньяны |
-| `#/menorah`            | the menorah of the binyanim        | Биньяны |
-| `#/menorah/<binyan>`   | the menorah and a binyan's card    | Биньяны |
-| `#/models`             | the models by kind                 | Модели  |
-| `#/models/<pattern>`   | a model's page: its words by rank  | Модели  |
+| Hash                   | Page                               | Tab      |
+| ---------------------- | ---------------------------------- | -------- |
+| `#/`, `#/?q=…&model=…` | the search, its query and model    | Словарь  |
+| `#/word/<id>`          | a word's card                      | Словарь  |
+| `#/root/<letters>`     | a root's bush                      | Словарь  |
+| `#/binyan/<binyan>`    | a binyan's 100 most frequent verbs | Биньяны  |
+| `#/menorah`            | the menorah of the binyanim        | Биньяны  |
+| `#/menorah/<binyan>`   | the menorah and a binyan's card    | Биньяны  |
+| `#/models`             | the models by kind                 | Модели   |
+| `#/models/<pattern>`   | a model's page: its words by rank  | Модели   |
+| `#/cards`              | my cards                           | Карточки |
+| `#/games`              | the games: source, meeting, games  | Игры     |
+| `#/games/meet`         | the meeting with the words         | Игры     |
+| `#/games/<game>`       | a round of he-ru, ru-he or write   | Игры     |
+| `#/games/progress`     | each game's progress               | Игры     |
 
 The pages that need the dictionary show the download panel until it is
-saved; the menorah does not need it (`docs/menorah.md`). Карточки
-(`#/cards`) and Игры (`#/games`) say «Этот раздел появится скоро» until
-stage 5; the settings (`#/settings`, ⚙) and the about page (`#/about`, the
-footer's link) have no tab. The decisions behind the pages:
+saved; the menorah does not need it (`docs/menorah.md`). A game and the
+meeting hide the tabs and the settings. The settings (`#/settings`, ⚙) and
+the about page (`#/about`, the footer's link) have no tab. The cards and
+games: `docs/games.md`. The decisions behind the pages:
 `plans/2026-12-10-stage3-dictionary.md`,
-`plans/2026-12-10-stage4-menorah.md`.
+`plans/2026-12-10-stage4-menorah.md`, `plans/2026-12-10-stage5-games.md`.
 
 ## The search
 
@@ -87,10 +92,23 @@ model (to its page, with what it means); the forms in tables with 🔊 — a
 verb's four tenses with the literary future small, a noun's numbers and
 constructs with its possessives folded, an adjective's four forms, a
 preposition's persons; the examples with 🔊. «← К поиску» returns to the
-last search. The transliteration follows the setting.
+last search. The star adds the word to my cards; a word marked «Уже знаю»
+says so, with «Снять» (`docs/games.md`). The transliteration and the nikud
+follow the settings; without nikud the headword is its plene spelling,
+and the examples keep their nikud (they have no plene spelling).
 
 ## Speech
 
 🔊 says a text with the system's Hebrew voice (`speechSynthesis`,
 `src/speech.ts`). Without one the buttons are disabled, a line leads to the
 settings, and the settings tell how to install a voice on each system.
+
+## Settings and storage
+
+The settings (⚙): the transliteration, the nikud (the whole app but the
+menorah and the examples), moving on after a right answer, the rude words
+in the games (off), the Hebrew voice, the downloaded dictionary and its
+removal, the games' progress reset. Everything the learner does — the
+settings, the cards, the words met and known, the games' statistics —
+lives in one versioned key of `localStorage` (`src/storage.ts`,
+`docs/games.md`, "Storage"); the dictionary itself in Cache Storage.

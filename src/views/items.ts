@@ -1,9 +1,10 @@
 // What the dictionary's pages share: a page that needs the downloaded
-// dictionary, its search index built once, a word's row in a list (a link
-// to its card) and a list shown 50 rows at a time.
+// dictionary, its search index built once, a Hebrew form in the spelling of
+// the settings, a word's row in a list (a link to its card) and a list shown
+// 50 rows at a time.
 
 import type { Dictionary, Form, Word } from '../dictionary';
-import { h, hebrewWord } from '../dom';
+import { h, hebrewWord, type Spelling } from '../dom';
 import { hashOf } from '../routes';
 import { searchIndex, type SearchIndex } from '../search';
 import { texts } from '../texts';
@@ -38,11 +39,18 @@ export function needsDictionary(view: (root: HTMLElement, ctx: AppContext, data:
   };
 }
 
-/** A Hebrew form in the nikud spelling, its transliteration as set. */
-export function heOf(ctx: AppContext): (form: Form) => HTMLElement {
+/** The spelling of the settings (decision 54): with nikud or the plene one. */
+export const spellingOf = (ctx: AppContext): Spelling => (ctx.settings().nikud ? 'nikud' : 'plain');
+
+/** A Hebrew form in the spelling of the settings, or the one given; its transliteration as set. */
+export function heOf(ctx: AppContext, spelling = spellingOf(ctx)): (form: Form) => HTMLElement {
   const { translit } = ctx.settings();
-  return (form) => hebrewWord(form, 'nikud', translit);
+  return (form) => hebrewWord(form, spelling, translit);
 }
+
+/** A word's part of speech and gender: «существительное, м. р.». */
+export const posAndGender = (word: Word): string =>
+  [texts.pos[word.pos], word.gender && texts.genders[word.gender]].filter(Boolean).join(', ');
 
 /** A word's row: the headword, its part of speech and first sense, anything else under them; a link to the card. */
 export function wordItem(word: Word, he: (form: Form) => HTMLElement, ...extra: (Node | null | false)[]): HTMLElement {

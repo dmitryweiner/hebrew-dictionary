@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { loadSettings } from './storage';
+import { loadState } from './storage';
 import { $, $$, button, click, fakeDatabase, fakeSpeaker, field, go, MemoryStorage, SAMPLE, settle, start, text } from './testing';
 import { counted, texts } from './texts';
 
@@ -79,7 +79,8 @@ describe('the tabs', () => {
     await go('#/cards');
     expect(currentTabs()).toEqual(['cards']);
     expect(text('h1')).toBe(texts.tabs.cards);
-    expect(text('.hint')).toBe(texts.soon);
+    await go('#/games/progress');
+    expect(currentTabs()).toEqual(['games']);
     await go('#/models');
     expect(currentTabs()).toEqual(['models']);
     await go('#/binyan/piel');
@@ -103,7 +104,7 @@ describe('the settings', () => {
     expect(box.checked).toBe(true);
     box.checked = false;
     box.dispatchEvent(new Event('change'));
-    expect(loadSettings(storage).translit).toBe(false);
+    expect(loadState(storage).settings.translit).toBe(false);
   });
 
   it('name the Hebrew voice, or tell how to install one', async () => {
