@@ -15,7 +15,7 @@ The shared conventions behind this setup are in `~/projects/CLAUDE.md` and
 ## Plans
 
 - `plans/2026-12-09-hebrew-dictionary.md` — the app plan: decisions,
-  stages 0–7.
+  stages 0–7; its status at the top says where the work stands.
 - `plans/2026-12-09-stage2-data.md` — stage 2: the data of wave 1 (the
   first thousand), decisions 22–26, open items.
 - `plans/2026-12-09-stage0-report.md` — stage 0: the data sources checked
@@ -76,18 +76,24 @@ their results there. A fresh clone first runs `sh scripts/fetch-sources.sh`.
   the list's words into `data/wiktionary.json` (headword, transcription with
   stress, gender, root, plural, constructs, possessive and preposition
   tables, adjective forms, English glosses).
-- `scripts/batch-input.mjs` — a batch's words with what to write (`--from
---to`), for a subagent; the rules of its answer: `docs/data.md`, "The
-  batches" (decision 24: each batch is started with the user's permission).
+- `scripts/batch-input.mjs` — a batch's input for a subagent: the words
+  (`--from 1 --to 100`, or `--next 100` of those without examples) with
+  their forms and what to write. How to run a batch and the rules of its
+  answer: `docs/data.md`, "The batches" (each batch only with the user's
+  permission, decision 24).
 - `scripts/merge-batch.mjs` — checks a batch's answer and merges it into
-  `data/` (`ru.tsv`, `examples.tsv`, `pictures.tsv`, `roots.tsv`,
-  `forms.tsv`); `--dry` only checks.
+  `data/` (`ru.tsv`, `examples.tsv`, `pictures.tsv`, `roots.tsv`, and
+  `forms.tsv` by id and slot); `--dry` only checks; `--words` also lists the
+  examples' words whose nikud no source knows.
+- `scripts/lib/batch-answer.mjs` — reads a batch's plain-text answer (`@id`,
+  `ru:`, `ex:`…), keeping only the fields its input asks for.
 - `scripts/review-words.mjs` — the review page of a wave (decision 23): a
   random sample (`--seed`, `--count 100`) on http://localhost:5401/, "хорошо"
   / "исправить" with a comment into `data/review.tsv`.
 - `scripts/check-examples.mjs` + `scripts/vocalize.py` — the examples' nikud
-  against Dicta's nikud model: `--prepare`, then the model, then
-  `--compare` lists the words it reads otherwise.
+  (of `data/examples.tsv` or a batch's answer) against Dicta's nikud model:
+  `--prepare`, then the model, then `--compare` lists the words it reads
+  otherwise.
 - `scripts/build-dictionary.mjs` — the app's data `src/data/dictionary.json`
   from `data/` alone; only words with senses; `--check` fails on a stale
   file (`build-dictionary.test.mjs`, part of `npm test`). Rerun after any
@@ -109,13 +115,17 @@ their results there. A fresh clone first runs `sh scripts/fetch-sources.sh`.
 
 What costs what: `fetch-sources.sh` ~11 s (network, 80 MB);
 `fetch-subtitle-sample.sh` ~2 min (network, streams 956 MB);
-`word-list.mjs` ~1 s; `import-verbs.mjs` ~1 s; `extract-wiktionary.mjs` ~1 s; `build-dictionary.mjs` ~0.2 s;
 `lemmatize-sample.py` 120–350 lines/s on an M1 Max (MPS), the 821k distinct
-lines of the sample ~1.5–3 h (slower while other work runs); `lemma-ranking.mjs`
-~5 s; `probe/lemma-frequency.mjs` ~5 s; `probe/wiktionary-coverage.mjs`
-~1 s; `probe/nikud-rules.mjs` ~1.5 s; `probe/noun-forms.mjs` ~0.6 s;
-`npm run check` ~3 s; `npm run smoke` ~10 s, `-- --preview` ~20 s with the
-build.
+lines of the sample ~1.5–3 h (slower while other work runs);
+`lemma-ranking.mjs` ~5 s; `word-list.mjs`, `import-verbs.mjs` and
+`extract-wiktionary.mjs` ~1 s each; `build-dictionary.mjs` ~0.2 s.
+A batch of 100 words: `batch-input.mjs` ~0.1 s; the lean subagent
+~7–8 min and ~105–130k tokens; `merge-batch.mjs --dry --words` ~0.7 s;
+`check-examples.mjs` with `vocalize.py` ~10 s for its 200 examples, the
+model's load included. Probes: `probe/lemma-frequency.mjs` ~5 s,
+`probe/wiktionary-coverage.mjs` ~1 s, `probe/nikud-rules.mjs` ~1.5 s,
+`probe/noun-forms.mjs` ~0.6 s. `npm run check` ~3 s; `npm run smoke`
+~10 s, `-- --preview` ~20 s with the build.
 
 ## Test-driven development is mandatory
 
@@ -145,7 +155,8 @@ browser (service worker, Cache Storage, layout) → a step in
   own, an older build's file read until updated.
 - `src/dictionary.ts` — the dictionary's types and `parseDictionary` (a
   shape check, so the data is read without casts); `src/data/dictionary.json`
-  — the data (a sample of 14 words until stage 2).
+  — the data, built by `scripts/build-dictionary.mjs` (the first thousand
+  words since stage 2).
 - `src/views/` — `dictionary.ts` (the download panel, then the search),
   `download.ts` (the panel), `settings.ts`, `about.ts`, `soon.ts` (a tab whose
   stage has not come), `reset.ts` (an action asked again under its button);
