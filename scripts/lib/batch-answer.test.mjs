@@ -9,6 +9,7 @@ ex: יֵשׁ לָנוּ הַרְבֵּה סְפָרִים. = У нас мног�
 emoji: 📖
 sg3ms: סִפְרוֹ
 root: ספר
+model: קֵטֶל
 
 @לא
 ru: не, нет
@@ -19,7 +20,7 @@ root: -
 `;
 
 describe('parseAnswer', () => {
-  it('reads words, senses with notes, examples, emoji, sg3ms and root', () => {
+  it('reads words, senses with notes, examples, emoji, sg3ms, root and model', () => {
     const [book, no] = parseAnswer(ANSWER);
     expect(book).toEqual({
       id: 'ספר',
@@ -31,6 +32,7 @@ describe('parseAnswer', () => {
       emoji: '📖',
       sg3ms: 'סִפְרוֹ',
       root: 'ספר',
+      model: 'קֵטֶל',
     });
     expect(no).toMatchObject({ id: 'לא', senses: [{ ru: ['не', 'нет'] }], emoji: '', root: '-' });
   });
@@ -40,6 +42,11 @@ describe('parseAnswer', () => {
     const [book, no] = parseAnswer(ANSWER, needs);
     expect(Object.keys(book)).toEqual(['id', 'examples', 'emoji']);
     expect(Object.keys(no)).toEqual(['id', 'senses']);
+  });
+
+  it('keeps a model where the input asks for one', () => {
+    const needs = needsOf('7 | ספר | noun | סֵפֶר | need: examples, model');
+    expect(parseAnswer(ANSWER, needs)[0]?.model).toBe('קֵטֶל');
   });
 
   it('normalizes the text to NFC', () => {

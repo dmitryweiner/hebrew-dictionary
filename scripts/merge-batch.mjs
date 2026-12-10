@@ -1,8 +1,10 @@
-// Checks a batch of senses, examples, pictures, roots and key forms
+// Checks a batch of senses, examples, pictures, roots, key forms and models
 // (docs/data.md, "The batches") and merges it into data/: ru.tsv,
-// examples.tsv, pictures.tsv, roots.tsv, forms.tsv — a word's earlier lines
-// in them are replaced. A line that fails a check is not merged; a doubt
-// (a "his" form Hspell does not know) is merged and printed.
+// examples.tsv, pictures.tsv, roots.tsv, forms.tsv, models.tsv — a word's
+// earlier lines in a file are replaced where the batch writes it that
+// field; its other lines stay (a person's model of data/models.tsv too). A
+// line that fails a check is not merged; a doubt (a "his" form Hspell does
+// not know, a model the strict check refutes) is merged and printed.
 //
 //   node scripts/merge-batch.mjs .cache/batches/batch-0001.answer.txt [--dry] [--words]
 //
@@ -19,13 +21,16 @@
 // Checks: the word is in data/words.tsv; one to three senses of one to three
 // Russian words; exactly two examples with nikud and Cyrillic; up to three
 // emoji; a root's letters in the word in their order (a weak letter — י ו ה
-// א נ — may be missing); a "his" form with nikud.
+// א נ — may be missing); a "his" form with nikud; a model of src/models.ts
+// or "-", checked against the word by scripts/lib/models.mjs where it can.
 // Example: node scripts/merge-batch.mjs .cache/batches/batch-0001.jsonl --dry
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { isModel } from '../src/models.ts';
 import { needsOf, parseAnswer } from './lib/batch-answer.mjs';
+import { strict } from './lib/models.mjs';
 import { plene } from './lib/nikud.mjs';
 
 const root = resolve(import.meta.dirname, '..');
@@ -48,6 +53,17 @@ const words = new Map(
     .map((l) => l.split('\t'))
     .map(([, id, pos, lemma]) => [id, { pos, lemma }]),
 );
+/** A word's known root for the model's check: roots.tsv wins over Wiktionary's, as in the build. */
+const knownRoots = new Map(
+  Object.entries(
+    existsSync(resolve(root, 'data/wiktionary.json')) ? JSON.parse(readFileSync(resolve(root, 'data/wiktionary.json'), 'utf8')) : {},
+  )
+    .filter(([, wk]) => wk.root)
+    .map(([id, wk]) => [id, wk.root.join('')]),
+);
+if (existsSync(resolve(root, 'data/roots.tsv')))
+  for (const line of readFileSync(resolve(root, 'data/roots.tsv'), 'utf8').split('\n'))
+    if (line && !line.startsWith('#')) knownRoots.set(...line.split('\t'));
 const hspell = new Set();
 for (const file of ['wolig-forms.txt']) {
   const path = resolve(root, '.cache/dl', file);
@@ -74,7 +90,7 @@ function rootFits(letters, word) {
   return fits(0, 0);
 }
 
-const rows = { ru: [], examples: [], pictures: [], roots: [], forms: [] };
+const rows = { ru: [], examples: [], pictures: [], roots: [], forms: [], models: [] };
 const errors = [];
 const doubts = [];
 const ids = new Set();
@@ -140,12 +156,19 @@ for (const [n, x] of answer.entries()) {
   if (x.root !== undefined && x.root !== '-' && !(typeof x.root === 'string' && /^[א-ת]{2,4}$/u.test(x.root) && rootFits(x.root, w.lemma)))
     fail(`a root whose letters are in ${w.lemma}: ${x.root}`);
   if (x.sg3ms !== undefined && x.sg3ms !== '' && !(typeof x.sg3ms === 'string' && NIKUD.test(x.sg3ms))) fail('a "his" form with nikud');
+  if (x.model !== undefined && x.model !== '-' && !isModel(x.model)) fail(`a model of the list at the input's head, or -: ${x.model}`);
   if (errors.length > before) continue;
   ids.add(x.id);
   x.senses?.forEach((s, k) => rows.ru.push([x.id, k + 1, s.ru.join(', '), s.note ?? '']));
   for (const e of x.examples ?? []) rows.examples.push([x.id, e.he.trim(), e.ru.trim()]);
   if (x.emoji !== undefined) rows.pictures.push([x.id, x.emoji || 'none']);
   if (x.root !== undefined) rows.roots.push([x.id, x.root]);
+  if (x.model !== undefined) {
+    rows.models.push([x.id, x.model]);
+    const letters = x.root ?? knownRoots.get(x.id);
+    if (x.model !== '-' && strict(x.model, letters && letters !== '-' ? [letters] : undefined, w.lemma) === false)
+      doubts.push(`${x.id}: the root ${letters} in ${x.model} is not ${w.lemma}`);
+  }
   if (x.sg3ms) {
     rows.forms.push([x.id, 'sg3ms', x.sg3ms]);
     if (hspell.size && !hspell.has(plene(x.sg3ms))) doubts.push(`${x.id}: Hspell does not know ${plene(x.sg3ms)} (${x.sg3ms})`);
@@ -208,18 +231,22 @@ const HEADERS = {
   pictures: '# id, emoji (up to three) or none',
   roots: '# id, root letters or - (none)',
   forms: '# id, slot, nikud',
+  models:
+    "# A person's models (plans/2026-12-10-models.md, decision 32): id, a pattern of src/models.ts or - for none, a note (a model the strict check refutes, kept on purpose).",
 };
 for (const [name, add] of Object.entries(rows)) {
   if (!add.length) continue;
   const file = resolve(root, `data/${name}.tsv`);
   // forms.tsv is replaced by (id, slot): a batch writes sg3ms, a person's
-  // other slots of the word (אנושי mp) stay. The other files by id.
+  // other slots of the word (אנושי mp) stay. The other files by id, only
+  // the words the batch writes there: a word whose input did not ask for
+  // the field (a person's model, a root of roots.tsv) keeps its line.
   const replaced = new Set(add.map((r) => (name === 'forms' ? [r[0], r[1]].map(String).join('\t') : String(r[0]))));
   const keyOf = (l) => (name === 'forms' ? l.split('\t').slice(0, 2).join('\t') : l.split('\t')[0]);
   const kept = existsSync(file)
     ? readFileSync(file, 'utf8')
         .split('\n')
-        .filter((l) => l && !l.startsWith('#') && !replaced.has(keyOf(l)) && !(name !== 'forms' && ids.has(keyOf(l))))
+        .filter((l) => l && !l.startsWith('#') && !replaced.has(keyOf(l)))
     : [];
   const lines = [HEADERS[name], ...kept, ...add.map((r) => r.join('\t'))];
   if (!args.dry) writeFileSync(file, lines.join('\n') + '\n');

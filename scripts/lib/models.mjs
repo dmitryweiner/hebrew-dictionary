@@ -1,6 +1,7 @@
 // A word's model (plans/2026-12-10-models.md, decision 28) checked against
-// the word, and Wiktionary's spelling of a model as the list writes it
-// (src/models.ts).
+// the word, Wiktionary's spelling of a model as the list writes it
+// (src/models.ts), and the list a batch's writer chooses from (the head of a
+// batch's input, scripts/batch-input.mjs).
 //
 // strict(): the root put into the pattern must give the word, letter by
 // letter and vowel by vowel (a doubling dagesh, a shin's dot and the vowel
@@ -14,6 +15,7 @@
 //   strict('מִקְטָל', ['ש', 'פ', 'ט'], 'מִשְׁפָּט'); // -> true
 //   strict('מִקְטָל', ['ע', 'ב', 'ר'], 'מַעֲבָר'); // -> null
 //   canonical('קָטֹל'); // -> 'קָטוֹל'
+//   fromWiktionary('קָטֹל', ['ג', 'ד', 'ל'], 'גָּדוֹל'); // -> 'קָטוֹל'
 
 import { MODELS } from '../../src/models.ts';
 import { parse } from './nikud.mjs';
@@ -36,6 +38,8 @@ function skeleton(units) {
 }
 
 const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+/** A root as plain letters: no shin's dot, no final forms (Wiktionary writes שׁ־נ־ה, מ־שׁ־ך). */
+const plainRoot = (root) => [...root.join('').replace(/[^א-ת]/gu, '')].map((l) => FINAL[l] ?? l);
 
 /**
  * Whether the word is its root in the pattern: true or false where the
@@ -53,9 +57,10 @@ export function strict(pattern, root, word) {
     const end = w.slice(-s.length);
     return end.length === s.length && end[0].slice(1) === s[0].slice(1) && same(end.slice(1), s.slice(1));
   }
-  if (!root || root.length !== 3 || root[1] === root[2] || root.some((l) => WEAK.includes(l))) return null;
+  const letters = root && plainRoot(root);
+  if (!letters || letters.length !== 3 || letters[1] === letters[2] || letters.some((l) => WEAK.includes(l))) return null;
   const filled = parse(pattern);
-  for (const u of filled) if (u.l in PLACE) u.l = root[PLACE[u.l]];
+  for (const u of filled) if (u.l in PLACE) u.l = letters[PLACE[u.l]];
   return same(skeleton(filled), w);
 }
 
@@ -64,4 +69,29 @@ const KEYS = new Map(MODELS.map((m) => [skeleton(parse(m.pattern)).join(''), m.p
 /** Wiktionary's pattern (קָטֹל) as the list writes it (קָטוֹל); undefined for one not in the list. */
 export function canonical(pattern) {
   return pattern ? KEYS.get(skeleton(parse(pattern.normalize('NFC'))).join('')) : undefined;
+}
+
+/**
+ * Wiktionary's model of a word as the list writes it, where the strict check
+ * confirms it; else undefined — a person or a batch decides (decision 32).
+ * @param {string | undefined} pattern Wiktionary's
+ * @param {string[] | undefined} root
+ * @param {string} word with nikud
+ */
+export function fromWiktionary(pattern, root, word) {
+  const model = canonical(pattern);
+  return model && strict(model, root, word) ? model : undefined;
+}
+
+/**
+ * The models a batch's writer chooses from, as one comment line: each with
+ * the dictionary's two most frequent words of it.
+ * @param {{ rank: number, lemma: { nikud: string }, model?: string }[]} words the built dictionary's
+ */
+export function modelsHead(words) {
+  const byModel = new Map();
+  for (const w of words.toSorted((a, b) => a.rank - b.rank))
+    if (w.model) byModel.set(w.model, [...(byModel.get(w.model) ?? []), w.lemma.nikud].slice(0, 2));
+  const list = MODELS.map((m) => (byModel.has(m.pattern) ? `${m.pattern} (${byModel.get(m.pattern).join(', ')})` : m.pattern));
+  return `# models: ${list.join(' · ')}`;
 }

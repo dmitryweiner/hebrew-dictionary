@@ -9,6 +9,7 @@
 //   emoji: 📖
 //   sg3ms: סִפְרוֹ
 //   root: ספר
+//   model: קֵטֶל
 //
 // A "ru:" line is a sense (words by commas, a note after " | "); "ex:" an
 // example (Hebrew " = " Russian). parseAnswer gives the objects
@@ -18,9 +19,9 @@
 //   import { needsOf, parseAnswer } from './lib/batch-answer.mjs';
 //   parseAnswer(text, needsOf(inputText)); // -> [{ id, senses, examples, emoji, … }]
 
-const FIELDS = new Set(['ru', 'ex', 'emoji', 'sg3ms', 'root']);
+const FIELDS = new Set(['ru', 'ex', 'emoji', 'sg3ms', 'root', 'model']);
 /** The answer's field for an input's need: senses come as "ru:", examples as "ex:". */
-const NEED = { senses: 'senses', examples: 'examples', emoji: 'emoji', sg3ms: 'sg3ms', root: 'root' };
+const NEED = { senses: 'senses', examples: 'examples', emoji: 'emoji', sg3ms: 'sg3ms', root: 'root', model: 'model' };
 
 /**
  * id → the fields its input line asks for (after "need:").

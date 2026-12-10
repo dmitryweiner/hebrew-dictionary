@@ -81,13 +81,15 @@ their results there. A fresh clone first runs `sh scripts/fetch-sources.sh`.
   tables, adjective forms, English glosses).
 - `scripts/batch-input.mjs` — a batch's input for a subagent: the words
   (`--from 1 --to 100`, or `--next 100` of those without examples) with
-  their forms and what to write. How to run a batch and the rules of its
+  their forms and what to write; when a word needs a model, the models to
+  choose from as its first line. How to run a batch and the rules of its
   answer: `docs/data.md`, "The batches" (each batch only with the user's
   permission, decision 24).
 - `scripts/merge-batch.mjs` — checks a batch's answer and merges it into
-  `data/` (`ru.tsv`, `examples.tsv`, `pictures.tsv`, `roots.tsv`, and
-  `forms.tsv` by id and slot); `--dry` only checks; `--words` also lists the
-  examples' words whose nikud no source knows.
+  `data/` (`ru.tsv`, `examples.tsv`, `pictures.tsv`, `roots.tsv`,
+  `models.tsv`, and `forms.tsv` by id and slot), replacing only the fields
+  it writes; `--dry` only checks; `--words` also lists the examples' words
+  whose nikud no source knows.
 - `scripts/lib/batch-answer.mjs` — reads a batch's plain-text answer (`@id`,
   `ru:`, `ex:`…), keeping only the fields its input asks for.
 - `scripts/review-words.mjs` — the review page of a wave (decision 23): a

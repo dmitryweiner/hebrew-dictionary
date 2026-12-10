@@ -13,12 +13,17 @@
 // verb's tenses, a noun's plural and constructs, a preposition's table) and
 // "need:" — what to write
 // (senses, examples, emoji, root, sg3ms — a noun's "his …" with nikud where
-// Wiktionary has no possessive table).
+// Wiktionary has no possessive table, model — a noun's or adjective's where
+// neither data/models.tsv nor Wiktionary confirmed by scripts/lib/models.mjs
+// gives one; Wiktionary's unconfirmed model comes as "model? …"). When a
+// word needs a model, the first line lists the models to choose from, each
+// with the dictionary's words of it (decision 32).
 // Example: node scripts/batch-input.mjs --from 101 --to 200
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { canonical, fromWiktionary, modelsHead } from './lib/models.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const { values: args } = parseArgs({
@@ -39,6 +44,19 @@ const examplesDone = new Set(
 );
 
 const json = (file, fallback) => (existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : fallback);
+/** The first column of a data/ table and the second: id → value. */
+const table = (file) =>
+  new Map(
+    existsSync(resolve(root, file))
+      ? readFileSync(resolve(root, file), 'utf8')
+          .split('\n')
+          .filter((l) => l && !l.startsWith('#'))
+          .map((l) => l.split('\t'))
+      : [],
+  );
+/** A person's models and roots: a word with a row needs no model; a root of roots.tsv wins over Wiktionary's, as in the build. */
+const models = table('data/models.tsv');
+const ownRoots = table('data/roots.tsv');
 const words = readFileSync(resolve(root, 'data/words.tsv'), 'utf8')
   .trim()
   .split('\n')
@@ -70,9 +88,10 @@ const lines = words.map((w) => {
   const need = [];
   const parts = [`${w.rank}`, w.id, w.pos, v?.lemma?.nikud ?? w.lemma];
   if (wk.gender) parts.push(`gender ${wk.gender}`);
-  const rootLetters = v?.root ?? wk.root;
+  const own = ownRoots.get(w.id);
+  const rootLetters = own ? (own === '-' ? undefined : [...own]) : (v?.root ?? wk.root);
   if (rootLetters) parts.push(`root ${rootLetters.join('')}`);
-  else if (['noun', 'adj'].includes(w.pos)) need.push('root');
+  else if (!own && ['noun', 'adj'].includes(w.pos)) need.push('root');
   if (wk.en?.length) parts.push(`en: ${wk.en.slice(0, 3).join(' | ')}`);
   // The word's forms with nikud, so the writer need not look them up.
   const forms = formsOf(v, wk);
@@ -84,8 +103,14 @@ const lines = words.map((w) => {
   if (v && picture) parts.push(`picture (keep): ${picture.kind === 'emoji' ? picture.emoji : picture.kind}`);
   else need.push('emoji');
   if (w.pos === 'noun' && !wk.possSg) need.push('sg3ms');
+  if (['noun', 'adj'].includes(w.pos) && !models.has(w.id) && !fromWiktionary(wk.pattern, rootLetters, w.lemma)) {
+    need.push('model');
+    if (canonical(wk.pattern)) parts.push(`model? ${canonical(wk.pattern)} (Wiktionary)`);
+  }
   return `${parts.join(' | ')} | need: ${need.join(', ')}`;
 });
+if (lines.some((l) => /need: .*\bmodel\b/u.test(l)))
+  lines.unshift(modelsHead(json(resolve(root, 'src/data/dictionary.json'), { words: [] }).words));
 
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, lines.join('\n') + '\n');

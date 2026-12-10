@@ -46,8 +46,11 @@ A batch is 100 words: `node scripts/batch-input.mjs --from 1 --to 100` (or
 `--next 100`, the next words without examples) writes its input to
 `.cache/batches/batch-0001.txt`, a line a word — rank, id, part
 of speech, headword, gender, root, Wiktionary's English glosses, what a verb
-already has from hebrew-verbs (`keep`), its forms with nikud (`forms:`)
-and `need:` — what to write. The writer answers in plain text,
+already has from hebrew-verbs (`keep`), its forms with nikud (`forms:`),
+Wiktionary's model where it is a question (`model?`) and `need:` — what to
+write; when a word needs a model, the first line (`# models:`) lists the
+models to choose from, each with the dictionary's words of it. The writer
+answers in plain text,
 `.cache/batches/batch-0001.answer.txt` — no quotes or escapes to get wrong
 (`scripts/lib/batch-answer.mjs` reads it; fields beyond the word's `need:`
 are dropped, the text is normalized to NFC):
@@ -60,6 +63,7 @@ ex: קָרָאתִי סֵפֶר מְעַנְיֵן. = Я прочитал инт
 ex: יֵשׁ לָנוּ הַרְבֵּה סְפָרִים בַּבַּיִת. = У нас дома много книг.
 emoji: 📖
 sg3ms: סִפְרוֹ
+model: קֵטֶל
 ```
 
 A word starts with `@` and its id; a `ru:` line is a sense (Russian words by
@@ -85,12 +89,27 @@ are read too.
   without one (loanwords, most function words).
 - `sg3ms` — a noun's "his …" with nikud (סִפְרוֹ, כַּלְבּוֹ, מַלְכָּתוֹ): the
   stem the possessive forms are built on (`scripts/lib/nouns.mjs`).
+- `model` — a noun's or adjective's model (mishkal, decisions 27–29): a
+  pattern of the `# models:` line, copied with its nikud, or `-`. Only where
+  a learner sees it: the root put into the pattern gives the word, with the
+  usual changes — a guttural's patah or hataf (מַעֲבָר — מִקְטָל, נַעַר —
+  קֶטֶל), an assimilated נ (מַצָּב — מַקְטָל), a root's last ה as ־ֶה (מִקְרֶה —
+  מִקְטָל, חוֹלֶה — קוֹטֵל) — and the pattern's stressed syllable stays. `-`
+  where a contraction hides it (בַּיִת, יוֹם, מָקוֹם), for a monosyllable (לֵב,
+  יָם), a primary word (אָב, אִישׁ), a loanword. A participle takes the
+  participle's model (מְנַהֵל — מְקַטֵּל, מְסֻכָּן — מְקֻטָּל); a base or a root
+  plus a suffix, the suffix (אִישִׁי — ־ִי, זְכוּת — ־וּת, מְכוֹנִית — ־ִית);
+  the whole word in one pattern wins over a suffix (שַׂחְקָן — קַטְלָן).
+  `model?` is Wiktionary's: often right, at times only historical (בַּיִת —
+  קֶטֶל). A model the list lacks: `-`, and name it in the report.
 
 `node scripts/merge-batch.mjs .cache/batches/batch-0001.answer.txt` checks a batch
 (shape, nikud in examples, the root's letters in the word, the "his" form's
-spelling against Hspell) and writes it into `data/`, replacing the batch's
-words' earlier lines (in `forms.tsv` only the same id and slot, so a
-person's other forms of the word stay); then `node scripts/build-dictionary.mjs`.
+spelling against Hspell, a model of the list — a doubt where the strict
+check of "The models" refutes it) and writes it into `data/`, replacing a
+word's earlier lines of the fields it writes (in `forms.tsv` only the same
+id and slot, so a person's other forms of the word stay; a person's model
+the input did not ask for stays); then `node scripts/build-dictionary.mjs`.
 
 The writer gets the word's forms with nikud in its input (`forms:` — a
 verb's tenses, a noun's plural and constructs, a preposition's table) and
@@ -112,34 +131,39 @@ took ten batches; a lean one costs a subagent ~7–8 min and ~105–130k tokens.
 2. A background subagent with the prompt below.
 3. Its report: a homograph that brought a word's count (decision 26), a wrong
    headword or form becomes a person's row — `by hand:` in `data/words.tsv`,
-   a slot in `data/forms.tsv`.
+   a slot in `data/forms.tsv`; a model the list lacks — a person adds it to
+   `src/models.ts` (its meaning in `src/texts.ts`) and the word's row to
+   `data/models.tsv`, or leaves `-`.
 4. `node scripts/merge-batch.mjs <answer> --words`, then the nikud against
    Dicta's model (`scripts/check-examples.mjs --prepare <answer>`,
    `scripts/vocalize.py`, `--compare`); the model often misreads prefixes
    and the article, so a difference is a question: fix the real errors in
    `data/examples.tsv`.
 5. `word-list.mjs` if `data/words.tsv` changed, then `import-verbs.mjs`,
-   `extract-wiktionary.mjs`, `build-dictionary.mjs`; `npm run check`; commit.
+   `extract-wiktionary.mjs`, `build-dictionary.mjs --models` (nothing left
+   to decide); `npm run check`; commit.
 
 The prompt (`<N>`, `<input>`, `<answer>` filled in; run from the project's
 root):
 
 ```
-You write senses, examples, emoji, roots and noun forms for <N> Hebrew words
-of a Hebrew–Russian frequency dictionary. Work lean: the scripts do the
+You write senses, examples, emoji, roots, noun forms and models for <N>
+Hebrew words of a Hebrew–Russian frequency dictionary. Work lean: the scripts do the
 bookkeeping and the checking.
 
 1. Read only the section "The batches" of docs/data.md (the rules and the
-   plain-text answer format), and the input <input> (rank | id | pos |
-   headword | gender | root | en glosses (reference only) | forms: the
-   word's own forms with nikud | "keep" fields a verb already has | need:
+   plain-text answer format), and the input <input>: its first line
+   "# models:" (the models to choose from, if any word needs one), then a
+   line a word (rank | id | pos | headword | gender | root | en glosses
+   (reference only) | forms: the word's own forms with nikud | "keep"
+   fields a verb already has | model? Wiktionary's model, a hint | need:
    what to write).
 2. Do NOT read or search any other file (no kaikki-he.jsonl, no
    verbs.json): the word's forms with nikud are in its input line; for
    other words of your sentences use your own knowledge, carefully. Do NOT
    write scripts or scratch files.
 3. Write the whole answer with ONE Write call to <answer> in the plain-text
-   format of docs/data.md (@id, ru:, ex:, emoji:, sg3ms:, root:), one block
+   format of docs/data.md (@id, ru:, ex:, emoji:, sg3ms:, root:, model:), one block
    per input line, ids exactly as given (with ~2 suffixes). Leave out
    fields the word does not need.
    - senses: 1–3 "ru:" lines, most frequent spoken sense first, each 1–3
@@ -159,6 +183,8 @@ bookkeeping and the checking.
      most function words).
    - sg3ms: a noun's "his …" with nikud (סִפְרוֹ, מַלְכָּתוֹ), or empty where
      speech says only "… שֶׁלּוֹ".
+   - model: a pattern copied from the "# models:" line, or "-", by the
+     rules of "model" in docs/data.md (only where a learner sees it).
    - If the input's headword is clearly not the frequent word of that
      spelling (a rare homograph: e.g. מָנֶה "mina" where מָנָה "portion" is
      meant), write the frequent word's senses and examples and say so in
@@ -167,14 +193,16 @@ bookkeeping and the checking.
    lines it rejects; look at each word under "words no source knows" and at
    each "doubt" — fix a word only if its nikud is wrong (Hspell's older
    spellings and the plene converter's dropped letters, as ניסיונו,
-   כוונתו, are not errors). Edit the file with Edit calls for those lines
+   כוונתו, are not errors); a model's doubt — keep the model only if one of
+   the rules' changes explains it, else "-". Edit the file with Edit calls for those lines
    only, and rerun the check at most twice. NEVER run merge-batch.mjs
    without --dry.
 5. Report in at most 15 lines: words written, the check's last result, the
    unknown words you left as they are (a word or two why), and any input
    word that looks like an artifact of the frequency ranking (its count
    probably from a more common word of the same spelling, a prefix plus a
-   word) or has a wrong input root or headword.
+   word) or has a wrong input root or headword, and the words whose model
+   the list lacks (the model).
 ```
 
 ## The build
@@ -224,14 +252,17 @@ the pattern must be the word, vowel by vowel; elsewhere a person decides.
 The build takes a person's row of `data/models.tsv` first, else
 Wiktionary's model if the check confirms it; `node
 scripts/build-dictionary.mjs --models` lists what a person still decides:
-Wiktionary's models the check left open, nouns and adjectives with a root
-and no row, a person's model the check refutes without a note.
+Wiktionary's models the check left open, nouns and adjectives without a
+row or a confirmed model, a person's model the check refutes without a
+note.
 
-Wave 1: 307 of the 1000 words have a model, in 50 models; 458 rows of
+Wave 1: 307 of the 1000 words have a model, in 50 models; 475 rows of
 `data/models.tsv` are a person's, 26 models are Wiktionary's confirmed by
-the check. A new model enters the list with its words, its translit and its
-meaning (a test keeps every model's text). From wave 2 on the batches write
-`model:` (plan, step 7 of the models).
+the check; 17 loanwords without a root have `-`. A new model enters the list
+with its words, its translit and its meaning (a test keeps every model's
+text). The batches write `model:` (see "The batches"): a batch's input
+asks it of a noun or adjective with no row and no confirmed model, the
+same words `--models` lists.
 
 ## The review
 

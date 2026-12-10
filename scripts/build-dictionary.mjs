@@ -22,8 +22,9 @@
 //
 // --check: exits 1 when src/data/dictionary.json is not what data/ builds.
 // --models: lists the models a person decides in data/models.tsv —
-// Wiktionary's the check did not confirm, the nouns and adjectives with a
-// root and no model, a person's the check refutes and no note explains.
+// Wiktionary's the check did not confirm, the nouns and adjectives without
+// one (a batch's input asks those, scripts/batch-input.mjs), a person's the
+// check refutes and no note explains.
 // Prints what words still lack: senses, examples, forms, a root, a model.
 // Example: node scripts/build-dictionary.mjs
 
@@ -32,7 +33,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { parseDictionary } from '../src/dictionary.ts';
-import { canonical, strict } from './lib/models.mjs';
+import { canonical, fromWiktionary, strict } from './lib/models.mjs';
 import { plene, stressFrom, translit } from './lib/nikud.mjs';
 import { possessives } from './lib/nouns.mjs';
 
@@ -156,17 +157,17 @@ for (const w of words) {
     entry.root = rootLetters(own ? (own === '-' ? undefined : [...own]) : wk.root);
     if (own === '-') entry.noRoot = true;
     const { model: person, note } = models.get(w.id) ?? {};
-    const fromWiktionary = canonical(wk.pattern);
+    const confirmed = fromWiktionary(wk.pattern, entry.root, w.lemma);
     if (person && person !== '-') {
       entry.model = person;
       if (!note && strict(person, entry.root, w.lemma) === false) toDecide.refuted.push(`${w.id}\t${w.lemma}\t${person}`);
-    } else if (!person && fromWiktionary && strict(fromWiktionary, entry.root, w.lemma)) entry.model = fromWiktionary;
+    } else if (!person && confirmed) entry.model = confirmed;
     else if (!person && wk.pattern)
       toDecide.wiktionary.push(
-        `${w.id}\t${w.lemma}\t${entry.root?.join('') ?? ''}\t${fromWiktionary ?? `${wk.pattern} (not in the list)`}`,
+        `${w.id}\t${w.lemma}\t${entry.root?.join('') ?? ''}\t${canonical(wk.pattern) ?? `${wk.pattern} (not in the list)`}`,
       );
-    else if (!person && ['noun', 'adj'].includes(w.pos) && entry.root) toDecide.none.push(`${w.id}\t${w.lemma}\t${entry.root.join('')}`);
-    if (!entry.model && !person && ['noun', 'adj'].includes(w.pos) && entry.root) lacking.model.push(w.id);
+    else if (!person && ['noun', 'adj'].includes(w.pos)) toDecide.none.push(`${w.id}\t${w.lemma}\t${entry.root?.join('') ?? '-'}`);
+    if (!entry.model && !person && ['noun', 'adj'].includes(w.pos)) lacking.model.push(w.id);
     if (w.pos === 'noun') {
       const hint = hints.get(w.id)?.sg3ms;
       // On the plural, not the dual (שָׁעוֹת, not שְׁעָתַיִם): a paired body part (יָדַיִם) has Wiktionary's table anyway.
