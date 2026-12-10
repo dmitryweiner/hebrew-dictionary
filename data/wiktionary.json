@@ -861,7 +861,7 @@
 "היריון": {"pos":"noun","nikud":"הֵרָיוֹן","tr":"herayón","gender":"m","pattern":"קִטָּלוֹן","root":["ה","ר","ה"],"en":["pregnancy"],"pl":"הֶרְיוֹנוֹת"},
 "עד~2": {"pos":"noun","nikud":"עֵד","tr":"ed","gender":"m","en":["a witness"],"cons":"עד"},
 "הסתיים": {"pos":"verb","nikud":"הִסְתַּיֵּם","tr":"histayém","en":["To finish, to be completed."]},
-"מנה": {"pos":"noun","nikud":"מָנֶה","tr":"mané","gender":"m","root":["מ","נ","ה"],"en":["mina"],"pl":"מָנִים","cons":"מְנֵה","plcons":"מְנֵי"},
+"מנה": {"pos":"noun","nikud":"מָנָה","tr":"maná","gender":"f","pattern":"קָטָל","root":["מ","נ","ה"],"en":["portion","dose, share, unit, ration","dish (food)","quotient"],"pl":"מָנוֹת","f":"מָנָה"},
 "חג": {"pos":"noun","nikud":"חַג","tr":"khag","gender":"m","pattern":"קֶטֶל","root":["ח","ג","ג"],"en":["holiday (day on which a festival or celebration is observed)","any of Passover, Shavuot, Sukkot, or Shemini Atzeret"],"pl":"חַגִּים","cons":"חַג","plcons":"חַגֵּי","possSg":{"1s":"חַגִּי","1p":"חַגֵּנוּ","2ms":"חַגְּךָ","2fs":"חַגֵּךְ","2mp":"חַגְּכֶם","2fp":"חַגְּכֶן","3ms":"חַגּוֹ","3fs":"חַגָּהּ","3mp":"חַגָּם","3fp":"חַגָּן"},"possPl":{"1s":"חַגַּי","1p":"חַגֵּינוּ","2ms":"חַגֶּיךָ","2fs":"חַגַּיִךְ","2mp":"חַגֵּיכֶם","2fp":"חַגֵּיכֶן","3ms":"חַגָּיו","3fs":"חַגֶּיהָ","3mp":"חַגֵּיהֶם","3fp":"חַגֵּיהֶן"}},
 "דמיין": {"pos":"verb","nikud":"דִּמְיֵן","tr":"dimyén","en":["To imagine, envision, picture."]},
 "נוח": {"pos":"adj","nikud":"נוֹחַ","tr":"nóakh","en":["comfortable, easy","convenient","easy-going"],"fs":"נוֹחָה","mp":"נוֹחִים","fp":"נוֹחוֹת"},

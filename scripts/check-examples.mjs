@@ -10,7 +10,8 @@
 //   HF_HOME=.cache/hf HF_HUB_OFFLINE=1 .cache/venv/bin/python -I scripts/vocalize.py
 //   node scripts/check-examples.mjs --compare
 //
-// The source is a batch's JSONL or, by default, data/examples.tsv. Files:
+// The source is a batch's answer (*.answer.txt or *.jsonl) or, by default,
+// data/examples.tsv. Files:
 // .cache/examples-check/input.tsv (id, example, plain), output.tsv (the same
 // plus the model's nikud).
 // Example: node scripts/check-examples.mjs --prepare .cache/batches/batch-0001.jsonl
@@ -18,6 +19,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { parseAnswer } from './lib/batch-answer.mjs';
 import { plene, translit } from './lib/nikud.mjs';
 
 const root = resolve(import.meta.dirname, '..');
@@ -30,18 +32,20 @@ const WORD = /[א-ת][ְ-ׇא-ת]*/gu;
 
 if (args.prepare) {
   const source = positionals[0] ?? resolve(root, 'data/examples.tsv');
-  const examples = source.endsWith('.jsonl')
-    ? readFileSync(source, 'utf8')
-        .split('\n')
-        .filter(Boolean)
-        .flatMap((l) => {
-          const x = JSON.parse(l);
-          return (x.examples ?? []).map((e) => [x.id, e.he]);
-        })
-    : readFileSync(source, 'utf8')
-        .split('\n')
-        .filter((l) => l && !l.startsWith('#'))
-        .map((l) => l.split('\t').slice(0, 2));
+  const examples = source.endsWith('.answer.txt')
+    ? parseAnswer(readFileSync(source, 'utf8')).flatMap((x) => (x.examples ?? []).map((e) => [x.id, e.he]))
+    : source.endsWith('.jsonl')
+      ? readFileSync(source, 'utf8')
+          .split('\n')
+          .filter(Boolean)
+          .flatMap((l) => {
+            const x = JSON.parse(l);
+            return (x.examples ?? []).map((e) => [x.id, e.he]);
+          })
+      : readFileSync(source, 'utf8')
+          .split('\n')
+          .filter((l) => l && !l.startsWith('#'))
+          .map((l) => l.split('\t').slice(0, 2));
   mkdirSync(dir, { recursive: true });
   const lines = examples.map(([id, he]) => [id, he, he.replace(WORD, (w) => plene(w))].join('\t'));
   writeFileSync(resolve(dir, 'input.tsv'), lines.join('\n') + '\n');
