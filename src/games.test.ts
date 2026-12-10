@@ -33,7 +33,8 @@ describe('the words of the games (decision 46)', () => {
 
   it('leave the rude words out unless the setting lets them in (decision 55)', () => {
     const rude = words.filter(isRude).map((w) => w.id);
-    expect(rude.toSorted()).toEqual(['הזדיין', 'זונה', 'זיין', 'זין', 'חרא', 'מזוין', 'תחת'].toSorted());
+    // The first wave's; later waves bring more (מַמְזֵר).
+    expect(rude).toEqual(expect.arrayContaining(['הזדיין', 'זונה', 'זיין', 'זין', 'חרא', 'מזוין', 'תחת']));
     expect(games.map((w) => w.id)).not.toContain('חרא');
     expect(games.map((w) => w.id)).toContain('כלב');
     expect(gameWords(words, true).map((w) => w.id)).toContain('חרא');

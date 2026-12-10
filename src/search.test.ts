@@ -37,8 +37,8 @@ describe('search in Hebrew', () => {
   });
 
   it("finds a verb by its dictionary form, the past's он", () => {
-    const wrote = first('כתב');
-    expect(wrote.word.id).toBe('כתב');
+    const wrote = search(index, 'כתב', '').find((f) => f.word.id === 'כתב');
+    if (!wrote) throw new Error('no כתב');
     expect(hitLabels(wrote)).toEqual(['כָּתַב · прош., он']);
   });
 
@@ -59,8 +59,9 @@ describe('search in Hebrew', () => {
   });
 
   it('then the words of the root, then the forms that start with the query, by frequency', () => {
+    // The noun כְּתָב, whose headword it is, before the verb's past כָּתַב; then the root's מִכְתָּב.
     const found = search(index, 'כתב', '');
-    expect(ids(found).slice(0, 2)).toEqual(['כתב', 'מכתב']);
+    expect(ids(found).slice(0, 3)).toEqual(['כתב~2', 'כתב', 'מכתב']);
     const start = search(index, 'ספ', '');
     expect(start.length).toBeGreaterThan(3);
     const ranks = start.map((f) => f.word.rank);

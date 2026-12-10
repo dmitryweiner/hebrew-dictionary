@@ -52,7 +52,10 @@ for (const line of readFileSync(resolve(root, '.cache/dl/kaikki-he.jsonl'), 'utf
   const conj = e.inflection_templates?.find((t) => t.name === 'he-conj');
   if (e.pos !== 'verb' || !conj) continue;
   if (!tables.has(e.word)) tables.set(e.word, []);
-  tables.get(e.word).push({ binyan: BINYAN[conj.args['1']], root: [...(conj.args['2'] ?? '')], forms: e.forms ?? [] });
+  // The root's letters only: Wiktionary writes שׁוב with the shin's dot.
+  tables
+    .get(e.word)
+    .push({ binyan: BINYAN[conj.args['1']], root: [...(conj.args['2'] ?? '').replace(/[^א-ת]/gu, '')], forms: e.forms ?? [] });
 }
 const hspellImperatives = new Set();
 for (const line of readFileSync(resolve(root, '.cache/dl/woo-forms.txt'), 'utf8').split('\n')) {
@@ -104,7 +107,8 @@ function conjugated(table) {
         .filter(([k]) => k.startsWith(`${prefix}.`))
         .map(([k, f]) => [k.slice(prefix.length + 1), { nikud: f.defective, plain: f.plain, translit: f.translit }]),
     );
-  const inf = c.infinitive && { nikud: c.infinitive.defective, plain: c.infinitive.plain, translit: c.infinitive.translit };
+  const i = c['infinitive.inf'];
+  const inf = i && { nikud: i.defective, plain: i.plain, translit: i.translit };
   return { infinitive: inf, present: pick('present'), past: pick('past'), future: pick('future') };
 }
 

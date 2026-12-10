@@ -106,7 +106,8 @@ their results there. A fresh clone first runs `sh scripts/fetch-sources.sh`.
   stress, gender, root, plural, constructs, possessive and preposition
   tables, adjective forms, English glosses).
 - `scripts/batch-input.mjs` — a batch's input for a subagent: the words
-  (`--from 1 --to 100`, or `--next 100` of those without examples) with
+  (`--from 1 --to 100`, or `--next 100` of those without examples, `--skip
+100` for the next batch side by side) with
   their forms and what to write; when a word needs a model, the models to
   choose from as its first line. How to run a batch and the rules of its
   answer: `docs/data.md`, "The batches" (each batch only with the user's
@@ -163,7 +164,8 @@ lines of the sample ~1.5–3 h (slower while other work runs);
 `extract-wiktionary.mjs` ~1 s each; `build-dictionary.mjs` ~0.2 s;
 `fetch-emoji.mjs` ~3 s with the downloads, ~0.1 s when nothing is new.
 A batch of 100 words: `batch-input.mjs` ~0.1 s; the lean subagent
-~7–8 min and ~105–130k tokens; `merge-batch.mjs --dry --words` ~0.7 s;
+~8–10 min and ~130–140k tokens (Opus, wave 2; Sonnet ~5 min, ~110k);
+`merge-batch.mjs --dry --words` ~0.7 s;
 `check-examples.mjs` with `vocalize.py` ~10 s for its 200 examples, the
 model's load included. Probes: `probe/lemma-frequency.mjs` ~5 s,
 `probe/wiktionary-coverage.mjs` ~1 s, `probe/nikud-rules.mjs` ~1.5 s,
