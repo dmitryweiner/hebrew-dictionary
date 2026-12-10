@@ -5,13 +5,15 @@
 // A headword: a verb's infinitive (decision 20; the past 3ms for pual and
 // hufal) with its past 3ms as `dict`; any other word's citation form, its
 // plain spelling the list's id. Transliteration by rules
-// (scripts/lib/nikud.mjs), the headword's stress from Wiktionary's
-// transcription, an infinitive's on its last syllable (a segolate one's —
-// לָלֶכֶת — on the one before). Forms: a verb's from data/verbs.json; a
-// noun's plural, dual and constructs from Wiktionary, its possessives from
-// Wiktionary's table, else built (scripts/lib/nouns.mjs) only from a
-// 3ms hint of data/forms.tsv; an adjective's from Wiktionary; a
-// preposition's or particle's table with pronoun endings from Wiktionary.
+// (scripts/lib/nikud.mjs), the headword's stress from a batch's stressed
+// Cyrillic of data/forms.tsv, else Wiktionary's transcription, an
+// infinitive's on its last syllable (a segolate one's — לָלֶכֶת — on the one
+// before). Forms: a verb's from data/verbs.json; a noun's gender, plural,
+// dual and constructs from data/forms.tsv, else Wiktionary, its possessives
+// from Wiktionary's table, else built (scripts/lib/nouns.mjs) only from a
+// 3ms hint of data/forms.tsv; an adjective's from data/forms.tsv, else
+// Wiktionary; a preposition's or particle's table with pronoun endings from
+// Wiktionary.
 // A picture (decision 37): the emoji of data/pictures.tsv, none for `none`.
 // A model (decision 32): a person's of data/models.tsv, else Wiktionary's
 // where scripts/lib/models.mjs confirms it strictly; a verb's is its binyan.
@@ -59,9 +61,9 @@ const words = tsv(data('words.tsv'))
   .map(([rank, id, pos, lemma]) => ({ rank: Number(rank), id, pos, lemma }));
 const verbs = new Map(json(data('verbs.json'), []).map((v) => [v.id, v]));
 const wiktionary = json(data('wiktionary.json'), {});
-/** id → key forms by slot (data/forms.tsv: id, slot, nikud): sg3ms for the possessives; pl, cons, fs, mp… over Wiktionary's */
+/** id → key forms by slot (data/forms.tsv: id, slot, value): sg3ms for the possessives; pl, cons, fs, mp…, gender, stress over Wiktionary's */
 const hints = new Map();
-for (const [id, slot, nikud] of tsv(data('forms.tsv'))) hints.set(id, { ...hints.get(id), [slot]: nikud });
+for (const [id, slot, value] of tsv(data('forms.tsv'))) hints.set(id, { ...hints.get(id), [slot]: value });
 /** id → senses (data/ru.tsv: id, sense number, Russian words separated by ", ", note) */
 const senses = new Map();
 for (const [id, , ru, note] of tsv(data('ru.tsv'))) {
@@ -152,9 +154,16 @@ for (const w of words) {
     entry.lemma = {
       nikud: w.lemma,
       plain,
-      translit: w.pos === 'prefix' ? (PREFIX_TRANSLIT[plain] ?? rules) : wk.tr ? stressFrom(wk.tr, rules) : rules,
+      translit:
+        w.pos === 'prefix'
+          ? (PREFIX_TRANSLIT[plain] ?? rules)
+          : keyForm('stress')
+            ? stressFrom(keyForm('stress'), rules)
+            : wk.tr
+              ? stressFrom(wk.tr, rules)
+              : rules,
     };
-    entry.gender = w.pos === 'noun' ? gender(wk.gender) : undefined;
+    entry.gender = w.pos === 'noun' ? gender(keyForm('gender')) : undefined;
     const own = roots.get(w.id);
     // A root of data/roots.tsv wins: Wiktionary errs at times (גַּב under ג־נ־ב).
     entry.root = rootLetters(own ? (own === '-' ? undefined : [...own]) : wk.root);
@@ -174,9 +183,9 @@ for (const w of words) {
     if (w.pos === 'noun') {
       const hint = hints.get(w.id)?.sg3ms;
       // On the plural, not the dual (שָׁעוֹת, not שְׁעָתַיִם): a paired body part (יָדַיִם) has Wiktionary's table anyway.
-      const pl = wk.pl ?? wk.dual;
-      const plcons = wk.plcons && /[\u05B0-\u05BC]/u.test(wk.plcons) ? wk.plcons : undefined;
-      const generated = hint ? possessives({ sg: w.lemma, sg3ms: hint, cons: wk.cons, pl, plcons }) : {};
+      const pl = keyForm('pl') ?? wk.dual;
+      const plcons = hints.get(w.id)?.plcons ?? (wk.plcons && /[\u05B0-\u05BC]/u.test(wk.plcons) ? wk.plcons : undefined);
+      const generated = hint ? possessives({ sg: w.lemma, sg3ms: hint, cons: keyForm('cons'), pl, plcons }) : {};
       const forms = compact({
         kind: 'noun',
         pl: keyForm('pl') && form(keyForm('pl')),

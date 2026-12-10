@@ -7,6 +7,8 @@ import { counted, texts } from './texts';
 const currentTabs = () => $$('.tabs [aria-current="page"]').map((a) => a.dataset.tab);
 /** An element's text with the no-break spaces of numbers as plain ones. */
 const spaced = (selector: string) => text(selector)?.replace(/\s/gu, ' ') ?? null;
+/** A saved dictionary of a thousand words, whichever wave the real one has reached. */
+const THOUSAND = { ...SAMPLE, words: SAMPLE.words.slice(0, 1000) };
 
 let stop: () => void = () => {};
 beforeEach(async () => {
@@ -63,14 +65,14 @@ describe('the dictionary download', () => {
   });
 
   it('offers a new version above the search with its words added, while reading the older one', async () => {
-    stop = await start({ db: fakeDatabase({ saved: SAMPLE, status: 'outdated' }).db });
+    stop = await start({ db: fakeDatabase({ saved: THOUSAND, status: 'outdated' }).db });
     expect(spaced('.download-panel.outdated p')).toBe('Вышла новая версия словаря: 10 000 слов, из них 9 000 новых · 5 МБ');
     expect(text('button.download')).toBe(texts.db.update);
     expect($('#search')).not.toBeNull();
   });
 
   it('tells only the word count of a new version that adds none', async () => {
-    stop = await start({ db: fakeDatabase({ saved: SAMPLE, status: 'outdated', words: SAMPLE.words.length }).db });
+    stop = await start({ db: fakeDatabase({ saved: THOUSAND, status: 'outdated', words: 1000 }).db });
     expect(spaced('.download-panel.outdated p')).toBe('Вышла новая версия словаря: 1 000 слов · 5 МБ');
   });
 
@@ -152,7 +154,7 @@ describe('the settings', () => {
   });
 
   it('offer a new version of the dictionary under its word count, and update it', async () => {
-    const fake = fakeDatabase({ saved: SAMPLE, status: 'outdated' });
+    const fake = fakeDatabase({ saved: THOUSAND, status: 'outdated' });
     stop = await start({ db: fake.db });
     await go('#/settings');
     expect(spaced('.download-panel.outdated p')).toBe('Вышла новая версия словаря: 10 000 слов, из них 9 000 новых · 5 МБ');

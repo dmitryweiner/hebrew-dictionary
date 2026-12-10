@@ -35,6 +35,9 @@ The shared conventions behind this setup are in `~/projects/CLAUDE.md` and
 - `plans/2026-12-10-stage6-release.md` — stage 6, release 1.0: the about
   page, a new version's words, the storage kept, the emoji copies, «Нашли
   ошибку?», the README; decisions 56–62.
+- `plans/2026-12-10-stage7-wave2.md` — stage 7, wave 2 (up to 3000 words,
+  release 1.1): the list's pass, the forms batches write where Wiktionary
+  has none, the batches; decisions 63–67.
 
 ## Commands
 
@@ -90,10 +93,14 @@ their results there. A fresh clone first runs `sh scripts/fetch-sources.sh`.
 - `scripts/word-list.mjs` — drafts and refreshes the word list `data/words.tsv`
   (the source of truth: rank, id, part of speech, citation form, ranking
   keys, note) from the ranking; keeps a person's rows (`by hand:`), which
-  claim their keys first; `data/not-words.tsv` drops or merges keys;
-  `--count 1000`.
+  claim their keys first; `data/not-words.tsv` drops or merges keys; one
+  word spelled two ways (שיכנע, שכנע) is one row; `--count 3000 --pool 0`;
+  `--todo 1001` prints a new wave's rows for a person's pass, `--decide
+<file>` writes the pass (`docs/data.md`, "A new wave's list").
 - `scripts/import-verbs.mjs` — the list's verbs from hebrew-verbs (forms,
-  Russian) with the imperative from Wiktionary into `data/verbs.json`.
+  Russian) with the imperative from Wiktionary into `data/verbs.json`; a
+  verb hebrew-verbs lacks, by its conjugator from Wiktionary's root and
+  binyan, else from a person's row of `data/roots.tsv` (id, root, binyan).
 - `scripts/extract-wiktionary.mjs` — what the build takes from Wiktionary for
   the list's words into `data/wiktionary.json` (headword, transcription with
   stress, gender, root, plural, constructs, possessive and preposition
@@ -106,8 +113,8 @@ their results there. A fresh clone first runs `sh scripts/fetch-sources.sh`.
   permission, decision 24).
 - `scripts/merge-batch.mjs` — checks a batch's answer and merges it into
   `data/` (`ru.tsv`, `examples.tsv`, `pictures.tsv`, `roots.tsv`,
-  `models.tsv`, and `forms.tsv` by id and slot), replacing only the fields
-  it writes; `--dry` only checks; `--words` also lists the examples' words
+  `models.tsv`, and `forms.tsv` by id and slot: key forms, gender, stress
+  where Wiktionary has none), replacing only the fields it writes; `--dry` only checks; `--words` also lists the examples' words
   whose nikud no source knows.
 - `scripts/lib/batch-answer.mjs` — reads a batch's plain-text answer (`@id`,
   `ru:`, `ex:`…), keeping only the fields its input asks for.

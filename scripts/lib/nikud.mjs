@@ -302,14 +302,19 @@ const CYRILLIC_VOWEL = /[аеэиоуяю]/gu;
  * sheva (mkhonít) that Russian textbooks keep (мехони́т) — so the stressed
  * vowel is counted from the word's end, where the two agree. A glide i
  * (ai, ei, oi) is no vowel. Unchanged when the transcription has no stress,
- * the word has one vowel, or the counts cannot meet.
- * @param {string} tr Wiktionary's transcription
+ * the word has one vowel, or the counts cannot meet. A batch's Cyrillic
+ * with its stress (ципо́р, where Wiktionary has none) is counted the same way.
+ * @param {string} tr Wiktionary's transcription, or a writer's stressed Cyrillic
  * @param {string} cyrillic the word's transliteration by the rules
  */
 export function stressFrom(tr, cyrillic) {
-  const latin = tr.split(',')[0].trim().toLowerCase().normalize('NFD');
-  if (latin.includes(' ') || latin.includes('-')) return cyrillic;
+  const first = tr.split(',')[0].trim().toLowerCase();
+  if (first.includes(' ') || first.includes('-')) return cyrillic;
   const vowels = [];
+  // A writer's Cyrillic in NFC: in NFD its й would be an и and a breve.
+  const own = /[а-яё]/u.test(first) ? first.normalize('NFC') : '';
+  for (const m of own.matchAll(/[аеёэиоуыяю]/gu)) vowels.push(own[m.index + 1] === STRESS);
+  const latin = own ? '' : first.normalize('NFD');
   for (let i = 0; i < latin.length; i++) {
     const ch = latin[i];
     if (!'aeiou'.includes(ch)) continue;

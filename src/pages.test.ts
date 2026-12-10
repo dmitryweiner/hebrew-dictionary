@@ -4,10 +4,11 @@
 // models and a model's page; the menorah (plans/2026-12-10-stage4-menorah.md).
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BINYAN_HEBREW, MENORAH } from './binyanim';
+import { BINYANIM } from './dictionary';
 import type { EmojiSupport } from './emoji';
 import { hashOf } from './routes';
 import { $, $$, button, click, fakeDatabase, fakeSpeaker, field, go, MemoryStorage, SAMPLE, start, text, type } from './testing';
-import { texts } from './texts';
+import { counted, fill, texts } from './texts';
 
 const items = () => $$('.results .word-item');
 const itemIds = () => items().map((a) => decodeURIComponent(a.getAttribute('href') ?? '').replace('#/word/', ''));
@@ -99,7 +100,8 @@ describe("a word's card", () => {
     expect(text('h1 .he')).toBe('סֵפֶר');
     expect(text('.headword .plain')).toBe('ספר');
     expect(text('.picture')).toBe('📖');
-    expect(text('.word-meta')).toBe('существительное, м. р. · № 217 по частоте');
+    const rank = SAMPLE.words.find((w) => w.id === 'ספר')?.rank;
+    expect(text('.word-meta')).toBe(`существительное, м. р. · № ${rank} по частоте`);
     expect($$('.senses li').map((li) => li.textContent)[0]).toBe('книга');
   });
 
@@ -107,7 +109,10 @@ describe("a word's card", () => {
     stop = await start();
     await go(word('ספר'));
     expect($('a.root')?.getAttribute('href')).toBe(hashOf({ page: 'root', root: 'ספר' }));
-    expect(text('a.root')).toBe('ס־פ־ר · ещё 3 слова');
+    // Its other words grow with each wave: סִפֵּר, מִסְפָּר, סִפּוּר in the first.
+    const others = SAMPLE.words.filter((w) => w.root?.join('') === 'ספר').length - 1;
+    expect(others).toBeGreaterThanOrEqual(3);
+    expect(text('a.root')).toBe(`ס־פ־ר · ${fill(texts.card.rootMore, { words: counted(others, texts.words) })}`);
     expect($('a.model')?.getAttribute('href')).toBe(hashOf({ page: 'model', model: 'קֵטֶל' }));
     expect(text('.model-meaning')).toBe(texts.models.meanings['קֵטֶל']);
   });
@@ -214,8 +219,15 @@ describe("a root's bush", () => {
     await go(hashOf({ page: 'root', root: 'ספר' }));
     expect(text('h1')).toBe('ס־פ־ר');
     expect($$('.bush h2').map((h) => h.textContent)).toEqual([texts.root.groups.verb, texts.root.groups.noun]);
-    expect(itemIds()).toEqual(['סיפר', 'ספר', 'מספר', 'סיפור']);
-    expect(text('.results .binyan-name')).toBe('пиэль');
+    // The verbs by binyan and frequency, then the nouns by frequency: סִפֵּר, then
+    // סֵפֶר, מִסְפָּר, סִפּוּר in the first wave, and the words of later ones.
+    const ofRoot = SAMPLE.words.filter((w) => w.root?.join('') === 'ספר').toSorted((a, b) => a.rank - b.rank);
+    const binyan = (w: (typeof ofRoot)[number]) => (w.binyan ? BINYANIM.indexOf(w.binyan) : 0);
+    const verbs = ofRoot.filter((w) => w.pos === 'verb').toSorted((a, b) => binyan(a) - binyan(b) || a.rank - b.rank);
+    const nouns = ofRoot.filter((w) => w.pos === 'noun');
+    expect(itemIds()).toEqual([...verbs, ...nouns].map((w) => w.id));
+    expect(itemIds().filter((id) => ['סיפר', 'ספר', 'מספר', 'סיפור'].includes(id))).toEqual(['סיפר', 'ספר', 'מספר', 'סיפור']);
+    expect($$('.results .binyan-name').map((b) => b.textContent)).toContain('пиэль');
   });
 
   it('tells a root without words', async () => {

@@ -17,9 +17,31 @@
 // from the key; a function word's from Wiktionary (adv, prep, pron, conj,
 // intj, num, particle, prefix; det → pron), else "particle" with a "pos?"
 // note. A key with several Wiktionary entries of its part of speech
-// (סֵפֶר, סַפָּר) gets a "homographs:" note for the manual pass.
+// (סֵפֶר, סַפָּר) gets a "homographs:" note for the manual pass. One word
+// spelled two ways (Wiktionary's שיכנע, hebrew-verbs' שכנע) is one row: keys
+// of one part of speech with the same headword join the key of hebrew-verbs,
+// else the biggest.
 //
-//   node scripts/word-list.mjs [--count 1000] [--pool 1400]
+// --todo <rank> prints, instead of the rows to look at, every row from that
+// rank on in one short line for the manual pass of a new wave: its notes, a
+// verb hebrew-verbs lacks ("verb?": often a participle or another verb's
+// form), the ranking's sources and the tokens that give it the most.
+//
+// --decide <file> first writes a person's decisions of that pass into
+// data/words.tsv (rows "by hand:") and data/not-words.tsv, a line each, the
+// row named by its id in the current data/words.tsv, the note after " | ":
+//
+//   מטר -> fix מֶטֶר | a metre                       the headword
+//   לשעבר -> pos adv לְשֶׁעָבַר | former              the part of speech and headword
+//   עורב -> row מעורב adj מְעֹרָב | involved          another word takes the row's keys
+//   מראה -> split מַרְאָה מַרְאֶה | a mirror          two homographs share the keys
+//   לפחד -> not פיחד|verb | its participles          the keys merge into a key (or drop)
+//   עדן|noun -> notkey | Eden, a name                one ranking key merges or drops
+//
+// The pool is the ranking's top keys the list is drawn from; a wave takes
+// more than it needs (merges move counts), --pool 0 takes all.
+//
+//   node scripts/word-list.mjs [--count 1000] [--pool 1400] [--todo 1001] [--decide decisions.txt]
 //
 // Reads .cache/lemma-ranking.tsv, .cache/dl/kaikki-he.jsonl,
 // ../hebrew-verbs/src/data/verbs.json (--verbs). Writes data/words.tsv and
@@ -35,6 +57,8 @@ const { values: args } = parseArgs({
   options: {
     count: { type: 'string', default: '1000' },
     pool: { type: 'string', default: '1400' },
+    todo: { type: 'string' },
+    decide: { type: 'string' },
     verbs: { type: 'string', default: resolve(root, '../hebrew-verbs/src/data/verbs.json') },
   },
 });
@@ -64,10 +88,61 @@ const tsv = (file) =>
         .map((l) => l.split('\t'))
     : [];
 
+if (args.decide) decide(args.decide);
+
+/** Writes a person's decisions (--decide) into data/words.tsv and data/not-words.tsv. */
+function decide(file) {
+  const wordsFile = resolve(root, 'data/words.tsv');
+  const notFile = resolve(root, 'data/not-words.tsv');
+  const [head, ...lines] = tsv(wordsFile);
+  const byId = new Map(lines.map((c) => [c[1], c]));
+  const ids = new Set(byId.keys());
+  const notLines = [];
+  const errors = [];
+  for (const raw of readFileSync(file, 'utf8').split('\n')) {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) continue;
+    const [, target, verb, rest = '', note = ''] = line.match(/^(\S+) -> (\S+) ?([^|]*?)\s*(?:\|\s*(.*))?$/u) ?? [];
+    const words = rest.split(/\s+/u).filter(Boolean);
+    if (verb === 'notkey') {
+      notLines.push([target, note, words[0] ?? '']);
+      continue;
+    }
+    const row = byId.get(target);
+    if (!row) {
+      errors.push(`no row ${target}: ${line}`);
+      continue;
+    }
+    const [, id, pos, , keys] = row;
+    const by = `by hand: ${note}`;
+    if (verb === 'fix') byId.set(id, ['0', id, pos, words[0], keys, by]);
+    else if (verb === 'pos') byId.set(id, ['0', id, words[0], words[1], keys, by]);
+    else if (verb === 'row') {
+      byId.delete(id);
+      if (ids.has(words[0]) && words[0] !== id) errors.push(`id ${words[0]} taken: ${line}`);
+      byId.set(words[0], ['0', words[0], words[1], words[2], keys, by]);
+    } else if (verb === 'split') {
+      let other = `${id.replace(/~\d+$/u, '')}~2`;
+      for (let n = 3; ids.has(other); n++) other = `${id.replace(/~\d+$/u, '')}~${n}`;
+      ids.add(other);
+      byId.set(id, ['0', id, pos, words[0], keys, by]);
+      byId.set(other, ['0', other, pos, words[1], keys, `by hand: split from ${words[0]}`]);
+    } else if (verb === 'not') {
+      byId.delete(id);
+      for (const key of keys.split(',')) notLines.push([key, note, words[0] ?? '']);
+    } else errors.push(`unknown decision: ${line}`);
+  }
+  if (errors.length) throw new Error(errors.join('\n'));
+  writeFileSync(wordsFile, [head, ...byId.values()].map((c) => c.join('\t')).join('\n') + '\n');
+  const old = readFileSync(notFile, 'utf8').trimEnd();
+  writeFileSync(notFile, [old, ...notLines.map((c) => c.join('\t'))].join('\n') + '\n');
+  console.log(`--decide: ${byId.size} rows, ${notLines.length} keys in data/not-words.tsv`);
+}
+
 // The ranking: key → count, sources.
 const ranking = tsv(resolve(root, '.cache/lemma-ranking.tsv'))
-  .slice(1, Number(args.pool) + 1)
-  .map(([, key, count, , sources]) => ({ key, count: Number(count), sources }));
+  .slice(1, (Number(args.pool) || Infinity) + 1)
+  .map(([, key, count, , sources, top]) => ({ key, count: Number(count), sources, top }));
 
 // What is no word of its own: key → into (or '' for dropped).
 const notWords = new Map(tsv(resolve(root, 'data/not-words.tsv')).map(([key, , into = '']) => [key, into]));
@@ -141,6 +216,40 @@ for (const group of bySpelling.values()) {
     }
   }
 }
+// One word spelled two ways (Wiktionary's שיכנע, hebrew-verbs' שכנע: both
+// שִׁכְנֵעַ): keys of one part of speech with one and the same headword join
+// the key of hebrew-verbs, else the biggest.
+const POINTS = /[֑-ֽ֯]/gu;
+const headwords = (key) => {
+  const [word, kind] = key.split('|');
+  if (kind === 'verb' && verbs.has(word)) return [verbs.get(word).past['3ms'].nikud];
+  return [
+    ...new Set(
+      (kaikki.get(key) ?? [])
+        .map(wv)
+        .filter(Boolean)
+        .map((f) => f.normalize('NFC').replace(POINTS, '')),
+    ),
+  ];
+};
+const byHeadword = new Map();
+for (const row of byKey.values()) {
+  const heads = headwords(row.key);
+  if (heads.length !== 1) continue;
+  const head = `${heads[0].normalize('NFC').replace(POINTS, '')}|${row.key.split('|')[1]}`;
+  if (!byHeadword.has(head)) byHeadword.set(head, []);
+  byHeadword.get(head).push(row);
+}
+for (const group of byHeadword.values()) {
+  if (group.length < 2) continue;
+  const ofVerbs = (row) => verbs.has(row.key.split('|')[0]) && row.key.endsWith('|verb');
+  const [big, ...rest] = group.toSorted((a, b) => Number(ofVerbs(b)) - Number(ofVerbs(a)) || b.count - a.count);
+  for (const row of rest) {
+    big.count += row.count;
+    big.keys.push(...row.keys);
+    byKey.delete(row.key);
+  }
+}
 rows.push(...byKey.values());
 
 const ids = new Set(manualRows.map((c) => c[1]));
@@ -178,4 +287,14 @@ for (const row of rows.toSorted((a, b) => b.count - a.count)) {
 
 writeFileSync(resolve(root, 'data/words.tsv'), ['rank\tid\tpos\tlemma\tkeys\tnote', ...out.map((l) => l.join('\t'))].join('\n') + '\n');
 console.log(`data/words.tsv: ${out.length} words (${manualRows.length} kept by hand); to look at: ${todo.length}`);
-console.log(todo.join('\n'));
+if (args.todo) {
+  const byRankingKey = new Map(ranking.map((r) => [r.key, r]));
+  for (const [rank, id, pos, lemma, keys, note] of out.slice(Number(args.todo) - 1)) {
+    const first = byRankingKey.get(keys.split(',')[0]);
+    const top = (first?.top ?? '').split(' ').slice(0, 3).join(' ');
+    const verb = pos === 'verb' && !verbs.has(id.replace(/~\d+$/u, '')) ? 'verb? ' : '';
+    console.log(
+      `${rank} ${id} ${pos} ${lemma} ${verb}${note ? `[${note}] ` : ''}${first?.sources ?? ''}: ${top}${keys.includes(',') ? ` +${keys.split(',').length - 1}` : ''}`,
+    );
+  }
+} else console.log(todo.join('\n'));

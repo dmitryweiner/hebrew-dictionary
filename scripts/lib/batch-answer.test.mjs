@@ -49,6 +49,26 @@ describe('parseAnswer', () => {
     expect(parseAnswer(ANSWER, needs)[0]?.model).toBe('קֵטֶל');
   });
 
+  it("reads the forms and the headword's stress Wiktionary lacks", () => {
+    const text = `@קלטת
+gender: f
+pl: קַלָּטוֹת
+cons: קַלֶּטֶת
+plcons: קַלְּטוֹת
+stress: кале́тет
+
+@פראי
+fs: פְּרָאִית
+mp: פְּרָאִיִּים
+fp: פְּרָאִיּוֹת
+stress: праи́
+`;
+    const needs = needsOf('1 | קלטת | noun | קַלֶּטֶת | need: gender, pl, cons, plcons, stress\n2 | פראי | adj | פְּרָאִי | need: fs, mp');
+    const [tape, wild] = parseAnswer(text, needs);
+    expect(tape).toEqual({ id: 'קלטת', gender: 'f', pl: 'קַלָּטוֹת', cons: 'קַלֶּטֶת', plcons: 'קַלְּטוֹת', stress: 'кале́тет' });
+    expect(wild).toEqual({ id: 'פראי', fs: 'פְּרָאִית', mp: 'פְּרָאִיִּים' });
+  });
+
   it('normalizes the text to NFC', () => {
     const decomposed = '@ספר\nsg3ms: סִפְרוֹ'.normalize('NFD');
     expect(parseAnswer(decomposed)[0]?.sg3ms).toBe('סִפְרוֹ'.normalize('NFC'));

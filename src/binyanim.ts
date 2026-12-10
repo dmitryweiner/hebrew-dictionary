@@ -222,8 +222,9 @@ const example = (id: string, nikud: string, plain: string, translit: string, ru:
 /**
  * Frequent verbs with a strong root, where the model shows as it is;
  * hitpael's also with the swap of ת (הִסְתַּכֵּל). As the dictionary has
- * them (a test keeps them equal); pual's and hufal's, which the first
- * thousand has none of, are hebrew-verbs' (decision 42).
+ * them (a test keeps them equal); pual's, which the dictionary has fewer
+ * than five of, are hebrew-verbs' (decision 42); hufal's are the
+ * dictionary's since wave 2.
  */
 export const BINYAN_EXAMPLES: Readonly<Record<Binyan, readonly BinyanExample[]>> = {
   paal: [
@@ -262,11 +263,11 @@ export const BINYAN_EXAMPLES: Readonly<Record<Binyan, readonly BinyanExample[]>>
     example('הזמין', 'לְהַזְמִין', 'להזמין', 'леhазми́н', 'приглашать, заказывать'),
   ],
   hufal: [
-    example('הוזמן', 'הֻזְמַן', 'הוזמן', 'hузма́н', 'быть приглашённым, быть заказанным'),
-    example('הושלם', 'הֻשְׁלַם', 'הושלם', 'hушла́м', 'быть завершённым'),
     example('הופתע', 'הֻפְתַּע', 'הופתע', 'hуфта́', 'быть удивлённым'),
+    example('הוזמן', 'הֻזְמַן', 'הוזמן', 'hузма́н', 'быть приглашённым, быть заказанным'),
     example('הותקף', 'הֻתְקַף', 'הותקף', 'hутка́ф', 'быть атакованным'),
-    example('הושמד', 'הֻשְׁמַד', 'הושמד', 'hушма́д', 'быть уничтоженным'),
+    example('הושלם', 'הֻשְׁלַם', 'הושלם', 'hушла́м', 'быть завершённым'),
+    example('הוטרד', 'הֻטְרַד', 'הוטרד', 'hутра́д', 'быть обеспокоенным'),
   ],
   hitpael: [
     example('התקשר', 'לְהִתְקַשֵּׁר', 'להתקשר', 'леhиткаше́р', 'звонить, связываться'),

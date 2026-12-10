@@ -15,9 +15,11 @@
 // (senses, examples, emoji, root, sg3ms — a noun's "his …" with nikud where
 // Wiktionary has no possessive table, model — a noun's or adjective's where
 // neither data/models.tsv nor Wiktionary confirmed by scripts/lib/models.mjs
-// gives one; Wiktionary's unconfirmed model comes as "model? …"). When a
-// word needs a model, the first line lists the models to choose from, each
-// with the dictionary's words of it (decision 32).
+// gives one; Wiktionary's unconfirmed model comes as "model? …"; what
+// neither Wiktionary nor data/forms.tsv gives: a noun's gender, plural and
+// constructs, an adjective's forms, the headword's stress). When a word
+// needs a model, the first line lists the models to choose from, each with
+// the dictionary's words of it (decision 32).
 // Example: node scripts/batch-input.mjs --from 101 --to 200
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -57,6 +59,16 @@ const table = (file) =>
 /** A person's models and roots: a word with a row needs no model; a root of roots.tsv wins over Wiktionary's, as in the build. */
 const models = table('data/models.tsv');
 const ownRoots = table('data/roots.tsv');
+/** id → slot → value of data/forms.tsv: a person's or a batch's key forms, gender and stress, which win over Wiktionary's in the build. */
+const hints = new Map();
+for (const [id, slot, value] of existsSync(resolve(root, 'data/forms.tsv'))
+  ? readFileSync(resolve(root, 'data/forms.tsv'), 'utf8')
+      .split('\n')
+      .filter((l) => l && !l.startsWith('#'))
+      .map((l) => l.split('\t'))
+  : [])
+  hints.set(id, { ...hints.get(id), [slot]: value });
+const NIKUD = /[\u05B0-\u05BC]/u;
 const words = readFileSync(resolve(root, 'data/words.tsv'), 'utf8')
   .trim()
   .split('\n')
@@ -72,14 +84,16 @@ const wiktionary = json(resolve(root, 'data/wiktionary.json'), {});
 const pictures = json(resolve(root, '../hebrew-verbs/src/data/pictures.json'), {});
 
 /** A verb's forms (infinitive, present, past, future, imperative) or a noun's, an adjective's, a preposition's from Wiktionary. */
-function formsOf(v, wk) {
+function formsOf(v, wk, own = {}) {
   if (v) {
     const tables = [v.present, v.past, v.future, v.imperative].filter(Boolean);
     const all = [v.infinitive, ...tables.flatMap((t) => Object.values(t))].filter(Boolean).map((f) => f.nikud);
     return [...new Set(all)];
   }
-  const own = [wk.pl, wk.dual, wk.cons, wk.plcons, wk.fs, wk.mp, wk.fp, wk.possSg?.['3ms'], wk.possSg?.['1s'], wk.possPl?.['1s']];
-  return [...new Set([...own, ...Object.values(wk.table ?? {})].filter(Boolean))];
+  const slot = (s) => own[s] ?? wk[s];
+  const key = [slot('pl'), wk.dual, slot('cons'), slot('plcons'), slot('fs'), slot('mp'), slot('fp'), slot('sg3ms') ?? wk.possSg?.['3ms']];
+  const more = [wk.possSg?.['1s'], wk.possPl?.['1s'], ...Object.values(wk.table ?? {})];
+  return [...new Set([...key, ...more].filter(Boolean))];
 }
 
 const lines = words.map((w) => {
@@ -87,14 +101,15 @@ const lines = words.map((w) => {
   const v = verbs.get(w.id);
   const need = [];
   const parts = [`${w.rank}`, w.id, w.pos, v?.lemma?.nikud ?? w.lemma];
-  if (wk.gender) parts.push(`gender ${wk.gender}`);
+  const knownGender = hints.get(w.id)?.gender ?? wk.gender;
+  if (knownGender) parts.push(`gender ${knownGender}`);
   const own = ownRoots.get(w.id);
   const rootLetters = own ? (own === '-' ? undefined : [...own]) : (v?.root ?? wk.root);
   if (rootLetters) parts.push(`root ${rootLetters.join('')}`);
   else if (!own && ['noun', 'adj'].includes(w.pos)) need.push('root');
   if (wk.en?.length) parts.push(`en: ${wk.en.slice(0, 3).join(' | ')}`);
   // The word's forms with nikud, so the writer need not look them up.
-  const forms = formsOf(v, wk);
+  const forms = formsOf(v, wk, hints.get(w.id));
   if (forms.length) parts.push(`forms: ${forms.join(' ')}`);
   if (v?.ru) parts.push(`ru (keep): ${v.ru.join(', ')}`);
   else need.push('senses');
@@ -103,6 +118,16 @@ const lines = words.map((w) => {
   if (v && picture) parts.push(`picture (keep): ${picture.kind === 'emoji' ? picture.emoji : picture.kind}`);
   else need.push('emoji');
   if (w.pos === 'noun' && !wk.possSg) need.push('sg3ms');
+  // What Wiktionary lacks: the build takes it from data/forms.tsv.
+  const has = (slot) => Boolean(hints.get(w.id)?.[slot] ?? wk[slot]);
+  if (w.pos === 'noun') {
+    if (!has('gender')) need.push('gender');
+    if (!has('pl') && !wk.dual) need.push('pl');
+    if (!has('cons')) need.push('cons');
+    if (!hints.get(w.id)?.plcons && !(wk.plcons && NIKUD.test(wk.plcons))) need.push('plcons');
+  }
+  if (w.pos === 'adj') for (const slot of ['fs', 'mp', 'fp']) if (!has(slot)) need.push(slot);
+  if (!v && w.pos !== 'prefix' && !wk.tr && !hints.get(w.id)?.stress) need.push('stress');
   if (['noun', 'adj'].includes(w.pos) && !models.has(w.id) && !fromWiktionary(wk.pattern, rootLetters, w.lemma)) {
     need.push('model');
     if (canonical(wk.pattern)) parts.push(`model? ${canonical(wk.pattern)} (Wiktionary)`);

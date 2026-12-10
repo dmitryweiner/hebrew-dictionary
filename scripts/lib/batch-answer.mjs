@@ -11,6 +11,10 @@
 //   root: ספר
 //   model: קֵטֶל
 //
+// What Wiktionary lacks of a word comes the same way: a noun's "gender:"
+// (m, f, mf), "pl:", "cons:", "plcons:", an adjective's "fs:", "mp:", "fp:",
+// the headword's "stress:" (its Cyrillic with the stress mark: ципо́р).
+//
 // A "ru:" line is a sense (words by commas, a note after " | "); "ex:" an
 // example (Hebrew " = " Russian). parseAnswer gives the objects
 // scripts/merge-batch.mjs checks, NFC, with only the fields the batch's
@@ -19,9 +23,11 @@
 //   import { needsOf, parseAnswer } from './lib/batch-answer.mjs';
 //   parseAnswer(text, needsOf(inputText)); // -> [{ id, senses, examples, emoji, … }]
 
-const FIELDS = new Set(['ru', 'ex', 'emoji', 'sg3ms', 'root', 'model']);
-/** The answer's field for an input's need: senses come as "ru:", examples as "ex:". */
-const NEED = { senses: 'senses', examples: 'examples', emoji: 'emoji', sg3ms: 'sg3ms', root: 'root', model: 'model' };
+/** The key forms and the headword's facts a batch writes where Wiktionary has none. */
+export const FORM_FIELDS = ['gender', 'pl', 'cons', 'plcons', 'fs', 'mp', 'fp', 'stress'];
+const FIELDS = new Set(['ru', 'ex', 'emoji', 'sg3ms', 'root', 'model', ...FORM_FIELDS]);
+/** The answer's field for an input's need: senses come as "ru:", examples as "ex:", the rest by their own name. */
+const NEED = { senses: 'senses', examples: 'examples' };
 
 /**
  * id → the fields its input line asks for (after "need:").

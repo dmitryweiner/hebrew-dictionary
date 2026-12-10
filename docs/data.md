@@ -24,24 +24,57 @@ runs from `data/` alone.
 
 ## Files
 
-| File                   | What                                                                                                     | Made by                        |
-| ---------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| `data/words.tsv`       | the words by frequency: rank, id, part of speech, citation form, ranking keys, note                      | `word-list.mjs`, then a person |
-| `data/not-words.tsv`   | ranking keys that are no words of their own: dropped or merged, with the reason                          | a person                       |
-| `data/verbs.json`      | the verbs' binyan, root, forms and Russian (hebrew-verbs), the imperative                                | `import-verbs.mjs`             |
-| `data/wiktionary.json` | Wiktionary's headword, transcription, gender, root, forms, glosses for the list                          | `extract-wiktionary.mjs`       |
-| `data/ru.tsv`          | senses: id, number, up to three Russian words, a note                                                    | batches                        |
-| `data/examples.tsv`    | examples: id, Hebrew with nikud, Russian                                                                 | batches                        |
-| `data/pictures.tsv`    | a word's emoji (up to three) or `none`                                                                   | batches                        |
-| `data/roots.tsv`       | the roots Wiktionary does not give: id, letters or `-` (none)                                            | batches                        |
-| `data/forms.tsv`       | key forms: id, slot, nikud — `sg3ms` for the possessives, any other slot over Wiktionary's (`pl`, `mp`…) | batches, a person              |
-| `data/review.tsv`      | the user's review of a sample: id, `ok` or `fix`, comment                                                | `review-words.mjs`             |
-| `data/models.tsv`      | a word's model: id, a pattern of `src/models.ts` or `-` (none), a note on one the strict check refutes   | a person (wave 1), batches     |
-| `data/emoji.tsv`       | every emoji the dictionary shows and the Emoji version it came with (Unicode's `emoji-test.txt`)         | `fetch-emoji.mjs`              |
-| `public/twemoji.json`  | the Twemoji copies of the emoji of Emoji 12.0 and later: file name → SVG                                 | `fetch-emoji.mjs`              |
+| File                   | What                                                                                                           | Made by                        |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| `data/words.tsv`       | the words by frequency: rank, id, part of speech, citation form, ranking keys, note                            | `word-list.mjs`, then a person |
+| `data/not-words.tsv`   | ranking keys that are no words of their own: dropped or merged, with the reason                                | a person                       |
+| `data/verbs.json`      | the verbs' binyan, root, forms and Russian (hebrew-verbs), the imperative                                      | `import-verbs.mjs`             |
+| `data/wiktionary.json` | Wiktionary's headword, transcription, gender, root, forms, glosses for the list                                | `extract-wiktionary.mjs`       |
+| `data/ru.tsv`          | senses: id, number, up to three Russian words, a note                                                          | batches                        |
+| `data/examples.tsv`    | examples: id, Hebrew with nikud, Russian                                                                       | batches                        |
+| `data/pictures.tsv`    | a word's emoji (up to three) or `none`                                                                         | batches                        |
+| `data/roots.tsv`       | the roots Wiktionary does not give: id, letters or `-` (none); a verb no source conjugates: its binyan         | batches, a person              |
+| `data/forms.tsv`       | what Wiktionary lacks: id, slot, value — `sg3ms`, `pl`, `cons`, `plcons`, `fs`, `mp`, `fp`, `gender`, `stress` | batches, a person              |
+| `data/review.tsv`      | the user's review of a sample: id, `ok` or `fix`, comment                                                      | `review-words.mjs`             |
+| `data/models.tsv`      | a word's model: id, a pattern of `src/models.ts` or `-` (none), a note on one the strict check refutes         | a person (wave 1), batches     |
+| `data/emoji.tsv`       | every emoji the dictionary shows and the Emoji version it came with (Unicode's `emoji-test.txt`)               | `fetch-emoji.mjs`              |
+| `public/twemoji.json`  | the Twemoji copies of the emoji of Emoji 12.0 and later: file name → SVG                                       | `fetch-emoji.mjs`              |
 
 A row of `data/words.tsv` whose note starts with `by hand:` or `checked:` is
 a person's decision: `word-list.mjs` keeps it.
+
+## A new wave's list
+
+`node scripts/word-list.mjs --count 3000 --pool 0` drafts the list from the
+whole ranking (`--pool 0`: merges move counts, so a wave draws from all
+keys). One word spelled two ways — Wiktionary's שיכנע, hebrew-verbs' שכנע,
+both שִׁכְנֵעַ — is one row: keys of one part of speech with the same headword
+join the key of hebrew-verbs, else the biggest. The words of earlier waves
+keep their ids and headwords (statistics are kept by id, decision 50); their
+ranks move a little.
+
+`--todo 1001` prints the new rows in one short line each for a person's
+pass: notes (`nikud?`, `pos?`, `homographs:`), `verb?` for a verb
+hebrew-verbs lacks, the ranking's sources and the tokens that give the row
+the most. What the pass finds, in wave 2 (2000 rows, ~340 decisions):
+
+- forms of another word: participles that speech uses as adjectives
+  (מְעֹרָב, מְאֻשָּׁר, מוּבָן, מְחֻבָּר), another verb's forms (תִּתְּנִי of
+  נָתַן, תֵּהָנֶה of נֶהֱנָה), a feminine or a plural (סוֹכֶנֶת, גֶּרְמָנִים), a
+  prefix plus a word (לְכִי, הָאָח);
+- fragments (ז, ק, ונגל — of ג׳ק, ג׳נטלמן…), names (Don, Kat), hesitation
+  sounds (אממ, הממ), subtitle credits and stage directions (סנכרון, נאנח);
+- a rarer homograph's headword (מָטָר for מֶטֶר, פֶּרֶס for פְּרָס) and the
+  headwords Wiktionary lacks.
+
+`--decide <file>` writes the pass into `data/words.tsv` (rows `by hand:`)
+and `data/not-words.tsv`, a line a decision (the header of
+`scripts/word-list.mjs` has the forms): `fix` a headword, `pos` and
+headword, `row` — another word takes the row's keys, `split` — two
+homographs share them, `not` — the row's keys merge into a key or drop,
+`notkey` — one ranking key. A new row's id must not be an earlier wave's
+word: the script refuses it. Then `--todo` again for the rows that came in
+at the list's end.
 
 ## The batches
 
@@ -51,7 +84,8 @@ A batch is 100 words: `node scripts/batch-input.mjs --from 1 --to 100` (or
 of speech, headword, gender, root, Wiktionary's English glosses, what a verb
 already has from hebrew-verbs (`keep`), its forms with nikud (`forms:`),
 Wiktionary's model where it is a question (`model?`) and `need:` — what to
-write; when a word needs a model, the first line (`# models:`) lists the
+write, with what neither Wiktionary nor `data/forms.tsv` gives (a noun's
+gender, plural and constructs, an adjective's forms, the headword's stress); when a word needs a model, the first line (`# models:`) lists the
 models to choose from, each with the dictionary's words of it. The writer
 answers in plain text,
 `.cache/batches/batch-0001.answer.txt` — no quotes or escapes to get wrong
@@ -67,6 +101,13 @@ ex: יֵשׁ לָנוּ הַרְבֵּה סְפָרִים בַּבַּיִת. = 
 emoji: 📖
 sg3ms: סִפְרוֹ
 model: קֵטֶל
+
+@קלטת
+gender: f
+pl: קַלָּטוֹת
+cons: קַלֶּטֶת
+plcons: קַלְּטוֹת
+stress: кале́тет
 ```
 
 A word starts with `@` and its id; a `ru:` line is a sense (Russian words by
@@ -105,11 +146,21 @@ are read too.
   the whole word in one pattern wins over a suffix (שַׂחְקָן — קַטְלָן).
   `model?` is Wiktionary's: often right, at times only historical (בַּיִת —
   קֶטֶל). A model the list lacks: `-`, and name it in the report.
+- What Wiktionary lacks, where `need:` asks it: `gender` — a noun's `m`,
+  `f` or `mf`; `pl`, `cons`, `plcons` — a noun's plural, construct and
+  plural construct with nikud, one form each, empty where speech has none
+  (an abstract noun without a plural); `fs`, `mp`, `fp` — an adjective's
+  forms; `stress` — the headword in Cyrillic as it is said, with the stress
+  mark (ципо́р, кале́тет): the build puts that stress on its own
+  transliteration, counting vowels from the end. They go to
+  `data/forms.tsv`, which wins over Wiktionary in the build.
 
 `node scripts/merge-batch.mjs .cache/batches/batch-0001.answer.txt` checks a batch
 (shape, nikud in examples, the root's letters in the word, the "his" form's
-spelling against Hspell, a model of the list — a doubt where the strict
-check of "The models" refutes it) and writes it into `data/`, replacing a
+and the other key forms' spelling against Hspell, a gender m, f or mf, the
+stress with one mark — a doubt where its vowels are not the rules' count, a
+model of the list — a doubt where the strict check of "The models" refutes
+it) and writes it into `data/`, replacing a
 word's earlier lines of the fields it writes (in `forms.tsv` only the same
 id and slot, so a person's other forms of the word stay; a person's model
 the input did not ask for stays); then `node scripts/build-dictionary.mjs`.
@@ -166,7 +217,8 @@ bookkeeping and the checking.
    other words of your sentences use your own knowledge, carefully. Do NOT
    write scripts or scratch files.
 3. Write the whole answer with ONE Write call to <answer> in the plain-text
-   format of docs/data.md (@id, ru:, ex:, emoji:, sg3ms:, root:, model:), one block
+   format of docs/data.md (@id, ru:, ex:, emoji:, sg3ms:, root:, model:,
+   gender:, pl:, cons:, plcons:, fs:, mp:, fp:, stress:), one block
    per input line, ids exactly as given (with ~2 suffixes). Leave out
    fields the word does not need.
    - senses: 1–3 "ru:" lines, most frequent spoken sense first, each 1–3
@@ -188,6 +240,10 @@ bookkeeping and the checking.
      speech says only "… שֶׁלּוֹ".
    - model: a pattern copied from the "# models:" line, or "-", by the
      rules of "model" in docs/data.md (only where a learner sees it).
+   - gender: m, f or mf; pl:, cons:, plcons: a noun's plural, construct
+     and plural construct with full nikud, one form each, empty where
+     speech has none; fs:, mp:, fp: an adjective's forms with nikud.
+   - stress: the headword in Cyrillic as said, one stress mark (ципо́р).
    - If the input's headword is clearly not the frequent word of that
      spelling (a rare homograph: e.g. מָנֶה "mina" where מָנָה "portion" is
      meant), write the frequent word's senses and examples and say so in
@@ -218,8 +274,11 @@ bookkeeping and the checking.
   normalized (no dot over ש, no final letters);
 - a key form of `data/forms.tsv` wins over Wiktionary's, for any slot
   (אֱנוֹשִׁיִּים over its אֱנוֹשִׁים);
+- a noun's gender and the headword's stress of `data/forms.tsv` (a batch's,
+  where Wiktionary has none) win over Wiktionary's;
 - a noun without Wiktionary's possessive table gets one built from its
-  "his …" (`scripts/lib/nouns.mjs`) on its plural, not its dual; "my …s" and
+  "his …" (`scripts/lib/nouns.mjs`) on its plural (of `data/forms.tsv`, else
+  Wiktionary's), not its dual; "my …s" and
   "your (f.) …s" are written with a double yod (ספריי, ספרייך). Hspell knows
   82.5 % of the built forms' spellings (92 % of Wiktionary's tables');
 - the headword's stress comes from Wiktionary's transcription, an

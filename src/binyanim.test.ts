@@ -69,23 +69,12 @@ const spellings = (list: (Form | undefined)[]): string[] => list.flatMap((f) => 
 const letters = (word: string) => word.replace(/[^א-ת]/gu, '').length;
 
 /**
- * The cards' words the first thousand does not have yet (decision 44), each
+ * The cards' words the dictionary does not have yet (decision 44), each
  * checked against hebrew-verbs, the source of the dictionary's verbs; a
  * wave that brings one in fails the test below until it leaves this list.
+ * Wave 2 brought in all of the first thousand's.
  */
-const LATER = new Set([
-  'סֵרֵב',
-  'בֻּצַּע',
-  'בוצע',
-  'מְבֻצָּע',
-  'יְבֻצַּע',
-  'הֻזְמַן',
-  'הוזמן',
-  'מֻזְמָן',
-  'יֻזְמַן',
-  'הִתְלַבֵּשׁ',
-  'הִזְדַּקֵּן',
-]);
+const LATER = new Set<string>([]);
 
 describe('the texts of the cards', () => {
   const known = new Set([

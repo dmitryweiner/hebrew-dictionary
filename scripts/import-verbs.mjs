@@ -6,7 +6,8 @@
 // by rules (scripts/lib/nikud.mjs) checked against Hspell's imperatives, its
 // transliteration by rules. A verb hebrew-verbs lacks (it left out the
 // vulgar ones: זיין, הזדיין) is conjugated by its conjugator from the root
-// and binyan of Wiktionary's table.
+// and binyan of Wiktionary's table, else of a person's row in data/roots.tsv
+// (id, letters, binyan: עירב ערב piel, whose Wiktionary page has no table).
 //
 //   node scripts/import-verbs.mjs [--verbs ../hebrew-verbs]
 //
@@ -59,6 +60,16 @@ for (const line of readFileSync(resolve(root, '.cache/dl/woo-forms.txt'), 'utf8'
   if (tags.includes('ציווי')) hspellImperatives.add(form.replace(/\+$/u, ''));
 }
 
+/** A person's binyan and root of a verb no source conjugates (data/roots.tsv: id, letters, binyan). */
+const ownTables = new Map(
+  readFileSync(resolve(root, 'data/roots.tsv'), 'utf8')
+    .split('\n')
+    .filter((l) => l && !l.startsWith('#'))
+    .map((l) => l.split('\t'))
+    .filter((c) => c[2])
+    .map(([id, letters, binyan]) => [id, { binyan, root: [...letters], forms: [] }]),
+);
+
 const form = (nikud, plain = plene(nikud)) => ({ nikud, plain, translit: translit(nikud) });
 const odd = [];
 
@@ -101,7 +112,7 @@ const out = [];
 const missing = [];
 for (const w of words) {
   const v = known.get(w.plain);
-  const table = (tables.get(w.plain) ?? []).find((t) => !v || t.binyan === v.binyan);
+  const table = (tables.get(w.plain) ?? []).find((t) => !v || t.binyan === v.binyan) ?? (!v ? ownTables.get(w.id) : undefined);
   if (v) {
     out.push({
       id: w.id,

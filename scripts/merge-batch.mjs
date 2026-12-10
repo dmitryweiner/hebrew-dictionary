@@ -22,16 +22,20 @@
 // Russian words; exactly two examples with nikud and Cyrillic; up to three
 // emoji; a root's letters in the word in their order (a weak letter — י ו ה
 // א נ — may be missing); a "his" form with nikud; a model of src/models.ts
-// or "-", checked against the word by scripts/lib/models.mjs where it can.
+// or "-", checked against the word by scripts/lib/models.mjs where it can;
+// what Wiktionary lacks (into data/forms.tsv by slot): a gender m, f or mf,
+// key forms with nikud (a doubt where Hspell does not know the spelling),
+// the headword's Cyrillic with one stress mark (a doubt where its vowels are
+// not the rules' count).
 // Example: node scripts/merge-batch.mjs .cache/batches/batch-0001.jsonl --dry
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { isModel } from '../src/models.ts';
-import { needsOf, parseAnswer } from './lib/batch-answer.mjs';
+import { FORM_FIELDS, needsOf, parseAnswer } from './lib/batch-answer.mjs';
 import { strict } from './lib/models.mjs';
-import { plene } from './lib/nikud.mjs';
+import { plene, translit } from './lib/nikud.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const { values: args, positionals } = parseArgs({
@@ -41,6 +45,8 @@ const { values: args, positionals } = parseArgs({
 const NIKUD = /[ְ-ּ]/u;
 const HEBREW = /[א-ת]/u;
 const CYRILLIC = /[а-яё]/iu;
+const STRESS = '\u0301';
+const vowelCount = (cyrillic) => (cyrillic.normalize('NFC').match(/[аеёэиоуыяю]/giu) ?? []).length;
 const EMOJI = /\p{Extended_Pictographic}/gu;
 const FINAL = { ך: 'כ', ם: 'מ', ן: 'נ', ף: 'פ', ץ: 'צ' };
 const base = (s) => [...s.replace(/[^א-ת]/gu, '')].map((c) => FINAL[c] ?? c).join('');
@@ -157,6 +163,20 @@ for (const [n, x] of answer.entries()) {
     fail(`a root whose letters are in ${w.lemma}: ${x.root}`);
   if (x.sg3ms !== undefined && x.sg3ms !== '' && !(typeof x.sg3ms === 'string' && NIKUD.test(x.sg3ms))) fail('a "his" form with nikud');
   if (x.model !== undefined && x.model !== '-' && !isModel(x.model)) fail(`a model of the list at the input's head, or -: ${x.model}`);
+  for (const slot of FORM_FIELDS) {
+    const value = x[slot];
+    if (value === undefined || value === '') continue;
+    if (
+      slot === 'gender'
+        ? !/^(m|f|mf)$/u.test(value)
+        : slot === 'stress'
+          ? !CYRILLIC.test(value) || value.split(STRESS).length !== 2
+          : !NIKUD.test(value)
+    )
+      fail(
+        `${slot}: ${slot === 'gender' ? 'm, f or mf' : slot === 'stress' ? 'the Cyrillic with one stress mark' : 'a form with nikud'}: ${value}`,
+      );
+  }
   if (errors.length > before) continue;
   ids.add(x.id);
   x.senses?.forEach((s, k) => rows.ru.push([x.id, k + 1, s.ru.join(', '), s.note ?? '']));
@@ -169,9 +189,14 @@ for (const [n, x] of answer.entries()) {
     if (x.model !== '-' && strict(x.model, letters && letters !== '-' ? [letters] : undefined, w.lemma) === false)
       doubts.push(`${x.id}: the root ${letters} in ${x.model} is not ${w.lemma}`);
   }
-  if (x.sg3ms) {
-    rows.forms.push([x.id, 'sg3ms', x.sg3ms]);
-    if (hspell.size && !hspell.has(plene(x.sg3ms))) doubts.push(`${x.id}: Hspell does not know ${plene(x.sg3ms)} (${x.sg3ms})`);
+  for (const slot of ['sg3ms', ...FORM_FIELDS]) {
+    const value = x[slot];
+    if (!value) continue;
+    rows.forms.push([x.id, slot, value]);
+    if (slot === 'stress' && vowelCount(value) !== vowelCount(translit(w.lemma)))
+      doubts.push(`${x.id}: the stress ${value} has other vowels than ${translit(w.lemma)}`);
+    else if (!['gender', 'stress'].includes(slot) && hspell.size && !hspell.has(plene(value)))
+      doubts.push(`${x.id}: Hspell does not know ${plene(value)} (${slot} ${value})`);
   }
 }
 
@@ -229,15 +254,16 @@ const HEADERS = {
   ru: '# id, sense number, Russian words (", "), note',
   examples: '# id, Hebrew with nikud, Russian',
   pictures: '# id, emoji (up to three) or none',
-  roots: '# id, root letters or - (none)',
-  forms: '# id, slot, nikud',
+  roots: '# id, root letters or - (none); a verb no source conjugates: its binyan too',
+  forms:
+    "# id, slot, value: a key form with nikud (sg3ms, pl, cons, plcons, fs, mp, fp…), a noun's gender (m, f, mf), the headword's stress (its Cyrillic: ципо́р)",
   models:
     "# A person's models (plans/2026-12-10-models.md, decision 32): id, a pattern of src/models.ts or - for none, a note (a model the strict check refutes, kept on purpose).",
 };
 for (const [name, add] of Object.entries(rows)) {
   if (!add.length) continue;
   const file = resolve(root, `data/${name}.tsv`);
-  // forms.tsv is replaced by (id, slot): a batch writes sg3ms, a person's
+  // forms.tsv is replaced by (id, slot): a batch writes its slots, a person's
   // other slots of the word (אנושי mp) stay. The other files by id, only
   // the words the batch writes there: a word whose input did not ask for
   // the field (a person's model, a root of roots.tsv) keeps its line.

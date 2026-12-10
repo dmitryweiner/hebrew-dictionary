@@ -12,6 +12,12 @@ const first = (query: string, model = '') => {
   if (!found) throw new Error(`nothing for ${query}`);
   return found;
 };
+/** The dictionary's words of a root by frequency. */
+const ofRoot = (root: string) =>
+  words
+    .filter((w) => w.root?.join('') === root)
+    .toSorted((a, b) => a.rank - b.rank)
+    .map((w) => w.id);
 const hitLabels = (found: Found) => describeHits(found.hits).map(({ form, label }) => `${form.nikud} · ${label}`);
 
 describe('search in Hebrew', () => {
@@ -62,9 +68,12 @@ describe('search in Hebrew', () => {
     expect(new Set(ids(start)).size).toBe(start.length);
   });
 
-  it('finds only the words of a root spelled with separators', () => {
-    expect(ids(search(index, 'ס־פ־ר', ''))).toEqual(['סיפר', 'ספר', 'מספר', 'סיפור']);
-    expect(ids(search(index, 'כ.ת.ב', ''))).toEqual(['כתב', 'מכתב']);
+  it('finds only the words of a root spelled with separators, by frequency', () => {
+    // The words of a root grow with each wave: those of the first are there, in order.
+    expect(ids(search(index, 'ס־פ־ר', ''))).toEqual(ofRoot('ספר'));
+    expect(ofRoot('ספר')).toEqual(expect.arrayContaining(['סיפר', 'ספר', 'מספר', 'סיפור']));
+    expect(ids(search(index, 'כ.ת.ב', ''))).toEqual(ofRoot('כתב'));
+    expect(ofRoot('כתב')).toEqual(expect.arrayContaining(['כתב', 'מכתב']));
   });
 
   it('finds nothing for letters no form has', () => {

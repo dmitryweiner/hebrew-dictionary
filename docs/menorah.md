@@ -40,10 +40,10 @@ model forms on פ־ע־ל, the examples and the binyan's verbs.
   (`withHebrew` in `src/dom.ts`). A test (`src/binyanim.test.ts`) finds
   every Hebrew word of them in the dictionary's forms or the model forms,
   in either spelling — prefixes (נִ־), single letters and roots (נ־ג־ע)
-  aside — so a typo in the nikud fails. The words the first thousand does
-  not have yet (בֻּצַּע, הֻזְמַן, סֵרֵב…) are listed in the test, checked
-  against hebrew-verbs; the test fails when a wave brings one in, until it
-  leaves the list.
+  aside — so a typo in the nikud fails. The words the dictionary does not
+  have yet are listed in the test, checked against hebrew-verbs; the test
+  fails when a wave brings one in, until it leaves the list. Wave 2 brought
+  in all the first thousand lacked (בֻּצַּע, הֻזְמַן, סֵרֵב…): the list is empty.
 - **Model forms** — the infinitive (none in pual and hufal), the four of
   the present, of the past он, она, я, они, of the future я, он, ты (ж.),
   они: where the stem changes, not the endings every binyan shares.
@@ -57,10 +57,12 @@ model forms on פ־ע־ל, the examples and the binyan's verbs.
   the swap of ת (הִסְתַּכֵּל). Each holds its headword and first sense as
   the dictionary has them (a test keeps them equal), so the card shows them
   without the download; once the dictionary is downloaded and has the verb,
-  the row is a link to its card. The first thousand has no verb of pual or
-  hufal: their examples are hebrew-verbs' verbs, rows without links until a
+  the row is a link to its card. The first thousand had no verb of pual or
+  hufal: their examples were hebrew-verbs' verbs, rows without links until a
   wave brings them (the same test then checks them). Where the dictionary
-  has five verbs of a binyan, a test wants all its examples from it.
+  has five verbs of a binyan, a test wants all its examples from it: since
+  wave 2, hufal's (הֻפְתַּע, הֻזְמַן, הֻתְקַף, הֻשְׁלַם, הֻטְרַד); pual's four
+  (שֻׁחְרַר, פֻּטַּר, בֻּצַּע, תֻּקַּן) are not five yet.
 - **The binyan's verbs** — a link to `#/binyan/<binyan>`: «Глаголов этого
   биньяна в словаре: N» once the dictionary is downloaded, «Частые глаголы
   биньяна» before (the page then asks for the download), «В словаре пока
