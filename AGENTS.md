@@ -80,6 +80,9 @@ their results there. A fresh clone first runs `sh scripts/fetch-sources.sh`.
 - `scripts/merge-batch.mjs` — checks a batch's answer and merges it into
   `data/` (`ru.tsv`, `examples.tsv`, `pictures.tsv`, `roots.tsv`,
   `forms.tsv`); `--dry` only checks.
+- `scripts/review-words.mjs` — the review page of a wave (decision 23): a
+  random sample (`--seed`, `--count 100`) on http://localhost:5401/, "хорошо"
+  / "исправить" with a comment into `data/review.tsv`.
 - `scripts/check-examples.mjs` + `scripts/vocalize.py` — the examples' nikud
   against Dicta's nikud model: `--prepare`, then the model, then
   `--compare` lists the words it reads otherwise.
