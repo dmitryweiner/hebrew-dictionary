@@ -69,6 +69,20 @@ for (const [id, he, ru] of tsv(data('examples.tsv'))) {
 
 const PREFIX_TRANSLIT = { ה: 'hа-', ב: 'бе-', ל: 'ле-', מ: 'ми-', כ: 'ке-', ו: 'ве-', ש: 'ше-' };
 const form = (nikud) => ({ nikud, plain: plene(nikud), translit: translit(nikud) });
+/**
+ * The Academy writes "my …s" and "your (f.) …s" with a double yod, which
+ * tells them from "my …" (ספריי, ספרייך — ספרי); the nikud alone does not.
+ */
+function pluralPossessives(table) {
+  if (!table) return table;
+  const fix = (slot, from, to) => {
+    const f = table[slot];
+    if (f && f.plain.endsWith(from) && !f.plain.endsWith(to)) table[slot] = { ...f, plain: f.plain.slice(0, -from.length) + to };
+  };
+  fix('1s', 'י', 'יי');
+  fix('2fs', 'יך', 'ייך');
+  return table;
+}
 const formTable = (table) => (table ? Object.fromEntries(Object.entries(table).map(([slot, nikud]) => [slot, form(nikud)])) : undefined);
 const STRESS = '́';
 
@@ -129,7 +143,10 @@ for (const w of words) {
     if (own === '-') entry.noRoot = true;
     if (w.pos === 'noun') {
       const hint = hints.get(w.id)?.sg3ms;
-      const generated = hint ? possessives({ sg: w.lemma, sg3ms: hint, cons: wk.cons, pl: wk.dual ?? wk.pl, plcons: wk.plcons }) : {};
+      // On the plural, not the dual (שָׁעוֹת, not שְׁעָתַיִם): a paired body part (יָדַיִם) has Wiktionary's table anyway.
+      const pl = wk.pl ?? wk.dual;
+      const plcons = wk.plcons && /[\u05B0-\u05BC]/u.test(wk.plcons) ? wk.plcons : undefined;
+      const generated = hint ? possessives({ sg: w.lemma, sg3ms: hint, cons: wk.cons, pl, plcons }) : {};
       const forms = compact({
         kind: 'noun',
         pl: wk.pl && form(wk.pl),
@@ -137,7 +154,7 @@ for (const w of words) {
         cons: wk.cons && form(wk.cons),
         plcons: wk.plcons && form(wk.plcons),
         possSg: formTable(wk.possSg ?? generated.sg),
-        possPl: formTable(wk.possPl ?? generated.pl),
+        possPl: pluralPossessives(formTable(wk.possPl ?? generated.pl)),
       });
       if (!forms.possSg) lacking.possessives.push(w.id);
       if (Object.keys(forms).length > 1) entry.forms = forms;
