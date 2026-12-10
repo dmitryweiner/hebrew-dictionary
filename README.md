@@ -4,11 +4,13 @@ A frequency dictionary of modern Hebrew for Russian speakers (the interface
 is in Russian): the ~10 000 most frequent words of film and series subtitles,
 each with nikud and the plene spelling, gender, root, binyan, forms,
 examples and a picture; search by Hebrew (any form), Russian or root; the
-words of a root, the binyanim's menorah, your own cards and games.
+words of a root, the words' models (mishkalim), the binyanim's menorah,
+your own cards and games.
 
-Work in progress (`plans/2026-12-09-hebrew-dictionary.md`): the app's shell,
-the dictionary's download and offline mode, and the data of the first
-thousand words; the search and the word's card come next.
+Work in progress (`plans/2026-12-09-hebrew-dictionary.md`): the first
+thousand words with the search (by any form, Russian, root, model), the
+word's card, a root's words, a binyan's verbs and the models; the menorah,
+cards and games come next.
 
 ## Use
 

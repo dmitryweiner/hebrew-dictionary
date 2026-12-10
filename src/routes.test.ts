@@ -3,9 +3,17 @@ import { hashOf, routeOf, tabOf, type Route } from './routes';
 
 describe('routes', () => {
   it.each<[string, Route]>([
-    ['#/', { page: 'dictionary', query: '' }],
-    ['#/?q=%D7%9B%D7%AA%D7%91', { page: 'dictionary', query: 'כתב' }],
-    ['#/?q=%D0%BA%D0%BD%D0%B8%D0%B3%D0%B0', { page: 'dictionary', query: 'книга' }],
+    ['#/', { page: 'dictionary', query: '', model: '' }],
+    ['#/?q=%D7%9B%D7%AA%D7%91', { page: 'dictionary', query: 'כתב', model: '' }],
+    ['#/?q=%D0%BA%D0%BD%D0%B8%D0%B3%D0%B0', { page: 'dictionary', query: 'книга', model: '' }],
+    ['#/?model=piel', { page: 'dictionary', query: '', model: 'piel' }],
+    ['#/?q=x&model=%D7%9E%D6%B4%D7%A7%D6%B0%D7%98%D6%B8%D7%9C', { page: 'dictionary', query: 'x', model: 'מִקְטָל' }],
+    ['#/word/%D7%A1%D7%A4%D7%A8', { page: 'word', id: 'ספר' }],
+    ['#/word/%D7%A1%D7%A4%D7%A8~2', { page: 'word', id: 'ספר~2' }],
+    ['#/root/%D7%9B%D7%AA%D7%91', { page: 'root', root: 'כתב' }],
+    ['#/binyan/piel', { page: 'binyan', binyan: 'piel' }],
+    ['#/models', { page: 'models' }],
+    ['#/models/%D6%BE%D6%B4%D7%99', { page: 'model', model: '־ִי' }],
     ['#/cards', { page: 'cards' }],
     ['#/games', { page: 'games' }],
     ['#/menorah', { page: 'menorah' }],
@@ -17,19 +25,36 @@ describe('routes', () => {
   });
 
   it('takes an empty or unknown hash for the dictionary', () => {
-    for (const hash of ['', '#', '#/nowhere', '#/cards/1']) expect(routeOf(hash)).toEqual({ page: 'dictionary', query: '' });
+    for (const hash of ['', '#', '#/nowhere', '#/cards/1', '#/word/', '#/word/%E0%A4%A', '#/binyan/kal', '#/root/abc', '#/root/כ'])
+      expect(routeOf(hash)).toEqual({ page: 'dictionary', query: '', model: '' });
   });
 
-  it('keeps the query in the hash and drops an empty one', () => {
-    expect(hashOf({ page: 'dictionary', query: '' })).toBe('#/');
-    expect(hashOf({ page: 'dictionary', query: 'ספר' })).toBe('#/?q=%D7%A1%D7%A4%D7%A8');
+  it('takes an unknown model for the models list or no model', () => {
+    expect(routeOf('#/models/abc')).toEqual({ page: 'models' });
+    expect(routeOf('#/?q=x&model=kal')).toEqual({ page: 'dictionary', query: 'x', model: '' });
   });
 
-  it('gives the four tabs, and none to the settings and the about page', () => {
-    expect(tabOf({ page: 'dictionary', query: 'x' })).toBe('dictionary');
+  it('reads a model in any normalization, a root in final letters as regular ones', () => {
+    expect(routeOf(`#/models/${encodeURIComponent('מִקְטָל'.normalize('NFD'))}`)).toEqual({ page: 'model', model: 'מִקְטָל' });
+    expect(routeOf(`#/root/${encodeURIComponent('שלם')}`)).toEqual({ page: 'root', root: 'שלמ' });
+  });
+
+  it('keeps the query and the model in the hash and drops empty ones', () => {
+    expect(hashOf({ page: 'dictionary', query: '', model: '' })).toBe('#/');
+    expect(hashOf({ page: 'dictionary', query: 'ספר', model: '' })).toBe('#/?q=%D7%A1%D7%A4%D7%A8');
+    expect(hashOf({ page: 'dictionary', query: '', model: 'paal' })).toBe('#/?model=paal');
+  });
+
+  it('gives the five tabs, and none to the settings and the about page', () => {
+    expect(tabOf({ page: 'dictionary', query: 'x', model: '' })).toBe('dictionary');
+    expect(tabOf({ page: 'word', id: 'ספר' })).toBe('dictionary');
+    expect(tabOf({ page: 'root', root: 'ספר' })).toBe('dictionary');
     expect(tabOf({ page: 'cards' })).toBe('cards');
     expect(tabOf({ page: 'games' })).toBe('games');
     expect(tabOf({ page: 'menorah' })).toBe('menorah');
+    expect(tabOf({ page: 'binyan', binyan: 'paal' })).toBe('menorah');
+    expect(tabOf({ page: 'models' })).toBe('models');
+    expect(tabOf({ page: 'model', model: '־ִי' })).toBe('models');
     expect(tabOf({ page: 'settings' })).toBeNull();
     expect(tabOf({ page: 'about' })).toBeNull();
   });

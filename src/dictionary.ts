@@ -84,6 +84,8 @@ export interface Word {
   /** A noun's or adjective's model, a pattern of src/models.ts (מִקְטָל, ־ִי); a verb's is its binyan. */
   model?: string;
   forms?: Forms;
+  /** The picture: up to three emoji (decision 37); none for an abstract or a function word. */
+  emoji?: string;
   senses: Sense[];
   examples: Example[];
 }
@@ -153,7 +155,7 @@ function example(v: unknown, where: string): Example {
 function word(v: unknown, i: number): Word {
   const where = `word ${i}`;
   if (!isRecord(v)) throw new Error(`${where}: not an object`);
-  const { id, rank, pos, lemma, dict, gender, root, binyan, model, senses, examples } = v;
+  const { id, rank, pos, lemma, dict, gender, root, binyan, model, emoji, senses, examples } = v;
   if (!isText(id)) throw new Error(`${where}: no id`);
   if (!Number.isSafeInteger(rank) || Number(rank) < 1) throw new Error(`${id}: bad rank`);
   if (!isPos(pos)) throw new Error(`${id}: bad part of speech`);
@@ -162,6 +164,7 @@ function word(v: unknown, i: number): Word {
   if (gender !== undefined && !isGender(gender)) throw new Error(`${id}: bad gender`);
   if (binyan !== undefined && !isBinyan(binyan)) throw new Error(`${id}: bad binyan`);
   if (model !== undefined && !isModel(model)) throw new Error(`${id}: bad model`);
+  if (emoji !== undefined && !isText(emoji)) throw new Error(`${id}: bad emoji`);
   if (root !== undefined && !(Array.isArray(root) && root.every((l) => typeof l === 'string' && /^[א-ת]$/u.test(l))))
     throw new Error(`${id}: bad root`);
   return {
@@ -175,6 +178,7 @@ function word(v: unknown, i: number): Word {
     ...(binyan !== undefined && { binyan }),
     ...(model !== undefined && { model }),
     ...(v.forms !== undefined && { forms: forms(v.forms, `${id}.forms`) }),
+    ...(emoji !== undefined && { emoji }),
     senses: senses.map((s, k) => sense(s, `${id}.senses.${k}`)),
     examples: examples.map((e, k) => example(e, `${id}.examples.${k}`)),
   };

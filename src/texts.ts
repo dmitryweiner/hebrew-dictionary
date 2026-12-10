@@ -1,5 +1,5 @@
 /** What each model of src/models.ts usually means (plans/2026-12-10-models.md), by its pattern. */
-const models: Readonly<Record<string, string>> = {
+const meanings: Readonly<Record<string, string>> = {
   קֶטֶל: 'Сеголатное: ударение на первом слоге, мн. ч. — יְלָדִים от יֶלֶד.',
   קֵטֶל: 'Сеголатное: ударение на первом слоге, мн. ч. — סְפָרִים от סֵפֶר.',
   קוֹטֶל: 'Сеголатное: ударение на первом слоге (בֹּקֶר, חֹדֶשׁ).',
@@ -52,6 +52,68 @@ const models: Readonly<Record<string, string>> = {
   '־ִית': 'Существительное ж. р. от основы (מְכוֹנִית от מְכוֹנָה, תׇּכְנִית).',
 };
 
+type Labels = Readonly<Record<string, string>>;
+
+/** The tables of a word's forms (src/forms.ts); a table without a label shows only its slots. */
+const formTables: Labels = {
+  infinitive: 'инфинитив',
+  present: 'наст.',
+  past: 'прош.',
+  future: 'буд.',
+  futureLiterary: 'буд. книжн.',
+  imperative: 'повел.',
+  pl: 'мн. ч.',
+  dual: 'двойств. ч.',
+  cons: 'смихут',
+  plcons: 'смихут мн. ч.',
+  fs: 'ж. р.',
+  mp: 'мн. ч.',
+  fp: 'ж. р. мн. ч.',
+};
+
+const persons: Labels = {
+  '1s': 'я',
+  '2ms': 'ты (м.)',
+  '2fs': 'ты (ж.)',
+  '3ms': 'он',
+  '3fs': 'она',
+  '1p': 'мы',
+  '2mp': 'вы (м.)',
+  '2fp': 'вы (ж.)',
+  '3p': 'они',
+  '3mp': 'они (м.)',
+  '3fp': 'они (ж.)',
+};
+/** The slots of the forms' tables: persons, a present's gender and number, possessives (my book, my books). */
+const formSlots: Readonly<Record<'persons' | 'present' | 'possSg' | 'possPl', Labels>> = {
+  persons,
+  present: { ms: 'м. р.', fs: 'ж. р.', mp: 'м. р. мн. ч.', fp: 'ж. р. мн. ч.' },
+  possSg: {
+    '1s': 'мой',
+    '2ms': 'твой (м.)',
+    '2fs': 'твой (ж.)',
+    '3ms': 'его',
+    '3fs': 'её',
+    '1p': 'наш',
+    '2mp': 'ваш (м.)',
+    '2fp': 'ваш (ж.)',
+    '3mp': 'их (м.)',
+    '3fp': 'их (ж.)',
+  },
+  possPl: {
+    '1s': 'мои',
+    '2ms': 'твои (м.)',
+    '2fs': 'твои (ж.)',
+    '3ms': 'его (мн. ч.)',
+    '3fs': 'её (мн. ч.)',
+    '1p': 'наши',
+    '2mp': 'ваши (м.)',
+    '2fp': 'ваши (ж.)',
+    '3mp': 'их (м., мн. ч.)',
+    '3fp': 'их (ж., мн. ч.)',
+  },
+};
+
 /**
  * Every interface text. The app is Russian only (no i18n, see AGENTS.md);
  * index.html repeats the few texts shown before the script runs, and a test
@@ -65,7 +127,7 @@ export const texts = {
   aboutLink: 'Источники и лицензии',
   settingsLink: 'Настройки',
   loading: 'Загрузка…',
-  tabs: { dictionary: 'Словарь', cards: 'Карточки', games: 'Игры', menorah: 'Биньяны' },
+  tabs: { dictionary: 'Словарь', cards: 'Карточки', games: 'Игры', menorah: 'Биньяны', models: 'Модели' },
   /** The dictionary file, downloaded by the user's own click (decision 3). */
   db: {
     missing: 'Словарь ещё не скачан',
@@ -83,6 +145,91 @@ export const texts = {
     label: 'Поиск по словарю',
     placeholder: 'Слово, перевод или корень',
     hint: 'Ищите слово на иврите (в любой форме, без огласовок), по-русски или по корню: כתב, כ־ת־ב.',
+    model: 'Модель',
+    allWords: 'Все слова',
+    binyanim: 'Глаголы — биньяны',
+    found: 'Найдено: {words}',
+    nothing: 'Ничего не нашлось.',
+    more: 'Показать ещё',
+  },
+  pos: {
+    noun: 'существительное',
+    verb: 'глагол',
+    adj: 'прилагательное',
+    adv: 'наречие',
+    prep: 'предлог',
+    conj: 'союз',
+    pron: 'местоимение',
+    num: 'числительное',
+    intj: 'междометие',
+    particle: 'частица',
+    prefix: 'приставка',
+  },
+  posShort: {
+    noun: 'сущ.',
+    verb: 'гл.',
+    adj: 'прил.',
+    adv: 'нареч.',
+    prep: 'предл.',
+    conj: 'союз',
+    pron: 'мест.',
+    num: 'числ.',
+    intj: 'межд.',
+    particle: 'част.',
+    prefix: 'прист.',
+  },
+  genders: { m: 'м. р.', f: 'ж. р.', mf: 'м. и ж. р.' },
+  binyanim: { paal: 'пааль', nifal: 'нифаль', piel: 'пиэль', pual: 'пуаль', hifil: 'хифиль', hufal: 'хуфаль', hitpael: 'хитпаэль' },
+  /** A word's card (decision 36). */
+  card: {
+    back: '← К поиску',
+    notFound: 'Такого слова в словаре нет.',
+    rank: '№ {rank} по частоте',
+    dictForm: 'словарная форма',
+    root: 'Корень',
+    rootMore: 'ещё {words}',
+    binyan: 'Биньян',
+    model: 'Модель',
+    examples: 'Примеры',
+    groups: {
+      present: 'Настоящее время',
+      past: 'Прошедшее время',
+      future: 'Будущее время',
+      imperative: 'Повелительное наклонение',
+      forms: 'Формы',
+      persons: 'С местоимёнными окончаниями',
+    },
+    singular: 'ед. ч.',
+    plural: 'мн. ч.',
+    masculine: 'м. р.',
+    literary: 'книжн.',
+    possessives: 'Притяжательные формы',
+    possessivesNote: 'В речи чаще говорят с שֶׁלִּי, שֶׁלְּךָ…: הַסֵּפֶר שֶׁלִּי — «моя книга».',
+    listen: 'Произнести',
+    noVoice: 'Нет голоса иврита — как установить, см. в настройках',
+  },
+  /** A root's bush (decision 38). */
+  root: {
+    count: 'Корень · {words}',
+    groups: { verb: 'Глаголы', noun: 'Существительные', adj: 'Прилагательные', adv: 'Наречия', other: 'Другие слова' },
+    none: 'Слов этого корня в словаре нет.',
+  },
+  /** A binyan's frequent verbs (decision 39). */
+  binyan: {
+    count: 'Глаголов этого биньяна в словаре: {n}. Здесь — самые частые, до 100.',
+    menorah: 'О биньяне — на меноре',
+  },
+  /** The models tab and a model's page (plans/2026-12-10-models.md, decision 31). */
+  models: {
+    meanings,
+    title: 'Модели слов',
+    intro:
+      'Модель — шаблон, по которому слово построено из корня: מִשְׂרָד, מִשְׂחָק, מִסְפָּר — модель מִקְטָל, «место или предмет». Знаете корень и модель — угадаете значение незнакомого слова.',
+    verbs: 'Модели глаголов — биньяны',
+    kinds: { pattern: 'Шаблоны существительных и прилагательных', participle: 'Причастия', suffix: 'Суффиксы' },
+    back: '← Все модели',
+    binyan: 'Биньян',
+    words: 'Слова этой модели по частоте',
   },
   soon: 'Этот раздел появится скоро.',
   settings: {
@@ -96,6 +243,16 @@ export const texts = {
     confirm: 'Удалить',
     cancel: 'Отмена',
     about: 'Источники и лицензии',
+    voice: 'Озвучка',
+    voiceFound: 'Голос иврита: {name}.',
+    voiceMissing: 'Голоса иврита нет, кнопки 🔊 неактивны. Его можно установить в системе:',
+    voiceHowTo: [
+      'Android: Настройки → Специальные возможности → Синтез речи → Синтезатор Google → Установка голосовых данных → иврит.',
+      'iPhone, iPad: Настройки → Универсальный доступ → Устное содержимое → Голоса → иврит.',
+      'Windows: Параметры → Время и язык → Речь → Добавить голоса → иврит.',
+      'macOS: Системные настройки → Универсальный доступ → Устное содержимое → Системный голос → Управлять голосами → иврит.',
+    ],
+    voiceReload: 'После установки перезапустите браузер.',
   },
   about: {
     title: 'О приложении',
@@ -106,7 +263,8 @@ export const texts = {
     version: 'Версия {version} от {date}',
     license: 'Код — GPL-3.0-or-later, данные словаря — CC BY-SA 4.0.',
   },
-  models,
+  /** A form's place (src/forms.ts): its table, then its slot; a table without a label shows only its slots. */
+  forms: { tables: formTables, slots: formSlots },
   /** Russian plural forms: one, few, many (1 слово, 2 слова, 5 слов). */
   words: ['слово', 'слова', 'слов'],
   units: { kb: 'КБ', mb: 'МБ' },
@@ -119,12 +277,15 @@ export function fill(text: string, values: Record<string, string | number>): str
 
 const NUMBER = new Intl.NumberFormat('ru-RU');
 
+/** A number with its thousands apart: «1 234». */
+export const formatNumber = (n: number): string => NUMBER.format(n);
+
 /** A count with its noun in the right Russian form: «10 000 слов», «1 слово», «22 слова». */
 export function counted(n: number, [one, few, many]: readonly string[]): string {
   const tens = n % 100;
   const units = n % 10;
   const noun = tens >= 11 && tens <= 14 ? many : units === 1 ? one : units >= 2 && units <= 4 ? few : many;
-  return `${NUMBER.format(n)} ${noun}`;
+  return `${formatNumber(n)} ${noun}`;
 }
 
 const DECIMAL = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });

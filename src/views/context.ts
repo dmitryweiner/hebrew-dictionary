@@ -1,8 +1,10 @@
 // What the views get from the app (src/app.ts): the dictionary, the saved
-// settings and the browser services, so tests can replace each of them.
+// settings, the last search and the browser services, so tests can replace
+// each of them.
 
 import type { DatabaseInfo, DatabaseStatus } from '../database';
 import type { Dictionary } from '../dictionary';
+import type { Speaker } from '../speech';
 import type { Settings } from '../storage';
 
 /** The build's version (package.json) and the date of its last change, YYYY-MM-DD (vite.config.ts). */
@@ -24,6 +26,10 @@ export interface AppContext {
   };
   settings(): Settings;
   saveSettings(settings: Settings): void;
+  /** The hash of the last search, where a card's "back" leads; #/ before any. */
+  lastSearch(): string;
+  setLastSearch(hash: string): void;
+  speaker: Speaker;
   build: Build;
 }
 

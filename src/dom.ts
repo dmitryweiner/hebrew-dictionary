@@ -28,10 +28,13 @@ export function hebrewWord(form: { nikud: string; plain: string; translit: strin
   );
 }
 
-/** A Russian text with each Hebrew run (letters, nikud, maqaf) isolated right to left, as hebrewWord does. */
+/**
+ * A Russian text with each Hebrew run (letters, nikud, maqaf; words apart
+ * by spaces only, a phrase) isolated right to left, as hebrewWord does.
+ */
 export function withHebrew(text: string): (Node | string)[] {
   return text
-    .split(/([֑-״]+)/u)
+    .split(/([֑-״]+(?: [֑-״]+)*)/u)
     .filter((part) => part !== '')
     .map((part) => (/[א-ת]/u.test(part) ? h('span', { class: 'he', lang: 'he', dir: 'rtl' }, part) : part));
 }

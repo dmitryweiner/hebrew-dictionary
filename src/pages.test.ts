@@ -1,0 +1,227 @@
+// @vitest-environment jsdom
+// The dictionary's pages (plans/2026-12-10-stage3-dictionary.md): the
+// search with its model, a word's card, a root's bush, a binyan's verbs, the
+// models and a model's page.
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { hashOf } from './routes';
+import { $, $$, button, click, fakeSpeaker, field, go, MemoryStorage, start, text, type } from './testing';
+import { texts } from './texts';
+
+const items = () => $$('.results .word-item');
+const itemIds = () => items().map((a) => decodeURIComponent(a.getAttribute('href') ?? '').replace('#/word/', ''));
+const select = (selector: string, value: string) => {
+  const el = document.querySelector<HTMLSelectElement>(selector);
+  if (!el) throw new Error(`no ${selector}`);
+  el.value = value;
+  el.dispatchEvent(new Event('change'));
+};
+const word = (id: string) => hashOf({ page: 'word', id });
+
+let stop: () => void = () => {};
+beforeEach(async () => {
+  await go('#/');
+});
+afterEach(() => stop());
+
+describe('the search', () => {
+  it('lists what a query finds as one types, each a link to its card', async () => {
+    stop = await start();
+    type('#search', 'книга');
+    expect(itemIds()[0]).toBe('ספר');
+    expect(items()[0]?.textContent).toContain('סֵפֶר');
+    expect(items()[0]?.textContent).toContain('книга');
+    expect(text('.found')).toMatch(/^Найдено: \d+ слов?/u);
+    expect($('.hint')).toBeNull();
+  });
+
+  it('tells which form a word was found by, and its prefix', async () => {
+    stop = await start();
+    type('#search', 'ספרים');
+    expect(text('.results .hit')).toBe('סְפָרִים · мн. ч.');
+    type('#search', 'בבית');
+    expect(itemIds()[0]).toBe('בית');
+    expect(text('.results .hit')).toBe('ב־ + בַּיִת');
+  });
+
+  it('says when nothing is found', async () => {
+    stop = await start();
+    type('#search', 'קקקק');
+    expect(text('.found')).toBe(texts.search.nothing);
+    expect(items()).toEqual([]);
+  });
+
+  it('keeps the query and the model in the hash and puts them back', async () => {
+    stop = await start();
+    type('#search', 'ספר ');
+    select('#model', 'קֵטֶל');
+    expect(window.location.hash).toBe(hashOf({ page: 'dictionary', query: 'ספר', model: 'קֵטֶל' }));
+    stop();
+    stop = await start();
+    expect(field('#search')?.value).toBe('ספר');
+    expect(document.querySelector<HTMLSelectElement>('#model')?.value).toBe('קֵטֶל');
+  });
+
+  it("lists a model's words for an empty query and narrows a query to it", async () => {
+    stop = await start();
+    select('#model', 'מִקְטָל');
+    expect(itemIds()).toContain('משרד');
+    expect(text('.found')).toMatch(/^Найдено: \d+/u);
+    type('#search', 'כתב');
+    expect(itemIds()).toEqual(['מכתב']);
+    select('#model', 'paal');
+    expect(itemIds()).toEqual(['כתב']);
+  });
+
+  it('offers the binyanim and the models that have words, with their counts', async () => {
+    stop = await start();
+    const options = [...document.querySelectorAll<HTMLOptionElement>('#model option')];
+    expect(options[0]?.value).toBe('');
+    expect(options.map((o) => o.value)).toContain('piel');
+    expect(options.find((o) => o.value === 'מִקְטָל')?.textContent).toMatch(/^микта́ль — מִקְטָל \(\d+\)$/u);
+  });
+
+  it('shows 50 words, then more on a button', async () => {
+    stop = await start();
+    select('#model', 'paal');
+    expect(items()).toHaveLength(50);
+    click('button.more');
+    expect(items().length).toBeGreaterThan(50);
+  });
+});
+
+describe("a word's card", () => {
+  it('shows the headword, its spelling, part of speech, rank, senses and picture', async () => {
+    stop = await start();
+    await go(word('ספר'));
+    expect(text('h1 .he')).toBe('סֵפֶר');
+    expect(text('.headword .plain')).toBe('ספר');
+    expect(text('.picture')).toBe('📖');
+    expect(text('.word-meta')).toBe('существительное, м. р. · № 217 по частоте');
+    expect($$('.senses li').map((li) => li.textContent)[0]).toBe('книга');
+  });
+
+  it('links its root, with the count of its other words, and its model with what it means', async () => {
+    stop = await start();
+    await go(word('ספר'));
+    expect($('a.root')?.getAttribute('href')).toBe(hashOf({ page: 'root', root: 'ספר' }));
+    expect(text('a.root')).toBe('ס־פ־ר · ещё 3 слова');
+    expect($('a.model')?.getAttribute('href')).toBe(hashOf({ page: 'model', model: 'קֵטֶל' }));
+    expect(text('.model-meaning')).toBe(texts.models.meanings['קֵטֶל']);
+  });
+
+  it("links a verb's binyan and shows its dictionary form and tenses", async () => {
+    stop = await start();
+    await go(word('כתב'));
+    expect(text('h1 .he')).toBe('לִכְתֹּב');
+    expect(text('.dict-form')).toContain('כָּתַב');
+    expect($('a.binyan')?.getAttribute('href')).toBe(hashOf({ page: 'binyan', binyan: 'paal' }));
+    expect($$('.forms-group h2').map((h) => h.textContent)).toEqual([
+      texts.card.groups.present,
+      texts.card.groups.past,
+      texts.card.groups.future,
+      texts.card.groups.imperative,
+    ]);
+    expect($$('.forms-group')[1]?.querySelector('tr th')?.textContent).toBe('я');
+  });
+
+  it("folds a noun's possessives with a note", async () => {
+    stop = await start();
+    await go(word('ספר'));
+    const details = document.querySelector('details.possessives');
+    expect(details?.hasAttribute('open')).toBe(false);
+    expect(details?.textContent).toContain('סִפְרִי');
+    expect(details?.querySelector('.note')?.textContent).toContain('שֶׁלִּי');
+  });
+
+  it('says its forms and examples with 🔊, disabled without a Hebrew voice', async () => {
+    const fake = fakeSpeaker();
+    stop = await start({ speaker: fake.speaker });
+    await go(word('ספר'));
+    click('h1 button.listen');
+    expect(fake.say).toHaveBeenLastCalledWith('סֵפֶר');
+    const example = $('.examples li');
+    example?.querySelector('button')?.click();
+    expect(fake.say).toHaveBeenLastCalledWith(example?.querySelector('.he')?.textContent);
+    fake.voices(null);
+    expect(button('h1 button.listen')?.disabled).toBe(true);
+    expect($('.no-voice')?.hidden).toBe(false);
+  });
+
+  it('shows the transliteration as set', async () => {
+    const storage = new MemoryStorage();
+    stop = await start({ storage });
+    await go(word('ספר'));
+    expect(text('h1 .translit')).toBe('се́фер');
+    stop();
+    storage.setItem('hebrew-dictionary', JSON.stringify({ version: 1, settings: { translit: false } }));
+    stop = await start({ storage });
+    expect($('h1 .translit')).toBeNull();
+  });
+
+  it('goes back to the last search', async () => {
+    stop = await start();
+    type('#search', 'книга');
+    click('.results .word-item');
+    await new Promise((r) => window.addEventListener('hashchange', r, { once: true }));
+    expect($('a.back')?.getAttribute('href')).toBe(hashOf({ page: 'dictionary', query: 'книга', model: '' }));
+  });
+
+  it('tells a word that is not in the dictionary', async () => {
+    stop = await start();
+    await go(word('אאאא'));
+    expect(text('.not-found')).toBe(texts.card.notFound);
+  });
+});
+
+describe("a root's bush", () => {
+  it('groups its words: verbs with their binyan, then nouns, by frequency', async () => {
+    stop = await start();
+    await go(hashOf({ page: 'root', root: 'ספר' }));
+    expect(text('h1')).toBe('ס־פ־ר');
+    expect($$('.bush h2').map((h) => h.textContent)).toEqual([texts.root.groups.verb, texts.root.groups.noun]);
+    expect(itemIds()).toEqual(['סיפר', 'ספר', 'מספר', 'סיפור']);
+    expect(text('.results .binyan-name')).toBe('пиэль');
+  });
+
+  it('tells a root without words', async () => {
+    stop = await start();
+    await go(hashOf({ page: 'root', root: 'קקק' }));
+    expect(text('.hint')).toBe(texts.root.none);
+  });
+});
+
+describe("a binyan's verbs", () => {
+  it('lists its most frequent verbs, up to 100, with a link to the menorah', async () => {
+    stop = await start();
+    await go(hashOf({ page: 'binyan', binyan: 'paal' }));
+    expect(text('h1')).toBe('пааль · פָּעַל');
+    expect(items()).toHaveLength(100);
+    expect($('a.menorah-link')?.getAttribute('href')).toBe('#/menorah');
+  });
+});
+
+describe('the models', () => {
+  it('lists the models by kind with their meaning, word count and examples', async () => {
+    stop = await start();
+    await go('#/models');
+    expect($$('.models h2').map((h) => h.textContent)).toEqual([
+      texts.models.kinds.pattern,
+      texts.models.kinds.participle,
+      texts.models.kinds.suffix,
+    ]);
+    const miktal = $$('.model-item').find((a) => a.getAttribute('href') === hashOf({ page: 'model', model: 'מִקְטָל' }));
+    expect(miktal?.textContent).toContain('микта́ль');
+    expect(miktal?.querySelector('.model-count')?.textContent).toMatch(/^\d+ слов/u);
+    expect(miktal?.querySelectorAll('.model-examples .he').length).toBe(2);
+    expect($('a.menorah-link')?.getAttribute('href')).toBe('#/menorah');
+  });
+
+  it("shows a model's page: its pattern, meaning, binyan and words by frequency", async () => {
+    stop = await start();
+    await go(hashOf({ page: 'model', model: 'מְקַטֵּל' }));
+    expect(text('h1 .he')).toBe('מְקַטֵּל');
+    expect(text('.model-meaning')).toBe(texts.models.meanings['מְקַטֵּל']);
+    expect($('a.binyan')?.getAttribute('href')).toBe(hashOf({ page: 'binyan', binyan: 'piel' }));
+    expect(items().length).toBeGreaterThan(0);
+  });
+});

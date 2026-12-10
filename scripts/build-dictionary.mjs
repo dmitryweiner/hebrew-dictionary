@@ -12,6 +12,7 @@
 // Wiktionary's table, else built (scripts/lib/nouns.mjs) only from a
 // 3ms hint of data/forms.tsv; an adjective's from Wiktionary; a
 // preposition's or particle's table with pronoun endings from Wiktionary.
+// A picture (decision 37): the emoji of data/pictures.tsv, none for `none`.
 // A model (decision 32): a person's of data/models.tsv, else Wiktionary's
 // where scripts/lib/models.mjs confirms it strictly; a verb's is its binyan.
 // Only words with a sense are written (until wave 1 has its senses: the
@@ -71,6 +72,8 @@ for (const [id, , ru, note] of tsv(data('ru.tsv'))) {
 const roots = new Map(tsv(data('roots.tsv')).map(([id, letters]) => [id, letters]));
 /** id → a person's model: a pattern of src/models.ts or '-' for none, a note on one the check refutes (data/models.tsv) */
 const models = new Map(tsv(data('models.tsv')).map(([id, model, note]) => [id, { model: model.normalize('NFC'), note }]));
+/** id → emoji, up to three (data/pictures.tsv: id, emoji or none) */
+const pictures = new Map(tsv(data('pictures.tsv')).flatMap(([id, emoji]) => (emoji && emoji !== 'none' ? [[id, emoji]] : [])));
 /** id → examples (data/examples.tsv: id, Hebrew with nikud, Russian) */
 const examples = new Map();
 for (const [id, he, ru] of tsv(data('examples.tsv'))) {
@@ -204,7 +207,7 @@ for (const w of words) {
     lacking.senses.push(w.id);
     continue;
   }
-  built.push(compact({ ...entry, senses: own, examples: examples.get(w.id) ?? [] }));
+  built.push(compact({ ...entry, emoji: pictures.get(w.id), senses: own, examples: examples.get(w.id) ?? [] }));
 }
 
 const body = built.map((w) => JSON.stringify(w)).join(',\n');

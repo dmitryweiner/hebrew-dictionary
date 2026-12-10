@@ -48,7 +48,8 @@ body {
   padding-block-end: calc(var(--tabs-h) + env(safe-area-inset-bottom));
 }
 button,
-input {
+input,
+select {
   font: inherit;
   color: inherit;
 }
@@ -87,14 +88,14 @@ header {
   text-decoration: none;
 }
 
-/* The four tabs: a panel at the bottom of a phone's screen, links in the header on a wide one. */
+/* The five tabs: a panel at the bottom of a phone's screen, links in the header on a wide one. */
 .tabs {
   position: fixed;
   inset-inline: 0;
   inset-block-end: 0;
   z-index: 10;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   block-size: calc(var(--tabs-h) + env(safe-area-inset-bottom));
   padding-block-end: env(safe-area-inset-bottom);
   background: var(--surface);
@@ -290,4 +291,280 @@ button.danger {
 .translit {
   color: var(--muted);
   font-size: 0.875rem;
+}
+
+/* The search's model, under the field (decision 35). */
+.model-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-block-start: 10px;
+}
+.model-select {
+  flex: 1 1 12em;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.found {
+  color: var(--muted);
+}
+
+/* Lists of words: the search, a root, a binyan, a model (src/views/items.ts). */
+.results {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.word-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+}
+a.word-item:hover {
+  border-color: var(--accent);
+}
+.word-item > .word .he {
+  font-size: 1.25rem;
+}
+.word-info {
+  flex: 1 1 12em;
+  min-inline-size: 0;
+}
+.pos,
+.binyan-name {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.binyan-name {
+  margin-inline-start: 6px;
+}
+.hit {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+button.more {
+  margin-block-start: 12px;
+}
+
+/* A word's card (decision 36). */
+.back,
+.root,
+.binyan,
+.model,
+.menorah-link {
+  color: inherit;
+}
+.headword {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-block: 12px 4px;
+}
+.picture {
+  flex: none;
+  font-size: 3rem;
+  line-height: 1;
+}
+.headword h1 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.headword h1 .he {
+  font-size: 2rem;
+}
+.spelling,
+.dict-form {
+  margin: 0;
+  color: var(--muted);
+}
+.spelling .he {
+  font-size: 1.25rem;
+}
+.word-meta {
+  margin-block: 8px;
+  color: var(--muted);
+}
+.senses {
+  margin-block: 8px;
+  padding-inline-start: 24px;
+  font-size: 1.125rem;
+}
+.sense-note {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.word-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 16px;
+  margin-block: 12px;
+}
+.word-facts dt {
+  color: var(--muted);
+}
+.word-facts dd {
+  margin: 0;
+}
+.model-meaning {
+  margin-block: 2px 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.listen {
+  flex: none;
+  min-inline-size: 44px;
+  padding: 4px;
+  border-radius: 50%;
+  font-size: 1rem;
+}
+.no-voice {
+  margin-block: 8px;
+  font-size: 0.875rem;
+}
+.no-voice a {
+  color: var(--muted);
+}
+.forms {
+  inline-size: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border-radius: 10px;
+}
+.forms caption {
+  padding-block: 4px;
+  color: var(--muted);
+  text-align: start;
+}
+.forms tr + tr {
+  border-block-start: 1px solid var(--line);
+}
+.forms th {
+  padding: 4px 8px 4px 12px;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.875rem;
+  text-align: start;
+}
+.forms td {
+  padding: 4px 8px;
+  text-align: end;
+}
+.forms td:last-child {
+  inline-size: 52px;
+}
+.forms .he {
+  font-size: 1.125rem;
+}
+.literary {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.possessives {
+  margin-block: 16px;
+}
+.possessives summary {
+  min-block-size: 44px;
+  align-content: center;
+  font-weight: 600;
+  cursor: pointer;
+}
+.possessives .note {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.forms-pair {
+  display: grid;
+  gap: 12px;
+}
+@media (min-width: 560px) {
+  .forms-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.examples ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.examples li + li {
+  margin-block-start: 12px;
+}
+.example-he {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0;
+  font-size: 1.25rem;
+}
+.example-he .he {
+  white-space: normal;
+  text-align: right;
+}
+.example-ru {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* A root's bush, a binyan, the models. */
+.root-title .he,
+.model-title .he {
+  font-size: 2.25rem;
+}
+.model-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.root-count,
+.binyan-count {
+  color: var(--muted);
+}
+.model-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.model-item {
+  display: block;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+}
+a.model-item:hover {
+  border-color: var(--accent);
+}
+.model-pattern {
+  font-size: 1.375rem;
+}
+.model-count,
+.model-examples {
+  color: var(--muted);
+}
+.model-examples {
+  display: block;
+  margin-block-start: 4px;
 }

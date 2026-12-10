@@ -22,7 +22,7 @@ describe('texts', () => {
     expect(doc.querySelector('#app .status')?.textContent).toBe(texts.loading);
   });
 
-  it('name the four tabs of the panel, in order', () => {
+  it('name the five tabs of the panel, in order', () => {
     const links = [...doc.querySelectorAll<HTMLAnchorElement>('.tabs a[data-tab]')];
     expect(links.map((a) => a.dataset.tab)).toEqual([...TABS]);
     expect(links.map((a) => a.querySelector('.tab-label')?.textContent)).toEqual(TABS.map((tab) => texts.tabs[tab]));

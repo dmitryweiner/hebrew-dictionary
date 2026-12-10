@@ -26,9 +26,9 @@ describe('MODELS', () => {
   it('carry a stressed transliteration and a meaning each', () => {
     for (const m of MODELS) {
       expect(m.translit).toMatch(/́/u);
-      expect(texts.models[m.pattern]).toBeTruthy();
+      expect(texts.models.meanings[m.pattern]).toBeTruthy();
     }
-    expect(Object.keys(texts.models).filter((p) => !isModel(p))).toEqual([]);
+    expect(Object.keys(texts.models.meanings).filter((p) => !isModel(p))).toEqual([]);
   });
 
   it('are told from any other text', () => {

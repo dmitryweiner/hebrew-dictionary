@@ -30,6 +30,60 @@ works offline. A new version takes over at once and the open page reloads
 
 ## Navigation
 
-Four tabs — Словарь, Карточки, Игры, Биньяны — in a panel at the bottom of a
-phone's screen and as links in the header from 720 px; the settings (⚙) are
-in the header. The dictionary's query lives in the hash (`#/?q=…`).
+Five tabs — Словарь, Карточки, Игры, Биньяны, Модели — in a panel at the
+bottom of a phone's screen and as links in the header from 720 px; the
+settings (⚙) are in the header. Every page has its hash (`src/routes.ts`):
+
+| Hash                   | Page                               | Tab     |
+| ---------------------- | ---------------------------------- | ------- |
+| `#/`, `#/?q=…&model=…` | the search, its query and model    | Словарь |
+| `#/word/<id>`          | a word's card                      | Словарь |
+| `#/root/<letters>`     | a root's bush                      | Словарь |
+| `#/binyan/<binyan>`    | a binyan's 100 most frequent verbs | Биньяны |
+| `#/models`             | the models by kind                 | Модели  |
+| `#/models/<pattern>`   | a model's page: its words by rank  | Модели  |
+
+The pages that need the dictionary show the download panel until it is
+saved. The decisions behind them: `plans/2026-12-10-stage3-dictionary.md`.
+
+## The search
+
+One field; the kind of query is told by its letters (`src/search.ts`):
+
+- **Hebrew** — any form (`src/forms.ts` lists a word's forms with their
+  places), its plene spelling or its letters without nikud, final letters
+  as regular ones. In order: the words whose headword or form the query is
+  (the headword first, a plene spelling before a match of the letters
+  without nikud only); the same after the prefixes ו, ש/כש, מ ל ב כ, ה
+  (בבית → בַּיִת); the words of that root; the forms that start with it —
+  each by rank. A word found by another form tells it small:
+  «סְפָרִים · мн. ч.», «ב־ + בַּיִת».
+- **A root** with separators (כ־ת־ב, כ.ת.ב) — its words only.
+- **Russian** — by the start of a word of a translation, without case and
+  ё: a whole translation, then its start, then a word inside.
+- **The model** under the field narrows the query to a binyan's verbs or a
+  pattern's words; with an empty query it lists them all by rank. Without a
+  query and a model the page shows only the hint.
+
+The index (every form's spellings, the roots, the translations) is built
+once per downloaded dictionary, on the first page that needs it: ~25 ms for
+the first thousand words on an M1 Max. Lists show 50 words, «Показать ещё»
+the next 50.
+
+## A word's card
+
+The picture (its emoji, `data/pictures.tsv`), the headword with nikud large
+and its plene spelling, 🔊, a verb's dictionary form (past 3ms); part of
+speech, gender, rank; the senses with their notes; the root (a link to its
+bush, with the count of its other words), the binyan (to its verbs), the
+model (to its page, with what it means); the forms in tables with 🔊 — a
+verb's four tenses with the literary future small, a noun's numbers and
+constructs with its possessives folded, an adjective's four forms, a
+preposition's persons; the examples with 🔊. «← К поиску» returns to the
+last search. The transliteration follows the setting.
+
+## Speech
+
+🔊 says a text with the system's Hebrew voice (`speechSynthesis`,
+`src/speech.ts`). Without one the buttons are disabled, a line leads to the
+settings, and the settings tell how to install a voice on each system.

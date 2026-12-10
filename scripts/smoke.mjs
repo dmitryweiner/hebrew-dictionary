@@ -1,8 +1,9 @@
 // Browser smoke of the real app: the dictionary's download by the user's
-// click and its progress, the search field after it, the four tabs at the
+// click and its progress, the search field after it, the five tabs at the
 // bottom of a phone and in the header of a desktop, the dictionary kept over
-// a reload and removed in the settings, no horizontal scroll, no console
-// errors. With --preview it runs against a fresh production build and also
+// a reload and removed in the settings; the search by a form and by a model,
+// a word's card (a noun's possessives, a verb's tenses), a root's bush, the
+// models and a model's page; no horizontal scroll, no console errors. With --preview it runs against a fresh production build and also
 // checks that the app and the downloaded dictionary work offline, that the
 // service worker does not precache the dictionary, and that a new deploy
 // reaches an open page and keeps the dictionary.
@@ -72,6 +73,51 @@ try {
     await page.locator('.db-info', { hasText: 'Словарь не скачан.' }).waitFor();
     await page.locator('.tabs a[data-tab="dictionary"]').click();
     await page.locator('.download-panel').waitFor();
+    await context.close();
+  });
+
+  await step('the search, a card, a root, the models; five tabs fit (phone)', async () => {
+    const phone = VIEWPORTS.phone;
+    const { page, context } = await app.open({ viewport: phone });
+    await page.locator('.download-panel').waitFor();
+    await download(page);
+    const tabs = await page.locator('.tabs a').evaluateAll((links) => links.map((a) => a.getBoundingClientRect().right));
+    check(tabs.length === 5 && tabs.every((right) => right <= phone.width), `the five tabs do not fit: ${tabs.join(', ')}`);
+
+    await page.locator('#search').fill('ספרים');
+    const first = page.locator('.results .word-item').first();
+    await first.waitFor();
+    check((await page.locator('.results .hit').first().textContent()) === 'סְפָרִים · мн. ч.', 'ספרים is not found as a plural');
+    await noHorizontalScroll(page, phone, 'phone-results');
+    await first.click();
+    await page.locator('.card h1').waitFor();
+    check((await page.locator('.card h1 .he').textContent()) === 'סֵפֶר', 'the card of ספר did not open');
+    await page.locator('details.possessives summary').click();
+    await noHorizontalScroll(page, phone, 'phone-card');
+    await page.locator('a.back').click();
+    await page.locator('.results .word-item').first().waitFor();
+    check((await page.locator('#search').inputValue()) === 'ספרים', 'back did not return to the search');
+
+    await page.goto(`${app.base}#/word/${encodeURIComponent('כתב')}`);
+    await page.locator('.forms-group').first().waitFor();
+    check((await page.locator('.forms-group').count()) === 4, 'the verb has no four tenses');
+    await noHorizontalScroll(page, phone, 'phone-verb');
+    await page.locator('a.root').click();
+    await page.locator('.bush').waitFor();
+    await noHorizontalScroll(page, phone, 'phone-root');
+
+    await page.locator('.tabs a[data-tab="models"]').click();
+    await page.locator('.model-item').first().waitFor();
+    await noHorizontalScroll(page, phone, 'phone-models');
+    await page.locator('.model-item').first().click();
+    await page.locator('.model-title').waitFor();
+    await page.locator('.results .word-item').first().waitFor();
+    await noHorizontalScroll(page, phone, 'phone-model');
+
+    await page.goto(`${app.base}#/`);
+    await page.locator('#model').selectOption('מִקְטָל');
+    await page.locator('.results .word-item').first().waitFor();
+    check(decodeURIComponent(page.url()).endsWith('#/?model=מִקְטָל'), `the model is not in the address: ${page.url()}`);
     await context.close();
   });
 

@@ -23,6 +23,8 @@ The shared conventions behind this setup are in `~/projects/CLAUDE.md` and
 - `plans/2026-12-10-models.md` — the words' models (mishkalim) the users
   asked for: what a model is, the data of wave 1, the card, the tab and the
   search filter (stage 3); decisions 27–32.
+- `plans/2026-12-10-stage3-dictionary.md` — stage 3: the search, a word's
+  card, a root's bush, a binyan's verbs, the models tab; decisions 33–40.
 
 ## Commands
 
@@ -33,9 +35,11 @@ Node.js — the version in `.node-version` (`fnm use`; check `node -v`).
 - `npm run check` — typecheck + oxlint + prettier + unit tests. Must pass before
   any work is called done.
 - `npm run smoke` — browser smoke on the dev server (port 5399): the download
-  panel, its progress and the search on a phone, the tabs at the bottom of a
-  phone and in the header of a desktop, the dictionary kept over a reload and
-  removed in the settings, no horizontal scroll; `-- --preview` builds and
+  panel, its progress and the search on a phone, the five tabs at the bottom
+  of a phone and in the header of a desktop, the dictionary kept over a
+  reload and removed in the settings; the search by a form and by a model, a
+  noun's and a verb's card, a root's bush, the models and a model's page; no
+  horizontal scroll; `-- --preview` builds and
   also checks offline mode after the download, that the service worker does
   not precache the dictionary, and that a new deploy reaches an open page and
   keeps the dictionary (port 4399); `-- --shots` saves
@@ -133,8 +137,10 @@ A batch of 100 words: `batch-input.mjs` ~0.1 s; the lean subagent
 `check-examples.mjs` with `vocalize.py` ~10 s for its 200 examples, the
 model's load included. Probes: `probe/lemma-frequency.mjs` ~5 s,
 `probe/wiktionary-coverage.mjs` ~1 s, `probe/nikud-rules.mjs` ~1.5 s,
-`probe/noun-forms.mjs` ~0.6 s. `npm run check` ~3 s; `npm run smoke`
-~10 s, `-- --preview` ~20 s with the build.
+`probe/noun-forms.mjs` ~0.6 s. `npm run check` ~4 s; `npm run smoke`
+~12 s, `-- --preview` ~25 s with the build. In the app: the search index of
+the first thousand words ~25 ms (M1 Max), a query a few ms; measure again on
+a phone before wave 3 (plan, section 5: a Worker above ~300 ms).
 
 ## Test-driven development is mandatory
 
@@ -155,10 +161,12 @@ browser (service worker, Cache Storage, layout) → a step in
 - `src/main.ts` — entry: starts the app with the browser's storage, its
   Cache Storage and fetch for the dictionary, the build's version; registers
   the service worker in production.
-- `src/app.ts` — reads the saved dictionary, keeps the settings, shows the
-  view of the hash route and marks its tab; `src/routes.ts` — the routes
-  (`#/`, `#/?q=…`, `#/cards`, `#/games`, `#/menorah`, `#/settings`,
-  `#/about`) and the four tabs.
+- `src/app.ts` — reads the saved dictionary, keeps the settings and the last
+  search, shows the view of the hash route and marks its tab;
+  `src/routes.ts` — the routes (`#/`, `#/?q=…&model=…`, `#/word/<id>`,
+  `#/root/<letters>`, `#/binyan/<binyan>`, `#/models`, `#/models/<pattern>`,
+  `#/cards`, `#/games`, `#/menorah`, `#/settings`, `#/about`) and the five
+  tabs.
 - `src/database.ts` — the dictionary file downloaded by the user's click
   (decision 3): progress, a shape check, Cache Storage under a name of its
   own, an older build's file read until updated.
@@ -168,11 +176,22 @@ browser (service worker, Cache Storage, layout) → a step in
   `src/texts.ts`; `src/data/dictionary.json`
   — the data, built by `scripts/build-dictionary.mjs` (the first thousand
   words since stage 2).
-- `src/views/` — `dictionary.ts` (the download panel, then the search),
-  `download.ts` (the panel), `settings.ts`, `about.ts`, `soon.ts` (a tab whose
-  stage has not come), `reset.ts` (an action asked again under its button);
+- `src/search.ts` — the search index and the search (Hebrew by any form and
+  after prefixes, a root, Russian, narrowed to a model); `src/forms.ts` — a
+  word's forms with their places and Russian labels; `src/hebrew.ts` — nikud,
+  final letters, typed input; `src/binyanim.ts` — the binyanim's Hebrew
+  names; `src/speech.ts` — the Hebrew voice.
+- `src/views/` — `dictionary.ts` (the download panel, then the search with
+  its model), `word.ts` (a word's card), `root.ts` (a root's bush),
+  `binyan.ts` (a binyan's verbs), `models.ts` (the models tab and a model's
+  page), `items.ts` (a page that needs the dictionary, the index, a word's
+  row, a list 50 at a time), `listen.ts` (🔊), `download.ts` (the panel),
+  `settings.ts` (with the voice), `about.ts`, `soon.ts` (a tab whose stage
+  has not come), `reset.ts` (an action asked again under its button);
   `context.ts` — what a view gets from the app; `src/dom.ts` — element
   builder, a Hebrew word and the Hebrew runs of a Russian text isolated.
+- `src/testing.ts` — what the jsdom tests share: index.html, the real
+  dictionary, fakes of the storage, database and speech, navigation.
 - `src/texts.ts` — every interface text (Russian), Russian plurals, sizes.
 - `src/storage.ts` — versioned, validated settings in localStorage
   (version 1: the transliteration).
