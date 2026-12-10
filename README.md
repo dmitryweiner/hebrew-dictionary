@@ -9,8 +9,8 @@ your own cards and games.
 
 Work in progress (`plans/2026-12-09-hebrew-dictionary.md`): the first
 thousand words with the search (by any form, Russian, root, model), the
-word's card, a root's words, a binyan's verbs and the models; the menorah,
-cards and games come next.
+word's card, a root's words, a binyan's verbs, the models and the menorah
+of the binyanim; cards and games come next.
 
 ## Use
 

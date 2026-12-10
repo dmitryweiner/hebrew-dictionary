@@ -26,6 +26,8 @@ The shared conventions behind this setup are in `~/projects/CLAUDE.md` and
   search filter (stage 3); decisions 27–32.
 - `plans/2026-12-10-stage3-dictionary.md` — stage 3: the search, a word's
   card, a root's bush, a binyan's verbs, the models tab; decisions 33–40.
+- `plans/2026-12-10-stage4-menorah.md` — stage 4: the menorah of the
+  binyanim from hebrew-verbs, without the dictionary; decisions 41–45.
 
 ## Commands
 
@@ -39,8 +41,9 @@ Node.js — the version in `.node-version` (`fnm use`; check `node -v`).
   panel, its progress and the search on a phone, the five tabs at the bottom
   of a phone and in the header of a desktop, the dictionary kept over a
   reload and removed in the settings; the search by a form and by a model, a
-  noun's and a verb's card, a root's bush, the models and a model's page; no
-  horizontal scroll; `-- --preview` builds and also checks offline mode
+  noun's and a verb's card, a root's bush, the models and a model's page;
+  the menorah without the dictionary, its flames over their arms, a
+  binyan's card, an example leading to its card; no horizontal scroll; `-- --preview` builds and also checks offline mode
   after the download, that the service worker does not precache the
   dictionary, and that a new deploy reaches an open page and keeps the
   dictionary (port 4399); `-- --shots` saves `shots/<viewport>-<screen>.png`.
@@ -165,8 +168,8 @@ browser (service worker, Cache Storage, layout) → a step in
   search, shows the view of the hash route and marks its tab;
   `src/routes.ts` — the routes (`#/`, `#/?q=…&model=…`, `#/word/<id>`,
   `#/root/<letters>`, `#/binyan/<binyan>`, `#/models`, `#/models/<pattern>`,
-  `#/cards`, `#/games`, `#/menorah`, `#/settings`, `#/about`) and the five
-  tabs.
+  `#/menorah`, `#/menorah/<binyan>`, `#/cards`, `#/games`, `#/settings`,
+  `#/about`) and the five tabs.
 - `src/database.ts` — the dictionary file downloaded by the user's click
   (decision 3): progress, a shape check, Cache Storage under a name of its
   own, an older build's file read until updated.
@@ -179,15 +182,18 @@ browser (service worker, Cache Storage, layout) → a step in
 - `src/search.ts` — the search index and the search (Hebrew by any form and
   after prefixes, a root, Russian, narrowed to a model); `src/forms.ts` — a
   word's forms with their places and Russian labels; `src/hebrew.ts` — nikud,
-  final letters, typed input; `src/binyanim.ts` — the binyanim's Hebrew
-  names; `src/speech.ts` — the Hebrew voice.
+  final letters, typed input; `src/binyanim.ts` — the binyanim: Hebrew
+  names, the menorah's branches and pairs, the model forms on פ־ע־ל and the
+  cards' examples, all without the dictionary (`docs/menorah.md`);
+  `src/speech.ts` — the Hebrew voice.
 - `src/views/` — `dictionary.ts` (the download panel, then the search with
   its model), `word.ts` (a word's card), `root.ts` (a root's bush),
   `binyan.ts` (a binyan's verbs), `models.ts` (the models tab and a model's
-  page), `items.ts` (a page that needs the dictionary, the index, a word's
-  row, a list 50 at a time), `listen.ts` (🔊), `download.ts` (the panel),
-  `settings.ts` (with the voice), `about.ts`, `soon.ts` (a tab whose stage
-  has not come), `reset.ts` (an action asked again under its button);
+  page), `menorah.ts` (the menorah and a binyan's card), `items.ts` (a page
+  that needs the dictionary, the index, a word's row, a list 50 at a time),
+  `listen.ts` (🔊), `download.ts` (the panel), `settings.ts` (with the
+  voice), `about.ts`, `soon.ts` (a tab whose stage has not come), `reset.ts`
+  (an action asked again under its button);
   `context.ts` — what a view gets from the app; `src/dom.ts` — element
   builder, a Hebrew word and the Hebrew runs of a Russian text isolated.
 - `src/testing.ts` — what the jsdom tests share: index.html, the real

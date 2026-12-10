@@ -40,11 +40,15 @@ settings (⚙) are in the header. Every page has its hash (`src/routes.ts`):
 | `#/word/<id>`          | a word's card                      | Словарь |
 | `#/root/<letters>`     | a root's bush                      | Словарь |
 | `#/binyan/<binyan>`    | a binyan's 100 most frequent verbs | Биньяны |
+| `#/menorah`            | the menorah of the binyanim        | Биньяны |
+| `#/menorah/<binyan>`   | the menorah and a binyan's card    | Биньяны |
 | `#/models`             | the models by kind                 | Модели  |
 | `#/models/<pattern>`   | a model's page: its words by rank  | Модели  |
 
 The pages that need the dictionary show the download panel until it is
-saved. The decisions behind them: `plans/2026-12-10-stage3-dictionary.md`.
+saved; the menorah does not need it (`docs/menorah.md`). The decisions
+behind them: `plans/2026-12-10-stage3-dictionary.md`,
+`plans/2026-12-10-stage4-menorah.md`.
 
 ## The search
 
