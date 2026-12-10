@@ -82,3 +82,10 @@ only the fields of its `need:`:
 (shape, nikud in examples, the root's letters in the word, the "his" form's
 spelling against Hspell) and writes it into `data/`, replacing the batch's
 words' earlier lines; then `node scripts/build-dictionary.mjs`.
+
+The writer gets the word's forms with nikud in its input (`forms:` — a
+verb's tenses, a noun's plural and constructs, a preposition's table) and
+needs no other file. `--dry --words` is the writer's one check: it also
+lists the examples' words whose nikud no source knows (Wiktionary,
+`data/verbs.json`, the built dictionary, the examples merged before, after
+up to three prefixes) — each a question to look at, not an error.

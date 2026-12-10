@@ -4,7 +4,13 @@
 // in them are replaced. A line that fails a check is not merged; a doubt
 // (a "his" form Hspell does not know) is merged and printed.
 //
-//   node scripts/merge-batch.mjs .cache/batches/batch-0001.jsonl [--dry]
+//   node scripts/merge-batch.mjs .cache/batches/batch-0001.jsonl [--dry] [--words]
+//
+// --words also lists the examples' words whose nikud no source knows: not
+// a vocalized form of Wiktionary (kaikki.org extract), data/verbs.json, the
+// built dictionary or an example merged before, as it stands or after up
+// to three prefixes (ו ה ב ל מ כ ש). An unknown word is a question, not an
+// error (a rare form, a form with a pronoun ending) — the writer looks at it.
 //
 // Checks: the word is in data/words.tsv; one to three senses of one to three
 // Russian words; exactly two examples with nikud and Cyrillic; up to three
@@ -18,7 +24,10 @@ import { parseArgs } from 'node:util';
 import { plene } from './lib/nikud.mjs';
 
 const root = resolve(import.meta.dirname, '..');
-const { values: args, positionals } = parseArgs({ options: { dry: { type: 'boolean', default: false } }, allowPositionals: true });
+const { values: args, positionals } = parseArgs({
+  options: { dry: { type: 'boolean', default: false }, words: { type: 'boolean', default: false } },
+  allowPositionals: true,
+});
 const NIKUD = /[ְ-ּ]/u;
 const HEBREW = /[א-ת]/u;
 const CYRILLIC = /[а-яё]/iu;
@@ -115,6 +124,56 @@ for (const [n, line] of readFileSync(positionals[0], 'utf8').split('\n').entries
   }
 }
 
+/** Vocalized words the sources know, as NFC without meteg or a trailing maqaf. */
+function knownWords(skip) {
+  const known = new Set();
+  const add = (w) => {
+    if (typeof w === 'string' && NIKUD.test(w)) for (const part of w.split(/[\s,]+/u)) known.add(clean(part));
+  };
+  const kaikki = resolve(root, '.cache/dl/kaikki-he.jsonl');
+  if (existsSync(kaikki))
+    for (const line of readFileSync(kaikki, 'utf8').split('\n')) {
+      if (!line) continue;
+      const e = JSON.parse(line);
+      add(e.head_templates?.[0]?.args?.wv);
+      for (const f of e.forms ?? []) add(f.form);
+    }
+  const forms = (o) => (o && typeof o === 'object' ? ('nikud' in o ? add(o.nikud) : Object.values(o).forEach(forms)) : undefined);
+  for (const file of ['data/verbs.json', 'src/data/dictionary.json']) {
+    const path = resolve(root, file);
+    if (existsSync(path)) forms(JSON.parse(readFileSync(path, 'utf8')));
+  }
+  const examples = resolve(root, 'data/examples.tsv');
+  if (existsSync(examples))
+    for (const line of readFileSync(examples, 'utf8').split('\n')) {
+      const [id, he] = line.split('\t');
+      // The batch's own earlier examples prove nothing about it.
+      if (line && !line.startsWith('#') && !skip.has(id)) for (const w of hebrewWords(he ?? '')) known.add(w);
+    }
+  return known;
+}
+const clean = (w) =>
+  w
+    .normalize('NFC')
+    .replace(/[ֽ־־]/gu, '')
+    .replace(/[^ְ-ׇא-ת]/gu, '');
+const hebrewWords = (sentence) => (sentence.match(/[א-ת][ְ-ׇא-ת]*/gu) ?? []).map(clean);
+const BEGADKEFAT = 'בגדכפת';
+/** A word as it stands and after up to three one-letter prefixes, its first letter with and without a dagesh. */
+function readings(word) {
+  const out = [word];
+  let rest = word.normalize('NFD');
+  for (let k = 0; k < 3; k++) {
+    if (!'ובהלכמש'.includes(rest[0])) break;
+    rest = rest.replace(/^[א-ת][ְ-ׇ]*/u, '');
+    if ((rest.match(/[א-ת]/gu) ?? []).length < 2) break;
+    const plain = rest.replace(/^([א-ת])((?:[ְ-ׇ])*)/u, (_, l, m) => l + m.replace('ּ', ''));
+    out.push(rest, plain);
+    if (BEGADKEFAT.includes(plain[0])) out.push(plain[0] + 'ּ' + plain.slice(1));
+  }
+  return out.map((w) => w.normalize('NFC'));
+}
+
 const HEADERS = {
   ru: '# id, sense number, Russian words (", "), note',
   examples: '# id, Hebrew with nikud, Russian',
@@ -133,6 +192,15 @@ for (const [name, add] of Object.entries(rows)) {
   const lines = [HEADERS[name], ...kept, ...add.map((r) => r.join('\t'))];
   if (!args.dry) writeFileSync(file, lines.join('\n') + '\n');
 }
+const unknown = [];
+if (args.words) {
+  const known = knownWords(ids);
+  for (const [id, he] of rows.examples.map((r) => r.map(String))) {
+    const strange = hebrewWords(he).filter((w) => !readings(w).some((r) => known.has(r)));
+    if (strange.length) unknown.push(`${id}: ${strange.join(' ')}   (${he})`);
+  }
+}
 console.log(`${args.dry ? 'would merge' : 'merged'} ${ids.size} words; rejected: ${errors.length}; doubts: ${doubts.length}`);
 if (errors.length) console.log(errors.join('\n'));
 if (doubts.length) console.log(doubts.join('\n'));
+if (args.words) console.log(`words no source knows (${unknown.length} examples):\n${unknown.join('\n')}`);

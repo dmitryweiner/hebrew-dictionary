@@ -9,7 +9,9 @@
 //
 // A line: rank, id, part of speech, the headword with nikud, gender, root,
 // Wiktionary's English glosses, the Russian a verb already has (hebrew-verbs:
-// keep it), its picture (hebrew-verbs: keep it) and "need:" — what to write
+// keep it), its picture (hebrew-verbs: keep it), its forms with nikud (a
+// verb's tenses, a noun's plural and constructs, a preposition's table) and
+// "need:" — what to write
 // (senses, examples, emoji, root, sg3ms — a noun's "his …" with nikud where
 // Wiktionary has no possessive table).
 // Example: node scripts/batch-input.mjs --from 101 --to 200
@@ -51,6 +53,17 @@ const verbs = new Map(json(resolve(root, 'data/verbs.json'), []).map((v) => [v.i
 const wiktionary = json(resolve(root, 'data/wiktionary.json'), {});
 const pictures = json(resolve(root, '../hebrew-verbs/src/data/pictures.json'), {});
 
+/** A verb's forms (infinitive, present, past, future, imperative) or a noun's, an adjective's, a preposition's from Wiktionary. */
+function formsOf(v, wk) {
+  if (v) {
+    const tables = [v.present, v.past, v.future, v.imperative].filter(Boolean);
+    const all = [v.infinitive, ...tables.flatMap((t) => Object.values(t))].filter(Boolean).map((f) => f.nikud);
+    return [...new Set(all)];
+  }
+  const own = [wk.pl, wk.dual, wk.cons, wk.plcons, wk.fs, wk.mp, wk.fp, wk.possSg?.['3ms'], wk.possSg?.['1s'], wk.possPl?.['1s']];
+  return [...new Set([...own, ...Object.values(wk.table ?? {})].filter(Boolean))];
+}
+
 const lines = words.map((w) => {
   const wk = wiktionary[w.id] ?? {};
   const v = verbs.get(w.id);
@@ -61,6 +74,9 @@ const lines = words.map((w) => {
   if (rootLetters) parts.push(`root ${rootLetters.join('')}`);
   else if (['noun', 'adj'].includes(w.pos)) need.push('root');
   if (wk.en?.length) parts.push(`en: ${wk.en.slice(0, 3).join(' | ')}`);
+  // The word's forms with nikud, so the writer need not look them up.
+  const forms = formsOf(v, wk);
+  if (forms.length) parts.push(`forms: ${forms.join(' ')}`);
   if (v?.ru) parts.push(`ru (keep): ${v.ru.join(', ')}`);
   else need.push('senses');
   need.push('examples');
