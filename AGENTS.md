@@ -236,6 +236,11 @@ browser (service worker, Cache Storage, layout) → a step in
 ## Conventions
 
 - Code comments, docs and README in English; plans in Russian.
+- **A code change updates the docs in the same commit or branch**, before
+  the work is called done: the `docs/` file of what changed, this file
+  (layout, routes, commands, the smoke's steps, scripts, invariants,
+  timings), the README and the status of the plan. Then check that every
+  path the docs name still exists and their numbers match the data.
 - Pure logic lives in modules without the DOM; time, randomness, storage,
   Cache Storage, fetch and speech are parameters so tests can replace them.
 - The package name in `package.json` is the app id: Vite injects it as
