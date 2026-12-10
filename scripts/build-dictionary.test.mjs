@@ -28,6 +28,19 @@ describe('data/verbs.json', () => {
 describe('data/wiktionary.json', () => {
   const wiktionary = JSON.parse(readFileSync(resolve(import.meta.dirname, '../data/wiktionary.json'), 'utf8'));
 
+  it("spells every form as a word: no final letter inside it, no letter with two vowels (Wiktionary's דִּמְיוֹןוֹ, הוֹרֵֵכֶם)", () => {
+    const garbled = [];
+    const walk = (id, value) => {
+      if (typeof value === 'string') {
+        const marks = value.normalize('NFD').replace(/[\u05BC\u05C1\u05C2]/gu, '');
+        if (/[ךםןףץ][\u05B0-\u05C7]*[א-ת]/u.test(value) || /[\u05B0-\u05BB\u05C7]{2}/u.test(marks)) garbled.push(`${id} ${value}`);
+      } else if (value && typeof value === 'object')
+        for (const [key, v] of Object.entries(value)) if (!['en', 'tr', 'root', 'pattern', 'pos', 'gender'].includes(key)) walk(id, v);
+    };
+    for (const [id, w] of Object.entries(wiktionary)) walk(id, w);
+    expect(garbled).toEqual([]);
+  });
+
   it("takes an adjective's written plural in ־ִיִּים, not the spoken ־ִים Wiktionary lists first (רְצִינִים)", () => {
     const spoken = Object.entries(wiktionary)
       .filter(([, w]) => w.pos === 'adj' && w.nikud.normalize('NFC').endsWith('\u05B4\u05D9') && w.mp)

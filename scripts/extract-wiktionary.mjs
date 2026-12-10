@@ -37,7 +37,26 @@ function person(tags) {
   const g = tags.includes('feminine') && !tags.includes('masculine') ? 'f' : 'm';
   return `${p}${g}${pl ? 'p' : 's'}`;
 }
-const clean = (s) => s?.normalize('NFC').replace(/ֽ/gu, '').replace(/[־-]$/u, '');
+const FINAL_LETTER = { ך: 'כ', ם: 'מ', ן: 'נ', ף: 'פ', ץ: 'צ' };
+const VOWEL = /[\u05B0-\u05BB\u05C7]/u;
+/**
+ * A form as the app shows it: NFC, no meteg or trailing maqaf. Wiktionary's
+ * templates garble a few: a final letter inside the word (דִּמְיוֹןוֹ) turns
+ * regular, a vowel written twice (הוֹרֵֵכֶם) once; a letter with two vowels
+ * (מְקֻבִָּלים) is no form (undefined).
+ */
+const clean = (s) => {
+  if (!s) return s;
+  const letters = s
+    .normalize('NFD')
+    .replace(/\u05BD/gu, '')
+    .replace(/[־-]$/u, '')
+    .replace(/[ךםןףץ](?=[\u0591-\u05C7]*[א-ת])/gu, (l) => FINAL_LETTER[l])
+    .match(/[^\u0591-\u05C7][\u0591-\u05C7]*/gu);
+  const fixed = (letters ?? []).map((c) => c[0] + [...new Set(c.slice(1))].join(''));
+  if (fixed.some((c) => [...c].filter((m) => VOWEL.test(m)).length > 1)) return undefined;
+  return fixed.join('').normalize('NFC');
+};
 
 const words = readFileSync(resolve(root, 'data/words.tsv'), 'utf8')
   .trim()
@@ -102,7 +121,11 @@ function extract(e) {
     // The table's possessive forms come ten a block: the noun's singular, then its plural (or dual).
     const poss = forms.filter((f) => f.source === 'declension' && f.tags?.includes('possessed-form') && NIKUD.test(f.form));
     if (poss.length >= 10) {
-      const block = (from) => Object.fromEntries(poss.slice(from, from + 10).map((f, i) => [PERSONS[i], clean(f.form)]));
+      // A block with a garbled form is left out whole: the build makes its own from the "his …" form.
+      const block = (from) => {
+        const cleaned = poss.slice(from, from + 10).map((f) => clean(f.form));
+        return cleaned.every(Boolean) ? Object.fromEntries(cleaned.map((f, i) => [PERSONS[i], f])) : undefined;
+      };
       out.possSg = block(0);
       if (poss.length >= 20) out.possPl = block(10);
     }
@@ -119,7 +142,7 @@ function extract(e) {
     for (const f of forms) {
       if (f.source !== 'inflection' || !NIKUD.test(f.form)) continue;
       const p = person(f.tags ?? []);
-      if (p && !table[p]) table[p] = clean(f.form);
+      if (p && !table[p] && clean(f.form)) table[p] = clean(f.form);
     }
     if (Object.keys(table).length >= 5) out.table = table;
   }

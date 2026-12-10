@@ -209,7 +209,8 @@ for (const [n, x] of answer.entries()) {
   ids.add(x.id);
   x.senses?.forEach((s, k) => rows.ru.push([x.id, k + 1, s.ru.join(', '), s.note ?? '']));
   for (const e of x.examples ?? []) rows.examples.push([x.id, e.he.trim(), e.ru.trim()]);
-  if (x.emoji !== undefined) rows.pictures.push([x.id, x.emoji || 'none']);
+  // Emoji written with spaces between them (🗺️ 🧭) are one picture.
+  if (x.emoji !== undefined) rows.pictures.push([x.id, x.emoji.replace(/\s+/gu, '') || 'none']);
   if (x.root !== undefined) rows.roots.push([x.id, x.root]);
   if (x.model !== undefined) {
     rows.models.push([x.id, x.model]);

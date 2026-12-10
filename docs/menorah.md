@@ -61,8 +61,8 @@ model forms on פ־ע־ל, the examples and the binyan's verbs.
   hufal: their examples were hebrew-verbs' verbs, rows without links until a
   wave brings them (the same test then checks them). Where the dictionary
   has five verbs of a binyan, a test wants all its examples from it: since
-  wave 2, hufal's (הֻפְתַּע, הֻזְמַן, הֻתְקַף, הֻשְׁלַם, הֻטְרַד); pual's four
-  (שֻׁחְרַר, פֻּטַּר, בֻּצַּע, תֻּקַּן) are not five yet.
+  wave 2, hufal's (הֻפְתַּע, הֻזְמַן, הֻתְקַף, הֻשְׁלַם, הֻטְרַד) and pual's
+  (פֻּטַּר, בֻּטַּל, בֻּצַּע, טֻפַּל, תֻּקַּן).
 - **The binyan's verbs** — a link to `#/binyan/<binyan>`: «Глаголов этого
   биньяна в словаре: N» once the dictionary is downloaded, «Частые глаголы
   биньяна» before (the page then asks for the download), «В словаре пока
