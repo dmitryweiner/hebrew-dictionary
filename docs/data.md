@@ -223,6 +223,9 @@ bookkeeping and the checking.
   infinitive's by rule;
 - a model (see "The models"): a person's of `data/models.tsv`, else
   Wiktionary's where the strict check confirms it;
+- a picture: the emoji of `data/pictures.tsv` as the word's `emoji`, none
+  for `none` (decision 37: no file of its own, as hebrew-verbs had for its
+  drawings);
 - the result passes the app's own `parseDictionary`; `--check` (part of
   `npm test`) fails when the file is stale.
 

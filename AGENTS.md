@@ -2,8 +2,9 @@
 
 Словарь иврита — a frequency dictionary of modern Hebrew for Russian
 speakers: the ~10 000 most frequent words of subtitles with nikud, forms,
-roots, examples and pictures; search by Hebrew, Russian or root, the bush of
-a root, the binyanim's menorah, the learner's own cards and four games. A
+roots, models, examples and pictures; search by Hebrew (any form), Russian,
+root or model, the bush of a root, the words of a model, the binyanim's
+menorah, the learner's own cards and four games. A
 static, offline-capable web app: TypeScript + Vite, no framework, tests on
 Vitest (node and jsdom) and a Playwright smoke. The interface is in Russian
 only. Deployed to GitHub Pages. A sibling of `~/projects/hebrew-verbs`,
@@ -39,11 +40,10 @@ Node.js — the version in `.node-version` (`fnm use`; check `node -v`).
   of a phone and in the header of a desktop, the dictionary kept over a
   reload and removed in the settings; the search by a form and by a model, a
   noun's and a verb's card, a root's bush, the models and a model's page; no
-  horizontal scroll; `-- --preview` builds and
-  also checks offline mode after the download, that the service worker does
-  not precache the dictionary, and that a new deploy reaches an open page and
-  keeps the dictionary (port 4399); `-- --shots` saves
-  `shots/<viewport>-<screen>.png`.
+  horizontal scroll; `-- --preview` builds and also checks offline mode
+  after the download, that the service worker does not precache the
+  dictionary, and that a new deploy reaches an open page and keeps the
+  dictionary (port 4399); `-- --shots` saves `shots/<viewport>-<screen>.png`.
 - `npm run build` — typecheck and build into `dist/`.
 - `npm run format` — prettier.
 - `npm run icons` — render the PWA PNG icons from `public/icon.svg`.
@@ -159,8 +159,8 @@ browser (service worker, Cache Storage, layout) → a step in
 ## Layout
 
 - `src/main.ts` — entry: starts the app with the browser's storage, its
-  Cache Storage and fetch for the dictionary, the build's version; registers
-  the service worker in production.
+  Cache Storage and fetch for the dictionary, its speech, the build's
+  version; registers the service worker in production.
 - `src/app.ts` — reads the saved dictionary, keeps the settings and the last
   search, shows the view of the hash route and marks its tab;
   `src/routes.ts` — the routes (`#/`, `#/?q=…&model=…`, `#/word/<id>`,
@@ -228,7 +228,7 @@ browser (service worker, Cache Storage, layout) → a step in
 
 - Code comments, docs and README in English; plans in Russian.
 - Pure logic lives in modules without the DOM; time, randomness, storage,
-  Cache Storage and fetch are parameters so tests can replace them.
+  Cache Storage, fetch and speech are parameters so tests can replace them.
 - The package name in `package.json` is the app id: Vite injects it as
   `__APP_ID__`, the storage key and the caches' prefix. All apps on
   `<user>.github.io` share one origin, so it must be unique. Vite also injects
