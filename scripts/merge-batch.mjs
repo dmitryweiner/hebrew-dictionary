@@ -19,7 +19,8 @@
 // error (a rare form, a form with a pronoun ending) — the writer looks at it.
 //
 // Checks: the word is in data/words.tsv; one to three senses of one to three
-// Russian words; exactly two examples with nikud and Cyrillic; up to three
+// Russian words; exactly two examples with nikud and Cyrillic (כׇּל with its
+// kamatz katan, not כָּל); up to three
 // emoji; a root's letters in the word in their order (a weak letter — י ו ה
 // א נ — may be missing); a "his" form with nikud; a model of src/models.ts
 // or "-", checked against the word by scripts/lib/models.mjs where it can;
@@ -96,6 +97,32 @@ function rootFits(letters, word) {
   return fits(0, 0);
 }
 
+const clean = (w) =>
+  w
+    .normalize('NFC')
+    .replace(/[ֽ־־]/gu, '')
+    .replace(/[^ְ-ׇא-ת]/gu, '');
+const hebrewWords = (sentence) => (sentence.match(/[א-ת][ְ-ׇא-ת]*/gu) ?? []).map(clean);
+const BEGADKEFAT = 'בגדכפת';
+/** A word as it stands and after up to three one-letter prefixes, its first letter with and without a dagesh. */
+function readings(word) {
+  const out = [word];
+  let rest = word.normalize('NFD');
+  for (let k = 0; k < 3; k++) {
+    if (!'ובהלכמש'.includes(rest[0])) break;
+    rest = rest.replace(/^[א-ת][ְ-ׇ]*/u, '');
+    if ((rest.match(/[א-ת]/gu) ?? []).length < 2) break;
+    const plain = rest.replace(/^([א-ת])((?:[ְ-ׇ])*)/u, (_, l, m) => l + m.replace('ּ', ''));
+    out.push(rest, plain);
+    if (BEGADKEFAT.includes(plain[0])) out.push(plain[0] + 'ּ' + plain.slice(1));
+  }
+  return out.map((w) => w.normalize('NFC'));
+}
+
+/** כׇּל with a plain kamatz (כָּל), after any prefix: the one kamatz katan a writer misses most. */
+const KOL = 'כָּל'.normalize('NFC');
+const missesKamatzKatan = (sentence) => hebrewWords(sentence).some((w) => readings(w).includes(KOL));
+
 const rows = { ru: [], examples: [], pictures: [], roots: [], forms: [], models: [] };
 const errors = [];
 const doubts = [];
@@ -157,6 +184,7 @@ for (const [n, x] of answer.entries()) {
       for (const e of x.examples)
         if (!(typeof e.he === 'string' && HEBREW.test(e.he) && NIKUD.test(e.he) && typeof e.ru === 'string' && CYRILLIC.test(e.ru)))
           fail(`an example with nikud and its Russian: ${JSON.stringify(e)}`);
+        else if (missesKamatzKatan(e.he)) fail(`כׇּל with a kamatz katan, not כָּל: ${e.he}`);
   }
   if (x.emoji !== undefined && (typeof x.emoji !== 'string' || (x.emoji.match(EMOJI) ?? []).length > 3)) fail('up to three emoji');
   if (x.root !== undefined && x.root !== '-' && !(typeof x.root === 'string' && /^[א-ת]{2,4}$/u.test(x.root) && rootFits(x.root, w.lemma)))
@@ -228,28 +256,6 @@ function knownWords(skip) {
     }
   return known;
 }
-const clean = (w) =>
-  w
-    .normalize('NFC')
-    .replace(/[ֽ־־]/gu, '')
-    .replace(/[^ְ-ׇא-ת]/gu, '');
-const hebrewWords = (sentence) => (sentence.match(/[א-ת][ְ-ׇא-ת]*/gu) ?? []).map(clean);
-const BEGADKEFAT = 'בגדכפת';
-/** A word as it stands and after up to three one-letter prefixes, its first letter with and without a dagesh. */
-function readings(word) {
-  const out = [word];
-  let rest = word.normalize('NFD');
-  for (let k = 0; k < 3; k++) {
-    if (!'ובהלכמש'.includes(rest[0])) break;
-    rest = rest.replace(/^[א-ת][ְ-ׇ]*/u, '');
-    if ((rest.match(/[א-ת]/gu) ?? []).length < 2) break;
-    const plain = rest.replace(/^([א-ת])((?:[ְ-ׇ])*)/u, (_, l, m) => l + m.replace('ּ', ''));
-    out.push(rest, plain);
-    if (BEGADKEFAT.includes(plain[0])) out.push(plain[0] + 'ּ' + plain.slice(1));
-  }
-  return out.map((w) => w.normalize('NFC'));
-}
-
 const HEADERS = {
   ru: '# id, sense number, Russian words (", "), note',
   examples: '# id, Hebrew with nikud, Russian',

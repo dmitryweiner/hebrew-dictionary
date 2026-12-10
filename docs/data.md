@@ -227,9 +227,10 @@ bookkeeping and the checking.
      as they are said, with the label.
    - exactly two "ex:" lines: short everyday sentences (3–8 words) of
      today's spoken Hebrew, your own, with FULL classical nikud on the
-     defective spelling (הַיֶּלֶד קָרָא סֵפֶר; עַכְשָׁו, not עַכְשָׁיו; אֵלּוּ,
-     not אֵילוּ; רַעֲיוֹן); the word in each, the second in another form
-     where it can be; a kamatz katan written ׇ (כׇּל, תׇּכְנִית); natural
+     defective spelling (הַיֶּלֶד קָרָא סֵפֶר; עַכְשָׁו, not עַכְשָׁיו; אֵלּוּ
+     "these", not אֵילוּ, which is "which"; רַעֲיוֹן); the word in each, the
+     second in another form where it can be; a kamatz katan written ׇ
+     (כׇּל — never כָּל, תׇּכְנִית); a loanword as Hebrew writes it (פָּארְק); natural
      Russian matching the Hebrew's gender and number. Where the word itself
      appears, use its forms as the input gives them.
    - emoji: 1–3 emoji that show the word, or empty for function and
@@ -250,7 +251,8 @@ bookkeeping and the checking.
      the report.
 4. Run once: `node scripts/merge-batch.mjs <answer> --dry --words`. Fix the
    lines it rejects; look at each word under "words no source knows" and at
-   each "doubt" — fix a word only if its nikud is wrong (Hspell's older
+   each "doubt" — the input word's own forms there must be spelled as its
+   input line gives them (אָמֶרִיקָאִי, not אֲמֶרִיקָאִי); fix a word only if its nikud is wrong (Hspell's older
    spellings and the plene converter's dropped letters, as ניסיונו,
    כוונתו, are not errors); a model's doubt — keep the model only if one of
    the rules' changes explains it, else "-". Edit the file with Edit calls for those lines
