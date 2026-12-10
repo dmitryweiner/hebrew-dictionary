@@ -6,16 +6,19 @@
 // DictaBERT's lemma is a hint, not the key: it lemmatizes a present-tense
 // verb to the participle (יודעת → יודע), the dictionary to the past 3ms
 // (ידע). So a form's analysis — its prefix, lemma and part of speech — is
-// resolved to the dictionary's lemmas (scripts/lib/lexicon.mjs) of that part
-// of speech whose form the word is without its prefix, and DictaBERT's lemma
-// picks among them when there are several; where the parts of speech
+// resolved to the dictionary's lemmas (scripts/lib/lexicon.mjs, with the
+// verbs of hebrew-verbs) of that part of speech whose form the word is
+// without its prefix; DictaBERT's lemma picks among them when there are
+// several (not among verbs: its participle רוצה spells the rare pual רוּצָה
+// too), else each gets a share by the weight of its own unshared forms; where the parts of speech
 // disagree (יש is a VERB for the model), the dictionaries' lemma of that
 // spelling wins. A lemma no dictionary knows
-// (אוקיי) is kept with source "d". Proper nouns go nowhere. A form the
+// (אוקיי) is kept with source "d". Proper nouns go nowhere. The prefixes
+// the model splits off (ו, ה, ב, ל, מ, כ, ש) count as words of their own. A form the
 // sample never had, or had fewer than three times, falls back (wholly or in
 // part) to the dictionaries alone, as in scripts/probe/lemma-frequency.mjs.
 //
-//   node scripts/lemma-ranking.mjs [--detail ידע] [--new 100]
+//   node scripts/lemma-ranking.mjs [--detail ידע] [--new 100] [--verbs ../hebrew-verbs/src/data/verbs.json]
 //
 // Inputs: .cache/dl/ (scripts/fetch-sources.sh), .cache/dicta/part-*.tsv.
 // Writes .cache/lemma-ranking.tsv: rank, key, count, per million, sources
@@ -32,7 +35,11 @@ import { HEBREW, analyse, compareWithMarkin, loadCounts, loadLexicon, loadMarkin
 const root = resolve(import.meta.dirname, '..');
 const dl = resolve(root, '.cache/dl');
 const { values: args } = parseArgs({
-  options: { detail: { type: 'string' }, new: { type: 'string', default: '0' } },
+  options: {
+    detail: { type: 'string' },
+    new: { type: 'string', default: '0' },
+    verbs: { type: 'string', default: resolve(root, '../hebrew-verbs/src/data/verbs.json') },
+  },
 });
 
 // Universal Dependencies tags → coarse parts of speech; null — not a lemma.
@@ -50,23 +57,48 @@ const coarse = (pos) => (pos in COARSE ? COARSE[pos] : 'func');
 const CONFIDENT = 3; // sample occurrences from which the model alone decides
 
 const { counts, total } = loadCounts(dl);
-const lex = loadLexicon(dl);
+const lex = loadLexicon(dl, { verbs: args.verbs });
+
+// A lemma's weight when a form could be several: what its own forms, shared
+// with no other lemma, bring (+1). רוצה is רָצָה's present and the past of the
+// rare pual רוּצָה: רָצָה has רציתי, רצינו… of its own, the pual almost nothing.
+const own = new Map();
+for (const [token, n] of counts) {
+  const keys = new Set(analyse(lex, token).map((x) => x.key));
+  if (keys.size === 1) {
+    const [key] = keys;
+    own.set(key, (own.get(key) ?? 0) + n);
+  }
+}
+const weight = (key) => (own.get(key) ?? 0) + 1;
 
 /** form → Map(key → sample count); key '' — a proper noun or junk */
 const model = new Map();
+/** form → Map(prefix letter → sample count): ו, ה, ב… are words of the dictionary too */
+const prefixes = new Map();
+const PREFIX_LETTERS = new Set(['ו', 'ה', 'ב', 'ל', 'מ', 'כ', 'ש']);
 const dictaOnly = new Set();
-function resolveKey(form, prefix, lemma, pos) {
+function resolveKey(form, prefix, modelLemma, pos) {
   const kind = coarse(pos);
   if (!kind) return [''];
+  const lemma = modelLemma === '[BLANK]' ? '' : modelLemma;
   const ofKind = (keys) => [...(keys ?? [])].filter((k) => k.endsWith(`|${kind}`));
   const base = prefix && form.startsWith(prefix) ? form.slice(prefix.length) : form;
+  // A form the model split a prefix off is not taken whole again (שיש is ש + יש, not שָׂשׂ).
   let cands = ofKind(lex.formIndex.get(base));
-  if (!cands.length) cands = ofKind(lex.formIndex.get(form));
+  if (!cands.length && !prefix) cands = ofKind(lex.formIndex.get(form));
   const hinted = `${lemma}|${kind}`;
-  if (cands.includes(hinted)) return [hinted];
-  if (kind === 'func' && lex.lemmas.has(hinted)) return [hinted]; // שלו → של
-  const named = cands.filter((k) => k.startsWith(`${lemma}|`));
-  if (named.length) return named;
+  // A verb's lemma from the model is its participle in the present (רוצה),
+  // which may spell a rare verb's past: among verbs only the weights decide.
+  // A preposition's form (לו: to him) is not the word of its spelling the
+  // model may name (לוּ: if only): there the weights decide too.
+  const tableForm = kind === 'func' && lex.tableForms.has(base);
+  if (kind !== 'verb' && !tableForm && cands.includes(hinted)) return [hinted];
+  if (kind === 'func' && !tableForm && lex.lemmas.has(hinted)) return [hinted]; // שלו → של
+  if (kind !== 'verb' && !tableForm) {
+    const named = cands.filter((k) => k.startsWith(`${lemma}|`));
+    if (named.length) return named;
+  }
   if (cands.length) return cands;
   if (lex.lemmas.has(hinted)) return [hinted];
   const viaLemma = ofKind(lex.formIndex.get(lemma)); // the lemma is a known form: יודע → ידע
@@ -85,11 +117,22 @@ const parts = readdirSync(resolve(root, '.cache/dicta')).filter((f) => /^part-\d
 for (const file of parts) {
   for (const line of readFileSync(resolve(root, '.cache/dicta', file), 'utf8').split('\n')) {
     if (!line) continue;
-    const [form, prefix, lemma, pos, n] = line.split('\t');
-    const keys = resolveKey(form, prefix, lemma, pos);
+    const [form, split, lemma, pos, n] = line.split('\t');
+    // A form that is itself a function word of the dictionaries is that word,
+    // however the model splits it: בסדר, בבקשה, למה, לכן — not ב + סדר.
+    const whole = split ? [...(lex.formIndex.get(form) ?? [])].filter((k) => k === `${form}|func`) : [];
+    const prefix = whole.length ? '' : split;
+    const keys = whole.length ? whole : resolveKey(form, prefix, lemma, pos);
     let m = model.get(form);
     if (!m) model.set(form, (m = new Map()));
-    for (const k of keys) m.set(k, (m.get(k) ?? 0) + Number(n) / keys.length);
+    const sum = keys.reduce((s, k) => s + weight(k), 0);
+    for (const k of keys) m.set(k, (m.get(k) ?? 0) + (Number(n) * weight(k)) / sum);
+    for (const letter of prefix) {
+      if (!PREFIX_LETTERS.has(letter)) continue;
+      if (!prefixes.has(form)) prefixes.set(form, new Map());
+      const p = prefixes.get(form);
+      p.set(letter, (p.get(letter) ?? 0) + Number(n));
+    }
   }
 }
 
@@ -100,7 +143,8 @@ function dictSplit(token) {
   if (!keys.length) return new Map();
   const func = a.some((x) => x.prefix === '') ? keys.filter((k) => k.endsWith('|func')) : [];
   const chosen = func.length ? func : keys;
-  return new Map(chosen.map((k) => [k, 1 / chosen.length]));
+  const sum = chosen.reduce((s, k) => s + weight(k), 0);
+  return new Map(chosen.map((k) => [k, weight(k) / sum]));
 }
 
 const freq = new Map();
@@ -115,6 +159,8 @@ for (const [token, n] of counts) {
   if (m) for (const [k, c] of m) shares.set(k, (shares.get(k) ?? 0) + (w * c) / seen);
   if (w < 1) for (const [k, s] of dictSplit(token)) shares.set(k, (shares.get(k) ?? 0) + (1 - w) * s);
   fromModel += n * w;
+  // Each prefix of the token is a word of its own on top of the token's lemma.
+  for (const [letter, c] of prefixes.get(token) ?? []) shares.set(`${letter}|func`, (shares.get(`${letter}|func`) ?? 0) + (w * c) / seen);
   for (const [k, s] of shares) {
     if (!k) continue;
     explained += n * s;
@@ -148,6 +194,8 @@ if (args.detail) {
 const pct = (x) => `${(100 * x).toFixed(1)} %`;
 console.log(`parts: ${parts.length}, forms the model saw: ${model.size}`);
 console.log(`tokens: ${total}; decided by the model ${pct(fromModel / total)}, counted for a lemma ${pct(explained / total)}`);
+// Occurrences counted: a token with prefixes counts once per prefix too, so this exceeds the tokens.
+const counted = ranked.reduce((sum, [, n]) => sum + n, 0);
 for (const k of [1000, 3000, 10000]) {
   if (k > ranked.length) break;
   const cover = ranked.slice(0, k).reduce((s, [, n]) => s + n, 0);
@@ -156,7 +204,7 @@ for (const k of [1000, 3000, 10000]) {
     kinds[sources(key) === 'd' ? 'dicta-only' : key.split('|')[1]] =
       (kinds[sources(key) === 'd' ? 'dicta-only' : key.split('|')[1]] ?? 0) + 1;
   console.log(
-    `top ${k}: ${pct(cover / total)} of tokens, last ${((ranked[k - 1][1] / total) * 1e6).toFixed(2)} ipm`,
+    `top ${k}: ${pct(cover / counted)} of the counted lemmas' occurrences, last ${((ranked[k - 1][1] / total) * 1e6).toFixed(2)} ipm`,
     JSON.stringify(kinds),
   );
 }

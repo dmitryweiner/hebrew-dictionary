@@ -1,0 +1,136 @@
+// Imports the verbs of data/words.tsv from hebrew-verbs into data/verbs.json:
+// binyan, root, the headword (the infinitive; the past 3ms for pual and
+// hufal), the forms of every tense with nikud, plain spelling and Cyrillic,
+// and the Russian translations, all checked there. Adds the imperative from
+// Wiktionary's conjugation tables (kaikki.org extract), its plain spelling
+// by rules (scripts/lib/nikud.mjs) checked against Hspell's imperatives, its
+// transliteration by rules. A verb hebrew-verbs lacks (it left out the
+// vulgar ones: זיין, הזדיין) is conjugated by its conjugator from the root
+// and binyan of Wiktionary's table.
+//
+//   node scripts/import-verbs.mjs [--verbs ../hebrew-verbs]
+//
+// Reads data/words.tsv, ../hebrew-verbs/src/data/verbs.json and
+// scripts/lib/conjugate.mjs there, .cache/dl/kaikki-he.jsonl and
+// woo-forms.txt. Writes data/verbs.json (one verb a line) and prints the
+// imperatives whose plain spelling Hspell does not know, for a person to look at.
+// Example: node scripts/import-verbs.mjs
+
+import { readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { parseArgs } from 'node:util';
+import { plene, translit } from './lib/nikud.mjs';
+
+const root = resolve(import.meta.dirname, '..');
+const { values: args } = parseArgs({ options: { verbs: { type: 'string', default: resolve(root, '../hebrew-verbs') } } });
+const { conjugate } = await import(resolve(args.verbs, 'scripts/lib/conjugate.mjs'));
+
+const BINYAN = { pa: 'paal', nif: 'nifal', pi: 'piel', pu: 'pual', hif: 'hifil', huf: 'hufal', hit: 'hitpael' };
+const IMPERATIVE = {
+  '2ms': ['masculine', 'singular'],
+  '2fs': ['feminine', 'singular'],
+  '2mp': ['masculine', 'plural'],
+  '2fp': ['feminine', 'plural'],
+};
+const NIKUD = /[֑-ׇ]/u;
+
+const words = readFileSync(resolve(root, 'data/words.tsv'), 'utf8')
+  .trim()
+  .split('\n')
+  .slice(1)
+  .map((l) => l.split('\t'))
+  .filter((c) => c[2] === 'verb')
+  .map(([rank, id]) => ({ rank: Number(rank), id, plain: id.replace(/~\d+$/u, '') }));
+const known = new Map(JSON.parse(readFileSync(resolve(args.verbs, 'src/data/verbs.json'), 'utf8')).map((v) => [v.id, v]));
+
+/** Wiktionary's conjugation tables by plain past 3ms: [{ binyan, root, forms }]. */
+const tables = new Map();
+for (const line of readFileSync(resolve(root, '.cache/dl/kaikki-he.jsonl'), 'utf8').split('\n')) {
+  if (!line) continue;
+  const e = JSON.parse(line);
+  const conj = e.inflection_templates?.find((t) => t.name === 'he-conj');
+  if (e.pos !== 'verb' || !conj) continue;
+  if (!tables.has(e.word)) tables.set(e.word, []);
+  tables.get(e.word).push({ binyan: BINYAN[conj.args['1']], root: [...(conj.args['2'] ?? '')], forms: e.forms ?? [] });
+}
+const hspellImperatives = new Set();
+for (const line of readFileSync(resolve(root, '.cache/dl/woo-forms.txt'), 'utf8').split('\n')) {
+  const [form, tags = ''] = line.split(' ');
+  if (tags.includes('ציווי')) hspellImperatives.add(form.replace(/\+$/u, ''));
+}
+
+const form = (nikud, plain = plene(nikud)) => ({ nikud, plain, translit: translit(nikud) });
+const odd = [];
+
+/** The imperative of a Wiktionary table: nikud forms, the plain one where the table gives it. */
+function imperative(table, id) {
+  const out = {};
+  for (const [slot, tags] of Object.entries(IMPERATIVE)) {
+    const fits = table.forms.filter(
+      (f) => f.tags?.includes('imperative') && !f.tags.includes('negative') && tags.every((t) => f.tags.includes(t)),
+    );
+    const nikud = fits.find((f) => NIKUD.test(f.form))?.form;
+    if (!nikud) continue;
+    // From the nikud, not the table's plain one: that may be another form (דְּחַף, but דחוף).
+    const plain = plene(nikud);
+    if (!hspellImperatives.has(plain)) odd.push(`${id} ${slot}: ${nikud} → ${plain}`);
+    out[slot] = form(nikud, plain);
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
+const withImperative = (table, id) => {
+  const imp = table && imperative(table, id);
+  return imp ? { imperative: imp } : {};
+};
+
+/** A verb hebrew-verbs lacks, from its conjugator. */
+function conjugated(table) {
+  const c = conjugate({ binyan: table.binyan, root: table.root });
+  const pick = (prefix) =>
+    Object.fromEntries(
+      Object.entries(c)
+        .filter(([k]) => k.startsWith(`${prefix}.`))
+        .map(([k, f]) => [k.slice(prefix.length + 1), { nikud: f.defective, plain: f.plain, translit: f.translit }]),
+    );
+  const inf = c.infinitive && { nikud: c.infinitive.defective, plain: c.infinitive.plain, translit: c.infinitive.translit };
+  return { infinitive: inf, present: pick('present'), past: pick('past'), future: pick('future') };
+}
+
+const out = [];
+const missing = [];
+for (const w of words) {
+  const v = known.get(w.plain);
+  const table = (tables.get(w.plain) ?? []).find((t) => !v || t.binyan === v.binyan);
+  if (v) {
+    out.push({
+      id: w.id,
+      binyan: v.binyan,
+      root: v.root,
+      lemma: v.lemma,
+      ...(v.infinitive && { infinitive: v.infinitive }),
+      ...(v.present && { present: v.present }),
+      past: v.past,
+      future: v.future,
+      ...(v.futureLiterary && { futureLiterary: v.futureLiterary }),
+      ...withImperative(table, w.id),
+      ru: v.ru,
+    });
+  } else if (table) {
+    const forms = conjugated(table);
+    out.push({
+      id: w.id,
+      binyan: table.binyan,
+      root: table.root,
+      lemma: forms.infinitive ?? forms.past['3ms'],
+      ...forms,
+      ...withImperative(table, w.id),
+    });
+  } else missing.push(w.id);
+}
+
+writeFileSync(resolve(root, 'data/verbs.json'), `[\n${out.map((v) => JSON.stringify(v)).join(',\n')}\n]\n`);
+console.log(
+  `data/verbs.json: ${out.length} verbs; with an imperative ${out.filter((v) => v.imperative).length}; missing: ${missing.join(' ') || 'none'}`,
+);
+if (odd.length) console.log(`imperatives Hspell does not know (${odd.length}):\n${odd.join('\n')}`);

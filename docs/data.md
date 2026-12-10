@@ -1,0 +1,202 @@
+# The dictionary's data
+
+How the dictionary's data is made and how to change it. The decisions behind
+it are in the plan (`plans/2026-12-09-hebrew-dictionary.md`) and the plan of
+stage 2 (`plans/2026-12-09-stage2-data.md`); the sources were checked in
+stage 0 (`plans/2026-12-09-stage0-report.md`).
+
+## Pipeline
+
+```
+FrequencyWords + subtitle sample ─lemmatize-sample.py (DictaBERT)─▶ .cache/dicta/
+counts + model + Hspell + Wiktionary ─lemma-ranking.mjs─▶ .cache/lemma-ranking.tsv
+ranking + a person ─word-list.mjs─▶ data/words.tsv, data/not-words.tsv
+hebrew-verbs + Wiktionary ─import-verbs.mjs─▶ data/verbs.json
+Wiktionary ─extract-wiktionary.mjs─▶ data/wiktionary.json
+batches (subagents, decision 24) ─merge-batch.mjs─▶ data/ru.tsv, examples.tsv, pictures.tsv, roots.tsv, forms.tsv
+all of data/ ─build-dictionary.mjs─▶ src/data/dictionary.json (the app reads only this)
+```
+
+The first three steps need `.cache/` (`scripts/fetch-sources.sh`); the build
+runs from `data/` alone.
+
+## Files
+
+| File                   | What                                                                                                     | Made by                        |
+| ---------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| `data/words.tsv`       | the words by frequency: rank, id, part of speech, citation form, ranking keys, note                      | `word-list.mjs`, then a person |
+| `data/not-words.tsv`   | ranking keys that are no words of their own: dropped or merged, with the reason                          | a person                       |
+| `data/verbs.json`      | the verbs' binyan, root, forms and Russian (hebrew-verbs), the imperative                                | `import-verbs.mjs`             |
+| `data/wiktionary.json` | Wiktionary's headword, transcription, gender, root, forms, glosses for the list                          | `extract-wiktionary.mjs`       |
+| `data/ru.tsv`          | senses: id, number, up to three Russian words, a note                                                    | batches                        |
+| `data/examples.tsv`    | examples: id, Hebrew with nikud, Russian                                                                 | batches                        |
+| `data/pictures.tsv`    | a word's emoji (up to three) or `none`                                                                   | batches                        |
+| `data/roots.tsv`       | the roots Wiktionary does not give: id, letters or `-` (none)                                            | batches                        |
+| `data/forms.tsv`       | key forms: id, slot, nikud — `sg3ms` for the possessives, any other slot over Wiktionary's (`pl`, `mp`…) | batches, a person              |
+| `data/review.tsv`      | the user's review of a sample: id, `ok` or `fix`, comment                                                | `review-words.mjs`             |
+
+A row of `data/words.tsv` whose note starts with `by hand:` or `checked:` is
+a person's decision: `word-list.mjs` keeps it.
+
+## The batches
+
+A batch is 100 words: `node scripts/batch-input.mjs --from 1 --to 100` (or
+`--next 100`, the next words without examples) writes its input to
+`.cache/batches/batch-0001.txt`, a line a word — rank, id, part
+of speech, headword, gender, root, Wiktionary's English glosses, what a verb
+already has from hebrew-verbs (`keep`), its forms with nikud (`forms:`)
+and `need:` — what to write. The writer answers in plain text,
+`.cache/batches/batch-0001.answer.txt` — no quotes or escapes to get wrong
+(`scripts/lib/batch-answer.mjs` reads it; fields beyond the word's `need:`
+are dropped, the text is normalized to NFC):
+
+```
+@ספר
+ru: книга
+ru: том | книжн.
+ex: קָרָאתִי סֵפֶר מְעַנְיֵן. = Я прочитал интересную книгу.
+ex: יֵשׁ לָנוּ הַרְבֵּה סְפָרִים בַּבַּיִת. = У нас дома много книг.
+emoji: 📖
+sg3ms: סִפְרוֹ
+```
+
+A word starts with `@` and its id; a `ru:` line is a sense (Russian words by
+commas, a note after `|`), an `ex:` line an example (Hebrew `=`
+Russian); `emoji:` may be empty. JSON lines (`*.jsonl`, the fields below)
+are read too.
+
+- `senses` — one to three senses, the most frequent in speech first; each one
+  to three Russian words or short phrases, the most usual first (the first
+  word of the first sense is what the games ask). `note`: a register label
+  (`разг.`, `сленг`, `груб.`, `высок.`, `книжн.`) or a short clarification
+  (`о времени`). Swear words and slang are words like any other: translate
+  them as they are said, with the label.
+- `examples` — exactly two short everyday sentences (3–8 words) of today's
+  spoken Hebrew, the writer's own (no quotes from films or books), with full
+  classical nikud on the defective spelling as the headwords have it
+  (הַיֶּלֶד קָרָא סֵפֶר); the word in each, the second preferably in another
+  form (plural, construct, past); a natural Russian translation. A prefix's
+  examples show the prefix (בַּבַּיִת).
+- `emoji` — one to three emoji that show the word, or `""` where none does
+  (function words, abstract words); a heavy theme gets a soft emoji, no scene.
+- `root` — the root's letters without separators (`כתב`), or `-` for a word
+  without one (loanwords, most function words).
+- `sg3ms` — a noun's "his …" with nikud (סִפְרוֹ, כַּלְבּוֹ, מַלְכָּתוֹ): the
+  stem the possessive forms are built on (`scripts/lib/nouns.mjs`).
+
+`node scripts/merge-batch.mjs .cache/batches/batch-0001.answer.txt` checks a batch
+(shape, nikud in examples, the root's letters in the word, the "his" form's
+spelling against Hspell) and writes it into `data/`, replacing the batch's
+words' earlier lines (in `forms.tsv` only the same id and slot, so a
+person's other forms of the word stay); then `node scripts/build-dictionary.mjs`.
+
+The writer gets the word's forms with nikud in its input (`forms:` — a
+verb's tenses, a noun's plural and constructs, a preposition's table) and
+needs no other file. `--dry --words` is the writer's one check: it also
+lists the examples' words whose nikud no source knows (Wiktionary,
+`data/verbs.json`, the built dictionary, the examples merged before, after
+up to three prefixes) — each a question to look at, not an error.
+
+### Running a batch
+
+Each batch starts only with the user's permission (decision 24), in the lean
+mode (decision 25): the writer reads this section and its input only, writes
+the answer with one Write and runs one check; the scripts do the rest. Wave 1
+took ten batches; a lean one costs a subagent ~7–8 min and ~105–130k tokens.
+
+1. `node scripts/batch-input.mjs --next 100` — prints the input's file
+   (`.cache/batches/batch-<rank>.txt`); the answer goes next to it as
+   `batch-<rank>.answer.txt`.
+2. A background subagent with the prompt below.
+3. Its report: a homograph that brought a word's count (decision 26), a wrong
+   headword or form becomes a person's row — `by hand:` in `data/words.tsv`,
+   a slot in `data/forms.tsv`.
+4. `node scripts/merge-batch.mjs <answer> --words`, then the nikud against
+   Dicta's model (`scripts/check-examples.mjs --prepare <answer>`,
+   `scripts/vocalize.py`, `--compare`); the model often misreads prefixes
+   and the article, so a difference is a question: fix the real errors in
+   `data/examples.tsv`.
+5. `word-list.mjs` if `data/words.tsv` changed, then `import-verbs.mjs`,
+   `extract-wiktionary.mjs`, `build-dictionary.mjs`; `npm run check`; commit.
+
+The prompt (`<N>`, `<input>`, `<answer>` filled in; run from the project's
+root):
+
+```
+You write senses, examples, emoji, roots and noun forms for <N> Hebrew words
+of a Hebrew–Russian frequency dictionary. Work lean: the scripts do the
+bookkeeping and the checking.
+
+1. Read only the section "The batches" of docs/data.md (the rules and the
+   plain-text answer format), and the input <input> (rank | id | pos |
+   headword | gender | root | en glosses (reference only) | forms: the
+   word's own forms with nikud | "keep" fields a verb already has | need:
+   what to write).
+2. Do NOT read or search any other file (no kaikki-he.jsonl, no
+   verbs.json): the word's forms with nikud are in its input line; for
+   other words of your sentences use your own knowledge, carefully. Do NOT
+   write scripts or scratch files.
+3. Write the whole answer with ONE Write call to <answer> in the plain-text
+   format of docs/data.md (@id, ru:, ex:, emoji:, sg3ms:, root:), one block
+   per input line, ids exactly as given (with ~2 suffixes). Leave out
+   fields the word does not need.
+   - senses: 1–3 "ru:" lines, most frequent spoken sense first, each 1–3
+     Russian words; a note after " | " for a register label (разг., сленг,
+     груб., высок., книжн.) or a short clarification. Swear words and slang
+     as they are said, with the label.
+   - exactly two "ex:" lines: short everyday sentences (3–8 words) of
+     today's spoken Hebrew, your own, with FULL classical nikud on the
+     defective spelling (הַיֶּלֶד קָרָא סֵפֶר; עַכְשָׁו, not עַכְשָׁיו; אֵלּוּ,
+     not אֵילוּ; רַעֲיוֹן); the word in each, the second in another form
+     where it can be; a kamatz katan written ׇ (כׇּל, תׇּכְנִית); natural
+     Russian matching the Hebrew's gender and number. Where the word itself
+     appears, use its forms as the input gives them.
+   - emoji: 1–3 emoji that show the word, or empty for function and
+     abstract words.
+   - root: plain letters ("כתב", a doubled root "סבב") or "-" (loanwords,
+     most function words).
+   - sg3ms: a noun's "his …" with nikud (סִפְרוֹ, מַלְכָּתוֹ), or empty where
+     speech says only "… שֶׁלּוֹ".
+   - If the input's headword is clearly not the frequent word of that
+     spelling (a rare homograph: e.g. מָנֶה "mina" where מָנָה "portion" is
+     meant), write the frequent word's senses and examples and say so in
+     the report.
+4. Run once: `node scripts/merge-batch.mjs <answer> --dry --words`. Fix the
+   lines it rejects; look at each word under "words no source knows" and at
+   each "doubt" — fix a word only if its nikud is wrong (Hspell's older
+   spellings and the plene converter's dropped letters, as ניסיונו,
+   כוונתו, are not errors). Edit the file with Edit calls for those lines
+   only, and rerun the check at most twice. NEVER run merge-batch.mjs
+   without --dry.
+5. Report in at most 15 lines: words written, the check's last result, the
+   unknown words you left as they are (a word or two why), and any input
+   word that looks like an artifact of the frequency ranking (its count
+   probably from a more common word of the same spelling, a prefix plus a
+   word) or has a wrong input root or headword.
+```
+
+## The build
+
+`node scripts/build-dictionary.mjs` makes `src/data/dictionary.json` from
+`data/` alone:
+
+- only the words with senses go in;
+- a root of `data/roots.tsv` wins over Wiktionary's; a root's letters are
+  normalized (no dot over ש, no final letters);
+- a key form of `data/forms.tsv` wins over Wiktionary's, for any slot
+  (אֱנוֹשִׁיִּים over its אֱנוֹשִׁים);
+- a noun without Wiktionary's possessive table gets one built from its
+  "his …" (`scripts/lib/nouns.mjs`) on its plural, not its dual; "my …s" and
+  "your (f.) …s" are written with a double yod (ספריי, ספרייך). Hspell knows
+  82.5 % of the built forms' spellings (92 % of Wiktionary's tables');
+- the headword's stress comes from Wiktionary's transcription, an
+  infinitive's by rule;
+- the result passes the app's own `parseDictionary`; `--check` (part of
+  `npm test`) fails when the file is stale.
+
+## The review
+
+`node scripts/review-words.mjs [--seed 1] [--count 100]` serves a random
+sample of the built words, the same for a seed, on http://localhost:5401/:
+a card each, "хорошо" or "исправить" with a comment, written to
+`data/review.tsv` at once (decision 23). Wave 1: 100 of 100 "хорошо".

@@ -1,3 +1,6 @@
 dist/
 package-lock.json
 shots/
+# Generated data: one record a line, written by the scripts in scripts/.
+data/*.json
+src/data/*.json

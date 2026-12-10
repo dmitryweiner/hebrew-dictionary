@@ -10,8 +10,15 @@
 // adverbs…), e.g. 'ספר|noun'. Proper nouns (Hspell's פרטי, Wiktionary's
 // "name") are not lemmas: their spellings are kept apart in `names`.
 //
+// Three clean-ups: a function word Hspell lists apart that is an inflected
+// form of a preposition in Wiktionary's tables (לי, שלו, בו) is that form,
+// not a lemma (a function word's only forms are that table: the pronouns a
+// page lists, הוא → היא, are words of their own); a Wiktionary verb page of an infinitive (להיות) is a form of
+// its verb; the verbs of hebrew-verbs bring their forms (יכול, which Hspell
+// lacks).
+//
 //   import { loadLexicon, analyse } from './lib/lexicon.mjs';
-//   const lex = loadLexicon('.cache/dl');
+//   const lex = loadLexicon('.cache/dl', { verbs: '../hebrew-verbs/src/data/verbs.json' });
 //   analyse(lex, 'בבית'); // -> [{ key: 'בית|noun', prefix: 'ב' }, …]
 
 import { readFileSync } from 'node:fs';
@@ -60,11 +67,12 @@ const SKIP = new Set(['root', 'character', 'suffix', 'symbol', 'punct', 'proverb
 
 /**
  * @typedef {{ sources: Set<string>, kpos: Set<string>, forms: Set<string> }} Lemma
- * @typedef {{ lemmas: Map<string, Lemma>, formIndex: Map<string, Set<string>>, names: Set<string> }} Lexicon
+ * @typedef {{ lemmas: Map<string, Lemma>, formIndex: Map<string, Set<string>>, names: Set<string>, tableForms: Set<string> }} Lexicon
  * @param {string} dl the downloads folder (scripts/fetch-sources.sh)
+ * @param {{ verbs?: string }} [options] verbs: hebrew-verbs' src/data/verbs.json
  * @returns {Lexicon}
  */
-export function loadLexicon(dl) {
+export function loadLexicon(dl, { verbs } = {}) {
   const lemmas = new Map();
   const formIndex = new Map();
   const names = new Set();
@@ -106,6 +114,8 @@ export function loadLexicon(dl) {
   };
   readHspell('wolig-forms.txt', (tags) => (tags.startsWith('ת') ? 'adj' : 'noun'));
   readHspell('woo-forms.txt', () => 'verb');
+  /** Hspell's function words, each a lemma of one form */
+  const listed = new Set();
   for (const file of ['milot.hif.txt', 'extrawords.hif.txt']) {
     for (const line of readFileSync(resolve(dl, file), 'utf8').split('\n')) {
       if (line.startsWith('#') || line.startsWith('---') || !line.trim()) continue;
@@ -114,11 +124,14 @@ export function loadLexicon(dl) {
       const kind = tags.startsWith('ע') ? 'noun' : tags.startsWith('ת') ? 'adj' : 'func';
       lemma(`${form}|${kind}`, 'h');
       addForm(`${form}|${kind}`, form);
+      if (kind === 'func') listed.add(`${form}|func`);
     }
   }
 
   /** [form, its lemmas' spellings, coarse part of speech] of the form pages */
   const formPages = [];
+  /** the forms of prepositions' and particles' tables with pronoun endings (לי, עליו, אינני) */
+  const tableForms = new Set();
   for (const line of readFileSync(resolve(dl, 'kaikki-he.jsonl'), 'utf8').split('\n')) {
     if (!line) continue;
     const e = JSON.parse(line);
@@ -134,20 +147,57 @@ export function loadLexicon(dl) {
       formPages.push([word, formOf, KPOS[e.pos] ?? 'func']);
       continue;
     }
-    const key = `${word}|${KPOS[e.pos] ?? 'func'}`;
+    const kind = KPOS[e.pos] ?? 'func';
+    const key = `${word}|${kind}`;
     lemma(key, 'k').kpos.add(e.pos);
     addForm(key, word);
     for (const f of e.forms ?? []) {
-      for (const [, target] of f.links ?? []) addForm(key, target.replace(/#.*/, ''));
-      if (f.source && !f.tags?.includes('romanization') && !/[֑-ׇ]/.test(f.form)) addForm(key, f.form);
+      // A function word's forms are only a preposition's or a particle's table
+      // with pronoun endings (עָלַי, לִי, אֵינֶנִּי): the pronouns a page lists
+      // (הוא → היא, את → אתם, זה → זאת) are words of their own.
+      if (kind === 'func' && (f.source !== 'inflection' || !['prep', 'particle'].includes(e.pos))) continue;
+      const plain = (f.links ?? []).map(([, target]) => target.replace(/#.*/, ''));
+      if (f.source && !f.tags?.includes('romanization') && !/[֑-ׇ]/.test(f.form)) plain.push(f.form);
+      for (const p of plain) {
+        addForm(key, p);
+        if (kind === 'func') tableForms.add(p);
+      }
     }
   }
+  // A function word's form page (זאת → זה) stays a word of its own.
   for (const [form, lemmaWords, kind] of formPages) {
+    if (kind === 'func') continue;
     for (const w of lemmaWords) if (lemmas.has(`${w}|${kind}`)) addForm(`${w}|${kind}`, form);
   }
+  if (verbs) {
+    for (const v of JSON.parse(readFileSync(verbs, 'utf8'))) {
+      const key = `${v.id}|verb`;
+      lemma(key, 'v');
+      for (const part of [v.lemma, v.infinitive, v.present, v.past, v.future, v.futureLiterary]) {
+        if (!part) continue;
+        for (const f of 'plain' in part ? [part] : Object.values(part)) for (const p of [f.plain, ...(f.variants ?? [])]) addForm(key, p);
+      }
+    }
+  }
+  const drop = (key) => {
+    for (const f of lemmas.get(key).forms) formIndex.get(f)?.delete(key);
+    lemmas.delete(key);
+  };
+  for (const key of listed) {
+    if (lemmas.get(key).sources.size > 1) continue; // Wiktionary has it as a lemma too: עם
+    if (tableForms.has(key.split('|')[0])) drop(key); // לי — a form of the preposition ל
+  }
+  // להיות — a form of היה. Collected first: the loop would delete from the map it walks.
+  const infinitives = [];
+  for (const [key, l] of lemmas) {
+    const word = key.split('|')[0];
+    if (!key.endsWith('|verb') || !word.startsWith('ל') || l.sources.has('h') || l.sources.has('v')) continue;
+    if ([...formIndex.get(word)].some((k) => k !== key && k.endsWith('|verb'))) infinitives.push(key);
+  }
+  for (const key of infinitives) drop(key);
   // A spelling that is also a lemma's form is not only a name.
   for (const form of formIndex.keys()) names.delete(form);
-  return { lemmas, formIndex, names };
+  return { lemmas, formIndex, names, tableForms };
 }
 
 /**

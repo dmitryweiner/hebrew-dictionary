@@ -6,9 +6,9 @@ each with nikud and the plene spelling, gender, root, binyan, forms,
 examples and a picture; search by Hebrew (any form), Russian or root; the
 words of a root, the binyanim's menorah, your own cards and games.
 
-Work in progress: stage 1 of the plan (`plans/2026-12-09-hebrew-dictionary.md`)
-— the app's shell, the dictionary's download and offline mode, on a sample of
-14 words.
+Work in progress (`plans/2026-12-09-hebrew-dictionary.md`): the app's shell,
+the dictionary's download and offline mode, and the data of the first
+thousand words; the search and the word's card come next.
 
 ## Use
 

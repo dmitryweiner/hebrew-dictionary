@@ -1,0 +1,54 @@
+import { describe, expect, it } from 'vitest';
+import { needsOf, parseAnswer } from './batch-answer.mjs';
+
+const ANSWER = `@ספר
+ru: книга
+ru: том | книжн.
+ex: קָרָאתִי סֵפֶר מְעַנְיֵן. = Я прочитал интересную книгу.
+ex: יֵשׁ לָנוּ הַרְבֵּה סְפָרִים. = У нас много книг.
+emoji: 📖
+sg3ms: סִפְרוֹ
+root: ספר
+
+@לא
+ru: не, нет
+ex: אֲנִי לֹא יוֹדֵעַ. = Я не знаю.
+ex: לֹא, תּוֹדָה. = Нет, спасибо.
+emoji:
+root: -
+`;
+
+describe('parseAnswer', () => {
+  it('reads words, senses with notes, examples, emoji, sg3ms and root', () => {
+    const [book, no] = parseAnswer(ANSWER);
+    expect(book).toEqual({
+      id: 'ספר',
+      senses: [{ ru: ['книга'] }, { ru: ['том'], note: 'книжн.' }],
+      examples: [
+        { he: 'קָרָאתִי סֵפֶר מְעַנְיֵן.', ru: 'Я прочитал интересную книгу.' },
+        { he: 'יֵשׁ לָנוּ הַרְבֵּה סְפָרִים.', ru: 'У нас много книг.' },
+      ],
+      emoji: '📖',
+      sg3ms: 'סִפְרוֹ',
+      root: 'ספר',
+    });
+    expect(no).toMatchObject({ id: 'לא', senses: [{ ru: ['не', 'нет'] }], emoji: '', root: '-' });
+  });
+
+  it('keeps only the fields the input asks for', () => {
+    const needs = needsOf('7 | ספר | noun | סֵפֶר | need: examples, emoji\n8 | לא | adv | לֹא | need: senses');
+    const [book, no] = parseAnswer(ANSWER, needs);
+    expect(Object.keys(book)).toEqual(['id', 'examples', 'emoji']);
+    expect(Object.keys(no)).toEqual(['id', 'senses']);
+  });
+
+  it('normalizes the text to NFC', () => {
+    const decomposed = '@ספר\nsg3ms: סִפְרוֹ'.normalize('NFD');
+    expect(parseAnswer(decomposed)[0]?.sg3ms).toBe('סִפְרוֹ'.normalize('NFC'));
+  });
+
+  it('tells a line it cannot read', () => {
+    expect(() => parseAnswer('@ספר\nru книга')).toThrow('line 2');
+    expect(() => parseAnswer('ru: книга')).toThrow('before any @word');
+  });
+});

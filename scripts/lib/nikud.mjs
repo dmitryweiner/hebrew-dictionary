@@ -89,7 +89,16 @@ function markMatres(units) {
         prev.mark = 'ֻ';
         prev.male = true;
       } else u.mater = false;
-    } else if (u.l === 'י' && u.v === '' && !u.dagesh && prev && ['i', 'e'].includes(prev.v) && prev.mark !== 'ֶ') {
+    } else if (
+      u.l === 'י' &&
+      u.v === '' &&
+      !u.dagesh &&
+      prev &&
+      ['i', 'e'].includes(prev.v) &&
+      prev.mark !== 'ֶ' &&
+      // Before a holam or shuruk vav the yod is a consonant: אִידִיוֹט — идиот.
+      !(units[i + 1]?.l === 'ו' && (units[i + 1].v === 'o' || (units[i + 1].dagesh && units[i + 1].v === '')))
+    ) {
       u.mater = true; // hiriq male, tsere yod
       prev.male = true;
       prev.ei = prev.mark === 'ֵ';
@@ -162,19 +171,25 @@ function soundedShevas(units) {
 /** Plene spelling without nikud, by the Academy's rules. */
 export function plene(word) {
   const units = parse(word);
+  const sounded = soundedShevas(units);
   let out = '';
   units.forEach((u, i) => {
     const prev = units[i - 1];
     const next = units[i + 1];
     // After a one-letter prefix (הַיּוֹם, וְיֵשׁ) the letter starts the stem: not doubled.
-    const stemStart = i === 1 && 'הובכלמש'.includes(units[0].l) && units[0].v !== '' && (u.dagesh || units[0].v === ':');
+    // (The article's ה has patah, kamatz or segol; a nifal's הִ is no prefix: הִוָּלֵד — היוולד.)
+    const prefixVowel = units[0].l === 'ה' ? units[0].v === 'a' || units[0].v === 'e' : units[0].v !== '';
+    const stemStart = i === 1 && 'הובכלמש'.includes(units[0].l) && prefixVowel && (u.dagesh || units[0].v === ':');
     // Consonantal vav and yod inside a word are doubled, unless next to a vowel letter.
     if (stemStart && (u.l === 'ו' || u.l === 'י')) out += u.l;
     else if (u.l === 'ו' && !u.mater && i > 0 && i < units.length - 1 && !u.shuruk) {
       const besideVav = (next?.l === 'ו' && next.mater) || (prev?.l === 'ו' && prev.mater);
       out += besideVav ? 'ו' : 'וו';
-    } else if (u.l === 'י' && !u.mater && i > 0 && i < units.length - 1 && isFull(u.v)) {
-      const besideYod = (next?.l === 'י' && next.mater) || (prev?.l === 'י' && prev.mater) || u.mark === 'ִ';
+    } else if (u.l === 'י' && !u.mater && i > 0 && i < units.length - 1 && (isFull(u.v) || u.dagesh || sounded[i])) {
+      // A doubled yod, or one with a sounded sheva, is written double too: סַיְּמִי — סיימי, דַּמְיְנִי — דמייני.
+      // Not next to a vowel letter: מִלְיוֹן — מיליון, יׇפְיוֹ — יופיו.
+      const besideYod =
+        (next?.l === 'י' && next.mater) || (prev?.l === 'י' && prev.mater) || (next?.l === 'ו' && next.mater) || u.mark === 'ִ';
       out += besideYod ? 'י' : 'יי';
     } else out += u.l;
     if (u.mater) return;
@@ -184,11 +199,13 @@ export function plene(word) {
       if (!silentNext && !(u.mark === 'ָ' && !kamatzKatan(units, i))) out += 'ו';
     } else if (u.mark === 'ָ' && kamatzKatan(units, i)) out += 'ו';
     else if (u.v === 'u' && !u.male && !u.shuruk) out += 'ו';
+    // A nifal's הֵ before a kamatz (הֵרָגַע, הֵעָלֵם) is written הי; a hifil's הֵבִין is not.
+    else if (i === 0 && u.l === 'ה' && u.mark === 'ֵ' && next?.mark === 'ָ') out += 'י';
     else if (u.mark === 'ִ' && !u.male && next) {
       // A closed syllable takes no yod: מִכְתָּב, and a final letter without a vowel: אִם, עִם.
       const final = i + 1 === units.length - 1 && next.v === '' && !next.mater;
       // A sheva under a doubled letter does not close it for spelling: בִּקְּשׁוּ — ביקשו.
-      const closed = final || (next.v === ':' && !next.dagesh && !soundedShevas(units)[i + 1]);
+      const closed = final || (next.v === ':' && !next.dagesh && !sounded[i + 1]);
       if (!closed && next.l !== 'י') out += 'י';
     }
   });
@@ -255,6 +272,8 @@ export function translit(word) {
       // A consonantal yod before a vowel: я, е, йо, ю, йи.
       // A word-initial יִ is just и: יִהְיֶה — иhье.
       if (!started && v === 'i') out += 'и';
+      // After и the yod of йо is heard in the и: אִידִיוֹט — идиот.
+      else if (afterVowel && out.endsWith('и') && v === 'o') out += 'о';
       else out += afterVowel || !started ? IOTATED[v] : 'ь' + AFTER_SOFT[v];
       afterVowel = true;
       started = true;
@@ -271,4 +290,35 @@ export function translit(word) {
     if (c || v) started = true;
   });
   return out.replace(/ьь/g, 'ь');
+}
+
+const STRESS = '́';
+const CYRILLIC_VOWEL = /[аеэиоуяю]/gu;
+
+/**
+ * Puts the stress of Wiktionary's Latin transcription (kélev, bvakashá,
+ * ulái) on the app's Cyrillic of the same word (decision 14): ке́лев,
+ * бевакаша́, ула́й. The letters stay the rules' — Wiktionary drops a vocal
+ * sheva (mkhonít) that Russian textbooks keep (мехони́т) — so the stressed
+ * vowel is counted from the word's end, where the two agree. A glide i
+ * (ai, ei, oi) is no vowel. Unchanged when the transcription has no stress,
+ * the word has one vowel, or the counts cannot meet.
+ * @param {string} tr Wiktionary's transcription
+ * @param {string} cyrillic the word's transliteration by the rules
+ */
+export function stressFrom(tr, cyrillic) {
+  const latin = tr.split(',')[0].trim().toLowerCase().normalize('NFD');
+  if (latin.includes(' ') || latin.includes('-')) return cyrillic;
+  const vowels = [];
+  for (let i = 0; i < latin.length; i++) {
+    const ch = latin[i];
+    if (!'aeiou'.includes(ch)) continue;
+    const glide = ch === 'i' && i > 0 && 'aeou'.includes(latin[i - 1]) && !'aeiou'.includes(latin[i + 1] ?? '') && latin[i + 1] !== '́';
+    if (!glide) vowels.push(latin[i + 1] === '́');
+  }
+  const fromEnd = vowels.length - 1 - vowels.lastIndexOf(true);
+  const cyr = [...cyrillic.matchAll(CYRILLIC_VOWEL)];
+  if (!vowels.includes(true) || cyr.length < 2 || fromEnd >= cyr.length) return cyrillic;
+  const at = cyr[cyr.length - 1 - fromEnd].index + 1;
+  return cyrillic.slice(0, at) + STRESS + cyrillic.slice(at);
 }
