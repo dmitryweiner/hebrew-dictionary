@@ -32,6 +32,9 @@ The shared conventions behind this setup are in `~/projects/CLAUDE.md` and
 - `plans/2026-12-10-stage5-games.md` — stage 5: my cards, the meeting,
   three games from hebrew-verbs, the progress, the nikud and rude-words
   settings; decisions 46–55.
+- `plans/2026-12-10-stage6-release.md` — stage 6, release 1.0: the about
+  page, a new version's words, the storage kept, the emoji copies, «Нашли
+  ошибку?», the README; decisions 56–62.
 
 ## Commands
 
@@ -49,10 +52,13 @@ Node.js — the version in `.node-version` (`fnm use`; check `node -v`).
   the menorah without the dictionary, its flames over their arms, a
   binyan's card, an example leading to its card; the games tab, the
   meeting without the tabs, a star into my cards, a round of he-ru and of
-  write, the progress; no horizontal scroll; `-- --preview` builds and also checks offline mode
-  after the download, that the service worker does not precache the
-  dictionary, and that a new deploy reaches an open page and keeps the
-  dictionary (port 4399); `-- --shots` saves `shots/<viewport>-<screen>.png`.
+  write, the progress; a new version of the dictionary offered with its
+  words and updated, a Twemoji copy of an emoji the font lacks, the link to
+  report a mistake, the about page; no horizontal scroll; `-- --preview`
+  builds and also checks offline mode after the download, that the service
+  worker does not precache the dictionary but the emoji copies, and that a
+  new deploy reaches an open page and keeps the dictionary (port 4399);
+  `-- --shots` saves `shots/<viewport>-<screen>.png`.
 - `npm run build` — typecheck and build into `dist/`.
 - `npm run format` — prettier.
 - `npm run icons` — render the PWA PNG icons from `public/icon.svg`.
@@ -117,6 +123,12 @@ their results there. A fresh clone first runs `sh scripts/fetch-sources.sh`.
   file (`build-dictionary.test.mjs`, part of `npm test`); `--models` lists
   the models a person still decides in `data/models.tsv`. Rerun after any
   change of `data/`.
+- `scripts/fetch-emoji.mjs` — after a build that changes the emoji:
+  `data/emoji.tsv` (each emoji the dictionary shows and its Emoji version,
+  from Unicode's `emoji-test.txt`, cached in `.cache/dl/`) and
+  `public/twemoji.json` (the Twemoji copies of Emoji 12.0+, decision 59);
+  `src/emoji.test.ts` fails until it runs (`docs/data.md`, "The emoji
+  copies").
 - `scripts/lib/models.mjs` — a word's model checked strictly against the
   word (strong roots only), Wiktionary's spelling of a model as
   `src/models.ts` writes it.
@@ -140,15 +152,16 @@ What costs what: `fetch-sources.sh` ~11 s (network, 80 MB);
 `lemmatize-sample.py` 120–350 lines/s on an M1 Max (MPS), the 821k distinct
 lines of the sample ~1.5–3 h (slower while other work runs);
 `lemma-ranking.mjs` ~5 s; `word-list.mjs`, `import-verbs.mjs` and
-`extract-wiktionary.mjs` ~1 s each; `build-dictionary.mjs` ~0.2 s.
+`extract-wiktionary.mjs` ~1 s each; `build-dictionary.mjs` ~0.2 s;
+`fetch-emoji.mjs` ~3 s with the downloads, ~0.1 s when nothing is new.
 A batch of 100 words: `batch-input.mjs` ~0.1 s; the lean subagent
 ~7–8 min and ~105–130k tokens; `merge-batch.mjs --dry --words` ~0.7 s;
 `check-examples.mjs` with `vocalize.py` ~10 s for its 200 examples, the
 model's load included. Probes: `probe/lemma-frequency.mjs` ~5 s,
 `probe/wiktionary-coverage.mjs` ~1 s, `probe/nikud-rules.mjs` ~1.5 s,
-`probe/noun-forms.mjs` ~0.6 s. `npm run check` ~3.5 s (the tasks of all
-992 words in both spellings ~0.15 s); `npm run smoke` ~4 s, `-- --preview`
-~5.5 s with the build. In the app: the search index of
+`probe/noun-forms.mjs` ~0.6 s. `npm run check` ~4 s (the tasks of all
+992 words in both spellings ~0.15 s); `npm run smoke` ~4.5 s, `-- --preview`
+~6 s with the build. In the app: the search index of
 the first thousand words ~25 ms (M1 Max), a query a few ms; measure again on
 a phone before wave 3 (plan, section 5: a Worker above ~300 ms).
 
@@ -169,8 +182,9 @@ browser (service worker, Cache Storage, layout) → a step in
 ## Layout
 
 - `src/main.ts` — entry: starts the app with the browser's storage, its
-  Cache Storage and fetch for the dictionary, its speech, the build's
-  version; registers the service worker in production.
+  Cache Storage, fetch and storage persistence for the dictionary, its
+  speech and emoji support, the build's version; registers the service
+  worker in production.
 - `src/app.ts` — reads the saved dictionary, keeps the settings, the
   learner's cards and games and the last search, shows the view of the hash
   route and marks its tab, hides the tabs in a game and the meeting;
@@ -181,7 +195,8 @@ browser (service worker, Cache Storage, layout) → a step in
   five tabs.
 - `src/database.ts` — the dictionary file downloaded by the user's click
   (decision 3): progress, a shape check, Cache Storage under a name of its
-  own, an older build's file read until updated.
+  own, an older build's file read until updated, the storage asked to
+  persist once a file is saved (decision 58).
 - `src/dictionary.ts` — the dictionary's types and `parseDictionary` (a
   shape check, so the data is read without casts); `src/models.ts` — the
   closed list of the words' models (mishkalim), their meanings in
@@ -194,7 +209,9 @@ browser (service worker, Cache Storage, layout) → a step in
   final letters, typed input; `src/binyanim.ts` — the binyanim: Hebrew
   names, the menorah's branches and pairs, the model forms on פ־ע־ל and the
   cards' examples, all without the dictionary (`docs/menorah.md`);
-  `src/speech.ts` — the Hebrew voice.
+  `src/speech.ts` — the Hebrew voice; `src/emoji.ts` — a picture's emoji,
+  the canvas check whether the font draws one, the Twemoji copies
+  (decision 59); `src/links.ts` — the repository, its issues, a new issue.
 - The cards and games (`docs/games.md`): `src/games.ts` — the three games,
   the words they ask (no prefixes, rude words by the setting), translations
   compared, the frequency and cards pools; `src/stats.ts` — a game's
@@ -208,9 +225,11 @@ browser (service worker, Cache Storage, layout) → a step in
   `binyan.ts` (a binyan's verbs), `models.ts` (the models tab and a model's
   page), `menorah.ts` (the menorah and a binyan's card), `items.ts` (a page
   that needs the dictionary, the index, a word's row, a list 50 at a time),
-  `listen.ts` (🔊), `download.ts` (the panel), `settings.ts` (with the
-  voice and the games' reset), `about.ts`, `reset.ts` (an action asked again
-  under its button); `cards.ts` (my cards), `star.ts` (the star of a
+  `listen.ts` (🔊), `picture.ts` (a word's emoji, a copy where the font
+  lacks one), `download.ts` (the panel, a new version's offer),
+  `settings.ts` (with the voice, the dictionary's update and the games'
+  reset), `about.ts` (the sources and licenses, decision 56), `reset.ts`
+  (an action asked again under its button); `cards.ts` (my cards), `star.ts` (the star of a
   card), `games.ts` (the games tab), `meeting.ts` and `meet-card.ts` (the
   meeting), `game.ts` (a round and its results), `head.ts` (a game's head),
   `progress.ts` (the progress page), `study.ts` (the games' words, pools
@@ -218,8 +237,8 @@ browser (service worker, Cache Storage, layout) → a step in
   `context.ts` — what a view gets from the app; `src/dom.ts` — element
   builder, a Hebrew word and the Hebrew runs of a Russian text isolated.
 - `src/testing.ts` — what the jsdom tests share: index.html, the real
-  dictionary, fakes of the storage, database and speech, a fixed clock and
-  seeded randomness, navigation.
+  dictionary, fakes of the storage, database, speech and emoji support, a
+  fixed clock and seeded randomness, navigation.
 - `src/texts.ts` — every interface text (Russian), Russian plurals, sizes.
 - `src/storage.ts` — the versioned, validated state in localStorage
   (version 2: the settings, the games' source, cards, words met and known,
@@ -230,7 +249,8 @@ browser (service worker, Cache Storage, layout) → a step in
   (`_conventions/pwa.md`).
 - `src/style.css` — mobile first, logical properties, light and dark; the
   tabs a panel at the bottom of a phone, links in the header from 720 px.
-- `public/` — manifest, icons (`icon.svg` is the source).
+- `public/` — manifest, icons (`icon.svg` is the source), `twemoji.json`
+  (the emoji copies, `scripts/fetch-emoji.mjs`).
 - `scripts/lib/harness.mjs` — Playwright plumbing; `scripts/smoke.mjs` — the
   smoke; `scripts/icons.mjs` — icon rendering.
 - `docs/` — user and design docs; `plans/` — plans and reports (Russian).
@@ -259,9 +279,15 @@ browser (service worker, Cache Storage, layout) → a step in
   lessons in `~/projects/CLAUDE.md`: views build a Hebrew word with
   `hebrewWord` and a mixed text with `withHebrew` (`src/dom.ts`).
 - Data licences: the dictionary's data is CC BY-SA 4.0 (Wiktionary,
-  FrequencyWords, hebrew-verbs), the code GPL-3.0-or-later. Hspell (AGPL),
-  Markin's list (CC BY-NC) and the Dicta models are used by build scripts
-  only; nothing of them ships.
+  FrequencyWords, hebrew-verbs), the code GPL-3.0-or-later, the emoji
+  copies CC BY 4.0 (Twemoji). Hspell (AGPL), Markin's list (CC BY-NC) and
+  the Dicta models are used by build scripts only; nothing of them ships.
+  A new source is named on the about page (`src/views/about.ts`) and in
+  both READMEs, with its license where its data ships.
+- **The emoji copies match the dictionary** (decision 59): a copy for each
+  emoji of Emoji 12.0 and later the dictionary shows, none else;
+  `src/emoji.test.ts` keeps `public/twemoji.json` and `data/emoji.tsv` equal
+  to it.
 
 ## Conventions
 

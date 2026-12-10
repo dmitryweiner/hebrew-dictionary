@@ -4,12 +4,14 @@
 // binyan (to its verbs), the model (to its page, with what it means); the
 // forms in tables with their sound, a noun's possessives folded; the
 // examples with their sound. The star adds it to the learner's cards; a word
-// marked "Уже знаю" says so, and the mark can be taken off (decision 52).
+// marked "Уже знаю" says so, and the mark can be taken off (decision 52). At
+// the bottom, a link to report a mistake in it on GitHub (decision 60).
 
 import { BINYAN_HEBREW } from '../binyanim';
 import type { Form, Word } from '../dictionary';
 import { h, withHebrew } from '../dom';
 import { formsOf, slotLabel, type Placed, type Table } from '../forms';
+import { newIssue } from '../links';
 import { MODELS } from '../models';
 import type { SearchIndex } from '../search';
 import { hashOf } from '../routes';
@@ -17,6 +19,7 @@ import { counted, fill, formatNumber, texts } from '../texts';
 import type { AppContext } from './context';
 import { heOf, needsDictionary, posAndGender, spellingOf } from './items';
 import { listening } from './listen';
+import { picture } from './picture';
 import { starButton } from './star';
 
 const hebrew = (text: string, cls = 'he') => h('span', { class: cls, lang: 'he', dir: 'rtl' }, text);
@@ -25,6 +28,13 @@ const table = (rows: HTMLElement[], caption?: string) =>
 const group = (title: string, ...content: HTMLElement[]) => h('section', { class: 'forms-group' }, h('h2', {}, title), ...content);
 /** A group of one table, none without rows. */
 const groupOf = (title: string, rows: HTMLElement[]) => (rows.length ? [group(title, table(rows))] : []);
+
+/** A new GitHub issue about the word: its headword and id in the title, this card's address in the text. */
+const reportUrl = (word: Word) =>
+  newIssue(
+    fill(texts.card.reportTitle, { word: word.lemma.nikud, id: word.id }),
+    fill(texts.card.reportBody, { url: window.location.href }),
+  );
 
 function facts(word: Word, index: SearchIndex): HTMLElement {
   const rows: [string, HTMLElement][] = [];
@@ -146,7 +156,7 @@ export function wordView(id: string) {
         h(
           'div',
           { class: 'headword' },
-          word.emoji && h('span', { class: 'picture', 'aria-hidden': 'true' }, word.emoji),
+          word.emoji && picture(word.emoji, ctx.emoji),
           h(
             'div',
             { class: 'headword-text' },
@@ -182,6 +192,7 @@ export function wordView(id: string) {
               ),
             ),
           ),
+        h('p', { class: 'report' }, h('a', { href: reportUrl(word) }, texts.card.report)),
       ),
     );
     return stop;

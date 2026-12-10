@@ -1,9 +1,10 @@
 // The dictionary's download, started by the user (decision 3): its word
 // count and size, the button, a progress bar with megabytes, a failure with
-// a retry. The same panel, smaller, offers a new version of the dictionary.
+// a retry. The same panel, smaller, offers a new version of the dictionary:
+// its word count and the words it adds (decision 57).
 
 import { h } from '../dom';
-import { counted, fill, size, texts } from '../texts';
+import { counted, fill, formatNumber, size, texts } from '../texts';
 import type { AppContext } from './context';
 
 export function downloadPanel(ctx: AppContext, kind: 'missing' | 'outdated'): HTMLElement {
@@ -34,13 +35,24 @@ export function downloadPanel(ctx: AppContext, kind: 'missing' | 'outdated'): HT
       });
   });
 
-  if (kind === 'outdated')
-    return h('section', { class: 'download-panel outdated' }, h('p', {}, fill(texts.db.outdated, { size: total })), button, bar, status);
+  const words = counted(info.words, texts.words);
+  if (kind === 'outdated') {
+    const saved = ctx.dictionary()?.words.length ?? 0;
+    const what = saved > 0 && info.words > saved ? fill(texts.db.added, { words, added: formatNumber(info.words - saved) }) : words;
+    return h(
+      'section',
+      { class: 'download-panel outdated' },
+      h('p', {}, fill(texts.db.outdated, { words: what, size: total })),
+      button,
+      bar,
+      status,
+    );
+  }
   return h(
     'section',
     { class: 'download-panel' },
     h('h1', {}, texts.db.missing),
-    h('p', { class: 'download-size' }, fill(texts.db.size, { words: counted(info.words, texts.words), size: total })),
+    h('p', { class: 'download-size' }, fill(texts.db.size, { words, size: total })),
     h('p', {}, texts.db.explain),
     button,
     bar,

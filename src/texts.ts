@@ -121,7 +121,7 @@ const formSlots: Readonly<Record<'persons' | 'present' | 'possSg' | 'possPl', La
  */
 export const texts = {
   title: 'Словарь иврита',
-  description: 'Частотный словарь иврита: десять тысяч самых частых слов с формами, примерами и играми.',
+  description: 'Частотный словарь иврита: самые частые слова с огласовками, формами, примерами и играми.',
   source: 'Исходный код',
   /** The footer's link to the about page. */
   aboutLink: 'Источники и лицензии',
@@ -137,7 +137,9 @@ export const texts = {
     progress: 'Скачано {done} из {size}',
     failed: 'Не удалось скачать словарь. Проверьте интернет и попробуйте ещё раз.',
     retry: 'Попробовать ещё раз',
-    outdated: 'Вышла новая версия словаря · {size}',
+    /** A new version (decision 57): its word count, with the words it adds when it adds any. */
+    outdated: 'Вышла новая версия словаря: {words} · {size}',
+    added: '{words}, из них {added} новых',
     update: 'Обновить',
     readFailed: 'Скачанный словарь не читается. Скачайте его заново.',
   },
@@ -191,6 +193,10 @@ export const texts = {
     binyan: 'Биньян',
     model: 'Модель',
     examples: 'Примеры',
+    /** The link to a new GitHub issue about the word (decision 60), its title and text. */
+    report: 'Нашли ошибку? Напишите на GitHub',
+    reportTitle: 'Ошибка в слове {word} ({id})',
+    reportBody: 'Карточка: {url}\n\nЧто не так:\n',
     groups: {
       present: 'Настоящее время',
       past: 'Прошедшее время',
@@ -447,11 +453,37 @@ export const texts = {
   about: {
     title: 'О приложении',
     intro:
-      'Частотный словарь современного иврита для русскоязычных: самые частые слова субтитров с огласовками, формами, примерами и играми.',
+      'Частотный словарь современного иврита для тех, кто говорит по-русски: самые частые слова субтитров фильмов и сериалов с огласовками, формами, корнями, моделями, примерами и картинками; менора биньянов, свои карточки и игры.',
+    /** The dictionary's words now; while fewer than the goal (10 000), that it grows. */
+    words: 'Сейчас в словаре {words}.',
+    wordsGrowing: 'Сейчас в словаре {words}, дальше он вырастет до {goal}.',
     offline:
-      'Скачанный словарь работает без интернета, приложение можно установить на телефон. Карточки и прогресс хранятся только в этом браузере.',
-    version: 'Версия {version} от {date}',
-    license: 'Код — GPL-3.0-or-later, данные словаря — CC BY-SA 4.0.',
+      'Скачанный словарь работает без интернета. Приложение можно установить на телефон: в меню браузера — «Добавить на главный экран» или «Установить приложение».',
+    storage: 'Карточки и прогресс хранятся только в этом браузере на этом устройстве.',
+    sourcesHeading: 'Как сделан словарь',
+    made: 'Слова и их порядок взяты из частот субтитров, огласовки и формы — из Викисловаря и «Глаголов иврита» и сверены со словарём Hspell. Переводы, примеры, картинки и модели слов написала языковая модель Claude (у глаголов переводы и картинки — из «Глаголов иврита»); скрипты сверили их с формами слов, а человек проверил случайную сотню слов. Использованы:',
+    /** What each source gave; its name, link and license are in src/views/about.ts. */
+    sources: {
+      frequencyWords: 'частоты слов в субтитрах фильмов и сериалов (OpenSubtitles 2018): по ним выбраны слова и их порядок',
+      wiktionary: 'английский Викисловарь (выгрузка kaikki.org): огласовки, ударения, корни, род, формы существительных и прилагательных',
+      hebrewVerbs: 'формы, переводы и картинки глаголов, менора биньянов',
+      twemoji: 'картинки эмодзи для телефонов, в шрифте которых их нет',
+      dicta: 'модели DictaBERT: начальные формы слов субтитров для частот, огласовки для проверки примеров',
+      hspell: 'словарь иврита: сверка написания без огласовок',
+      markin: 'по нему сверен наш порядок слов. Спасибо автору!',
+    },
+    hebrewVerbs: 'Глаголы иврита',
+    markin: 'Частотный список Игоря Маркина',
+    /** A source that only the build scripts use: nothing of it ships, so it has no license here. */
+    buildOnly: 'только при сборке',
+    licensesHeading: 'Лицензии',
+    data: 'Данные словаря',
+    code: 'Код',
+    repo: 'Исходный код',
+    mistake: 'Нашли ошибку?',
+    issues: 'Напишите на GitHub',
+    version: 'Версия',
+    versionOf: '{version} от {date}',
   },
   /** A form's place (src/forms.ts): its table, then its slot; a table without a label shows only its slots. */
   forms: { tables: formTables, slots: formSlots },

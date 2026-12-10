@@ -420,6 +420,12 @@ button.more {
   font-size: 3rem;
   line-height: 1;
 }
+/* A Twemoji copy of an emoji the font lacks: the emoji's size (decision 59). */
+.picture img {
+  inline-size: 1em;
+  block-size: 1em;
+  vertical-align: -0.125em;
+}
 .headword h1 {
   display: flex;
   align-items: center;
@@ -562,6 +568,47 @@ button.more {
 .example-ru {
   margin: 0;
   color: var(--muted);
+}
+.report {
+  margin-block-start: 24px;
+  font-size: 0.875rem;
+}
+.report a {
+  color: var(--muted);
+}
+
+/* The about page: the sources, then the licenses as a list of terms. */
+.sources {
+  padding-inline-start: 20px;
+}
+.sources li + li {
+  margin-block-start: 8px;
+}
+.sources a,
+.about-meta a {
+  color: inherit;
+}
+/* A license's name and the build-only mark stay whole on a line. */
+.sources .license,
+.build-only {
+  white-space: nowrap;
+}
+.build-only {
+  color: var(--muted);
+}
+.about-meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+  margin-block: 12px;
+}
+.about-meta dt {
+  color: var(--muted);
+}
+/* The repository's path breaks after a slash, and anywhere on the narrowest phones. */
+.about-meta dd {
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
 /* A root's bush, a binyan, the models. */

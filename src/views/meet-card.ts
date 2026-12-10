@@ -7,6 +7,7 @@ import { h, withHebrew } from '../dom';
 import { gameSenses } from '../games';
 import type { AppContext } from './context';
 import { posAndGender } from './items';
+import { picture } from './picture';
 
 const hebrew = (text: string) => h('span', { class: 'he', lang: 'he', dir: 'rtl' }, text);
 
@@ -19,7 +20,7 @@ export function meetCard(word: Word, ctx: AppContext, he: (form: Form) => HTMLEl
     h(
       'div',
       { class: 'word-card' },
-      word.emoji && h('span', { class: 'picture', 'aria-hidden': 'true' }, word.emoji),
+      word.emoji && picture(word.emoji, ctx.emoji),
       h(
         'div',
         { class: 'word-text' },

@@ -5,6 +5,7 @@
 
 import type { Database, DatabaseStatus } from './database';
 import type { Dictionary } from './dictionary';
+import type { EmojiSupport } from './emoji';
 import { frequencyPool, gameWords } from './games';
 import { isExercise, routeOf, tabOf, type Route } from './routes';
 import { answer, type Random } from './selection';
@@ -30,6 +31,7 @@ export interface AppOptions {
   storage: KeyValueStorage | null;
   database: Database;
   speaker: Speaker;
+  emoji: EmojiSupport;
   now?: () => number;
   random?: Random;
   build: Build;
@@ -59,7 +61,7 @@ function viewOf(route: Route): View {
 }
 
 /** Starts the app on the current page; returns a function that clears it. */
-export function startApp({ storage, database, speaker, now = Date.now, random = Math.random, build }: AppOptions): () => void {
+export function startApp({ storage, database, speaker, emoji, now = Date.now, random = Math.random, build }: AppOptions): () => void {
   const root = required('#app', HTMLElement);
   const tabs = [...document.querySelectorAll<HTMLAnchorElement>('.tabs a[data-tab]')];
   const state = loadState(storage);
@@ -141,6 +143,7 @@ export function startApp({ storage, database, speaker, now = Date.now, random = 
       lastSearch = hash;
     },
     speaker,
+    emoji,
     now,
     random,
     build,

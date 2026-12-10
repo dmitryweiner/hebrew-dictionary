@@ -16,8 +16,11 @@ The dictionary is a file of its own (`src/data/dictionary.json`, emitted as
   (`exclude` of its plugin) nor deletes it: it deletes only its own
   `hebrew-dictionary-<version>` caches.
 - A new build with a changed dictionary has a new file name. The saved file
-  is then "outdated": the app reads it and offers «Обновить» above the
-  search; the update replaces it.
+  is then "outdated": the app reads it and offers the new version above the
+  search and in the settings, with its word count and the words it adds —
+  «Вышла новая версия словаря: 3 000 слов, из них 2 000 новых · 1,2 МБ
+  [Обновить]» (decision 57); the update replaces it. The learner's cards and
+  statistics are kept by word id; an id the new version lacks is skipped.
 - The settings tell the saved word count and remove the dictionary after
   asking under the button.
 
@@ -27,6 +30,13 @@ The app shell is precached by the service worker (`src/sw-plugin.ts`); after
 the download the dictionary is read from Cache Storage, so the whole app
 works offline. A new version takes over at once and the open page reloads
 (`src/pwa.ts`, `~/projects/_conventions/pwa.md`).
+
+Once the dictionary is saved (downloaded or updated), the app asks the
+browser to keep the site's storage (`navigator.storage.persist()`, decision
+58): otherwise Safari clears a site unvisited for 7 days unless it is on the
+home screen, and Chrome one short of space — the dictionary, the cards and
+the progress with it. Only after the user's click, as Firefox asks the user;
+the answer is not awaited, and a refusal changes nothing.
 
 ## Navigation
 
@@ -84,7 +94,8 @@ the next 50.
 
 ## A word's card
 
-The picture (its emoji, `data/pictures.tsv`), the headword with nikud large
+The picture (its emoji, `data/pictures.tsv`; a Twemoji copy where the font
+lacks it, below), the headword with nikud large
 and its plene spelling, 🔊, a verb's dictionary form (past 3ms); part of
 speech, gender, rank; the senses with their notes; the root (a link to its
 bush, with the count of its other words), the binyan (to its verbs), the
@@ -95,7 +106,19 @@ preposition's persons; the examples with 🔊. «← К поиску» returns t
 last search. The star adds the word to my cards; a word marked «Уже знаю»
 says so, with «Снять» (`docs/games.md`). The transliteration and the nikud
 follow the settings; without nikud the headword is its plene spelling,
-and the examples keep their nikud (they have no plene spelling).
+and the examples keep their nikud (they have no plene spelling). At the
+bottom, «Нашли ошибку? Напишите на GitHub» opens a new GitHub issue with
+the word in its title and the card's address in its text (decision 60).
+
+## Pictures
+
+A word's picture is up to three emoji (decision 37). An emoji of Emoji 12.0
+and later is missing from the fonts of Android 9, iOS 13.1 and older, so the
+app draws each emoji on a canvas (`src/emoji.ts`, as in hebrew-verbs) and
+puts the Twemoji copy of one the font lacks in its place, from
+`public/twemoji.json`, loaded only then and precached with the app
+(decision 59; how the copies are made: `docs/data.md`, "The emoji copies").
+An older emoji the font lacks stays as text.
 
 ## Speech
 
@@ -112,3 +135,16 @@ removal, the games' progress reset. Everything the learner does — the
 settings, the cards, the words met and known, the games' statistics —
 lives in one versioned key of `localStorage` (`src/storage.ts`,
 `docs/games.md`, "Storage"); the dictionary itself in Cache Storage.
+
+## The about page
+
+`#/about` (the footer's «Источники и лицензии», a link in the settings;
+decision 56): what the app is and how many words the dictionary has, how
+it was made — the words and their order from the subtitles' frequencies,
+nikud and forms from Wiktionary and hebrew-verbs checked against Hspell,
+the translations, examples, pictures and models written by the Claude
+language model, checked by scripts and, on a random hundred words, by a
+person —, the sources with what each gave and the license of each whose
+data ships (the build-only ones are marked so, Igor Markin's list is
+thanked), the licenses of the data and the code, the source code, the
+issues for a mistake, the version and its date.

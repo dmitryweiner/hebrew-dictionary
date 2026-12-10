@@ -22,6 +22,12 @@ describe('texts', () => {
     expect(doc.querySelector('#app .status')?.textContent).toBe(texts.loading);
   });
 
+  it("are the manifest's name and description, which do not promise more words than the dictionary has", () => {
+    const manifest: unknown = JSON.parse(readFileSync(resolve(import.meta.dirname, '../public/manifest.webmanifest'), 'utf8'));
+    expect(manifest).toMatchObject({ name: texts.title, description: texts.description });
+    expect(texts.description).not.toMatch(/тысяч|\d/u);
+  });
+
   it('name the five tabs of the panel, in order', () => {
     const links = [...doc.querySelectorAll<HTMLAnchorElement>('.tabs a[data-tab]')];
     expect(links.map((a) => a.dataset.tab)).toEqual([...TABS]);

@@ -4,3 +4,5 @@ shots/
 # Generated data: one record a line, written by the scripts in scripts/.
 data/*.json
 src/data/*.json
+# Written by scripts/fetch-emoji.mjs, one copy a line.
+public/twemoji.json

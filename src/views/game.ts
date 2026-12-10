@@ -23,6 +23,7 @@ import { needsDictionary, spellingOf } from './items';
 import { listening } from './listen';
 import { meetCard } from './meet-card';
 import { backToGames, meetActions } from './meeting';
+import { picture } from './picture';
 import { starButton } from './star';
 import { study } from './study';
 
@@ -74,7 +75,7 @@ export function gameView(game: GameId) {
         h(
           'div',
           { class: 'word-card' },
-          shown.emoji && h('span', { class: 'picture', 'aria-hidden': 'true' }, shown.emoji),
+          shown.emoji && picture(shown.emoji, ctx.emoji),
           h(
             'div',
             { class: 'word-text' },

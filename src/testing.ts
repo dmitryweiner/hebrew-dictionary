@@ -8,6 +8,7 @@ import { vi } from 'vitest';
 import { startApp } from './app';
 import type { Database, DatabaseStatus } from './database';
 import { parseDictionary, type Dictionary } from './dictionary';
+import type { EmojiSupport } from './emoji';
 import { seededRandom, type Random } from './selection';
 import type { Speaker } from './speech';
 import type { KeyValueStorage } from './storage';
@@ -33,7 +34,8 @@ export class MemoryStorage implements KeyValueStorage {
 export function fakeDatabase({
   saved = null,
   status = saved ? 'current' : 'missing',
-}: { saved?: Dictionary | null; status?: DatabaseStatus } = {}) {
+  words = 10000,
+}: { saved?: Dictionary | null; status?: DatabaseStatus; words?: number } = {}) {
   let current = saved;
   let currentStatus: DatabaseStatus = status;
   let finish: (ok: boolean) => void = noop;
@@ -43,7 +45,7 @@ export function fakeDatabase({
     currentStatus = 'missing';
   });
   const db: Database = {
-    info: { url: 'https://example.org/dictionary-1.json', bytes: 1000, gzipBytes: 5 * 1024 * 1024, words: 10000 },
+    info: { url: 'https://example.org/dictionary-1.json', bytes: 1000, gzipBytes: 5 * 1024 * 1024, words },
     status: async () => currentStatus,
     load: async () => current,
     download: (onProgress) => {
@@ -121,9 +123,18 @@ export async function start({
   speaker = fakeSpeaker().speaker,
   now = () => NOW,
   random = seededRandom(1),
-}: { db?: Database; storage?: KeyValueStorage; speaker?: Speaker; now?: () => number; random?: Random } = {}): Promise<() => void> {
+  emoji = { renders: () => true, twemoji: async () => ({}) },
+}: {
+  db?: Database;
+  storage?: KeyValueStorage;
+  speaker?: Speaker;
+  now?: () => number;
+  random?: Random;
+  /** A font that draws every emoji, unless a test says otherwise. */
+  emoji?: EmojiSupport;
+} = {}): Promise<() => void> {
   document.body.innerHTML = BODY;
-  const stop = startApp({ storage, database: db, speaker, now, random, build: { version: '1.2.3', date: '2026-12-09' } });
+  const stop = startApp({ storage, database: db, speaker, emoji, now, random, build: { version: '1.2.3', date: '2026-12-09' } });
   await settle();
   return () => {
     stop();

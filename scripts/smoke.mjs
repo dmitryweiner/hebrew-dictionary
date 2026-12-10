@@ -6,12 +6,14 @@
 // models and a model's page; the menorah without the dictionary, its
 // flames over their arms, a binyan's card, an example leading to its card
 // after the download; the games: a meeting without the tabs, a star into
-// my cards, a round of he-ru and of write, the progress; no horizontal
-// scroll, no console errors. With
+// my cards, a round of he-ru and of write, the progress; a new version of
+// the dictionary offered with its words and updated, a Twemoji copy of an
+// emoji the font lacks, the about page; no horizontal scroll, no console
+// errors. With
 // --preview it runs against a fresh production build and also
 // checks that the app and the downloaded dictionary work offline, that the
-// service worker does not precache the dictionary, and that a new deploy
-// reaches an open page and keeps the dictionary.
+// service worker does not precache the dictionary but the emoji copies, and
+// that a new deploy reaches an open page and keeps the dictionary.
 //
 //   npm run smoke               # dev server (port 5399)
 //   npm run smoke -- --preview  # production build + offline check (port 4399)
@@ -214,6 +216,54 @@ try {
     await context.close();
   });
 
+  await step('a new version of the dictionary offered with its words, then updated; an emoji copy; the about page (phone)', async () => {
+    const phone = VIEWPORTS.phone;
+    const { page, context } = await app.open({ viewport: phone });
+    await page.locator('.download-panel').waitFor();
+    await download(page);
+    // What an older build left: the saved file under another name.
+    const current = await page.evaluate(async () => {
+      const cache = await caches.open('hebrew-dictionary:dictionary');
+      const [saved] = await cache.keys();
+      await cache.put(saved.url.replace(/[^/]+$/u, 'dictionary-older.json'), await cache.match(saved));
+      await cache.delete(saved);
+      return saved.url;
+    });
+    await page.reload();
+    const offer = page.locator('.download-panel.outdated');
+    await offer.waitFor();
+    const told = (await offer.locator('p').first().textContent()) ?? '';
+    check(/^Вышла новая версия словаря: \d[\d\s]* слов · /u.test(told), `the offer does not tell the words: ${told}`);
+    await noHorizontalScroll(page, phone, 'phone-update');
+    await offer.locator('button.download').click();
+    await offer.waitFor({ state: 'detached' });
+    const kept = await page.evaluate(async () => (await (await caches.open('hebrew-dictionary:dictionary')).keys()).map((r) => r.url));
+    check(kept.length === 1 && kept[0] === current, `the update kept ${kept.join(', ')}`);
+
+    // A font without 🪟: the canvas check sees nothing drawn, so the card shows its Twemoji copy.
+    await page.addInitScript(() => {
+      const { prototype } = CanvasRenderingContext2D;
+      // oxlint-disable-next-line typescript/unbound-method -- the proxy calls it with its own this
+      prototype.fillText = new Proxy(prototype.fillText, {
+        apply: (draw, ctx, args) => (args[0] === '🪟' ? undefined : Reflect.apply(draw, ctx, args)),
+      });
+    });
+    await page.goto(`${app.base}#/word/${encodeURIComponent('חלון')}`);
+    await page.reload();
+    const copy = page.locator('.picture img[alt="🪟"]');
+    await copy.waitFor();
+    const box = await copy.boundingBox();
+    check(box !== null && box.width > 20 && (await copy.evaluate((img) => img.complete)), 'the copy of 🪟 is not shown');
+    check((await page.locator('.report a').getAttribute('href'))?.includes('/issues/new?'), 'the card has no link to report a mistake');
+    await noHorizontalScroll(page, phone, 'phone-emoji-copy');
+
+    await page.goto(`${app.base}#/about`);
+    await page.locator('.sources li').first().waitFor();
+    check((await page.locator('.sources li').count()) === 7, 'the about page does not list the sources');
+    await noHorizontalScroll(page, phone, 'phone-about');
+    await context.close();
+  });
+
   await step('the tabs in the header, no horizontal scroll (desktop)', async () => {
     const { page, context } = await app.open({ viewport: VIEWPORTS.desktop });
     await page.locator('.download-panel').waitFor();
@@ -242,6 +292,10 @@ try {
       });
       check(precached.names.includes('hebrew-dictionary:dictionary'), 'the dictionary is not in its own cache');
       check(precached.files.length > 0 && !precached.files.some((u) => u.includes('dictionary-')), 'the worker precached the dictionary');
+      check(
+        precached.files.some((u) => u.endsWith('/twemoji.json')),
+        'the worker does not precache the emoji copies',
+      );
       await context.setOffline(true);
       await page.reload();
       await page.locator('#search').waitFor({ timeout: 5000 });

@@ -6,7 +6,7 @@
 
 import { BINYAN_HEBREW } from '../binyanim';
 import { BINYANIM, type Word } from '../dictionary';
-import { h } from '../dom';
+import { h, withHebrew } from '../dom';
 import { MODELS, type ModelKind } from '../models';
 import { hashOf } from '../routes';
 import { describeHits, ofModel, search, type Found } from '../search';
@@ -86,7 +86,7 @@ export function dictionaryView(query: string, model: string) {
       const q = input.value.trim();
       ctx.setLastSearch(hashOf({ page: 'dictionary', query: q, model: select.value }));
       if (q === '' && select.value === '') {
-        results.replaceChildren(h('p', { class: 'hint' }, texts.search.hint));
+        results.replaceChildren(h('p', { class: 'hint' }, ...withHebrew(texts.search.hint)));
         return;
       }
       const found = search(index, q, select.value);

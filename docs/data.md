@@ -16,6 +16,7 @@ Wiktionary ─extract-wiktionary.mjs─▶ data/wiktionary.json
 batches (subagents, decision 24) ─merge-batch.mjs─▶ data/ru.tsv, examples.tsv, pictures.tsv, roots.tsv, forms.tsv, models.tsv
 a person (models of wave 1, decision 32) ─▶ data/models.tsv
 all of data/ ─build-dictionary.mjs─▶ src/data/dictionary.json (the app reads only this)
+its emoji + Unicode + Twemoji ─fetch-emoji.mjs─▶ data/emoji.tsv, public/twemoji.json
 ```
 
 The first three steps need `.cache/` (`scripts/fetch-sources.sh`); the build
@@ -36,6 +37,8 @@ runs from `data/` alone.
 | `data/forms.tsv`       | key forms: id, slot, nikud — `sg3ms` for the possessives, any other slot over Wiktionary's (`pl`, `mp`…) | batches, a person              |
 | `data/review.tsv`      | the user's review of a sample: id, `ok` or `fix`, comment                                                | `review-words.mjs`             |
 | `data/models.tsv`      | a word's model: id, a pattern of `src/models.ts` or `-` (none), a note on one the strict check refutes   | a person (wave 1), batches     |
+| `data/emoji.tsv`       | every emoji the dictionary shows and the Emoji version it came with (Unicode's `emoji-test.txt`)         | `fetch-emoji.mjs`              |
+| `public/twemoji.json`  | the Twemoji copies of the emoji of Emoji 12.0 and later: file name → SVG                                 | `fetch-emoji.mjs`              |
 
 A row of `data/words.tsv` whose note starts with `by hand:` or `checked:` is
 a person's decision: `word-list.mjs` keeps it.
@@ -228,6 +231,19 @@ bookkeeping and the checking.
   drawings);
 - the result passes the app's own `parseDictionary`; `--check` (part of
   `npm test`) fails when the file is stale.
+
+## The emoji copies
+
+Phones whose font lacks an emoji see its Twemoji copy (decision 59). Only
+the emoji of Emoji 12.0 (2019) and later get copies: Android 9, iOS 13.1 and
+older lack them, every phone has the older ones. In wave 1 that is 18 of the
+341 emoji the dictionary shows (🪟 🪜 🪙 🫡 🩺 …), 44 KB in
+`public/twemoji.json`, 15 KB over the network, precached with the app. After
+a build that changes the dictionary's emoji, `node scripts/fetch-emoji.mjs`
+writes `data/emoji.tsv` (every emoji with its version, from Unicode's
+`emoji-test.txt` 15.1) and the copies (Twemoji 15.1.0, CC BY 4.0), and drops
+the ones no word shows; `src/emoji.test.ts` fails until then. An emoji newer
+than Emoji 15.1 is not in the table: the script says so and stops.
 
 ## The models
 

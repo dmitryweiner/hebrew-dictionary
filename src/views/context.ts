@@ -1,9 +1,11 @@
 // What the views get from the app (src/app.ts): the dictionary, the saved
 // settings, the learner's cards and games, the last search, the browser
-// services, time and randomness, so tests can replace each of them.
+// services (speech, emoji), time and randomness, so tests can replace each
+// of them.
 
 import type { DatabaseInfo, DatabaseStatus } from '../database';
 import type { Dictionary, Word } from '../dictionary';
+import type { EmojiSupport } from '../emoji';
 import type { GameId, Source } from '../games';
 import type { Random } from '../selection';
 import type { Speaker } from '../speech';
@@ -56,6 +58,8 @@ export interface AppContext {
   setLastSearch(hash: string): void;
   learner: Learner;
   speaker: Speaker;
+  /** Whether the font draws an emoji, and the copies of the new ones (decision 59). */
+  emoji: EmojiSupport;
   now: () => number;
   random: Random;
   build: Build;

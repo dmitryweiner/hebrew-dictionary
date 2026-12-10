@@ -2,7 +2,8 @@
 // its size and progress; the file is kept in Cache Storage under a name of
 // its own, not in the service worker's precache, and works offline. A new
 // build with a new dictionary has a new file URL: the saved one is then
-// "outdated" and still read until the user updates it.
+// "outdated" and still read until the user updates it. Once a dictionary is
+// saved, the browser is asked to keep the storage (decision 58).
 
 import { parseDictionary, type Dictionary } from './dictionary';
 
@@ -31,6 +32,8 @@ export interface CacheStorageLike {
   delete(name: string): Promise<boolean>;
 }
 export type Fetch = (url: string) => Promise<Response>;
+/** Asks the browser not to clear the site's storage (navigator.storage.persist); true when it agrees. */
+export type Persist = () => Promise<boolean>;
 
 export interface Database {
   info: DatabaseInfo;
@@ -80,7 +83,17 @@ async function read(response: Response | undefined): Promise<Dictionary | null> 
   }
 }
 
-export function openDatabase({ info, caches, fetch }: { info: DatabaseInfo; caches: CacheStorageLike | null; fetch: Fetch }): Database {
+export function openDatabase({
+  info,
+  caches,
+  fetch,
+  persist = async () => false,
+}: {
+  info: DatabaseInfo;
+  caches: CacheStorageLike | null;
+  fetch: Fetch;
+  persist?: Persist;
+}): Database {
   const cache = async () => (caches ? caches.open(CACHE_NAME) : null);
 
   return {
@@ -113,6 +126,8 @@ export function openDatabase({ info, caches, fetch }: { info: DatabaseInfo; cach
         await c.put(info.url, new Response(text, { headers: { 'content-type': 'application/json' } }));
         const older = (await c.keys()).filter(({ url }) => url !== info.url);
         await Promise.all(older.map(({ url }) => c.delete(url)));
+        // Not awaited: Firefox asks the user, and a refusal only leaves the storage as it was.
+        persist().catch(() => false);
       }
       return dictionary;
     },
@@ -120,6 +135,14 @@ export function openDatabase({ info, caches, fetch }: { info: DatabaseInfo; cach
       await caches?.delete(CACHE_NAME);
     },
   };
+}
+
+/**
+ * navigator.storage.persist: without it Safari clears a site unvisited for 7 days (unless it is on
+ * the home screen) and Chrome one short of space, the learner's cards and progress with it.
+ */
+export function browserPersist(): Persist {
+  return async () => (typeof navigator !== 'undefined' && navigator.storage?.persist ? navigator.storage.persist() : false);
 }
 
 /** Cache Storage, or null where the browser has none (an insecure page, an old browser). */

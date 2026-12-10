@@ -2,8 +2,9 @@
 // The dictionary's pages (plans/2026-12-10-stage3-dictionary.md): the
 // search with its model, a word's card, a root's bush, a binyan's verbs, the
 // models and a model's page; the menorah (plans/2026-12-10-stage4-menorah.md).
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BINYAN_HEBREW, MENORAH } from './binyanim';
+import type { EmojiSupport } from './emoji';
 import { hashOf } from './routes';
 import { $, $$, button, click, fakeDatabase, fakeSpeaker, field, go, MemoryStorage, SAMPLE, start, text, type } from './testing';
 import { texts } from './texts';
@@ -172,6 +173,38 @@ describe("a word's card", () => {
     stop = await start();
     await go(word('אאאא'));
     expect(text('.not-found')).toBe(texts.card.notFound);
+  });
+
+  it("shows a copy of an emoji the device's font lacks, the emoji as text where it has none (decision 59)", async () => {
+    const twemoji = vi.fn<EmojiSupport['twemoji']>(async () => ({ '1fa9f.svg': '<svg xmlns="http://www.w3.org/2000/svg"/>' }));
+    stop = await start({ emoji: { renders: (e) => !['🪟', '🔍', '🩺'].includes(e), twemoji } });
+    await go(word('חלון'));
+    const copy = document.querySelector<HTMLImageElement>('.picture img');
+    expect(copy?.alt).toBe('🪟');
+    expect(copy?.getAttribute('src')).toMatch(/^data:image\/svg\+xml/u);
+    await go(word('בדיקה'));
+    expect(text('.picture')).toBe('🔍🩺');
+    expect($('.picture img')).toBeNull();
+    expect(twemoji).toHaveBeenCalled();
+  });
+
+  it('loads no copies where the font has every emoji', async () => {
+    const twemoji = vi.fn<EmojiSupport['twemoji']>(async () => ({}));
+    stop = await start({ emoji: { renders: () => true, twemoji } });
+    await go(word('חלון'));
+    expect(text('.picture')).toBe('🪟');
+    expect(twemoji).not.toHaveBeenCalled();
+  });
+
+  it('leads to a new GitHub issue about the word, its title and card filled in (decision 60)', async () => {
+    stop = await start();
+    await go(word('ספר'));
+    const link = $('.report a');
+    expect(link?.textContent).toBe(texts.card.report);
+    const url = new URL(link?.getAttribute('href') ?? '');
+    expect(`${url.origin}${url.pathname}`).toBe('https://github.com/dmitryweiner/hebrew-dictionary/issues/new');
+    expect(url.searchParams.get('title')).toBe('Ошибка в слове סֵפֶר (ספר)');
+    expect(url.searchParams.get('body')).toContain(window.location.href);
   });
 });
 

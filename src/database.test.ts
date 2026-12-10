@@ -111,8 +111,35 @@ describe('the dictionary database', () => {
   });
 
   it('still downloads where the browser has no Cache Storage, keeping nothing', async () => {
-    const db = openDatabase({ info: INFO, caches: null, fetch: async () => chunked(DICT, 1000) });
+    const persist = vi.fn<() => Promise<boolean>>(async () => true);
+    const db = openDatabase({ info: INFO, caches: null, fetch: async () => chunked(DICT, 1000), persist });
     expect((await db.download(() => {})).version).toBe('v2');
     expect(await db.status()).toBe('missing');
+    expect(persist).not.toHaveBeenCalled();
+  });
+
+  it('asks the browser to keep its storage once the dictionary is saved (decision 58)', async () => {
+    const { caches } = memoryCaches();
+    const persist = vi.fn<() => Promise<boolean>>(async () => true);
+    const db = openDatabase({ info: INFO, caches, fetch: async () => chunked(DICT, 1000), persist });
+    await db.status();
+    await db.load();
+    expect(persist).not.toHaveBeenCalled();
+    await db.download(() => {});
+    expect(persist).toHaveBeenCalledOnce();
+  });
+
+  it('neither waits for the answer nor fails when the browser refuses', async () => {
+    const { caches } = memoryCaches();
+    const never = openDatabase({ info: INFO, caches, fetch: async () => chunked(DICT, 1000), persist: () => new Promise(() => {}) });
+    expect((await never.download(() => {})).version).toBe('v2');
+    const refused = openDatabase({
+      info: INFO,
+      caches,
+      fetch: async () => chunked(DICT, 1000),
+      persist: async () => Promise.reject(new Error('no')),
+    });
+    expect((await refused.download(() => {})).version).toBe('v2');
+    expect(await refused.status()).toBe('current');
   });
 });

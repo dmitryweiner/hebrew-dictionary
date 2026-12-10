@@ -5,6 +5,8 @@ import { $, $$, button, click, fakeDatabase, fakeSpeaker, field, go, MemoryStora
 import { counted, texts } from './texts';
 
 const currentTabs = () => $$('.tabs [aria-current="page"]').map((a) => a.dataset.tab);
+/** An element's text with the no-break spaces of numbers as plain ones. */
+const spaced = (selector: string) => text(selector)?.replace(/\s/gu, ' ') ?? null;
 
 let stop: () => void = () => {};
 beforeEach(async () => {
@@ -55,11 +57,21 @@ describe('the dictionary download', () => {
     expect($$('.results li')).toEqual([]);
   });
 
-  it('offers a new version above the search while reading the older one', async () => {
+  it("isolates the hint's Hebrew, so a root with its maqafs reads right to left", async () => {
+    stop = await start();
+    expect($$('.hint .he').map((el) => el.textContent)).toEqual(['כתב', 'כ־ת־ב']);
+  });
+
+  it('offers a new version above the search with its words added, while reading the older one', async () => {
     stop = await start({ db: fakeDatabase({ saved: SAMPLE, status: 'outdated' }).db });
-    expect(text('.download-panel.outdated')).toContain('Вышла новая версия словаря · 5 МБ');
+    expect(spaced('.download-panel.outdated p')).toBe('Вышла новая версия словаря: 10 000 слов, из них 9 000 новых · 5 МБ');
     expect(text('button.download')).toBe(texts.db.update);
     expect($('#search')).not.toBeNull();
+  });
+
+  it('tells only the word count of a new version that adds none', async () => {
+    stop = await start({ db: fakeDatabase({ saved: SAMPLE, status: 'outdated', words: SAMPLE.words.length }).db });
+    expect(spaced('.download-panel.outdated p')).toBe('Вышла новая версия словаря: 1 000 слов · 5 МБ');
   });
 
   it.each(['#/word/%D7%A1%D7%A4%D7%A8', '#/root/%D7%A1%D7%A4%D7%A8', '#/binyan/piel', '#/models'])(
@@ -96,6 +108,12 @@ describe('the tabs', () => {
 });
 
 describe('the settings', () => {
+  it("isolate the Hebrew of a switch's label", async () => {
+    stop = await start();
+    await go('#/settings');
+    expect($$('.toggle .he').map((el) => el.textContent)).toEqual(['דִּבֵּר', 'דיבר']);
+  });
+
   it('save the transliteration switch', async () => {
     const storage = new MemoryStorage();
     stop = await start({ storage, db: fakeDatabase().db });
@@ -132,12 +150,74 @@ describe('the settings', () => {
     await go('#/');
     expect(text('h1')).toBe(texts.db.missing);
   });
+
+  it('offer a new version of the dictionary under its word count, and update it', async () => {
+    const fake = fakeDatabase({ saved: SAMPLE, status: 'outdated' });
+    stop = await start({ db: fake.db });
+    await go('#/settings');
+    expect(spaced('.download-panel.outdated p')).toBe('Вышла новая версия словаря: 10 000 слов, из них 9 000 новых · 5 МБ');
+    click('button.download');
+    fake.finish(true);
+    await settle();
+    expect($('.download-panel')).toBeNull();
+    expect(text('h1')).toBe(texts.settings.title);
+    expect(text('.db-info')).toBe(`${counted(SAMPLE.words.length, texts.words)} на этом устройстве.`);
+  });
 });
 
 describe('the about page', () => {
-  it('gives the version and its date', async () => {
-    stop = await start({ db: fakeDatabase().db });
+  it('gives the version, its date and the words of the dictionary, which grows to 10 000', async () => {
+    stop = await start({ db: fakeDatabase({ words: 1000 }).db });
     await go('#/about');
-    expect(text('.version')).toBe('Версия 1.2.3 от 09.12.2026');
+    expect(text('.version')).toBe('1.2.3 от 09.12.2026');
+    expect(spaced('.about-words')).toBe('Сейчас в словаре 1 000 слов, дальше он вырастет до 10 000.');
+    stop();
+    stop = await start({ db: fakeDatabase({ words: 10000 }).db });
+    expect(spaced('.about-words')).toBe('Сейчас в словаре 10 000 слов.');
+  });
+
+  it('says how the dictionary was made: who wrote the translations and how they were checked (decision 56)', async () => {
+    stop = await start();
+    await go('#/about');
+    expect(text('.about-made')).toContain('языковая модель Claude');
+    expect(text('.about-made')).toContain('случайную сотню');
+  });
+
+  it('names each source with what it gave, a license where its data ships, and thanks Igor Markin', async () => {
+    stop = await start();
+    await go('#/about');
+    const sources = $$('.sources li');
+    expect(sources.map((li) => li.dataset.source)).toEqual([
+      'frequencyWords',
+      'wiktionary',
+      'hebrewVerbs',
+      'twemoji',
+      'dicta',
+      'hspell',
+      'markin',
+    ]);
+    for (const li of sources) expect(li.querySelector('a.source-name')?.getAttribute('href')).toMatch(/^https?:\/\//u);
+    // Each source either ships under its license or is used by the build only.
+    expect(sources.map((li) => li.querySelector('a.license, .build-only')?.textContent)).toEqual([
+      'CC BY-SA 4.0',
+      'CC BY-SA 4.0',
+      'CC BY-SA 4.0',
+      'CC BY 4.0',
+      texts.about.buildOnly,
+      texts.about.buildOnly,
+      texts.about.buildOnly,
+    ]);
+    expect(text('[data-source="markin"]')).toContain('Спасибо');
+  });
+
+  it('gives the licenses, the source code and where to report a mistake', async () => {
+    stop = await start();
+    await go('#/about');
+    expect($$('.about-meta a').map((a) => a.getAttribute('href'))).toEqual([
+      'https://creativecommons.org/licenses/by-sa/4.0/',
+      'https://www.gnu.org/licenses/gpl-3.0.html',
+      'https://github.com/dmitryweiner/hebrew-dictionary',
+      'https://github.com/dmitryweiner/hebrew-dictionary/issues',
+    ]);
   });
 });

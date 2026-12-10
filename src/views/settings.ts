@@ -1,14 +1,16 @@
 // Settings: the transliteration, the nikud, moving on after a right answer,
 // the rude words in the games (decisions 54–55), the Hebrew voice (its name,
-// or how to install one), the downloaded dictionary (its word count, its
-// removal asked again under the button), the games' progress reset (the
-// cards stay, decision 53) and a link to the about page.
+// or how to install one), the downloaded dictionary (its word count, a new
+// version's offer, decision 57, its removal asked again under the button),
+// the games' progress reset (the cards stay, decision 53) and a link to the
+// about page.
 
-import { h } from '../dom';
+import { h, withHebrew } from '../dom';
 import { hashOf } from '../routes';
 import { counted, fill, texts } from '../texts';
 import type { Settings } from '../storage';
 import type { AppContext } from './context';
+import { downloadPanel } from './download';
 import { resetBox } from './reset';
 
 export function settingsView(root: HTMLElement, ctx: AppContext): () => void {
@@ -16,7 +18,7 @@ export function settingsView(root: HTMLElement, ctx: AppContext): () => void {
     const box = h('input', { type: 'checkbox', name });
     box.checked = ctx.settings()[name];
     box.addEventListener('change', () => ctx.saveSettings({ ...ctx.settings(), [name]: box.checked }));
-    return h('label', { class: 'toggle' }, box, h('span', {}, label));
+    return h('label', { class: 'toggle' }, box, h('span', {}, ...withHebrew(label)));
   };
 
   const voice = h('div', { class: 'voice-status', 'aria-live': 'polite' });
@@ -48,6 +50,7 @@ export function settingsView(root: HTMLElement, ctx: AppContext): () => void {
       { class: 'db-info' },
       dictionary ? fill(texts.settings.dbInfo, { words: counted(dictionary.words.length, texts.words) }) : texts.settings.dbMissing,
     ),
+    ...(dictionary && ctx.db.status() === 'outdated' ? [downloadPanel(ctx, 'outdated')] : []),
     resetBox({
       label: texts.settings.remove,
       question: texts.settings.removeAsk,
