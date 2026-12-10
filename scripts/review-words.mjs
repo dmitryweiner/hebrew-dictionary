@@ -5,12 +5,14 @@
 // senses, examples, key forms, emoji — and "хорошо" / "исправить" with a
 // comment. A decision is written to data/review.tsv at once.
 //
-//   node scripts/review-words.mjs [--seed 1] [--count 100]   → http://localhost:5401/
+//   node scripts/review-words.mjs [--seed 1] [--count 100] [--since main]   → http://localhost:5401/
 //
 // The sample is the same for a seed: random words of src/data/dictionary.json
-// with senses and examples. Reads data/pictures.tsv (and hebrew-verbs'
+// with senses and examples; with --since, only a new wave's words — those the
+// dictionary of that git ref lacks (wave 2: --since main, the release 1.0). Reads data/pictures.tsv (and hebrew-verbs'
 // pictures for the verbs). data/review.tsv: id, verdict (ok | fix), comment.
 
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { resolve } from 'node:path';
@@ -18,7 +20,9 @@ import { parseArgs } from 'node:util';
 
 const PORT = 5401;
 const root = resolve(import.meta.dirname, '..');
-const { values: args } = parseArgs({ options: { seed: { type: 'string', default: '1' }, count: { type: 'string', default: '100' } } });
+const { values: args } = parseArgs({
+  options: { seed: { type: 'string', default: '1' }, count: { type: 'string', default: '100' }, since: { type: 'string' } },
+});
 const REVIEW = resolve(root, 'data/review.tsv');
 
 const tsv = (file) =>
@@ -46,7 +50,15 @@ function random(seed) {
   };
 }
 const next = random(Number(args.seed));
-const pool = dictionary.words.filter((w) => w.examples.length > 0);
+/** The ids of the dictionary at --since: a new wave's words are the others. */
+const before = new Set(
+  args.since
+    ? JSON.parse(
+        execFileSync('git', ['show', `${args.since}:src/data/dictionary.json`], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 28 }),
+      ).words.map((w) => w.id)
+    : [],
+);
+const pool = dictionary.words.filter((w) => w.examples.length > 0 && !before.has(w.id));
 for (let i = pool.length - 1; i > 0; i--) {
   const j = Math.floor(next() * (i + 1));
   [pool[i], pool[j]] = [pool[j], pool[i]];

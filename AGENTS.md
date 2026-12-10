@@ -119,8 +119,9 @@ their results there. A fresh clone first runs `sh scripts/fetch-sources.sh`.
 - `scripts/lib/batch-answer.mjs` — reads a batch's plain-text answer (`@id`,
   `ru:`, `ex:`…), keeping only the fields its input asks for.
 - `scripts/review-words.mjs` — the review page of a wave (decision 23): a
-  random sample (`--seed`, `--count 100`) on http://localhost:5401/, "хорошо"
-  / "исправить" with a comment into `data/review.tsv`.
+  random sample (`--seed`, `--count 100`; a new wave's words only with
+  `--since main`) on http://localhost:5401/, "хорошо" / "исправить" with a
+  comment into `data/review.tsv`.
 - `scripts/check-examples.mjs` + `scripts/vocalize.py` — the examples' nikud
   (of `data/examples.tsv` or a batch's answer) against Dicta's nikud model:
   `--prepare`, then the model, then `--compare` lists the words it reads

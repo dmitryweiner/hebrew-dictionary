@@ -344,7 +344,9 @@ same words `--models` lists.
 
 ## The review
 
-`node scripts/review-words.mjs [--seed 1] [--count 100]` serves a random
-sample of the built words, the same for a seed, on http://localhost:5401/:
-a card each, "хорошо" or "исправить" with a comment, written to
-`data/review.tsv` at once (decision 23). Wave 1: 100 of 100 "хорошо".
+`node scripts/review-words.mjs [--seed 1] [--count 100] [--since main]`
+serves a random sample of the built words, the same for a seed (with
+`--since`, only those the dictionary of that git ref lacks: a new wave's),
+on http://localhost:5401/: a card each, "хорошо" or "исправить" with a
+comment, written to `data/review.tsv` at once (decision 23). Wave 1: 100 of
+100 "хорошо".
