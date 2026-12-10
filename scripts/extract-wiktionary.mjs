@@ -22,6 +22,8 @@ import { resolve } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 const STRIP = /[֑-ׇ]/gu;
 const NIKUD = /[֑-ׇ]/u;
+const WRITTEN = 'יִּים'.normalize('NFC');
+const FEMININE = 'יּוֹת'.normalize('NFC');
 const KIND = { noun: 'noun', verb: 'verb', adj: 'adj' };
 const FUNC = new Set(['adv', 'prep', 'pron', 'conj', 'intj', 'num', 'particle', 'prefix', 'det', 'article']);
 export const PERSONS = ['1s', '1p', '2ms', '2fs', '2mp', '2fp', '3ms', '3fs', '3mp', '3fp'];
@@ -59,11 +61,21 @@ for (const line of readFileSync(resolve(root, '.cache/dl/kaikki-he.jsonl'), 'utf
 function extract(e) {
   const a = e.head_templates[0].args ?? {};
   const forms = e.forms ?? [];
-  const withNikud = (tags, not = []) =>
-    clean(
-      forms.find((f) => NIKUD.test(f.form) && !f.source && tags.every((t) => f.tags?.includes(t)) && !not.some((t) => f.tags?.includes(t)))
-        ?.form,
-    );
+  const fitting = (tags, not = []) =>
+    forms.filter((f) => NIKUD.test(f.form) && !f.source && tags.every((t) => f.tags?.includes(t)) && !not.some((t) => f.tags?.includes(t)));
+  const withNikud = (tags, not = []) => clean(fitting(tags, not)[0]?.form);
+  /**
+   * An adjective in ־ִי: the written plural ־ִיִּים, where Wiktionary lists the
+   * spoken ־ִים first (רְצִינִים, רְצִינִיִּים) or alone (סֶקְסִים: then from
+   * its feminine plural, סֶקְסִיּוֹת → סֶקְסִיִּים).
+   */
+  const writtenPlural = () => {
+    const all = fitting(['masculine', 'plural']).map((f) => clean(f.form)?.normalize('NFC'));
+    const written = all.find((f) => f?.endsWith(WRITTEN));
+    const fp = withNikud(['feminine', 'plural'])?.normalize('NFC');
+    const inI = out.nikud?.normalize('NFC').endsWith('\u05B4\u05D9') ?? false;
+    return written ?? (inI && fp?.endsWith(FEMININE) ? fp.slice(0, -FEMININE.length) + WRITTEN : all[0]);
+  };
   // A root's template gives it as ג־ד־ל in one parameter, or letter by letter (he-root: ז, נ, ה).
   const rootArgs = e.etymology_templates?.find((t) => /^he-root(box|-link)?$/u.test(t.name))?.args;
   const rootbox = rootArgs && [rootArgs['1'], rootArgs['2'], rootArgs['3'], rootArgs['4']].filter(Boolean).join('־');
@@ -98,7 +110,7 @@ function extract(e) {
   if (e.pos === 'adj') {
     Object.assign(out, {
       fs: withNikud(['feminine'], ['plural']),
-      mp: withNikud(['masculine', 'plural']),
+      mp: writtenPlural(),
       fp: withNikud(['feminine', 'plural']),
     });
   }

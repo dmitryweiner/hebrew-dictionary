@@ -24,3 +24,15 @@ describe('data/verbs.json', () => {
     expect(without).toEqual([]);
   });
 });
+
+describe('data/wiktionary.json', () => {
+  const wiktionary = JSON.parse(readFileSync(resolve(import.meta.dirname, '../data/wiktionary.json'), 'utf8'));
+
+  it("takes an adjective's written plural in ־ִיִּים, not the spoken ־ִים Wiktionary lists first (רְצִינִים)", () => {
+    const spoken = Object.entries(wiktionary)
+      .filter(([, w]) => w.pos === 'adj' && w.nikud.normalize('NFC').endsWith('\u05B4\u05D9') && w.mp)
+      .filter(([, w]) => !w.mp.normalize('NFC').endsWith('יִּים'.normalize('NFC')))
+      .map(([id, w]) => `${id} ${w.mp}`);
+    expect(spoken).toEqual([]);
+  });
+});
