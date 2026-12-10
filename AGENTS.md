@@ -140,8 +140,8 @@ A batch of 100 words: `batch-input.mjs` ~0.1 s; the lean subagent
 `check-examples.mjs` with `vocalize.py` ~10 s for its 200 examples, the
 model's load included. Probes: `probe/lemma-frequency.mjs` ~5 s,
 `probe/wiktionary-coverage.mjs` ~1 s, `probe/nikud-rules.mjs` ~1.5 s,
-`probe/noun-forms.mjs` ~0.6 s. `npm run check` ~4 s; `npm run smoke`
-~12 s, `-- --preview` ~25 s with the build. In the app: the search index of
+`probe/noun-forms.mjs` ~0.6 s. `npm run check` ~3.5 s; `npm run smoke`
+~3 s, `-- --preview` ~5 s with the build. In the app: the search index of
 the first thousand words ~25 ms (M1 Max), a query a few ms; measure again on
 a phone before wave 3 (plan, section 5: a Worker above ~300 ms).
 
@@ -222,6 +222,9 @@ browser (service worker, Cache Storage, layout) → a step in
   `hebrew-dictionary:dictionary` — not `hebrew-dictionary-…`, which the
   service worker deletes when a new version activates. A new build's
   dictionary has a new file name: the old one is read until the user updates.
+- **The menorah needs no dictionary** (plan, 2.6; decision 41): its model
+  forms, examples and texts are in the code (`src/binyanim.ts`,
+  `src/texts.ts`), and a test keeps the examples equal to the dictionary.
 - Hebrew inside Russian text is isolated (`dir`/`unicode-bidi`), see the RTL
   lessons in `~/projects/CLAUDE.md`: views build a Hebrew word with
   `hebrewWord` and a mixed text with `withHebrew` (`src/dom.ts`).

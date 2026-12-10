@@ -13,8 +13,8 @@ counts + model + Hspell + Wiktionary ─lemma-ranking.mjs─▶ .cache/lemma-ran
 ranking + a person ─word-list.mjs─▶ data/words.tsv, data/not-words.tsv
 hebrew-verbs + Wiktionary ─import-verbs.mjs─▶ data/verbs.json
 Wiktionary ─extract-wiktionary.mjs─▶ data/wiktionary.json
-batches (subagents, decision 24) ─merge-batch.mjs─▶ data/ru.tsv, examples.tsv, pictures.tsv, roots.tsv, forms.tsv
-a person (models, decision 32) ─▶ data/models.tsv
+batches (subagents, decision 24) ─merge-batch.mjs─▶ data/ru.tsv, examples.tsv, pictures.tsv, roots.tsv, forms.tsv, models.tsv
+a person (models of wave 1, decision 32) ─▶ data/models.tsv
 all of data/ ─build-dictionary.mjs─▶ src/data/dictionary.json (the app reads only this)
 ```
 
@@ -35,7 +35,7 @@ runs from `data/` alone.
 | `data/roots.tsv`       | the roots Wiktionary does not give: id, letters or `-` (none)                                            | batches                        |
 | `data/forms.tsv`       | key forms: id, slot, nikud — `sg3ms` for the possessives, any other slot over Wiktionary's (`pl`, `mp`…) | batches, a person              |
 | `data/review.tsv`      | the user's review of a sample: id, `ok` or `fix`, comment                                                | `review-words.mjs`             |
-| `data/models.tsv`      | a word's model: id, a pattern of `src/models.ts` or `-` (none), a note on one the strict check refutes   | a person                       |
+| `data/models.tsv`      | a word's model: id, a pattern of `src/models.ts` or `-` (none), a note on one the strict check refutes   | a person (wave 1), batches     |
 
 A row of `data/words.tsv` whose note starts with `by hand:` or `checked:` is
 a person's decision: `word-list.mjs` keeps it.

@@ -35,7 +35,8 @@ The data scripts and their sources: `AGENTS.md`, "Data scripts".
 
 Code: GPL-3.0-or-later. The dictionary's data: CC BY-SA 4.0 — word
 frequencies from OpenSubtitles (FrequencyWords, CC BY-SA 4.0), nikud and
-forms checked against the English Wiktionary (CC BY-SA), the verbs of
+forms checked against the English Wiktionary (CC BY-SA), the verbs and
+the menorah of the binyanim of
 [hebrew-verbs](https://github.com/dmitryweiner/hebrew-verbs). Build tools
 only, nothing of them ships: Hspell (AGPL), the Dicta models (CC BY 4.0),
 Igor Markin's frequency list (CC BY-NC 4.0, used to check the ranking).

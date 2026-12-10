@@ -46,8 +46,11 @@ settings (⚙) are in the header. Every page has its hash (`src/routes.ts`):
 | `#/models/<pattern>`   | a model's page: its words by rank  | Модели  |
 
 The pages that need the dictionary show the download panel until it is
-saved; the menorah does not need it (`docs/menorah.md`). The decisions
-behind them: `plans/2026-12-10-stage3-dictionary.md`,
+saved; the menorah does not need it (`docs/menorah.md`). Карточки
+(`#/cards`) and Игры (`#/games`) say «Этот раздел появится скоро» until
+stage 5; the settings (`#/settings`, ⚙) and the about page (`#/about`, the
+footer's link) have no tab. The decisions behind the pages:
+`plans/2026-12-10-stage3-dictionary.md`,
 `plans/2026-12-10-stage4-menorah.md`.
 
 ## The search
