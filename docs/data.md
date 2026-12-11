@@ -300,9 +300,10 @@ bookkeeping and the checking.
 
 Phones whose font lacks an emoji see its Twemoji copy (decision 59). Only
 the emoji of Emoji 12.0 (2019) and later get copies: Android 9, iOS 13.1 and
-older lack them, every phone has the older ones. In wave 1 that is 18 of the
-341 emoji the dictionary shows (🪟 🪜 🪙 🫡 🩺 …), 44 KB in
-`public/twemoji.json`, 15 KB over the network, precached with the app. After
+older lack them, every phone has the older ones. With 3000 words that is 72
+of the 721 emoji the dictionary shows (🪟 🪜 🪙 🫡 🩺 🫀 …), 191 KB in
+`public/twemoji.json`, 69 KB over the network, precached with the app (wave
+1: 18 of 341, 44 KB). After
 a build that changes the dictionary's emoji, `node scripts/fetch-emoji.mjs`
 writes `data/emoji.tsv` (every emoji with its version, from Unicode's
 `emoji-test.txt` 15.1) and the copies (Twemoji 15.1.0, CC BY 4.0), and drops
@@ -341,7 +342,9 @@ note.
 
 Wave 1: 307 of the 1000 words have a model, in 50 models; 475 rows of
 `data/models.tsv` are a person's, 26 models are Wiktionary's confirmed by
-the check; 17 loanwords without a root have `-`. A new model enters the list
+the check; 17 loanwords without a root have `-`. With wave 2: 1236 of the
+3000 words, still in the same 50 models; the batches wrote `-` where the
+list lacks a model and named it (~60 such models, the plan of stage 7). A new model enters the list
 with its words, its translit and its meaning (a test keeps every model's
 text). The batches write `model:` (see "The batches"): a batch's input
 asks it of a noun or adjective with no row and no confirmed model, the

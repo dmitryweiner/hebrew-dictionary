@@ -7,8 +7,8 @@ frequent words of film and series subtitles, with nikud, forms, roots,
 models, examples and pictures. The interface is in Russian only. A static
 app that works offline (PWA): <https://dmitryweiner.github.io/hebrew-dictionary/>.
 
-Version 1.0 has the first thousand words; the next waves bring it to 3 000
-and then to 10 000.
+Version 1.0 has the first thousand words; version 1.1 (in progress) brings it
+to 3 000, the next wave to 10 000.
 
 ## What is inside
 

@@ -88,8 +88,8 @@ One field; the kind of query is told by its letters (`src/search.ts`):
   query and a model the page shows only the hint.
 
 The index (every form's spellings, the roots, the translations) is built
-once per downloaded dictionary, on the first page that needs it: ~25 ms for
-the first thousand words on an M1 Max. Lists show 50 words, «Показать ещё»
+once per downloaded dictionary, on the first page that needs it: ~58 ms for
+3000 words on an M1 Max (~25 ms for 1000). Lists show 50 words, «Показать ещё»
 the next 50.
 
 ## A word's card

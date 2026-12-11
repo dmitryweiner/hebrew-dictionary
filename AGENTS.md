@@ -161,7 +161,7 @@ What costs what: `fetch-sources.sh` ~11 s (network, 80 MB);
 `lemmatize-sample.py` 120–350 lines/s on an M1 Max (MPS), the 821k distinct
 lines of the sample ~1.5–3 h (slower while other work runs);
 `lemma-ranking.mjs` ~5 s; `word-list.mjs`, `import-verbs.mjs` and
-`extract-wiktionary.mjs` ~1 s each; `build-dictionary.mjs` ~0.2 s;
+`extract-wiktionary.mjs` ~1 s each; `build-dictionary.mjs` ~0.3 s;
 `fetch-emoji.mjs` ~3 s with the downloads, ~0.1 s when nothing is new.
 A batch of 100 words: `batch-input.mjs` ~0.1 s; the lean subagent
 ~8–10 min and ~130–140k tokens (Opus, wave 2; Sonnet ~5 min, ~110k);
@@ -170,10 +170,10 @@ A batch of 100 words: `batch-input.mjs` ~0.1 s; the lean subagent
 model's load included. Probes: `probe/lemma-frequency.mjs` ~5 s,
 `probe/wiktionary-coverage.mjs` ~1 s, `probe/nikud-rules.mjs` ~1.5 s,
 `probe/noun-forms.mjs` ~0.6 s. `npm run check` ~4 s (the tasks of all
-992 words in both spellings ~0.15 s); `npm run smoke` ~4.5 s, `-- --preview`
-~6 s with the build. In the app: the search index of
-the first thousand words ~25 ms (M1 Max), a query a few ms; measure again on
-a phone before wave 3 (plan, section 5: a Worker above ~300 ms).
+2 991 game words in both spellings ~0.5 s); `npm run smoke` ~6 s, `-- --preview`
+~8 s with the build. In the app: the search index of
+3000 words ~58 ms (M1 Max; 1000 words ~25 ms), a query a few ms; measure
+again on a phone before wave 3 (plan, section 5: a Worker above ~300 ms).
 
 ## Test-driven development is mandatory
 
@@ -211,8 +211,8 @@ browser (service worker, Cache Storage, layout) → a step in
   shape check, so the data is read without casts); `src/models.ts` — the
   closed list of the words' models (mishkalim), their meanings in
   `src/texts.ts`; `src/data/dictionary.json`
-  — the data, built by `scripts/build-dictionary.mjs` (the first thousand
-  words since stage 2).
+  — the data, built by `scripts/build-dictionary.mjs` (3000 words since
+  stage 7: 6.1 MB, 1 MB gzip).
 - `src/search.ts` — the search index and the search (Hebrew by any form and
   after prefixes, a root, Russian, narrowed to a model); `src/forms.ts` — a
   word's forms with their places and Russian labels; `src/hebrew.ts` — nikud,

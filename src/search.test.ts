@@ -62,7 +62,8 @@ describe('search in Hebrew', () => {
     // The noun כְּתָב, whose headword it is, before the verb's past כָּתַב; then the root's מִכְתָּב.
     const found = search(index, 'כתב', '');
     expect(ids(found).slice(0, 3)).toEqual(['כתב~2', 'כתב', 'מכתב']);
-    const start = search(index, 'ספ', '');
+    // No word is ספו itself (ספ is: סַף), so all of them are forms that start with it.
+    const start = search(index, 'ספו', '');
     expect(start.length).toBeGreaterThan(3);
     const ranks = start.map((f) => f.word.rank);
     expect(ranks).toEqual(ranks.toSorted((a, b) => a - b));

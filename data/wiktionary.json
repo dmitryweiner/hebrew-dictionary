@@ -2642,7 +2642,7 @@
 "מועד": {"pos":"noun","nikud":"מוֹעֵד","tr":"mo'éd","gender":"m","pattern":"מַקְטֵל","root":["י","ע","ד"],"en":["appointed or agreed-upon time; appointment","appointed or agreed-upon time; fixed time or season","appointed or agreed-upon time; festival, solemn feast","year"],"pl":"מוֹעֲדִים","cons":"מוֹעֵד","plcons":"מוֹעֲדֵי","possSg":{"1s":"מוֹעֲדִי","1p":"מוֹעֲדֵנוּ","2ms":"מוֹעַדְךָ","2fs":"מוֹעֲדֵךְ","2mp":"מוֹעַדְכֶם","2fp":"מוֹעַדְכֶן","3ms":"מוֹעֲדוֹ","3fs":"מוֹעֲדָהּ","3mp":"מוֹעֲדָם","3fp":"מוֹעֲדָן"},"possPl":{"1s":"מוֹעֲדַי","1p":"מוֹעֲדֵינוּ","2ms":"מוֹעֲדֶיךָ","2fs":"מוֹעֲדַיִךְ","2mp":"מוֹעֲדֵיכֶם","2fp":"מוֹעֲדֵיכֶן","3ms":"מוֹעֲדָיו","3fs":"מוֹעֲדֶיהָ","3mp":"מוֹעֲדֵיהֶם","3fp":"מוֹעֲדֵיהֶן"}},
 "תאגיד": {"pos":"noun","nikud":"תַּאֲגִיד","tr":"ta'agíd","gender":"m","en":["corporation"]},
 "לעד": {"pos":"adv","nikud":"לָעַד","tr":"la'ád","en":["forever"]},
-"צלף": {"pos":"noun","nikud":"צָלָף","tr":"tsaláf","gender":"m","pattern":"קָטָל","root":["צ","ל","ף"],"en":["caper (condiment)","caper plant"],"pl":"צְלָפִים"},
+"צלף": {"pos":"noun","nikud":"צַלָּף","tr":"tsaláf","gender":"m","pattern":"קַטָּל","en":["sniper"],"pl":"צַלָּפִים"},
 "הטיס": {"pos":"verb","nikud":"הֵטִיס","tr":"hetís","root":["ט","י","ס"],"en":["To fly (someone)."]},
 "קודש": {"pos":"noun","nikud":"קֹדֶשׁ","tr":"kódesh","gender":"m","pattern":"קֹטֶל","en":["sanctity, holiness"],"possSg":{"1s":"קׇדְשִׁי","1p":"קׇדְשֵׁנוּ","2ms":"קׇדְשְׁךָ","2fs":"קׇדְשֵׁךְ","2mp":"קׇדְשְׁכֶם","2fp":"קׇדְשְׁכֶן","3ms":"קׇדְשׁוֹ","3fs":"קׇדְשָׁהּ","3mp":"קׇדְשָׁם","3fp":"קׇדְשָׁן"}},
 "חבטה": {"pos":"noun","nikud":"חֲבָטָה","tr":"khabatá","gender":"f","en":["hit, strike"],"f":"חֲבָטָה"},
