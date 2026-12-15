@@ -1,7 +1,22 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadState } from './storage';
-import { $, $$, button, click, fakeDatabase, fakeSpeaker, field, go, MemoryStorage, SAMPLE, settle, start, text } from './testing';
+import {
+  $,
+  $$,
+  button,
+  click,
+  fakeDatabase,
+  fakeInstaller,
+  fakeSpeaker,
+  field,
+  go,
+  MemoryStorage,
+  SAMPLE,
+  settle,
+  start,
+  text,
+} from './testing';
 import { counted, texts } from './texts';
 
 const currentTabs = () => $$('.tabs [aria-current="page"]').map((a) => a.dataset.tab);
@@ -15,6 +30,67 @@ beforeEach(async () => {
   await go('#/');
 });
 afterEach(() => stop());
+
+/** The answer to the offer to install, as saved. */
+const saved = (storage: MemoryStorage) => loadState(storage).install;
+
+describe('the offer to install the app (decision 77)', () => {
+  it('comes under the download panel on the first visit and asks the browser on a click', async () => {
+    const storage = new MemoryStorage();
+    const fake = fakeInstaller('prompt');
+    stop = await start({ db: fakeDatabase().db, storage, installer: fake.installer });
+    const panel = $('.download-panel');
+    const offer = $('.install-offer');
+    expect(offer?.textContent).toContain(texts.install.text);
+    expect(panel && offer && panel.compareDocumentPosition(offer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    click('.install-offer button.install');
+    await settle();
+    expect(fake.prompt).toHaveBeenCalled();
+    expect($('.install-offer')).toBeNull();
+    expect(saved(storage)).toBe('installed');
+  });
+
+  it("is never offered again after «Не сейчас», nor after the browser's prompt is declined", async () => {
+    const storage = new MemoryStorage();
+    stop = await start({ storage, installer: fakeInstaller('prompt').installer });
+    click('.install-offer button.later');
+    expect($('.install-offer')).toBeNull();
+    expect(saved(storage)).toBe('dismissed');
+    stop();
+    stop = await start({ storage, installer: fakeInstaller('prompt').installer });
+    expect($('.install-offer')).toBeNull();
+
+    const declined = new MemoryStorage();
+    stop();
+    stop = await start({ storage: declined, installer: fakeInstaller('prompt', false).installer });
+    click('.install-offer button.install');
+    await settle();
+    expect($('.install-offer')).toBeNull();
+    expect(saved(declined)).toBe('dismissed');
+  });
+
+  it('tells how on an iPhone, above the search once the dictionary is saved', async () => {
+    const storage = new MemoryStorage();
+    stop = await start({ storage, installer: fakeInstaller('ios').installer });
+    const offer = $('.install-offer');
+    expect(offer?.textContent).toContain(texts.install.ios);
+    expect($('.install-offer button.install')).toBeNull();
+    const search = $('.search-form');
+    expect(offer && search && offer.compareDocumentPosition(search) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    click('.install-offer button.later');
+    expect(saved(storage)).toBe('dismissed');
+  });
+
+  it("comes when the browser's prompt comes, only on the dictionary tab", async () => {
+    const fake = fakeInstaller();
+    stop = await start({ installer: fake.installer });
+    expect($('.install-offer')).toBeNull();
+    fake.arrive('prompt');
+    expect($('.install-offer')).not.toBeNull();
+    await go('#/cards');
+    expect($('.install-offer')).toBeNull();
+  });
+});
 
 describe('the dictionary download', () => {
   it('offers the download with the word count and size until the dictionary is saved', async () => {

@@ -127,9 +127,11 @@ then the round is picked again (and meets its new words).
 
 ## Storage
 
-`src/storage.ts`, one key `hebrew-dictionary`, version 2: `settings`
+`src/storage.ts`, one key `hebrew-dictionary`, version 3: `settings`
 (`translit`, `nikud`, `autoNext`, `rude`), `source`, `cards`, `met`,
-`known` (word ids, in the order added), `stats` (by game). Every field is
-checked on load and replaced alone when bad: a stat whose counts do not add
-up, an unknown game, a repeated or non-string id. Version 1 (the settings
-only) keeps its settings.
+`known` (word ids, in the order added), `stats` (by game), `install` (the
+answer to the offer to install the app: `dismissed`, `installed` or null;
+`docs/app.md`). Every field is checked on load and replaced alone when bad:
+a stat whose counts do not add up, an unknown game, a repeated or
+non-string id. Version 2 (without `install`) is kept whole, version 1 (the
+settings only) keeps its settings.

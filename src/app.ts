@@ -6,12 +6,13 @@
 import type { Database, DatabaseStatus } from './database';
 import type { Dictionary } from './dictionary';
 import type { EmojiSupport } from './emoji';
+import { noInstaller, type Installer } from './install';
 import { frequencyPool, gameWords } from './games';
 import { isExercise, routeOf, tabOf, type Route } from './routes';
 import { answer, type Random } from './selection';
 import type { Speaker } from './speech';
 import { emptyGameStats } from './stats';
-import { loadState, saveState, type KeyValueStorage } from './storage';
+import { loadState, saveState, type InstallAnswer, type KeyValueStorage } from './storage';
 import { aboutView } from './views/about';
 import { binyanView } from './views/binyan';
 import { cardsView } from './views/cards';
@@ -32,6 +33,7 @@ export interface AppOptions {
   database: Database;
   speaker: Speaker;
   emoji: EmojiSupport;
+  installer?: Installer;
   now?: () => number;
   random?: Random;
   build: Build;
@@ -61,7 +63,16 @@ function viewOf(route: Route): View {
 }
 
 /** Starts the app on the current page; returns a function that clears it. */
-export function startApp({ storage, database, speaker, emoji, now = Date.now, random = Math.random, build }: AppOptions): () => void {
+export function startApp({
+  storage,
+  database,
+  speaker,
+  emoji,
+  installer = noInstaller,
+  now = Date.now,
+  random = Math.random,
+  build,
+}: AppOptions): () => void {
   const root = required('#app', HTMLElement);
   const tabs = [...document.querySelectorAll<HTMLAnchorElement>('.tabs a[data-tab]')];
   const state = loadState(storage);
@@ -72,6 +83,16 @@ export function startApp({ storage, database, speaker, emoji, now = Date.now, ra
   let stopView: (() => void) | undefined;
   let ready = false;
   let stopped = false;
+  const installWatchers = new Set<() => void>();
+  const answerInstall = (choice: InstallAnswer) => {
+    state.install = choice;
+    save();
+    for (const w of installWatchers) w();
+  };
+  installer.listen((installed) => {
+    if (installed) answerInstall('installed');
+    else for (const w of installWatchers) w();
+  });
 
   const ctx: AppContext = {
     dictionary: () => dictionary,
@@ -91,6 +112,17 @@ export function startApp({ storage, database, speaker, emoji, now = Date.now, ra
         dictionary = null;
         status = 'missing';
         show();
+      },
+    },
+    install: {
+      way: () => (state.install ? null : installer.way()),
+      async prompt() {
+        answerInstall((await installer.prompt()) ? 'installed' : 'dismissed');
+      },
+      dismiss: () => answerInstall('dismissed'),
+      watch(listener) {
+        installWatchers.add(listener);
+        return () => installWatchers.delete(listener);
       },
     },
     settings: () => state.settings,

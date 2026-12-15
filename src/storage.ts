@@ -1,8 +1,10 @@
 // The app's state in localStorage: one versioned key, every field checked
-// when read (~/projects/_conventions/storage.md). Version 2
-// (plans/2026-12-10-stage5-games.md, decision 54): the settings, where the
+// when read (~/projects/_conventions/storage.md). Version 3
+// (plans/2026-12-15-user-feedback.md, decision 77): the settings, where the
 // games take their words, the learner's cards, the words met and known, the
-// games' statistics. Version 1 held the settings only; they are kept.
+// games' statistics, the answer to the offer to install the app. Version 2
+// (decision 54) lacked the answer, version 1 held the settings only; what
+// they have is kept.
 
 import { isGameId, isSource, type GameId, type Source } from './games';
 import { START_OPEN, type GameStats, type WordStat } from './stats';
@@ -32,17 +34,22 @@ export interface SavedState {
   /** Words the learner already knows ("Уже знаю"): the games skip them. */
   known: string[];
   stats: Stats;
+  /** The answer to the offer to install the app: never offered again after one. */
+  install: InstallAnswer | null;
 }
+
+export type InstallAnswer = 'dismissed' | 'installed';
+const isInstallAnswer = (v: unknown): v is InstallAnswer => v === 'dismissed' || v === 'installed';
 
 export type KeyValueStorage = Pick<Storage, 'getItem' | 'setItem'>;
 
 export const STORAGE_KEY = __APP_ID__;
-const VERSION = 2;
+const VERSION = 3;
 
 export const DEFAULT_SETTINGS: Settings = { translit: true, nikud: true, autoNext: false, rude: false };
 
 export function emptyState(): SavedState {
-  return { settings: { ...DEFAULT_SETTINGS }, source: 'frequency', cards: [], met: [], known: [], stats: {} };
+  return { settings: { ...DEFAULT_SETTINGS }, source: 'frequency', cards: [], met: [], known: [], stats: {}, install: null };
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -94,7 +101,7 @@ export function loadState(storage: KeyValueStorage | null): SavedState {
     const data: unknown = JSON.parse(raw);
     if (!isRecord(data) || !isRecord(data.settings)) return emptyState();
     if (data.version === 1) return { ...emptyState(), settings: parseSettings(data.settings) };
-    if (data.version !== VERSION) return emptyState();
+    if (data.version !== VERSION && data.version !== 2) return emptyState();
     return {
       settings: parseSettings(data.settings),
       source: isSource(data.source) ? data.source : 'frequency',
@@ -102,6 +109,7 @@ export function loadState(storage: KeyValueStorage | null): SavedState {
       met: parseIds(data.met),
       known: parseIds(data.known),
       stats: parseStats(data.stats),
+      install: isInstallAnswer(data.install) ? data.install : null,
     };
   } catch {
     return emptyState();

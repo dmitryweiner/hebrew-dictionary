@@ -48,7 +48,8 @@ Node.js — the version in `.node-version` (`fnm use`; check `node -v`).
 - `npm run check` — typecheck + oxlint + prettier + unit tests. Must pass before
   any work is called done.
 - `npm run smoke` — browser smoke on the dev server (port 5399): the download
-  panel, its progress and the search on a phone, the five tabs at the bottom
+  panel, its progress and the search on a phone, the offer to install on
+  the browser's prompt and «Не сейчас» kept, the five tabs at the bottom
   of a phone and in the header of a desktop, the dictionary kept over a
   reload and removed in the settings; the search by a form and by its sound, a
   noun's and a verb's card, a root's bush, the models and a model's page;
@@ -251,8 +252,13 @@ browser (service worker, Cache Storage, layout) → a step in
   fixed clock and seeded randomness, navigation.
 - `src/texts.ts` — every interface text (Russian), Russian plurals, sizes.
 - `src/storage.ts` — the versioned, validated state in localStorage
-  (version 2: the settings, the games' source, cards, words met and known,
-  statistics; version 1's settings are kept).
+  (version 3: the settings, the games' source, cards, words met and known,
+  statistics, the answer to the offer to install; version 2 is kept whole,
+  version 1's settings).
+- `src/install.ts` — the offer to install the app: Chrome's
+  `beforeinstallprompt`, an iPhone's or iPad's way, none in the installed
+  app (decision 77); `src/views/install.ts` — its panel on the dictionary
+  tab.
 - `src/sw-plugin.ts` — Vite plugin emitting `sw.js` that precaches the build
   but the dictionary; `src/pwa.ts` — its registration, an update check on
   every return to the page and a reload when a new version takes control

@@ -3,6 +3,7 @@ import dictionaryUrl from './data/dictionary.json?url';
 import { startApp } from './app';
 import { browserCaches, browserPersist, openDatabase } from './database';
 import { browserEmoji } from './emoji';
+import { browserInstaller } from './install';
 import { registerServiceWorker } from './pwa';
 import { browserSpeaker } from './speech';
 import { browserStorage } from './storage';
@@ -18,6 +19,8 @@ startApp({
   }),
   speaker: browserSpeaker(),
   emoji: browserEmoji(document),
+  // At once: Chrome sends beforeinstallprompt early, the app must not miss it.
+  installer: browserInstaller(window, navigator),
   build: { version: __APP_VERSION__, date: __APP_DATE__ },
 });
 if (import.meta.env.PROD) registerServiceWorker(navigator, window, document);

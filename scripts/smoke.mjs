@@ -1,5 +1,6 @@
 // Browser smoke of the real app: the dictionary's download by the user's
-// click and its progress, the search field after it, the five tabs at the
+// click and its progress, the search field after it, the offer to install
+// on the browser's prompt and «Не сейчас» kept, the five tabs at the
 // bottom of a phone and in the header of a desktop, the dictionary kept over
 // a reload and removed in the settings; the search by a form and by its sound,
 // a word's card (a noun's possessives, a verb's tenses), a root's bush, the
@@ -80,6 +81,39 @@ try {
     await page.locator('.db-info', { hasText: 'Словарь не скачан.' }).waitFor();
     await page.locator('.tabs a[data-tab="dictionary"]').click();
     await page.locator('.download-panel').waitFor();
+    await context.close();
+  });
+
+  await step("the offer to install on the browser's prompt, under the panel; «Не сейчас» for good (phone)", async () => {
+    const { page, context } = await app.open({ viewport: VIEWPORTS.phone });
+    await page.locator('.download-panel').waitFor();
+    check((await page.locator('.install-offer').count()) === 0, 'an offer to install before the browser allows it');
+    // Chrome's beforeinstallprompt, as headless Chromium sends none.
+    await page.evaluate(() => {
+      const event = new Event('beforeinstallprompt', { cancelable: true });
+      Object.assign(event, { prompt: async () => {}, userChoice: Promise.resolve({ outcome: 'dismissed' }) });
+      window.dispatchEvent(event);
+    });
+    await page.locator('.install-offer').waitFor();
+    check(
+      await page.evaluate(() => {
+        const panel = document.querySelector('.download-panel');
+        const offer = document.querySelector('.install-offer');
+        return Boolean(panel && offer && panel.compareDocumentPosition(offer) & Node.DOCUMENT_POSITION_FOLLOWING);
+      }),
+      'the offer is not under the download panel',
+    );
+    await noHorizontalScroll(page, VIEWPORTS.phone, 'phone-install');
+    await page.locator('.install-offer button.later').click();
+    check((await page.locator('.install-offer').count()) === 0, 'the offer stays after «Не сейчас»');
+    await page.reload();
+    await page.locator('.download-panel').waitFor();
+    await page.evaluate(() => {
+      const event = new Event('beforeinstallprompt', { cancelable: true });
+      Object.assign(event, { prompt: async () => {}, userChoice: Promise.resolve({ outcome: 'dismissed' }) });
+      window.dispatchEvent(event);
+    });
+    check((await page.locator('.install-offer').count()) === 0, 'the offer comes back after «Не сейчас»');
     await context.close();
   });
 

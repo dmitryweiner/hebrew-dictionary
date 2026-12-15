@@ -1,17 +1,19 @@
 // The dictionary tab: the download panel until the dictionary is saved,
 // then the search (decisions 33–35, 74–75): the field, the words found as
-// one types, each a link to its card. Empty, with a hint, until a query is
+// one types, each a link to its card; the offer to install the app
+// (decision 77). Empty, with a hint, until a query is
 // given. The query stays in the hash (#/?q=…) without a redraw.
 
 import { h, withHebrew } from '../dom';
 import { hashOf } from '../routes';
 import { describeHits, search, type Found } from '../search';
 import { counted, fill, texts } from '../texts';
-import type { AppContext } from './context';
+import type { AppContext, View } from './context';
 import { downloadPanel } from './download';
+import { installOffer } from './install';
 import { heOf, needsDictionary, pagedList, spellingOf, wordItem } from './items';
 
-export function dictionaryView(query: string) {
+function searchView(query: string) {
   return needsDictionary((root, ctx: AppContext, { index }) => {
     const he = heOf(ctx);
     const spelling = spellingOf(ctx);
@@ -87,4 +89,17 @@ export function dictionaryView(query: string) {
     show();
     return () => {};
   });
+}
+
+/** The tab: the search (or the download panel) and the offer to install the app, under the panel or above the search. */
+export function dictionaryView(query: string): View {
+  const searchPage = searchView(query);
+  return (root, ctx) => {
+    const stopSearch = searchPage(root, ctx);
+    const stopOffer = installOffer(ctx, (offer) => (ctx.dictionary() ? root.prepend(offer) : root.append(offer)));
+    return () => {
+      stopSearch();
+      stopOffer();
+    };
+  };
 }

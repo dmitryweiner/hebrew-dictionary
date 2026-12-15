@@ -31,6 +31,15 @@ the download the dictionary is read from Cache Storage, so the whole app
 works offline. A new version takes over at once and the open page reloads
 (`src/pwa.ts`, `~/projects/_conventions/pwa.md`).
 
+The dictionary tab offers to install the app (decision 77, `src/install.ts`,
+`src/views/install.ts`): under the download panel, above the search once
+the dictionary is saved. Where the browser sends `beforeinstallprompt`
+(Chrome, Edge, Android) «Установить» shows its prompt; on an iPhone or iPad,
+whose Safari has none, the offer tells how: «Поделиться» → «На экран
+„Домой“»; elsewhere (Firefox on a desktop) and in the installed app there
+is no offer. «Не сейчас» («Понятно»), a declined prompt or an install end
+it for good: the answer is kept in the storage (`install`).
+
 Once the dictionary is saved (downloaded or updated), the app asks the
 browser to keep the site's storage (`navigator.storage.persist()`, decision
 58): otherwise Safari clears a site unvisited for 7 days unless it is on the
@@ -142,7 +151,8 @@ The settings (⚙): the transliteration, the nikud (the whole app but the
 menorah and the examples), moving on after a right answer, the rude words
 in the games (off), the Hebrew voice, the downloaded dictionary and its
 removal, the games' progress reset. Everything the learner does — the
-settings, the cards, the words met and known, the games' statistics —
+settings, the cards, the words met and known, the games' statistics, the
+answer to the offer to install —
 lives in one versioned key of `localStorage` (`src/storage.ts`,
 `docs/games.md`, "Storage"); the dictionary itself in Cache Storage.
 

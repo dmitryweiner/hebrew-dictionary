@@ -3,6 +3,7 @@
 // services (speech, emoji), time and randomness, so tests can replace each
 // of them.
 
+import type { InstallWay } from '../install';
 import type { DatabaseInfo, DatabaseStatus } from '../database';
 import type { Dictionary, Word } from '../dictionary';
 import type { EmojiSupport } from '../emoji';
@@ -53,6 +54,15 @@ export interface AppContext {
   };
   settings(): Settings;
   saveSettings(settings: Settings): void;
+  /** The offer to install the app (decision 77): null once answered, installed or impossible. */
+  install: {
+    way(): InstallWay | null;
+    /** The browser's prompt; its answer is kept either way. */
+    prompt(): Promise<void>;
+    dismiss(): void;
+    /** Calls back when the way changes; returns the unsubscription. */
+    watch(listener: () => void): () => void;
+  };
   /** The hash of the last search, where a card's "back" leads; #/ before any. */
   lastSearch(): string;
   setLastSearch(hash: string): void;

@@ -33,6 +33,7 @@ const full: SavedState = {
   met: ['אני', 'זה'],
   known: ['לא'],
   stats: { 'he-ru': { open: 30, words: { ספר: stat } }, write: { open: 20, words: {} } },
+  install: 'dismissed',
 };
 
 describe('the saved state', () => {
@@ -41,7 +42,15 @@ describe('the saved state', () => {
   });
 
   it('starts empty: the default settings, words by frequency, no cards, nothing met, known or played', () => {
-    expect(emptyState()).toEqual({ settings: DEFAULT_SETTINGS, source: 'frequency', cards: [], met: [], known: [], stats: {} });
+    expect(emptyState()).toEqual({
+      settings: DEFAULT_SETTINGS,
+      source: 'frequency',
+      cards: [],
+      met: [],
+      known: [],
+      stats: {},
+      install: null,
+    });
     expect(DEFAULT_SETTINGS).toEqual({ translit: true, nikud: true, autoNext: false, rude: false });
     expect(loadState(new MemoryStorage())).toEqual(emptyState());
     expect(loadState(null)).toEqual(emptyState());
@@ -66,7 +75,13 @@ describe('the saved state', () => {
     });
   });
 
-  it.each(['not json', '[]', '{"version":3,"settings":{"translit":false}}', '{"version":2}'])('resets unreadable data: %s', (raw) => {
+  it('keeps all of version 2, which had no answer to the offer to install (decision 77)', () => {
+    const { install, ...two } = full;
+    expect(install).toBe('dismissed');
+    expect(stored({ version: 2, ...two })).toEqual({ ...two, install: null });
+  });
+
+  it.each(['not json', '[]', '{"version":4,"settings":{"translit":false}}', '{"version":3}'])('resets unreadable data: %s', (raw) => {
     const storage = new MemoryStorage();
     storage.setItem(STORAGE_KEY, raw);
     expect(loadState(storage)).toEqual(emptyState());
@@ -75,7 +90,8 @@ describe('the saved state', () => {
   it('replaces bad fields one by one', () => {
     expect(
       stored({
-        version: 2,
+        version: 3,
+        install: 'later',
         settings: { translit: 'no', nikud: false, extra: 1 },
         source: 'radio',
         cards: ['ספר', 7, '', 'ספר', 'כתב'],
@@ -103,6 +119,7 @@ describe('the saved state', () => {
       met: [],
       known: ['לא'],
       stats: { 'he-ru': { open: 20, words: { ספר: stat, never: { ...stat, lastSeen: null } } } },
+      install: null,
     });
   });
 });

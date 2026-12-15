@@ -9,6 +9,7 @@ import { startApp } from './app';
 import type { Database, DatabaseStatus } from './database';
 import { parseDictionary, type Dictionary } from './dictionary';
 import type { EmojiSupport } from './emoji';
+import type { Installer, InstallWay } from './install';
 import { seededRandom, type Random } from './selection';
 import type { Speaker } from './speech';
 import type { KeyValueStorage } from './storage';
@@ -87,6 +88,25 @@ export function fakeSpeaker(voice: string | null = 'Carmit') {
   };
 }
 
+/** A browser's way to install the app; `arrive` is its prompt coming later, `accepted` the user's answer to it. */
+export function fakeInstaller(way: InstallWay | null = null, accepted = true) {
+  let current = way;
+  const listeners: ((installed: boolean) => void)[] = [];
+  const prompt = vi.fn<() => Promise<boolean>>(async () => {
+    current = null;
+    return accepted;
+  });
+  const installer: Installer = { way: () => current, prompt, listen: (l) => listeners.push(l) };
+  return {
+    installer,
+    prompt,
+    arrive(next: InstallWay) {
+      current = next;
+      for (const l of listeners) l(false);
+    },
+  };
+}
+
 export const $ = (selector: string) => document.querySelector<HTMLElement>(selector);
 export const $$ = (selector: string) => [...document.querySelectorAll<HTMLElement>(selector)];
 export const text = (selector: string) => $(selector)?.textContent ?? null;
@@ -124,6 +144,7 @@ export async function start({
   now = () => NOW,
   random = seededRandom(1),
   emoji = { renders: () => true, twemoji: async () => ({}) },
+  installer = fakeInstaller().installer,
 }: {
   db?: Database;
   storage?: KeyValueStorage;
@@ -132,9 +153,20 @@ export async function start({
   random?: Random;
   /** A font that draws every emoji, unless a test says otherwise. */
   emoji?: EmojiSupport;
+  /** No way to install, unless a test says otherwise. */
+  installer?: Installer;
 } = {}): Promise<() => void> {
   document.body.innerHTML = BODY;
-  const stop = startApp({ storage, database: db, speaker, emoji, now, random, build: { version: '1.2.3', date: '2026-12-09' } });
+  const stop = startApp({
+    storage,
+    database: db,
+    speaker,
+    emoji,
+    installer,
+    now,
+    random,
+    build: { version: '1.2.3', date: '2026-12-09' },
+  });
   await settle();
   return () => {
     stop();
