@@ -7,7 +7,7 @@ import { h } from '../dom';
 import { texts } from '../texts';
 import type { AppContext } from './context';
 
-/** `compact`: the star alone, its words for a screen reader (a list's row). */
+/** `compact`: the star alone, its words for a screen reader and a hint (a list's row, a card's corner). */
 export function starButton(
   ctx: AppContext,
   word: Word,
@@ -18,7 +18,10 @@ export function starButton(
     const on = ctx.learner.cards().includes(word.id);
     button.setAttribute('aria-pressed', String(on));
     button.textContent = compact ? (on ? '★' : '☆') : on ? texts.cards.added : texts.cards.add;
-    if (compact) button.setAttribute('aria-label', on ? texts.cards.remove : texts.cards.add);
+    if (compact) {
+      button.setAttribute('aria-label', on ? texts.cards.remove : texts.cards.add);
+      button.setAttribute('title', on ? texts.cards.remove : texts.cards.add);
+    }
   };
   button.addEventListener('click', () => {
     const on = !ctx.learner.cards().includes(word.id);

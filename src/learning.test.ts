@@ -58,10 +58,13 @@ describe("a word's card (decision 52)", () => {
     const storage = storageWith();
     stop = await start({ storage });
     await go(hashOf({ page: 'word', id: 'ספר' }));
-    expect(text('.card button.star')).toBe(texts.cards.add);
+    // The star alone in the headword's corner, its words for a screen reader and a hint.
+    expect(text('.card button.star')).toBe('☆');
+    expect($('.card button.star')?.getAttribute('aria-label')).toBe(texts.cards.add);
+    expect($('.card button.star')?.getAttribute('title')).toBe(texts.cards.add);
     expect($('.card button.star')?.getAttribute('aria-pressed')).toBe('false');
     click('.card button.star');
-    expect(text('.card button.star')).toBe(texts.cards.added);
+    expect(text('.card button.star')).toBe('★');
     expect($('.card button.star')?.getAttribute('aria-pressed')).toBe('true');
     expect(saved(storage).cards).toEqual(['ספר']);
     click('.card button.star');
@@ -433,7 +436,7 @@ describe('the settings of the games (decisions 53–55)', () => {
     stop = await start({ storage: storageWith({ settings: { ...emptyState().settings, nikud: false } }) });
     await go(hashOf({ page: 'word', id: 'ספר' }));
     expect(text('.headword h1 .he')).toBe('ספר');
-    expect($('.headword .spelling')).toBeNull();
+    expect($('.headword .plain')).toBeNull();
     expect(text('.example-he .he')).toMatch(/[ְ-ׇ]/u);
     await go('#/menorah/piel');
     expect($$('.binyan-card .he').some((el) => /[ְ-ׇ]/u.test(el.textContent ?? ''))).toBe(true);

@@ -1,16 +1,18 @@
-// A word's card (plan, section 3; decision 36): its picture, the headword
-// with nikud and without, its sound, a verb's dictionary form; part of
-// speech, gender and rank; the senses; the root (a link to its bush), the
-// binyan (to its verbs), the model (to its page, with what it means); the
-// forms in tables with their sound, a noun's possessives folded; the
-// examples with their sound. The star adds it to the learner's cards; a word
-// marked "Уже знаю" says so, and the mark can be taken off (decision 52). At
-// the bottom, links to report a mistake in it on GitHub or by mail
-// (decisions 60, 76).
+// A word's card (plan, section 3; decisions 36, 72): the headword's block —
+// the word with nikud and its sound, its transliteration and plene spelling
+// in one line, a verb's dictionary form, part of speech, gender and rank,
+// the picture and the star at its end, and under a line the senses large,
+// numbered when there are several; the examples with their sound; the root (a link to its
+// bush), the binyan (to its verbs) and the model (to its page, with what it
+// means) as tiles; the forms in tables with their sound, a noun's
+// possessives folded — a column of their own on a desktop. A word marked
+// "Уже знаю" says so, and the mark can be taken off (decision 52). At the
+// bottom, links to report a mistake in it on GitHub or by mail (decisions
+// 60, 76).
 
 import { BINYAN_HEBREW } from '../binyanim';
 import type { Form, Word } from '../dictionary';
-import { h, withHebrew } from '../dom';
+import { h, hebrewWord, withHebrew } from '../dom';
 import { formsOf, slotLabel, type Placed, type Table } from '../forms';
 import { newIssue, newLetter } from '../links';
 import { MODELS } from '../models';
@@ -45,7 +47,8 @@ function report(word: Word): HTMLElement {
   );
 }
 
-function facts(word: Word, index: SearchIndex): HTMLElement {
+/** The root, the binyan and the model: a tile each, its name above its link. */
+function links(word: Word, index: SearchIndex): HTMLElement | false {
   const rows: [string, HTMLElement][] = [];
   if (word.root) {
     const letters = word.root.join('');
@@ -81,7 +84,14 @@ function facts(word: Word, index: SearchIndex): HTMLElement {
         h('p', { class: 'model-meaning' }, ...withHebrew(texts.models.meanings[model.pattern] ?? '')),
       ),
     ]);
-  return h('dl', { class: 'word-facts' }, ...rows.flatMap(([term, value]) => [h('dt', {}, term), h('dd', {}, value)]));
+  return (
+    rows.length > 0 &&
+    h(
+      'div',
+      { class: 'word-links' },
+      ...rows.map(([name, value]) => h('div', { class: 'word-link' }, h('p', { class: 'word-link-name' }, name), value)),
+    )
+  );
 }
 
 export function wordView(id: string) {
@@ -157,6 +167,13 @@ export function wordView(id: string) {
       knownMark.remove();
     });
     knownMark.append(undo);
+    const spelling = spellingOf(ctx);
+    // «се́фер · ספר»: the sound as set, the plene spelling where the headword has nikud.
+    const sub = [
+      ctx.settings().translit && h('span', { class: 'translit' }, word.lemma.translit),
+      spelling === 'nikud' && hebrew(word.lemma.plain, 'he plain'),
+    ].filter((x): x is HTMLElement => x instanceof HTMLElement);
+    const several = word.senses.length > 1;
     root.replaceChildren(
       h(
         'article',
@@ -164,43 +181,52 @@ export function wordView(id: string) {
         back,
         h(
           'div',
-          { class: 'headword' },
-          word.emoji && picture(word.emoji, ctx.emoji),
-          h(
-            'div',
-            { class: 'headword-text' },
-            h('h1', {}, he(word.lemma), listen(word.lemma.nikud)),
-            // Without nikud the headword is the plene spelling already.
-            spellingOf(ctx) === 'nikud' && h('p', { class: 'spelling' }, hebrew(word.lemma.plain, 'he plain')),
-            word.dict && h('p', { class: 'dict-form' }, `${texts.card.dictForm}: `, he(word.dict)),
-          ),
-        ),
-        h('p', { class: 'word-meta' }, `${posAndGender(word)} · ${fill(texts.card.rank, { rank: formatNumber(word.rank) })}`),
-        h('div', { class: 'card-actions' }, starButton(ctx, word)),
-        known && knownMark,
-        h(
-          'ol',
-          { class: 'senses' },
-          ...word.senses.map((s) =>
-            h('li', {}, s.ru.join(', '), s.note && h('span', { class: 'sense-note' }, ' — ', ...withHebrew(s.note))),
-          ),
-        ),
-        facts(word, index),
-        noVoice(),
-        ...formGroups(),
-        word.examples.length > 0 &&
+          { class: 'card-main' },
           h(
             'section',
-            { class: 'examples' },
-            h('h2', {}, texts.card.examples),
+            { class: 'headword' },
             h(
-              'ul',
-              {},
-              ...word.examples.map((e) =>
-                h('li', {}, h('p', { class: 'example-he' }, hebrew(e.he), listen(e.he)), h('p', { class: 'example-ru' }, e.ru)),
+              'div',
+              { class: 'word-head-text' },
+              h('h1', {}, hebrewWord(word.lemma, spelling, false), listen(word.lemma.nikud)),
+              sub.length > 0 && h('p', { class: 'word-sub' }, ...sub.flatMap((x, i) => (i > 0 ? [' · ', x] : [x]))),
+              word.dict &&
+                h(
+                  'p',
+                  { class: 'dict-form' },
+                  `${texts.card.dictForm}: `,
+                  hebrewWord(word.dict, spelling, false),
+                  ctx.settings().translit && h('span', { class: 'translit' }, ` · ${word.dict.translit}`),
+                ),
+              h('p', { class: 'word-meta' }, `${posAndGender(word)} · ${fill(texts.card.rank, { rank: formatNumber(word.rank) })}`),
+            ),
+            h('div', { class: 'word-head-side' }, starButton(ctx, word, { compact: true }), word.emoji && picture(word.emoji, ctx.emoji)),
+            known && knownMark,
+            h(
+              'ol',
+              { class: several ? 'senses' : 'senses single' },
+              ...word.senses.map((s) =>
+                h('li', {}, s.ru.join(', '), s.note && h('span', { class: 'sense-note' }, ' — ', ...withHebrew(s.note))),
               ),
             ),
           ),
+          noVoice(),
+          word.examples.length > 0 &&
+            h(
+              'section',
+              { class: 'examples' },
+              h('h2', {}, texts.card.examples),
+              h(
+                'ul',
+                {},
+                ...word.examples.map((e) =>
+                  h('li', {}, h('p', { class: 'example-he' }, hebrew(e.he), listen(e.he)), h('p', { class: 'example-ru' }, e.ru)),
+                ),
+              ),
+            ),
+          links(word, index),
+        ),
+        h('div', { class: 'card-forms' }, ...formGroups()),
         report(word),
       ),
     );

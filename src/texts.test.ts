@@ -15,7 +15,9 @@ describe('texts', () => {
     expect(doc.documentElement.lang).toBe('ru');
     expect(doc.title).toBe(texts.title);
     expect(doc.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(texts.description);
-    expect(doc.querySelector('.brand')?.textContent).toBe(texts.title);
+    // The logo, the app's icon, says its name to a screen reader (decision 79).
+    expect(doc.querySelector('.brand')?.getAttribute('aria-label')).toBe(texts.title);
+    expect(doc.querySelector('.brand svg')).not.toBeNull();
     expect(doc.querySelector('.settings-link')?.getAttribute('aria-label')).toBe(texts.settingsLink);
     expect(doc.querySelector('footer .about-link')?.textContent).toBe(texts.aboutLink);
     expect(doc.querySelector('footer a[href^="https://github.com/"]')?.textContent).toBe(texts.source);

@@ -35,6 +35,10 @@ The shared conventions behind this setup are in `~/projects/CLAUDE.md` and
 - `plans/2026-12-10-stage6-release.md` — stage 6, release 1.0: the about
   page, a new version's words, the storage kept, the emoji copies, «Нашли
   ошибку?», the README; decisions 56–62.
+- `plans/2026-12-15-user-feedback.md` — the users' requests before 1.1:
+  constructs' nikud, the card's layout, «Назад» in the meeting, the search
+  by sound without the model, «Нашли ошибку?» by mail, the offer to
+  install, the logo; decisions 71–79.
 - `plans/2026-12-10-stage7-wave2.md` — stage 7, wave 2 (up to 3000 words,
   release 1.1): the list's pass, the forms batches write where Wiktionary
   has none, the batches; decisions 63–67.
@@ -58,7 +62,8 @@ Node.js — the version in `.node-version` (`fnm use`; check `node -v`).
   meeting without the tabs, a star into my cards, a round of he-ru and of
   write, the progress; a new version of the dictionary offered with its
   words and updated, a Twemoji copy of an emoji the font lacks, the link to
-  report a mistake, the about page; no horizontal scroll; `-- --preview`
+  report a mistake, the about page; a card's two columns on a desktop; no
+  horizontal scroll; `-- --preview`
   builds and also checks offline mode after the download, that the service
   worker does not precache the dictionary but the emoji copies, and that a
   new deploy reaches an open page and keeps the dictionary (port 4399);
@@ -232,7 +237,10 @@ browser (service worker, Cache Storage, layout) → a step in
   words to meet; `src/questions.ts` — a task and its distractors;
   `src/round.ts` — a round, its mistakes; `src/answer.ts` — a typed answer;
   `src/progress.ts` — a game's progress, the games a word is learned in.
-- `src/views/` — `dictionary.ts` (the download panel, then the search), `word.ts` (a word's card), `root.ts` (a root's bush),
+- `src/views/` — `dictionary.ts` (the download panel, then the search),
+  `install.ts` (the offer to install the app), `word.ts` (a word's card:
+  the headword's block with the senses, the examples, the root and model
+  tiles, the forms; two columns on a desktop), `root.ts` (a root's bush),
   `binyan.ts` (a binyan's verbs), `models.ts` (the models tab and a model's
   page), `menorah.ts` (the menorah and a binyan's card), `items.ts` (a page
   that needs the dictionary, the index, a word's row, a list 50 at a time),

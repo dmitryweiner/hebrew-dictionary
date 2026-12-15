@@ -51,7 +51,9 @@ the answer is not awaited, and a refusal changes nothing.
 
 Five tabs — Словарь, Карточки, Игры, Биньяны, Модели — in a panel at the
 bottom of a phone's screen and as links in the header from 720 px; the
-settings (⚙) are in the header. Every page has its hash (`src/routes.ts`):
+header starts with the logo — the app's icon inline, a link to the search,
+its name for a screen reader (decision 79) — and ends with the settings
+(⚙). Every page has its hash (`src/routes.ts`):
 
 | Hash                 | Page                               | Tab      |
 | -------------------- | ---------------------------------- | -------- |
@@ -112,16 +114,26 @@ the next 50.
 
 ## A word's card
 
-The picture (its emoji, `data/pictures.tsv`; a Twemoji copy where the font
-lacks it, below), the headword with nikud large
-and its plene spelling, 🔊, a verb's dictionary form (past 3ms); part of
-speech, gender, rank; the senses with their notes; the root (a link to its
-bush, with the count of its other words), the binyan (to its verbs), the
-model (to its page, with what it means); the forms in tables with 🔊 — a
-verb's four tenses with the literary future small, a noun's numbers and
-constructs with its possessives folded, an adjective's four forms, a
-preposition's persons; the examples with 🔊. «← К поиску» returns to the
-last search. The star adds the word to my cards; a word marked «Уже знаю»
+Laid out so the translation is found at a glance (decision 72), top down:
+
+- the headword's block: the headword with nikud large and 🔊; under it in
+  one line its transliteration and plene spelling («се́фер · ספר»); a
+  verb's dictionary form (past 3ms) with its sound; part of speech, gender,
+  rank small; at its end the star (☆/★, its words for a screen reader) and
+  the picture (its emoji, `data/pictures.tsv`; a Twemoji copy where the
+  font lacks it, below); under a line, the senses large — numbered only
+  when there are several — with their notes;
+- the examples with 🔊;
+- tiles: the root (a link to its bush, with the count of its other words),
+  the binyan (to its verbs), the model (to its page, with what it means,
+  the whole row);
+- the forms in tables with 🔊 — a verb's four tenses with the literary
+  future small, a noun's numbers and constructs with its possessives
+  folded, an adjective's four forms, a preposition's persons.
+
+From 960 px the page widens to 1080 px and the forms are a column of their
+own beside the rest. «← К поиску» returns to the last search. The star adds
+the word to my cards; a word marked «Уже знаю»
 says so, with «Снять» (`docs/games.md`). The transliteration and the nikud
 follow the settings; without nikud the headword is its plene spelling,
 and the examples keep their nikud (they have no plene spelling). At the

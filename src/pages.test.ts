@@ -81,11 +81,34 @@ describe("a word's card", () => {
     stop = await start();
     await go(word('ספר'));
     expect(text('h1 .he')).toBe('סֵפֶר');
-    expect(text('.headword .plain')).toBe('ספר');
-    expect(text('.picture')).toBe('📖');
-    const rank = SAMPLE.words.find((w) => w.id === 'ספר')?.rank;
-    expect(text('.word-meta')).toBe(`существительное, м. р. · № ${rank} по частоте`);
+    const book = SAMPLE.words.find((w) => w.id === 'ספר');
+    // The sound and the plene spelling in one line under the headword: «се́фер · ספר».
+    expect(text('.headword .word-sub')).toBe(`${book?.lemma.translit} · ספר`);
+    expect(text('.headword .picture')).toBe('📖');
+    expect(text('.word-meta')).toBe(`существительное, м. р. · № ${book?.rank} по частоте`);
     expect($$('.senses li').map((li) => li.textContent)[0]).toBe('книга');
+  });
+
+  it('puts the translation under the headword, then the examples, the root and model, then the forms (decision 72)', async () => {
+    stop = await start();
+    await go(word('ספר'));
+    const order = ['.headword', '.senses', '.examples', '.word-links', '.card-forms'].map((s) => $(s));
+    for (const [a, b] of order.slice(0, -1).map((el, i) => [el, order[i + 1]] as const))
+      expect(a && b && a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect($('.card-forms .forms-group')).not.toBeNull();
+    // The picture and the star at the end of the headword's block.
+    expect($('.headword .word-head-side .picture')).not.toBeNull();
+    expect($('.headword .word-head-side button.star.compact')).not.toBeNull();
+  });
+
+  it('numbers the senses only when there are several', async () => {
+    stop = await start();
+    const several = SAMPLE.words.find((w) => w.senses.length > 1);
+    await go(word(several?.id ?? ''));
+    expect($('.senses')?.classList.contains('single')).toBe(false);
+    const one = SAMPLE.words.find((w) => w.senses.length === 1);
+    await go(word(one?.id ?? ''));
+    expect($('.senses')?.classList.contains('single')).toBe(true);
   });
 
   it('links its root, with the count of its other words, and its model with what it means', async () => {
@@ -142,11 +165,11 @@ describe("a word's card", () => {
     const storage = new MemoryStorage();
     stop = await start({ storage });
     await go(word('ספר'));
-    expect(text('h1 .translit')).toBe('се́фер');
+    expect(text('.headword .translit')).toBe('се́фер');
     stop();
     storage.setItem('hebrew-dictionary', JSON.stringify({ version: 1, settings: { translit: false } }));
     stop = await start({ storage });
-    expect($('h1 .translit')).toBeNull();
+    expect($('.headword .translit')).toBeNull();
   });
 
   it('goes back to the last search', async () => {

@@ -87,9 +87,15 @@ header {
   padding-block: 8px;
 }
 .brand {
-  font-weight: 700;
-  color: inherit;
-  text-decoration: none;
+  display: grid;
+  place-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}
+/* The logo: the app's icon (decision 79). */
+.brand svg {
+  inline-size: 36px;
+  block-size: 36px;
 }
 .settings-link {
   display: grid;
@@ -423,16 +429,69 @@ button.more {
 .menorah-link {
   color: inherit;
 }
+/* A word's card (decision 72): the headword's block, the senses large, the
+   examples, the root and model as tiles; the forms a column of their own
+   from 960px. */
 .headword {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  margin-block: 12px 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.headword h1 {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-block: 12px 4px;
+  gap: 10px;
+  margin: 0;
+}
+.headword h1 .he {
+  font-size: 2.25rem;
+  line-height: 1.15;
+}
+.word-sub {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+.word-sub .translit {
+  color: var(--fg);
+  font-size: inherit;
+  font-weight: 600;
+}
+.word-sub .he {
+  font-size: 1.125rem;
+}
+.dict-form {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+.headword .word-meta {
+  margin: 8px 0 0;
+  font-size: 0.875rem;
+}
+.word-head-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+.word-head-side .star.compact {
+  border-color: transparent;
+  background: none;
+  font-size: 1.5rem;
 }
 .picture {
   flex: none;
   font-size: 3rem;
   line-height: 1;
+}
+.word-head-side .picture {
+  font-size: 3.5rem;
 }
 /* A Twemoji copy of an emoji the font lacks: the emoji's size (decision 59). */
 .picture img {
@@ -440,52 +499,98 @@ button.more {
   block-size: 1em;
   vertical-align: -0.125em;
 }
-.headword h1 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-}
-.headword h1 .he {
-  font-size: 2rem;
-}
-.spelling,
-.dict-form {
-  margin: 0;
-  color: var(--muted);
-}
-.spelling .he {
-  font-size: 1.25rem;
-}
-.word-meta {
-  margin-block: 8px;
-  color: var(--muted);
+.headword .known-mark {
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
 }
 .senses {
   margin-block: 8px;
   padding-inline-start: 24px;
   font-size: 1.125rem;
 }
+.card .senses {
+  grid-column: 1 / -1;
+  margin: 10px 0 0;
+  padding-block-start: 10px;
+  padding-inline-start: 1.5em;
+  border-block-start: 1px solid var(--line);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.card .senses li + li {
+  margin-block-start: 4px;
+}
+.card .senses.single {
+  padding-inline-start: 0;
+  list-style: none;
+}
 .sense-note {
   color: var(--muted);
   font-size: 0.9375rem;
+  font-weight: 400;
 }
-.word-facts {
+.card .examples h2,
+.card-forms h2 {
+  font-size: 1.125rem;
+}
+.card .examples li {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+}
+.card .examples li + li {
+  margin-block-start: 8px;
+}
+.word-links {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 6px 16px;
-  margin-block: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 8px;
+  margin-block: 16px;
 }
-.word-facts dt {
+/* A model with what it means takes the whole row. */
+.word-link:has(.model-meaning) {
+  grid-column: 1 / -1;
+}
+.word-link {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.word-link-name {
+  margin: 0 0 2px;
   color: var(--muted);
+  font-size: 0.8125rem;
 }
-.word-facts dd {
-  margin: 0;
+.word-link a {
+  font-size: 1.0625rem;
 }
 .model-meaning {
-  margin-block: 2px 0;
+  margin-block: 4px 0;
   color: var(--muted);
   font-size: 0.9375rem;
+}
+@media (min-width: 960px) {
+  body:has(.card) :is(header, main, footer) {
+    max-inline-size: 1080px;
+  }
+  .card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 32px;
+    align-items: start;
+  }
+  .card > .back,
+  .card > .report {
+    grid-column: 1 / -1;
+  }
+  .card-forms > :first-child {
+    margin-block-start: 12px;
+  }
+  .card-forms > :first-child h2 {
+    margin-block-start: 0;
+  }
 }
 .listen {
   flex: none;
@@ -516,18 +621,22 @@ button.more {
   border-block-start: 1px solid var(--line);
 }
 .forms th {
-  padding: 4px 8px 4px 12px;
+  padding: 2px 8px 2px 12px;
   color: var(--muted);
   font-weight: 400;
   font-size: 0.875rem;
   text-align: start;
 }
 .forms td {
-  padding: 4px 8px;
+  padding: 2px 8px;
   text-align: end;
 }
 .forms td:last-child {
-  inline-size: 52px;
+  inline-size: 48px;
+}
+.forms .listen {
+  min-inline-size: 40px;
+  min-block-size: 40px;
 }
 .forms .he {
   font-size: 1.125rem;

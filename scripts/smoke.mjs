@@ -305,7 +305,7 @@ try {
     await context.close();
   });
 
-  await step('the tabs in the header, no horizontal scroll (desktop)', async () => {
+  await step("the tabs in the header, a card's two columns, no horizontal scroll (desktop)", async () => {
     const { page, context } = await app.open({ viewport: VIEWPORTS.desktop });
     await page.locator('.download-panel').waitFor();
     const tabs = await page.locator('.tabs').boundingBox();
@@ -317,6 +317,15 @@ try {
     await page.goto(`${app.base}#/about`);
     await page.locator('.version').waitFor();
     await noHorizontalScroll(page, VIEWPORTS.desktop, 'desktop-about');
+    // A card: the headword, senses and examples on the left, the forms on the right (decision 72).
+    await page.goto(`${app.base}#/`);
+    await download(page);
+    await page.goto(`${app.base}#/word/${encodeURIComponent('כתב')}`);
+    await page.locator('.card-forms .forms-group').first().waitFor();
+    const main = await page.locator('.card-main').boundingBox();
+    const forms = await page.locator('.card-forms').boundingBox();
+    check(main !== null && forms !== null && forms.x > main.x + main.width && forms.y < main.y + 50, 'the forms are not beside the card');
+    await noHorizontalScroll(page, VIEWPORTS.desktop, 'desktop-card');
     await context.close();
   });
 
