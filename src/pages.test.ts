@@ -234,18 +234,20 @@ describe("a word's card", () => {
 });
 
 describe("a root's bush", () => {
-  it('groups its words: verbs with their binyan, then nouns, by frequency', async () => {
+  it('groups its words: verbs with their binyan, then nouns, then adjectives, by frequency', async () => {
     stop = await start();
     await go(hashOf({ page: 'root', root: 'ספר' }));
     expect(text('h1')).toBe('ס־פ־ר');
-    expect($$('.bush h2').map((h) => h.textContent)).toEqual([texts.root.groups.verb, texts.root.groups.noun]);
-    // The verbs by binyan and frequency, then the nouns by frequency: סִפֵּר, then
-    // סֵפֶר, מִסְפָּר, סִפּוּר in the first wave, and the words of later ones.
+    expect($$('.bush h2').map((h) => h.textContent)).toEqual([texts.root.groups.verb, texts.root.groups.noun, texts.root.groups.adj]);
+    // The verbs by binyan and frequency, then the nouns and the adjectives by
+    // frequency: סִפֵּר, then סֵפֶר, מִסְפָּר, סִפּוּר in the first wave, and the
+    // words of later ones (סָפוּר, few, since wave 3).
     const ofRoot = SAMPLE.words.filter((w) => w.root?.join('') === 'ספר').toSorted((a, b) => a.rank - b.rank);
     const binyan = (w: (typeof ofRoot)[number]) => (w.binyan ? BINYANIM.indexOf(w.binyan) : 0);
     const verbs = ofRoot.filter((w) => w.pos === 'verb').toSorted((a, b) => binyan(a) - binyan(b) || a.rank - b.rank);
     const nouns = ofRoot.filter((w) => w.pos === 'noun');
-    expect(itemIds()).toEqual([...verbs, ...nouns].map((w) => w.id));
+    const adjectives = ofRoot.filter((w) => w.pos === 'adj');
+    expect(itemIds()).toEqual([...verbs, ...nouns, ...adjectives].map((w) => w.id));
     expect(itemIds().filter((id) => ['סיפר', 'ספר', 'מספר', 'סיפור'].includes(id))).toEqual(['סיפר', 'ספר', 'מספר', 'סיפור']);
     expect($$('.results .binyan-name').map((b) => b.textContent)).toContain('пиэль');
   });
