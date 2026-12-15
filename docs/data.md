@@ -160,7 +160,9 @@ are read too.
 and the other key forms' spelling against Hspell, a gender m, f or mf, the
 stress with one mark — a doubt where its vowels are not the rules' count, a
 model of the list — a doubt where the strict check of "The models" refutes
-it) and writes it into `data/`, replacing a
+it, emoji of Unicode's list — a symbol such as ☭ is rejected, a form slot
+left empty — a doubt where Wiktionary has it without nikud, as קוצרי) and
+writes it into `data/`, replacing a
 word's earlier lines of the fields it writes (in `forms.tsv` only the same
 id and slot, so a person's other forms of the word stay; a person's model
 the input did not ask for stays); then `node scripts/build-dictionary.mjs`.

@@ -85,3 +85,34 @@ export function parseAnswer(text, needs) {
     return keep ? Object.fromEntries(Object.entries(w).filter(([k]) => k === 'id' || keep.has(k))) : w;
   });
 }
+
+const graphemes = new Intl.Segmenter('en', { granularity: 'grapheme' });
+const NO_FE0F = (e) => e.replaceAll('️', '');
+
+/** Unicode's emoji-test.txt → every emoji it lists, qualified or not, and each without FE0F. */
+export function emojiOfTest(text) {
+  const known = new Set();
+  for (const line of text.split('\n')) {
+    const emoji = /;\s*[\w-]+\s*#\s*(\S+)\s+E\d/u.exec(line)?.[1];
+    if (emoji) known.add(emoji).add(NO_FE0F(emoji));
+  }
+  return known;
+}
+
+/** The emoji of a picture field that Unicode's list lacks: a symbol (☭) is no emoji, no font or copy draws it as one. */
+export function unknownEmoji(field, known) {
+  return Array.from(graphemes.segment(field), (s) => s.segment)
+    .filter((e) => e.trim())
+    .filter((e) => !known.has(e) && !known.has(NO_FE0F(e)));
+}
+
+/**
+ * The form slots the input asks that the answer leaves empty where Wiktionary
+ * has a form without nikud (קוצרי): a question to the writer — the form with
+ * nikud, or empty where speech has none.
+ */
+export function bareSlots(x, need, wk) {
+  return FORM_FIELDS.filter((slot) => slot !== 'gender' && slot !== 'stress')
+    .filter((slot) => need?.has(slot) && !x[slot])
+    .filter((slot) => typeof wk?.[slot] === 'string' && wk[slot] !== '' && !/[ְ-ּ]/u.test(wk[slot]));
+}

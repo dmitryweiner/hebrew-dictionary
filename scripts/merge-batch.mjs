@@ -21,20 +21,21 @@
 // Checks: the word is in data/words.tsv; one to three senses of one to three
 // Russian words; exactly two examples with nikud and Cyrillic (כׇּל with its
 // kamatz katan, not כָּל); up to three
-// emoji; a root's letters in the word in their order (a weak letter — י ו ה
+// emoji of Unicode's list (not a symbol: ☭); a root's letters in the word in their order (a weak letter — י ו ה
 // א נ — may be missing); a "his" form with nikud; a model of src/models.ts
 // or "-", checked against the word by scripts/lib/models.mjs where it can;
 // what Wiktionary lacks (into data/forms.tsv by slot): a gender m, f or mf,
 // key forms with nikud (a doubt where Hspell does not know the spelling),
 // the headword's Cyrillic with one stress mark (a doubt where its vowels are
-// not the rules' count).
+// not the rules' count); a doubt where a form slot is left empty and
+// Wiktionary has it without nikud (קוצרי).
 // Example: node scripts/merge-batch.mjs .cache/batches/batch-0001.jsonl --dry
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { isModel } from '../src/models.ts';
-import { FORM_FIELDS, needsOf, parseAnswer } from './lib/batch-answer.mjs';
+import { FORM_FIELDS, bareSlots, emojiOfTest, needsOf, parseAnswer, unknownEmoji } from './lib/batch-answer.mjs';
 import { strict } from './lib/models.mjs';
 import { plene, translit } from './lib/nikud.mjs';
 
@@ -147,6 +148,16 @@ function answerWords(file) {
     });
 }
 
+/** What the input asks of each word, Wiktionary's entries, Unicode's emoji (fetch-emoji.mjs keeps the list). */
+const inputFile = positionals[0].replace(/\.answer\.txt$|\.jsonl$/u, '.txt');
+const needs = inputFile !== positionals[0] && existsSync(inputFile) ? needsOf(readFileSync(inputFile, 'utf8')) : new Map();
+const wiktionary = existsSync(resolve(root, 'data/wiktionary.json'))
+  ? JSON.parse(readFileSync(resolve(root, 'data/wiktionary.json'), 'utf8'))
+  : {};
+const EMOJI_TEST = resolve(root, '.cache/dl/emoji-test-15.1.txt');
+const knownEmoji = existsSync(EMOJI_TEST) ? emojiOfTest(readFileSync(EMOJI_TEST, 'utf8')) : undefined;
+if (!knownEmoji) console.log(`no ${EMOJI_TEST} (node scripts/fetch-emoji.mjs fetches it): the emoji are not checked`);
+
 let answer;
 try {
   answer = answerWords(positionals[0]);
@@ -187,6 +198,12 @@ for (const [n, x] of answer.entries()) {
         else if (missesKamatzKatan(e.he)) fail(`כׇּל with a kamatz katan, not כָּל: ${e.he}`);
   }
   if (x.emoji !== undefined && (typeof x.emoji !== 'string' || (x.emoji.match(EMOJI) ?? []).length > 3)) fail('up to three emoji');
+  else if (knownEmoji && typeof x.emoji === 'string' && unknownEmoji(x.emoji, knownEmoji).length)
+    fail(`emoji of Unicode's list, not a symbol: ${unknownEmoji(x.emoji, knownEmoji).join(' ')}`);
+  for (const slot of bareSlots(x, needs.get(x.id), wiktionary[x.id]))
+    doubts.push(
+      `${x.id}: ${slot} left empty; Wiktionary has it without nikud (${wiktionary[x.id][slot]}): write it with nikud, or keep it empty where speech has none`,
+    );
   if (x.root !== undefined && x.root !== '-' && !(typeof x.root === 'string' && /^[א-ת]{2,4}$/u.test(x.root) && rootFits(x.root, w.lemma)))
     fail(`a root whose letters are in ${w.lemma}: ${x.root}`);
   if (x.sg3ms !== undefined && x.sg3ms !== '' && !(typeof x.sg3ms === 'string' && NIKUD.test(x.sg3ms))) fail('a "his" form with nikud');

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { needsOf, parseAnswer } from './batch-answer.mjs';
+import { bareSlots, emojiOfTest, needsOf, parseAnswer, unknownEmoji } from './batch-answer.mjs';
 
 const ANSWER = `@ספר
 ru: книга
@@ -77,5 +77,41 @@ stress: праи́
   it('tells a line it cannot read', () => {
     expect(() => parseAnswer('@ספר\nru книга')).toThrow('line 2');
     expect(() => parseAnswer('ru: книга')).toThrow('before any @word');
+  });
+});
+
+const EMOJI_TEST = `# subgroup: food-asian
+1F363                                                  ; fully-qualified     # 🍣 E0.6 sushi
+2764 FE0F                                              ; fully-qualified     # ❤️ E0.6 red heart
+2764                                                   ; unqualified         # ❤ E0.6 red heart
+1F9D1 200D 2695 FE0F                                   ; fully-qualified     # 🧑‍⚕️ E12.1 health worker
+`;
+
+describe('the emoji of a picture', () => {
+  const known = emojiOfTest(EMOJI_TEST);
+
+  it("knows Unicode's emoji, with or without FE0F", () => {
+    expect(unknownEmoji('🍣 ❤️ 🧑‍⚕️', known)).toEqual([]);
+    expect(unknownEmoji('❤', known)).toEqual([]);
+    expect(unknownEmoji('', known)).toEqual([]);
+  });
+
+  it("tells a symbol that is no emoji (☭, a Soviet word's picture)", () => {
+    expect(unknownEmoji('🍣☭', known)).toEqual(['☭']);
+  });
+});
+
+describe('a form slot left empty', () => {
+  const need = new Set(['senses', 'pl', 'plcons', 'mp']);
+
+  it("is told where Wiktionary's form has no nikud (קוצרי): a writer may still mean no form", () => {
+    expect(bareSlots({ id: 'קוצר', pl: '', plcons: '' }, need, { plcons: 'קוצרי', pl: 'קְצָרִים' })).toEqual(['plcons']);
+    expect(bareSlots({ id: 'יציבות' }, need, { plcons: 'יציבויות' })).toEqual(['plcons']);
+  });
+
+  it('is not told where the writer wrote it, the input did not ask it or Wiktionary has none', () => {
+    expect(bareSlots({ id: 'קוצר', plcons: 'קׇצְרֵי' }, need, { plcons: 'קוצרי' })).toEqual([]);
+    expect(bareSlots({ id: 'קוצר', cons: '' }, need, { cons: 'קוצר' })).toEqual([]);
+    expect(bareSlots({ id: 'קוצר', mp: '' }, need, {})).toEqual([]);
   });
 });
