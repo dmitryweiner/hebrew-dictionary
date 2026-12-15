@@ -109,8 +109,9 @@ their results there. A fresh clone first runs `sh scripts/fetch-sources.sh`.
 - `scripts/import-verbs.mjs` — the list's verbs from hebrew-verbs (forms,
   Russian) with the imperative from Wiktionary into `data/verbs.json`; a
   verb hebrew-verbs lacks, by its conjugator from Wiktionary's root and
-  binyan, else from a person's row of `data/roots.tsv` (id, root, binyan);
-  one it cannot conjugate (polel, a five-letter root) is listed as missing.
+  binyan (read by hebrew-verbs' `wiktionary-flags.mjs`: flags, polel as
+  piel), a person's row of `data/roots.tsv` (id, root, binyan, flags)
+  winning; a poal or a five-letter root is listed as missing.
 - `scripts/extract-wiktionary.mjs` — what the build takes from Wiktionary for
   the list's words into `data/wiktionary.json` (headword, transcription with
   stress, gender, root, plural, constructs, possessive and preposition

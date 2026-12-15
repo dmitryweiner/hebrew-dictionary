@@ -5,18 +5,18 @@
 // Wiktionary's conjugation tables (kaikki.org extract), its plain spelling
 // by rules (scripts/lib/nikud.mjs) checked against Hspell's imperatives, its
 // transliteration by rules. A verb hebrew-verbs lacks (it left out the
-// vulgar ones: זיין, הזדיין) is conjugated by its conjugator from the root
-// and binyan of Wiktionary's table, else of a person's row in data/roots.tsv
-// (id, letters, binyan: עירב ערב piel, whose Wiktionary page has no table;
-// a fourth column, the conjugator's flags: הנחית נחת hifil noAssim).
-// The conjugator has no polel (בּוֹדֵד, Wiktionary's po and hitpo) nor a
-// five-letter root (פלרטט): such a
-// verb hebrew-verbs lacks is printed as missing, for a person to decide.
+// vulgar ones: זיין, הזדיין) is conjugated by its conjugator from a person's
+// row in data/roots.tsv (id, letters, binyan: עירב ערב piel, whose Wiktionary
+// page has no table; a fourth column, the conjugator's flags by commas:
+// הנחה נחה hifil noAssim, where Wiktionary's table assimilates the נ), else
+// from Wiktionary's table, read by hebrew-verbs' wiktionary-flags.mjs (binyan,
+// root, flags; polel as piel: בּוֹדֵד). A verb none of them gives (a poal, a
+// five-letter root: פלרטט) is printed as missing, for a person to decide.
 //
 //   node scripts/import-verbs.mjs [--verbs ../hebrew-verbs]
 //
 // Reads data/words.tsv, ../hebrew-verbs/src/data/verbs.json and
-// scripts/lib/conjugate.mjs there, .cache/dl/kaikki-he.jsonl and
+// scripts/lib/conjugate.mjs and wiktionary-flags.mjs there, .cache/dl/kaikki-he.jsonl and
 // woo-forms.txt. Writes data/verbs.json (one verb a line) and prints the
 // imperatives whose plain spelling Hspell does not know, for a person to look at.
 // Example: node scripts/import-verbs.mjs
@@ -29,8 +29,8 @@ import { plene, translit } from './lib/nikud.mjs';
 const root = resolve(import.meta.dirname, '..');
 const { values: args } = parseArgs({ options: { verbs: { type: 'string', default: resolve(root, '../hebrew-verbs') } } });
 const { conjugate } = await import(resolve(args.verbs, 'scripts/lib/conjugate.mjs'));
+const { fromWiktionary } = await import(resolve(args.verbs, 'scripts/lib/wiktionary-flags.mjs'));
 
-const BINYAN = { pa: 'paal', nif: 'nifal', pi: 'piel', pu: 'pual', hif: 'hifil', huf: 'hufal', hit: 'hitpael' };
 const IMPERATIVE = {
   '2ms': ['masculine', 'singular'],
   '2fs': ['feminine', 'singular'],
@@ -48,7 +48,10 @@ const words = readFileSync(resolve(root, 'data/words.tsv'), 'utf8')
   .map(([rank, id]) => ({ rank: Number(rank), id, plain: id.replace(/~\d+$/u, '') }));
 const known = new Map(JSON.parse(readFileSync(resolve(args.verbs, 'src/data/verbs.json'), 'utf8')).map((v) => [v.id, v]));
 
-/** Wiktionary's conjugation tables by plain past 3ms: [{ binyan, root, forms }]. */
+/**
+ * Wiktionary's conjugation tables by plain past 3ms: [{ binyan, root, flags, forms }];
+ * no binyan where the conjugator cannot take the table (a poal, a five-letter root).
+ */
 const tables = new Map();
 for (const line of readFileSync(resolve(root, '.cache/dl/kaikki-he.jsonl'), 'utf8').split('\n')) {
   if (!line) continue;
@@ -56,15 +59,14 @@ for (const line of readFileSync(resolve(root, '.cache/dl/kaikki-he.jsonl'), 'utf
   const conj = e.inflection_templates?.find((t) => t.name === 'he-conj');
   if (e.pos !== 'verb' || !conj) continue;
   if (!tables.has(e.word)) tables.set(e.word, []);
-  // The root's letters only: Wiktionary writes שׁוב with the shin's dot, and
-  // at times a letter a parameter (ק, ו, ה: קִוָּה) or in clusters (פל, רט, ט).
-  const letters = (n) => (conj.args[n] ?? '').replace(/[^א-ת]/gu, '');
-  const parts = ['2', '3', '4', '5'].map(letters).filter(Boolean);
-  const rootLetters = parts.length > 1 ? parts.join('') : letters('2');
-  tables.get(e.word).push({ binyan: BINYAN[conj.args['1']], root: [...rootLetters], forms: e.forms ?? [] });
+  let input = null;
+  try {
+    input = fromWiktionary(conj.args);
+  } catch {
+    // An unknown binyan (poal) or a five-letter root: the conjugator cannot take it.
+  }
+  tables.get(e.word).push({ binyan: input?.binyan, root: input?.root, flags: input?.flags ?? {}, forms: e.forms ?? [] });
 }
-/** A table the conjugator can take: a binyan it has and a root of three or four letters. */
-const conjugable = (t) => t.binyan !== undefined && (t.root.length === 3 || t.root.length === 4);
 const hspellImperatives = new Set();
 for (const line of readFileSync(resolve(root, '.cache/dl/woo-forms.txt'), 'utf8').split('\n')) {
   const [form, tags = ''] = line.split(' ');
@@ -85,7 +87,7 @@ const ownTables = new Map(
       id,
       {
         binyan,
-        root: [...letters],
+        root: letters,
         flags: Object.fromEntries(
           flags
             .split(',')
@@ -140,9 +142,9 @@ const out = [];
 const missing = [];
 for (const w of words) {
   const v = known.get(w.plain);
-  // A table the conjugator cannot take (Wiktionary's po, hitpo, poal: בּוֹדֵד; פלרטט's five letters) is none.
-  const table =
-    (tables.get(w.plain) ?? []).find((t) => (v ? t.binyan === v.binyan : conjugable(t))) ?? (!v ? ownTables.get(w.id) : undefined);
+  const table = (tables.get(w.plain) ?? []).find((t) => (v ? t.binyan === v.binyan : t.binyan !== undefined));
+  // A person's row wins over Wiktionary's table: it corrects one (הנחה: noAssim).
+  const source = v ? undefined : (ownTables.get(w.id) ?? table);
   if (v) {
     out.push({
       id: w.id,
@@ -157,12 +159,12 @@ for (const w of words) {
       ...withImperative(table, w.id),
       ru: v.ru,
     });
-  } else if (table) {
-    const forms = conjugated(table);
+  } else if (source) {
+    const forms = conjugated(source);
     out.push({
       id: w.id,
-      binyan: table.binyan,
-      root: table.root,
+      binyan: source.binyan,
+      root: [...source.root.replace(/[^א-ת]/gu, '')],
       lemma: forms.infinitive ?? forms.past['3ms'],
       ...forms,
       ...withImperative(table, w.id),
