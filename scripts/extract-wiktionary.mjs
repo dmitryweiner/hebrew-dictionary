@@ -60,6 +60,7 @@ const clean = (s) => {
     // A plain spelling before its nikud (אלונקה / אֲלֻנְקָה): the nikud.
     .replace(/^[^֑-ׇ/]*\/\s*/u, '')
     .replace(/\/.*$/u, '')
+    .trim()
     .normalize('NFD')
     .replace(/\u05BD/gu, '')
     .replace(/[־-]$/u, '')
