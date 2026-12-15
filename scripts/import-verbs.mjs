@@ -8,6 +8,9 @@
 // vulgar ones: זיין, הזדיין) is conjugated by its conjugator from the root
 // and binyan of Wiktionary's table, else of a person's row in data/roots.tsv
 // (id, letters, binyan: עירב ערב piel, whose Wiktionary page has no table).
+// The conjugator has no polel (בּוֹדֵד, Wiktionary's po and hitpo) nor a
+// five-letter root (פלרטט): such a
+// verb hebrew-verbs lacks is printed as missing, for a person to decide.
 //
 //   node scripts/import-verbs.mjs [--verbs ../hebrew-verbs]
 //
@@ -52,11 +55,15 @@ for (const line of readFileSync(resolve(root, '.cache/dl/kaikki-he.jsonl'), 'utf
   const conj = e.inflection_templates?.find((t) => t.name === 'he-conj');
   if (e.pos !== 'verb' || !conj) continue;
   if (!tables.has(e.word)) tables.set(e.word, []);
-  // The root's letters only: Wiktionary writes שׁוב with the shin's dot.
-  tables
-    .get(e.word)
-    .push({ binyan: BINYAN[conj.args['1']], root: [...(conj.args['2'] ?? '').replace(/[^א-ת]/gu, '')], forms: e.forms ?? [] });
+  // The root's letters only: Wiktionary writes שׁוב with the shin's dot, and
+  // at times a letter a parameter (ק, ו, ה: קִוָּה) or in clusters (פל, רט, ט).
+  const letters = (n) => (conj.args[n] ?? '').replace(/[^א-ת]/gu, '');
+  const parts = ['2', '3', '4', '5'].map(letters).filter(Boolean);
+  const rootLetters = parts.length > 1 ? parts.join('') : letters('2');
+  tables.get(e.word).push({ binyan: BINYAN[conj.args['1']], root: [...rootLetters], forms: e.forms ?? [] });
 }
+/** A table the conjugator can take: a binyan it has and a root of three or four letters. */
+const conjugable = (t) => t.binyan !== undefined && (t.root.length === 3 || t.root.length === 4);
 const hspellImperatives = new Set();
 for (const line of readFileSync(resolve(root, '.cache/dl/woo-forms.txt'), 'utf8').split('\n')) {
   const [form, tags = ''] = line.split(' ');
@@ -116,7 +123,9 @@ const out = [];
 const missing = [];
 for (const w of words) {
   const v = known.get(w.plain);
-  const table = (tables.get(w.plain) ?? []).find((t) => !v || t.binyan === v.binyan) ?? (!v ? ownTables.get(w.id) : undefined);
+  // A table the conjugator cannot take (Wiktionary's po, hitpo, poal: בּוֹדֵד; פלרטט's five letters) is none.
+  const table =
+    (tables.get(w.plain) ?? []).find((t) => (v ? t.binyan === v.binyan : conjugable(t))) ?? (!v ? ownTables.get(w.id) : undefined);
   if (v) {
     out.push({
       id: w.id,

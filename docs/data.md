@@ -179,13 +179,22 @@ mode (decision 25): the writer reads this section and its input only, writes
 the answer with one Write and runs one check; the scripts do the rest. Wave 1
 took ten batches; a lean one costs a subagent ~7–8 min and ~105–130k tokens,
 in wave 2 (with the forms Wiktionary lacks) ~8–10 min and ~130–140k on Opus.
+On 30 words (ranks 3001–3030, the same input) Sonnet took 68 s and 68k
+tokens but made four nikud errors in examples (הָאֲחֲרוֹנוֹת, וְחָיַךְ,
+הַמְּשִׁימוֹת, לַחֶדֶר כֹּשֶׁר); Codex (gpt-6.2-sol, medium effort) took 195 s
+and none were found (plan of stage 8).
 
 1. `node scripts/batch-input.mjs --next 100` — prints the input's file
    (`.cache/batches/batch-<rank>.txt`); the answer goes next to it as
    `batch-<rank>.answer.txt`. Batches run side by side: `--next 100 --skip
 100` gives the next hundred while the first is not merged yet; merge
    them one by one.
-2. A background subagent with the prompt below.
+2. A writer with the prompt below. Since wave 3 (decision 80) it is Codex,
+   OpenAI's CLI, whose quota is not Claude's:
+   `sh scripts/codex-batches.sh <input>...` runs the inputs one after
+   another (two such runs side by side), skips an input whose answer
+   exists and logs each run's time and tokens to `.cache/batches/codex.log`.
+   A Claude subagent with the same prompt is the other way.
 3. Its report: a homograph that brought a word's count (decision 26), a wrong
    headword or form becomes a person's row — `by hand:` in `data/words.tsv`,
    a slot in `data/forms.tsv`; a model the list lacks — a person adds it to

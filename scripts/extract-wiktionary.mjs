@@ -24,6 +24,7 @@ const STRIP = /[֑-ׇ]/gu;
 const NIKUD = /[֑-ׇ]/u;
 const WRITTEN = 'יִּים'.normalize('NFC');
 const FEMININE = 'יּוֹת'.normalize('NFC');
+const UNDOTTED = 'יִים'; // ־ִיִים: the yod without its dagesh
 const KIND = { noun: 'noun', verb: 'verb', adj: 'adj' };
 const FUNC = new Set(['adv', 'prep', 'pron', 'conj', 'intj', 'num', 'particle', 'prefix', 'det', 'article']);
 export const PERSONS = ['1s', '1p', '2ms', '2fs', '2mp', '2fp', '3ms', '3fs', '3mp', '3fp'];
@@ -93,13 +94,16 @@ function extract(e) {
   /**
    * An adjective in ־ִי: the written plural ־ִיִּים, where Wiktionary lists the
    * spoken ־ִים first (רְצִינִים, רְצִינִיִּים) or alone (סֶקְסִים: then from
-   * its feminine plural, סֶקְסִיּוֹת → סֶקְסִיִּים).
+   * its feminine plural, סֶקְסִיּוֹת → סֶקְסִיִּים), or writes its yod without
+   * the dagesh (קְרִיטִיִים → קְרִיטִיִּים).
    */
   const writtenPlural = () => {
     const all = fitting(['masculine', 'plural']).map((f) => clean(f.form)?.normalize('NFC'));
     const written = all.find((f) => f?.endsWith(WRITTEN));
     const fp = withNikud(['feminine', 'plural'])?.normalize('NFC');
     const inI = out.nikud?.normalize('NFC').endsWith('\u05B4\u05D9') ?? false;
+    const undotted = inI ? all.find((f) => f?.endsWith(UNDOTTED)) : undefined;
+    if (!written && undotted) return undotted.slice(0, -UNDOTTED.length) + WRITTEN;
     return written ?? (inI && fp?.endsWith(FEMININE) ? fp.slice(0, -FEMININE.length) + WRITTEN : all[0]);
   };
   // A root's template gives it as ג־ד־ל in one parameter, or letter by letter (he-root: ז, נ, ה).

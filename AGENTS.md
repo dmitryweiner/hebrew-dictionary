@@ -42,6 +42,9 @@ The shared conventions behind this setup are in `~/projects/CLAUDE.md` and
 - `plans/2026-12-10-stage7-wave2.md` — stage 7, wave 2 (up to 3000 words,
   release 1.1): the list's pass, the forms batches write where Wiktionary
   has none, the batches; decisions 63–67.
+- `plans/2026-12-15-stage8-wave3.md` — stage 8, wave 3 (up to 10 000
+  words, release 1.2): Codex writes the batches (compared with Sonnet), the
+  list's pass, verbs the conjugator lacks; decisions 80–82.
 
 ## Commands
 
@@ -106,7 +109,8 @@ their results there. A fresh clone first runs `sh scripts/fetch-sources.sh`.
 - `scripts/import-verbs.mjs` — the list's verbs from hebrew-verbs (forms,
   Russian) with the imperative from Wiktionary into `data/verbs.json`; a
   verb hebrew-verbs lacks, by its conjugator from Wiktionary's root and
-  binyan, else from a person's row of `data/roots.tsv` (id, root, binyan).
+  binyan, else from a person's row of `data/roots.tsv` (id, root, binyan);
+  one it cannot conjugate (polel, a five-letter root) is listed as missing.
 - `scripts/extract-wiktionary.mjs` — what the build takes from Wiktionary for
   the list's words into `data/wiktionary.json` (headword, transcription with
   stress, gender, root, plural, constructs, possessive and preposition
@@ -118,6 +122,9 @@ their results there. A fresh clone first runs `sh scripts/fetch-sources.sh`.
   choose from as its first line. How to run a batch and the rules of its
   answer: `docs/data.md`, "The batches" (each batch only with the user's
   permission, decision 24).
+- `scripts/codex-batches.sh` — writes batches with Codex (decision 80): the
+  prompt of `docs/data.md` for each input in turn, an existing answer
+  skipped, time and tokens to `.cache/batches/codex.log`.
 - `scripts/merge-batch.mjs` — checks a batch's answer and merges it into
   `data/` (`ru.tsv`, `examples.tsv`, `pictures.tsv`, `roots.tsv`,
   `models.tsv`, and `forms.tsv` by id and slot: key forms, gender, stress
@@ -171,6 +178,7 @@ lines of the sample ~1.5–3 h (slower while other work runs);
 `fetch-emoji.mjs` ~3 s with the downloads, ~0.1 s when nothing is new.
 A batch of 100 words: `batch-input.mjs` ~0.1 s; the lean subagent
 ~8–10 min and ~130–140k tokens (Opus, wave 2; Sonnet ~5 min, ~110k);
+Codex 30 words ~3 min (100 words: `.cache/batches/codex.log`);
 `merge-batch.mjs --dry --words` ~0.7 s;
 `check-examples.mjs` with `vocalize.py` ~10 s for its 200 examples, the
 model's load included. Probes: `probe/lemma-frequency.mjs` ~5 s,
