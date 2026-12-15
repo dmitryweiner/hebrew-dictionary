@@ -118,6 +118,8 @@ function stressInfinitive(f) {
 }
 const FINAL = { ך: 'כ', ם: 'מ', ן: 'נ', ף: 'פ', ץ: 'צ' };
 /** A root as plain letters: no shin's dot (Wiktionary writes שׁ־נ־ה), no final forms (מ־שׁ־ך). */
+/** Wiktionary's table only where every form's sound can be read (not דיוֹנוּנִי, its first letter bare). */
+const readable = (table) => (table && Object.values(table).every((f) => vocalized(f)) ? table : undefined);
 const rootLetters = (letters) => (letters ? [...letters.join('').replace(/[^\u05D0-\u05EA]/gu, '')].map((l) => FINAL[l] ?? l) : undefined);
 const gender = (g) =>
   !g ? undefined : g.startsWith('m') && g.includes('f') ? 'mf' : g.startsWith('m') ? 'm' : g.startsWith('f') ? 'f' : undefined;
@@ -196,8 +198,8 @@ for (const w of words) {
         dual: keyForm('dual') && form(keyForm('dual')),
         cons: keyForm('cons') && form(keyForm('cons')),
         plcons: keyForm('plcons') && form(keyForm('plcons')),
-        possSg: formTable(wk.possSg ?? generated.sg),
-        possPl: pluralPossessives(formTable(wk.possPl ?? generated.pl)),
+        possSg: formTable(readable(wk.possSg) ?? generated.sg),
+        possPl: pluralPossessives(formTable(readable(wk.possPl) ?? generated.pl)),
       });
       if (!forms.possSg) lacking.possessives.push(w.id);
       if (Object.keys(forms).length > 1) entry.forms = forms;
@@ -209,7 +211,7 @@ for (const w of words) {
         mp: keyForm('mp') && form(keyForm('mp')),
         fp: keyForm('fp') && form(keyForm('fp')),
       });
-    if (wk.table) entry.forms = { kind: 'table', persons: formTable(wk.table) };
+    if (readable(wk.table)) entry.forms = { kind: 'table', persons: formTable(wk.table) };
   }
   const fromVerbs = verbs.get(w.id)?.ru;
   const own = senses.get(w.id) ?? (fromVerbs ? [{ ru: fromVerbs.slice(0, 3) }] : undefined);
