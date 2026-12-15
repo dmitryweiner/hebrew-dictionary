@@ -50,11 +50,15 @@ const VOWEL = /[\u05B0-\u05BB\u05C7]/u;
  */
 const clean = (s) => {
   if (!s) return s;
-  // A plain spelling with its nikud after it (סוסיים<dwv:סוּסַיִם>, בינתיים \ בֵּינְתַיִם), a question mark (הָלוֹ?), a second spelling (קוֹלוֹנֶל/קוֹלוֹנֵל).
+  // A plain spelling with its nikud after it (סוסיים<dwv:סוּסַיִם>, בינתיים \ בֵּינְתַיִם), a question mark (הָלוֹ?), a second spelling (קוֹלוֹנֶל/קוֹלוֹנֵל), a trailing space (פַּז ) or a bidi mark (הַרְשָׁאָה).
   const letters = s
+    .replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/gu, '')
+    .trim()
     .replace(/^.*<dwv:([^>]+)>$/u, '$1')
     .replace(/^.*\\\s*/u, '')
     .replace(/[?!]$/u, '')
+    // A plain spelling before its nikud (אלונקה / אֲלֻנְקָה): the nikud.
+    .replace(/^[^֑-ׇ/]*\/\s*/u, '')
     .replace(/\/.*$/u, '')
     .normalize('NFD')
     .replace(/\u05BD/gu, '')
