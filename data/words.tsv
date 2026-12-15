@@ -3837,1465 +3837,1465 @@ rank	id	pos	lemma	keys	note
 3836	תסכל	verb	תִּסְכֵּל	תסכל|verb	
 3837	נזרק	verb	נִזְרַק	נזרק|verb,נזרק|adj	
 3838	שלל~2	noun	שָׁלָל	שלל|noun	by hand: loot
-3839	מורשה~2	noun	מוֹרָשָׁה	מורשה|noun	
-3840	סודה	noun	סוֹדָה	סודה|noun	
-3841	אגו	noun	אֶגוֹ	אגו|noun	
-3842	פגוע	adj	פָּגוּעַ	פגוע|verb,פגוע|adj,פגוע|noun	by hand: hurt
-3843	מדורה	noun	מְדוּרָה	מדורה|noun	
-3844	ציטט	verb	צִטֵּט	ציטט|verb	
-3845	הד	noun	הֵד	הד|noun	
-3846	כבוי	adj	כָּבוּי	כבוי|verb	by hand: off, extinguished
-3847	לסבי	adj	לֶסְבִּי	לסבי|adj,לסבי|noun	
-3848	שלמות	noun	שְׁלֵמוּת	שלמות|noun	
-3849	ספל	noun	סֵפֶל	ספל|noun	
-3850	טכנאי	noun	טֶכְנַאי	טכנאי|noun	
-3851	מתג	noun	מֶתֶג	מתג|noun,מתג|verb	
-3852	תספורת	noun	תִּסְפֹּרֶת	תספורת|noun	
-3853	הוליך	verb	הוֹלִיךְ	הוליך|verb	
-3854	הלבשה	noun	הַלְבָּשָׁה	הלבשה|noun	
-3855	מקולל	adj	מְקֻלָּל	קולל|verb	by hand: cursed
-3856	שביעי	adj	שְׁבִיעִי	שביעי|adj	
-3857	המום	adj	הָמוּם	המום|adj	by hand: stunned
-3858	רעה	noun	רָעָה	רעה|noun	by hand: evil, harm (לרעה)
-3859	תצפית	noun	תַּצְפִּית	תצפית|noun	
-3860	התרגז	verb	הִתְרַגֵּז	התרגז|verb	
-3861	הלם~2	verb	הָלַם	הלם|verb	
-3862	עיפרון	noun	עִפָּרוֹן	עיפרון|noun,עפרון|noun	
-3863	נענע	verb	נִעְנֵעַ	נענע|verb	
-3864	נלחץ	verb	נִלְחַץ	נלחץ|verb	
-3865	כופף	verb	כּוֹפֵף	כופף|verb	
-3866	ממוצע~2	noun	מְמֻצָּע	ממוצע|noun	
-3867	נרקב	verb	נִרְקַב	נרקב|verb	
-3868	פירט	verb	פֵּרֵט	פירט|verb	by hand: to detail
-3869	חתן	noun	חָתָן	חתן|noun,חתן|verb	by hand: a groom
-3870	לסת	noun	לֶסֶת	לסת|noun	
-3871	החנה	verb	הֶחְנָה	החנה|verb	
-3872	רוזן	noun	רוֹזֵן	רוזן|noun	by hand: a count
-3873	מוסמך	adj	מֻסְמָךְ	הוסמך|verb	by hand: certified
-3874	פיקניק	noun	פִּיקְנִיק	פיקניק|noun	
-3875	קדום	adj	קָדוּם	קדום|adj,קדום|noun	
-3876	מסורתי	adj	מָסׇרְתִּי	מסורתי|adj,מסרתי|adj	
-3877	מוערך	adj	מֻעֲרָךְ	הוערך|verb	by hand: appreciated
-3878	נטל~2	noun	נֵטֶל	נטל|noun	
-3879	לכוד	adj	לָכוּד	לכוד|adj,לכוד|noun	
-3880	קלוש	adj	קָלוּשׁ	קלוש|adj	by hand: faint
-3881	הידד	intj	הֵידָד	הידד|func,הידד|noun	by hand: hooray
-3882	הסדר	noun	הֶסְדֵּר	הסדר|noun	by hand: an arrangement
-3883	דלפק	noun	דֶּלְפֵּק	דלפק|noun	
-3884	נטול	adj	נָטוּל	נטול|adj,נטול|func	
-3885	מחאה	noun	מְחָאָה	מחאה|noun	
-3886	קשקש	verb	קִשְׁקֵשׁ	קשקש|verb	
-3887	עטלף	noun	עֲטַלֵּף	עטלף|noun	
-3888	ביים	verb	בִּיֵּם	ביים|verb	
-3889	זריחה	noun	זְרִיחָה	זריחה|noun	
-3890	אבד	verb	אָבַד	אבד|verb,אבד|adj	
-3891	חתיך~2	noun	חָתִיךְ	חתיך|noun	
-3892	יריד	noun	יָרִיד	יריד|noun	by hand: a fair
-3893	הסעה	noun	הַסָּעָה	הסעה|noun	
-3894	תומך	noun	תּוֹמֵךְ	תומך|noun,תומך|adj	by hand: a supporter
-3895	הידק	verb	הִדֵּק	הידק|verb	
-3896	סדק	noun	סֶדֶק	סדק|noun	
-3897	שווא	noun	שָׁוְא	שווא|noun	by hand: vain (לשווא)
-3898	עגיל	noun	עָגִיל	עגיל|noun	by hand: an earring
-3899	צאצא	noun	צֶאֱצָא	צאצא|noun	
-3900	סקי	noun	סְקִי	סקי|noun,סקי|adj	by hand: ski
-3901	מסור	adj	מָסוּר	מסור|adj	
-3902	דקירה	noun	דְּקִירָה	דקירה|noun	
-3903	השכיר	verb	הִשְׂכִּיר	השכיר|verb	
-3904	קשקוש	noun	קִשְׁקוּשׁ	קשקוש|noun	
-3905	לובי	noun	לוֹבִּי	לובי|noun,לובי|adj	
-3906	בינוני	adj	בֵּינוֹנִי	בינוני|adj	
-3907	לכלוך	noun	לִכְלוּךְ	לכלוך|noun	
-3908	זוועה	noun	זְוָעָה	זוועה|noun	
-3909	צומת	noun	צֹמֶת	צומת|noun,צמת|noun	
-3910	שליט	noun	שַׁלִּיט	שליט|noun,שליט|adj	
-3911	כימיה	noun	כִימְיָה	כימיה|noun	
-3912	הווה	noun	הוֹוֶה	הווה|noun	
-3913	צבר	verb	צָבַר	צבר|verb	
-3914	פוטנציאלי	adj	פּוֹטֶנְצְיָאלִי	פוטנציאלי|adj	
-3915	שטיפה	noun	שְׁטִיפָה	שטיפה|noun	
-3916	טוסט	noun	טוֹסְט	טוסט|noun	
-3917	משולש	adj	מְשֻׁלָּשׁ	משולש|adj	by hand: triangular, a triangle
-3918	תחבורה	noun	תַּחְבּוּרָה	תחבורה|noun	
-3919	גילח	verb	גִּלֵּחַ	גילח|verb	
-3920	פזיז	adj	פָּזִיז	פזיז|adj	by hand: reckless
-3921	התחייבות	noun	הִתְחַיְּבוּת	התחייבות|noun	
-3922	מבוהל	adj	מְבֹהָל	מבוהל|adj	by hand: frightened
-3923	צדפה	noun	צְדָפָה	צדפה|noun	by hand: a shell
-3924	שתוי	adj	שָׁתוּי	שתוי|verb,שתוי|adj	by hand: drunk
-3925	קש	noun	קַשׁ	קש|noun	
-3926	מחבל	noun	מְחַבֵּל	מחבל|noun	
-3927	מחלק	noun	מַחְלָק	מחלק|noun	by hand: a (police) division
-3928	נאחז	verb	נֶאֱחַז	נאחז|verb	
-3929	לבב	noun	לֵבָב	לבב|noun	
-3930	סנטימטר	noun	סֶנְטִימֵטֶר	סנטימטר|noun	
-3931	התעמלות	noun	הִתְעַמְּלוּת	התעמלות|noun	
-3932	מרד	noun	מֶרֶד	מרד|noun	
-3933	כוונת	noun	כַּוֶּנֶת	כוונת|noun	
-3934	חותם	noun	חוֹתָם	חותם|noun	by hand: a seal
-3935	מכדי	conj	מִכְּדֵי	מכדי|func,מכדי|verb	by hand: too … to
-3936	תנוחה	noun	תְּנוּחָה	תנוחה|noun	
-3937	מיקם	verb	מִקֵּם	מיקם|verb	
-3938	נגוע	adj	נָגוּעַ	נגוע|verb	by hand: infected
-3939	ממילא	adv	מִמֵּילָא	ממילא|func	by hand: anyway
-3940	אגודל	noun	אֲגוּדָל	אגודל|noun	
-3941	נבואה	noun	נְבוּאָה	נבואה|noun	
-3942	מומחיות	noun	מֻמְחִיּוּת	מומחיות|noun	
-3943	רמאי	noun	רַמַּאי	רמאי|noun,רמאי|verb	by hand: a cheat
-3944	קקי	noun	קָקִי	קקי|noun	
-3945	מעורב~2	adj	מְעֹרָב	מעורב|adj	
-3946	מאבטח	noun	מְאַבְטֵחַ	מאבטח|noun	by hand: a security guard
-3947	עגבנייה	noun	עַגְבָנִיָּה	עגבנייה|noun,עגבניה|noun	
-3948	כווייה	noun	כְּוִיָּה	כווייה|noun	by hand: a burn
-3949	גלריה	noun	גָּלֶרְיָה	גלריה|noun	
-3950	קשיח	adj	קָשִׁיחַ	קשיח|adj	
-3951	רימון	noun	רִמּוֹן	רימון|noun,רמון|noun	
-3952	שקוע	adj	שָׁקוּעַ	שקוע|verb	by hand: sunk, absorbed
-3953	נענש	verb	נֶעֱנַשׁ	נענש|verb,נענש|noun	
-3954	חסין	adj	חָסִין	חסין|adj	by hand: immune
-3955	מעוות	adj	מְעֻוָּת	מעוות|adj	by hand: distorted
-3956	נמכר	verb	נִמְכַּר	נמכר|verb	
-3957	התניע	verb	הִתְנִיעַ	התניע|verb	
-3958	נמלה	noun	נְמָלָה	נמלה|noun	
-3959	ליטר	noun	לִיטֶר	ליטר|noun	
-3960	מסווג	adj	מְסֻוָּג	מסווג|adj	by hand: classified
-3961	סנאט	noun	סֶנָאט	סנאט|noun	
-3962	שיתק	verb	שִׁתֵּק	שיתק|verb	
-3963	שמור	adj	שָׁמוּר	שמור|verb,שמור|adj	by hand: kept, reserved
-3964	פלוס	noun	פְּלוּס	פלוס|noun	by hand: plus
-3965	שט	verb	שָׁט	שט|verb	
-3966	המצאה	noun	הַמְצָאָה	המצאה|noun	
-3967	אומן~2	adj	אוֹמֵן	אומן|adj	
-3968	תחייה	noun	תְּחִיָּה	תחייה|noun	
-3969	רנטגן	noun	רֶנְטְגֶן	רנטגן|noun,רנטגן|adj	by hand: an X-ray
-3970	גרם~2	noun	גְּרָם	גרם|noun	
-3971	חולל	verb	חוֹלֵל	חולל|verb	
-3972	שובך	noun	שׁוֹבָךְ	שובך|noun	
-3973	תלש	verb	תָּלַשׁ	תלש|verb	
-3974	שניה	intj	שְׁנִיָּה	שניה|func,שניה|noun	
-3975	צנצנת	noun	צִנְצֶנֶת	צנצנת|noun	
-3976	יווני	adj	יְוָנִי	יווני|adj,יווני|noun,יוני|adj,יוני|noun	
-3977	שיעול	noun	שִׁעוּל	שיעול|noun	by hand: a cough
-3978	כלבלב	noun	כְּלַבְלַב	כלבלב|noun	
-3979	רפובליקה	noun	רֶפּוּבְּלִיקָה	רפובליקה|noun	
-3980	סיבך	verb	סִבֵּךְ	סיבך|verb	
-3981	שפל	noun	שֵׁפֶל	שפל|noun	by hand: a low point
-3982	כעבור	prep	כַּעֲבֹר	כעבור|func	by hand: after (a time)
-3983	התכנס	verb	הִתְכַּנֵּס	התכנס|verb	
-3984	הריע	verb	הֵרִיעַ	הריע|verb	
-3985	סנטר	noun	סַנְטֵר	סנטר|noun	
-3986	בזאת	adv	בָּזֹאת	בזאת|func	
-3987	עובר	noun	עֻבָּר	עובר|noun	by hand: a fetus
-3988	עורב	noun	עוֹרֵב	עורב|noun	
-3989	גלות	noun	גָּלוּת	גלות|noun	
-3990	מילט	verb	מִלֵּט	מילט|verb	
-3991	שלד	noun	שֶׁלֶד	שלד|noun	
-3992	משולב	adj	מְשֻׁלָּב	שולב|verb	by hand: combined
-3993	עתידי	adj	עֲתִידִי	עתידי|adj	
-3994	עבה	adj	עָבֶה	עבה|adj,עבה|verb	
-3995	התקלקל	verb	הִתְקַלְקֵל	התקלקל|verb	
-3996	מגש	noun	מַגָּשׁ	מגש|noun,מגש|verb	
-3997	מפסידן	noun	מַפְסִידָן	מפסידן|noun	
-3998	דביק	adj	דָּבִיק	דביק|adj	
-3999	תם	verb	תַּם	תם|verb,תם|adj	
-4000	קליפה	noun	קְלִפָּה	קליפה|noun	by hand: a peel
-4001	צחצח	verb	צִחְצֵחַ	צחצח|verb	
-4002	מרובה	adj	מְרֻבֶּה	מרובה|adj	by hand: multiple
-4003	תורה	noun	תּוֹרָה	תורה|noun	
-4004	הורעל	verb	הֻרְעַל	הורעל|verb	
-4005	הטרדה	noun	הַטְרָדָה	הטרדה|noun	
-4006	כרע	verb	כָּרַע	כרע|verb	
-4007	הניף	verb	הֵנִיף	הניף|verb	
-4008	תיכף	adv	תֵּכֶף	תיכף|func	by hand: soon
-4009	נשען	verb	נִשְׁעַן	נשען|verb	
-4010	שושלת	noun	שׁוֹשֶׁלֶת	שושלת|noun	by hand: a dynasty
-4011	מנגנון	noun	מַנְגָּנוֹן	מנגנון|noun	
-4012	פירש	verb	פֵּרֵשׁ	פירש|verb	
-4013	מסתורין	noun	מִסְתּוֹרִין	מסתורין|noun	by hand: mystery
-4014	מוטעה	adj	מֻטְעֶה	הוטעה|verb	by hand: mistaken
-4015	הלביש	verb	הִלְבִּישׁ	הלביש|verb,הלביש|noun	
-4016	אדיבות	noun	אֲדִיבוּת	אדיבות|noun	
-4017	מקושר	adj	מְקֻשָּׁר	קושר|verb	by hand: connected
-4018	ניצוץ	noun	נִיצוֹץ	ניצוץ|noun	
-4019	מזדמן	adj	מִזְדַּמֵּן	מזדמן|adj,מזדמן|noun	
-4020	ברק	noun	בָּרָק	ברק|noun	
-4021	מחיצה	noun	מְחִצָּה	מחיצה|noun	
-4022	סדין	noun	סָדִין	סדין|noun	
-4023	ביון	noun	בִּיּוּן	ביון|noun	by hand: intelligence (spying)
-4024	ליטף	verb	לִטֵּף	ליטף|verb	
-4025	ליהק	verb	לִהֵק	ליהק|verb	
-4026	אירוני	adj	אִירוֹנִי	אירוני|adj	
-4027	טרף~2	verb	טָרַף	טרף|verb	
-4028	רענן	verb	רִעְנֵן	רענן|verb	
-4029	חתלתול	noun	חֲתַלְתּוּל	חתלתול|noun,חתלתול|adj	
-4030	אינטימי	adj	אִינְטִימִי	אינטימי|adj	by hand: intimate
-4031	פעימה	noun	פְּעִימָה	פעימה|noun	
-4032	יישב	verb	יִשֵּׁב	יישב|verb	
-4033	אסטרונאוט	noun	אַסְטְרוֹנָאוּט	אסטרונאוט|noun,אסטרונאוט|adj	
-4034	התנקשות	noun	הִתְנַקְּשׁוּת	התנקשות|noun	
-4035	עגול	adj	עָגֹל	עגול|adj,עגול|noun	
-4036	הדוק	adj	הָדוּק	הדוק|adj	by hand: tight
-4037	קישוט	noun	קִשּׁוּט	קישוט|noun	
-4038	עיוור~2	noun	עִוֵּר	עיוור|noun	
-4039	צעיף	noun	צָעִיף	צעיף|noun	
-4040	מחילה	noun	מְחִילָה	מחילה|noun,מחילה|func	by hand: forgiveness
-4041	אוכלוסייה	noun	אֻכְלוּסִיָּה	אוכלוסייה|noun	
-4042	הגינות	noun	הֲגִינוּת	הגינות|noun,הגינות|adj	by hand: fairness
-4043	נגיף	noun	נְגִיף	נגיף|noun	
-4044	מילוי	noun	מִלּוּי	מילוי|noun	
-4045	שנתי	adj	שְׁנָתִי	שנתי|adj	
-4046	פיננסי	adj	פִינַנְסִי	פיננסי|adj	by hand: financial
-4047	צח	adj	צַח	צח|adj	
-4048	השקיף	verb	הִשְׁקִיף	השקיף|verb	
-4049	יוגה	noun	יוֹגָה	יוגה|noun	by hand: yoga
-4050	ראי	noun	רְאִי	ראי|noun	
-4051	הסתפק	verb	הִסְתַּפֵּק	הסתפק|verb	
-4052	רקדנית	noun	רַקְדָנִית	רקדנית|noun	
-4053	בפועל	adv	בְּפֹעַל	בפועל|noun,בפועל|func	by hand: in practice
-4054	חפירה	noun	חֲפִירָה	חפירה|noun	
-4055	תיאבון	noun	תֵּאָבוֹן	תיאבון|noun	
-4056	צבוע	adj	צָבוּעַ	צבוע|adj	
-4057	כס	noun	כֵּס	כס|noun	
-4058	חימום	noun	חִמּוּם	חימום|noun	
-4059	התמחות	noun	הִתְמַחוּת	התמחות|noun	by hand: specialization, an internship
-4060	לטיני	adj	לָטִינִי	לטינים|noun	by hand: Latin
-4061	קיצץ	verb	קִצֵּץ	קיצץ|verb	
-4062	רכישה	noun	רְכִישָׁה	רכישה|noun	
-4063	ספור	adj	סָפוּר	ספור|adj	by hand: few: ספורים
-4064	סקרנות	noun	סַקְרָנוּת	סקרנות|noun	
-4065	הסיט	verb	הֵסִיט	הסיט|verb	
-4066	מוצף	adj	מוּצָף	הוצף|verb	by hand: flooded
-4067	מטפל	noun	מְטַפֵּל	מטפל|noun,מטפל|verb	
-4068	מאפה	noun	מַאֲפֶה	מאפה|noun	
-4069	צבעוני	adj	צִבְעוֹנִי	צבעוני|adj	
-4070	מקסימום	noun	מַקְסִימוּם	מקסימום|noun,מקסימום|func	
-4071	חוסל	verb	חֻסַּל	חוסל|verb	by hand: was eliminated
-4072	התמלא	verb	הִתְמַלֵּא	התמלא|verb	
-4073	דגול	adj	דָּגוּל	דגול|verb	by hand: eminent
-4074	שכפל	verb	שִׁכְפֵּל	שכפל|verb	
-4075	כיפה	noun	כִּפָּה	כיפה|noun	
-4076	סטייה	noun	סְטִיָּה	סטייה|noun	by hand: a deviation
-4077	הסתער	verb	הִסְתַּעֵר	הסתער|verb	
-4078	זיעה	noun	זֵעָה	זיעה|noun,זעה|noun	
-4079	סצינה	noun	סְצֵנָה	סצינה|noun	by hand: a scene
-4080	זרימה	noun	זְרִימָה	זרימה|noun	by hand: a flow
-4081	האריך	verb	הֶאֱרִיךְ	האריך|verb	
-4082	פלפל	noun	פִּלְפֵּל	פלפל|noun	
-4083	גדוד	noun	גְּדוּד	גדוד|noun,גדוד|adj	by hand: a battalion
-4084	במו	prep	בְּמוֹ	במו|func	
-4085	השקה	verb	הִשְׁקָה	השקה|verb	
-4086	מסתור	noun	מִסְתּוֹר	מסתור|noun	by hand: a hiding place
-4087	חלקלק	adj	חֲלַקְלַק	חלקלק|adj	
-4088	כתום	adj	כָּתֹם	כתום|adj,כתום|noun	
-4089	מיסטי	adj	מִיסְטִי	מיסטי|adj,מיסטי|noun	by hand: mystic
-4090	סמסטר	noun	סֵמֶסְטֶר	סמסטר|noun	
-4091	נעלה	adj	נַעֲלֶה	נעלה|adj	
-4092	מוסתר	adj	מֻסְתָּר	הוסתר|verb	by hand: hidden
-4093	פיקח~2	adj	פִּקֵּחַ	פיקח|adj	
-4094	קיצור	noun	קִצּוּר	קיצור|noun	
-4095	עלות	noun	עֲלוּת	עלות|noun	
-4096	ערפל	noun	עֲרָפֶל	ערפל|noun	
-4097	הסתמך	verb	הִסְתַּמֵּךְ	הסתמך|verb	
-4098	עיסוי	noun	עִסּוּי	עיסוי|noun	by hand: a massage
-4099	נבע	verb	נָבַע	נבע|verb	
-4100	המוני	adj	הֲמוֹנִי	המוני|adj	
-4101	הרגל	noun	הֶרְגֵּל	הרגל|noun	
-4102	אסם	noun	אָסָם	אסם|noun	
-4103	שביתה	noun	שְׁבִיתָה	שביתה|noun	
-4104	חיוב	noun	חִיּוּב	חיוב|noun	
-4105	סטודיו	noun	סְטוּדְיוֹ	סטודיו|noun	by hand: a studio
-4106	שפיות	noun	שְׁפִיּוּת	שפיות|noun	
-4107	הגשה	noun	הַגָּשָׁה	הגשה|noun	
-4108	קונצרט	noun	קוֹנְצֵרְט	קונצרט|noun	
-4109	שיבש	verb	שִׁבֵּשׁ	שיבש|verb	
-4110	קנאי	adj	קַנַּאי	קנאי|adj	
-4111	מכולת	noun	מַכֹּלֶת	מכולת|noun	
-4112	התחלף	verb	הִתְחַלֵּף	התחלף|verb	
-4113	טרחה	noun	טִרְחָה	טרחה|noun	by hand: trouble
-4114	משובח	adj	מְשֻׁבָּח	משובח|adj	by hand: excellent
-4115	שעמם	verb	שִׁעְמֵם	שעמם|verb,שיעמם|verb	
-4116	טמן	verb	טָמַן	טמן|verb	
-4117	הונה	verb	הוֹנָה	הונה|verb	
-4118	אימוץ	noun	אִמּוּץ	אימוץ|noun	
-4119	קירר	verb	קֵרֵר	קירר|verb,קרר|verb	
-4120	ממוקם	adj	מְמֻקָּם	מוקם|verb	by hand: located
-4121	ממונה	noun	מְמֻנֶּה	ממונה|noun	by hand: a person in charge
-4122	פרס~2	verb	פָּרַס	פרס|verb	
-4123	הודי	adj	הוֹדִי	הודי|adj	by hand: Indian
-4124	רגישות	noun	רְגִישׁוּת	רגישות|noun	
-4125	התפזר	verb	הִתְפַּזֵּר	התפזר|verb	
-4126	קומדיה	noun	קוֹמֶדְיָה	קומדיה|noun	
-4127	סודיות	noun	סוֹדִיּוּת	סודיות|noun	
-4128	שגיאה	noun	שְׁגִיאָה	שגיאה|noun	
-4129	בידר	verb	בִּדֵּר	בידר|verb	by hand: to entertain
-4130	הודאג	verb	הֻדְאַג	הודאג|verb	
-4131	שרוול	noun	שַׁרְווּל	שרוול|noun	
-4132	נוקשה	adj	נֻקְשֶׁה	נוקשה|adj	by hand: rigid
-4133	נוסף~2	verb	נוֹסַף	נוסף|verb	
-4134	שבח	noun	שֶׁבַח	שבח|noun,שבח|verb	
-4135	צלול	adj	צָלוּל	צלול|adj	
-4136	אונייה	noun	אֳנִיָּה	אונייה|noun,אניה|noun	
-4137	פיזיקה	noun	פִיזִיקָה	פיזיקה|noun	
-4138	אינסופי	adj	אֵינְסוֹפִי	אינסופי|adj	
-4139	נחתך	verb	נֶחֱתַךְ	נחתך|verb	
-4140	כימיקל	noun	כִימִיקָל	כימיקל|noun	by hand: a chemical
-4141	שפעת	noun	שַׁפַּעַת	שפעת|noun	
-4142	התגאה	verb	הִתְגָּאָה	התגאה|verb	
-4143	קריין	noun	קַרְיָן	קריין|noun	
-4144	צדדי	adj	צְדָדִי	צדדי|adj	
-4145	גיס	noun	גִּיס	גיס|noun,גיס|verb	
-4146	נסבל	adj	נִסְבָּל	נסבל|verb,נסבל|adj	by hand: bearable
-4147	קיפל	verb	קִפֵּל	קיפל|verb	
-4148	אבחנה	noun	אַבְחָנָה	אבחנה|noun	
-4149	סעד	verb	סָעַד	סעד|verb	
-4150	חלופי	adj	חֲלוּפִי	חלופי|adj	by hand: alternative
-4151	שגשג	verb	שִׂגְשֵׂג	שגשג|verb	
-4152	הכעיס	verb	הִכְעִיס	הכעיס|verb	
-4153	פיפי	noun	פִּיפִּי	פיפי|noun	
-4154	מאכל	noun	מַאֲכָל	מאכל|noun,מאכל|adj	
-4155	שכירות	noun	שְׂכִירוּת	שכירות|noun	by hand: rent
-4156	התייעץ	verb	הִתְיַעֵץ	התייעץ|verb	
-4157	סרסור	noun	סַרְסוּר	סרסור|noun	by hand: a pimp
-4158	תוכן	noun	תֹּכֶן	תוכן|noun,תוכן|adj,תכן|noun	
-4159	הושפע	verb	הֻשְׁפַּע	הושפע|verb	
-4160	הבזק	noun	הֶבְזֵק	הבזק|noun	
-4161	שטוח	adj	שָׁטוּחַ	שטוח|adj	
-4162	ממשי	adj	מַמָּשִׁי	ממשי|adj	by hand: real
-4163	מנהג	noun	מִנְהָג	מנהג|noun	
-4164	חזקה	noun	חֲזָקָה	חזקה|noun	by hand: a presumption (בחזקת)
-4165	פוסטר	noun	פּוֹסְטֶר	פוסטר|noun	by hand: a poster
-4166	שישי	adj	שִׁשִּׁי	שישי|adj,ששי|adj	
-4167	אקס	noun	אֶקְס	אקס|noun,אקס|func	by hand: an ex
-4168	הנדסה	noun	הַנְדָּסָה	הנדסה|noun	
-4169	אחיזה	noun	אֲחִיזָה	אחיזה|noun	
-4170	אורגני	adj	אוֹרְגָּנִי	אורגני|adj	
-4171	סלולר	noun	סֶלוּלָר	סלולר|noun	
-4172	קירח	adj	קֵרֵחַ	קירח|adj,קירח|noun	
-4173	צבי	noun	צְבִי	צבי|noun	
-4174	גנגסטר	noun	גַּנְגְסְטֶר	גנגסטר|adj,גנגסטר|noun	by hand: a gangster
-4175	סחיטה	noun	סְחִיטָה	סחיטה|noun	by hand: extortion
-4176	רעם	noun	רַעַם	רעם|noun	
-4177	בדידות	noun	בְּדִידוּת	בדידות|noun	
-4178	נשיאות	noun	נְשִׂיאוּת	נשיאות|noun	
-4179	משמעת	noun	מִשְׁמַעַת	משמעת|noun	
-4180	הבדיל	verb	הִבְדִּיל	הבדיל|verb	
-4181	פנסיה	noun	פֶּנְסִיָּה	פנסיה|noun	
-4182	באולינג	noun	בָּאוּלִינְגּ	באולינג|noun	
-4183	מדור	noun	מָדוֹר	מדור|noun	by hand: a section
-4184	מאורה	noun	מְאוּרָה	מאורה|noun	by hand: a lair
-4185	מסומם	adj	מְסֻמָּם	מסומם|adj	
-4186	דובדבן	noun	דֻּבְדְּבָן	דובדבן|noun	
-4187	דיו	noun	דְּיוֹ	דיו|noun	
-4188	מסירה	noun	מְסִירָה	מסירה|noun	
-4189	קריר	adj	קָרִיר	קריר|adj	
-4190	נמס	verb	נָמַס	נמס|verb	
-4191	זוהר	adj	זוֹהֵר	זוהר|adj	
-4192	מיומן	adj	מְיֻמָּן	מיומן|adj	
-4193	אימייל	noun	אִימֵיְל	אימייל|noun	
-4194	שבוי	noun	שָׁבוּי	שבוי|noun,שבוי|adj	
-4195	התנתק	verb	הִתְנַתֵּק	התנתק|verb	
-4196	אלכוהוליסט	noun	אַלְכּוֹהוֹלִיסְט	אלכוהוליסט|adj,אלכוהוליסט|noun	by hand: an alcoholic
-4197	סעודה	noun	סְעוּדָה	סעודה|noun	
-4198	קריסטל	noun	קְרִיסְטָל	קריסטל|noun,קריסטל|adj	by hand: crystal
-4199	אספירין	noun	אַסְפִּירִין	אספירין|noun	
-4200	תערובת	noun	תַּעֲרֹבֶת	תערובת|noun	
-4201	ניזון	verb	נִזּוֹן	ניזון|verb	by hand: to feed on
-4202	היקף	noun	הֶקֵּף	היקף|noun	
-4203	תרחיש	noun	תַּרְחִישׁ	תרחיש|noun	
-4204	שיפור	noun	שִׁפּוּר	שיפור|noun	
-4205	שליש	noun	שְׁלִישׁ	שליש|noun	by hand: a third
-4206	מחבוא	noun	מַחְבּוֹא	מחבוא|noun	
-4207	אלמוני	adj	אַלְמוֹנִי	אלמוני|adj	
-4208	גאולה	noun	גְּאֻלָּה	גאולה|noun	
-4209	שמיני	adj	שְׁמִינִי	שמיני|adj	
-4210	עיין	verb	עִיֵּן	עיין|verb	
-4211	רקדן	noun	רַקְדָן	רקדן|noun	
-4212	סירנה	noun	סִירֶנָה	סירנה|noun	by hand: a siren
-4213	מצרך	noun	מִצְרָךְ	מצרך|noun	
-4214	דיגיטלי	adj	דִּיגִיטָלִי	דיגיטלי|adj	
-4215	נפנף	verb	נִפְנֵף	נפנף|verb	
-4216	הבעה	noun	הַבָּעָה	הבעה|noun	
-4217	סקר	noun	סֶקֶר	סקר|noun	
-4218	מיין	verb	מִיֵּן	מיין|verb	
-4219	סנאי	noun	סְנָאִי	סנאי|noun	
-4220	חוטף	noun	חוֹטֵף	חוטף|noun	by hand: a kidnapper
-4221	גלישה	noun	גְּלִישָׁה	גלישה|noun	
-4222	כיור	noun	כִּיּוֹר	כיור|noun	
-4223	מחסור	noun	מַחְסוֹר	מחסור|noun	
-4224	עמידה	noun	עֲמִידָה	עמידה|noun	
-4225	קלי	noun	קָלִי	קלי|noun	
-4226	התיש	verb	הִתִּישׁ	התיש|verb	
-4227	כרכרה	noun	כִּרְכָּרָה	כרכרה|noun	
-4228	נשר	verb	נָשַׁר	נשר|verb,נשר|adj	
-4229	נרקומן	noun	נַרְקוֹמָן	נרקומן|noun	
-4230	מופת	noun	מוֹפֵת	מופת|noun	
-4231	מרכיב	noun	מַרְכִּיב	מרכיב|noun	
-4232	סילון	noun	סִילוֹן	סילון|noun	
-4233	חיסרון	noun	חִסָּרוֹן	חיסרון|noun,חסרון|noun	
-4234	התאפק	verb	הִתְאַפֵּק	התאפק|verb	
-4235	מחיאות	noun	מְחִיאוֹת	מחיאות|noun	by hand: clapping (מחיאות כפיים)
-4236	יושר	noun	יֹשֶׁר	יושר|noun	
-4237	התנדנד	verb	הִתְנַדְנֵד	התנדנד|verb	
-4238	עדשה	noun	עֲדָשָׁה	עדשה|noun	
-4239	מחה	verb	מִחָה	מחה|verb	by hand: to protest
-4240	פריחה	noun	פְּרִיחָה	פריחה|noun	
-4241	תזמורת	noun	תִּזְמֹרֶת	תזמורת|noun	
-4242	נבדק	verb	נִבְדַּק	נבדק|verb	
-4243	מפוקפק	adj	מְפֻקְפָּק	מפוקפק|adj	by hand: dubious
-4244	פסק~2	verb	פָּסַק	פסק|verb	homographs: פָּסַק פִּסֵּק פֻּסַּק
-4245	תווית	noun	תָּוִית	תווית|noun	
-4246	תחזוקה	noun	תַּחְזוּקָה	תחזוקה|noun	
-4247	מסמר	noun	מַסְמֵר	מסמר|noun	
-4248	גוון	noun	גָּוֶן	גוון|noun	by hand: a shade
-4249	דום	noun	דּוֹם	דום|noun	by hand: standstill (דום לב, דום!)
-4250	טורניר	noun	טוּרְנִיר	טורניר|noun	by hand: a tournament
-4251	הצטלם	verb	הִצְטַלֵּם	הצטלם|verb	
-4252	נפוח	adj	נָפוּחַ	נפוח|adj	
-4253	פאזל	noun	פָּאזֶל	פאזל|noun	by hand: a puzzle
-4254	הלהיב	verb	הִלְהִיב	הלהיב|verb	
-4255	סגל	noun	סֶגֶל	סגל|noun,סגל|verb	by hand: staff
-4256	גבורה	noun	גְּבוּרָה	גבורה|noun	by hand: heroism
-4257	שיקוי	noun	שִׁקּוּי	שיקוי|noun	by hand: a potion
-4258	זעזוע	noun	זַעֲזוּעַ	זעזוע|noun	
-4259	משורר	noun	מְשׁוֹרֵר	משורר|noun	
-4260	שחט	verb	שָׁחַט	שחט|verb	
-4261	שיקום	noun	שִׁקּוּם	שיקום|noun	by hand: rehabilitation
-4262	מחיה	noun	מִחְיָה	מחיה|noun	
-4263	פופקורן	noun	פּוֹפְּקוֹרְן	פופקורן|noun	by hand: popcorn
-4264	צופן	noun	צֹפֶן	צופן|noun	by hand: a code
-4265	החתים	verb	הֶחְתִּים	החתים|verb	by hand: to have sign
-4266	גזעני	adj	גִּזְעָנִי	גזעני|adj	
-4267	רקוב	adj	רָקוּב	רקוב|adj,רקוב|noun	
-4268	נקלע	verb	נִקְלַע	נקלע|verb	
-4269	אגורה	noun	אֲגוֹרָה	אגורה|noun	
-4270	שחצן	adj	שַׁחֲצָן	שחצן|adj	by hand: arrogant
-4271	שבץ	noun	שָׁבָץ	שבץ|noun	
-4272	הושיב	verb	הוֹשִׁיב	הושיב|verb	
-4273	עיכל	verb	עִכֵּל	עיכל|verb	
-4274	סיב	noun	סִיב	סיב|noun	
-4275	טוראי	noun	טוּרַאי	טוראי|noun	
-4276	התייבש	verb	הִתְיַבֵּשׁ	התייבש|verb	
-4277	דיל	noun	דִּיל	דיל|noun	by hand: a deal
-4278	מעוצבן	adj	מְעֻצְבָּן	עוצבן|verb	by hand: annoyed
-4279	פרע	verb	פָּרַע	פרע|verb	
-4280	הפליא	verb	הִפְלִיא	הפליא|verb	
-4281	המחאה	noun	הַמְחָאָה	המחאה|noun	by hand: a cheque
-4282	מבוך	noun	מָבוֹךְ	מבוך|noun	
-4283	זירז	verb	זֵרֵז	זירז|verb	
-4284	אצילי	adj	אֲצִילִי	אצילי|adj	by hand: noble
-4285	כייף	verb	כִּיֵּף	כייף|verb	
-4286	לגם	verb	לָגַם	לגם|verb	
-4287	תחבושת	noun	תַּחְבֹּשֶׁת	תחבושת|noun	
-4288	המעיט	verb	הִמְעִיט	המעיט|verb	
-4289	הצילו	intj	הַצִּילוּ!	הצילו|func	
-4290	תיעד	verb	תִּעֵד	תיעד|verb	
-4291	דמיוני	adj	דִּמְיוֹנִי	דמיוני|adj	
-4292	הדגיש	verb	הִדְגִּישׁ	הדגיש|verb	
-4293	סבב	noun	סֶבֶב	סבב|noun	
-4294	קרש	noun	קֶרֶשׁ	קרש|noun	
-4295	פלוגה	noun	פְּלֻגָּה	פלוגה|noun,פלגה|noun	
-4296	ניצב	verb	נִצַּב	ניצב|verb,ניצב|adj,נצב|verb	
-4297	נגינה	noun	נְגִינָה	נגינה|noun	
-4298	תפקוד	noun	תִּפְקוּד	תפקוד|noun	by hand: functioning
-4299	מבולגן	adj	מְבֻלְגָּן	בולגן|verb	by hand: messy
-4300	המיר	verb	הֵמִיר	המיר|verb	
-4301	קבוצתי	adj	קְבוּצָתִי	קבוצתי|adj	
-4302	מגנטי	adj	מַגְנֵטִי	מגנטי|adj	
-4303	פחם	noun	פֶּחָם	פחם|noun	
-4304	ריגול	noun	רִגּוּל	ריגול|noun	
-4305	קומי	adj	קוֹמִי	קומי|adj,קומי|noun	
-4306	פוני	noun	פּוֹנִי	פוני|noun,פוני|adj	by hand: a pony
-4307	אווז	noun	אֲוָז	אווז|noun	
-4308	דקות	noun	דַּקּוּת	דקות|noun	
-4309	לאנשהו	adv	לְאָנְשֶׁהוּ	לאנשהו|func	by hand: (to) somewhere
-4310	צואה	noun	צוֹאָה	צואה|noun	
-4311	הרוג	noun	הָרוּג	הרוג|noun,הרוג|adj	
-4312	הורמון	noun	הוֹרְמוֹן	הורמון|noun	by hand: a hormone
-4313	תות	noun	תּוּת	תות|noun	
-4314	מום	noun	מוּם	מום|noun	
-4315	גרוטאה	noun	גְּרוּטָאָה	גרוטאה|noun	
-4316	חלקי	adj	חֶלְקִי	חלקי|adj	
-4317	חמלה	noun	חֶמְלָה	חמלה|noun	
-4318	נבח	verb	נָבַח	נבח|verb	
-4319	פיכח	adj	פִּכֵּחַ	פיכח|adj	by hand: sober
-4320	נשמר	verb	נִשְׁמַר	נשמר|verb	
-4321	ריסס	verb	רִסֵּס	ריסס|verb	
-4322	מצויר	adj	מְצֻיָּר	צויר|verb,צויר|adj	by hand: drawn, animated
-4323	שיירה	noun	שַׁיָּרָה	שיירה|noun	
-4324	מערך	noun	מַעֲרָךְ	מערך|noun	
-4325	פחדן~2	noun	פַּחְדָן	פחדן|noun	
-4326	הדליף	verb	הִדְלִיף	הדליף|verb	by hand: to leak
-4327	מפותח	adj	מְפֻתָּח	פותח|verb	by hand: developed
-4328	שכן~2	verb	שָׁכַן	שכן|verb	
-4329	קטטה	noun	קְטָטָה	קטטה|noun	
-4330	קנדי	adj	קָנָדִי	קנדים|noun	by hand: Canadian
-4331	אשך	noun	אֶשֶׁךְ	אשך|noun	
-4332	מזנון	noun	מִזְנוֹן	מזנון|noun	
-4333	ארונית	noun	אֲרוֹנִית	ארונית|noun	by hand: a cabinet
-4334	התעייף	verb	הִתְעַיֵּף	התעייף|verb	
-4335	קאובוי	noun	קָאוּבּוֹי	קאובוי|noun	by hand: a cowboy
-4336	לן	verb	לָן	לן|verb,לן|func	
-4337	יממה	noun	יְמָמָה	יממה|noun	
-4338	ידני	adj	יְדָנִי	ידני|adj	
-4339	יושב	noun	יוֹשֵׁב	יושב|noun	
-4340	טקטי	adj	טַקְטִי	טקטי|adj	by hand: tactical
-4341	עזר~2	noun	עֵזֶר	עזר|noun	
-4342	נהם	verb	נָהַם	נהם|verb	
-4343	חלוקה	noun	חֲלֻקָּה	חלוקה|noun	
-4344	נגנב	verb	נִגְנַב	נגנב|verb	
-4345	משחה	noun	מִשְׁחָה	משחה|noun	
-4346	לינה	noun	לִינָה	לינה|noun	
-4347	ממוקד	adj	מְמֻקָּד	מוקד|verb,מוקד|adj	by hand: focused
-4348	תזוזה	noun	תְּזוּזָה	תזוזה|noun	
-4349	נגרר	verb	נִגְרַר	נגרר|verb	
-4350	גריל	noun	גְּרִיל	גריל|noun	by hand: a grill
-4351	הזדהה	verb	הִזְדַּהָה	הזדהה|verb	
-4352	הזיה	noun	הֲזָיָה	הזיה|noun,הזיה|adj	by hand: a hallucination
-4353	חיוור	adj	חִוֵּר	חיוור|adj	
-4354	תנין	noun	תַּנִּין	תנין|noun	
-4355	רכילות	noun	רְכִילוּת	רכילות|noun	
-4356	רווקה	noun	רַוָּקָה	רווקה|noun,רוקה|noun	
-4357	תסמונת	noun	תִּסְמֹנֶת	תסמונת|noun	
-4358	התלהבות	noun	הִתְלַהֲבוּת	התלהבות|noun	
-4359	מאוחד	adj	מְאֻחָד	אוחד|verb	by hand: united
-4360	שתל~2	noun	שֶׁתֶל	שתל|noun	by hand: an implant
-4361	היעלמות	noun	הֵעָלְמוּת	היעלמות|noun	
-4362	פסולת	noun	פְּסֹלֶת	פסולת|noun	
-4363	מדבקה	noun	מַדְבֵּקָה	מדבקה|noun	
-4364	הכשר	noun	הֶכְשֵׁר	הכשר|noun,הכשר|verb	
-4365	פרשה	noun	פָּרָשָׁה	פרשה|noun	
-4366	קיצוץ	noun	קִצּוּץ	קיצוץ|noun,קצוץ|noun	
-4367	מערבה	adv	מַעֲרָבָה	מערבה|func	by hand: westward
-4368	שוטה	noun	שׁוֹטֶה	שוטה|noun	
-4369	מזהה	noun	מְזַהֶה	מזהה|noun	by hand: an identifier
-4370	עלון	noun	עָלוֹן	עלון|noun	by hand: a leaflet
-4371	פטפט	verb	פִּטְפֵּט	פטפט|verb	
-4372	חיקה	verb	חִקָּה	חיקה|verb	
-4373	נכבד	adj	נִכְבָּד	נכבד|adj	by hand: respected
-4374	קלע~2	noun	קֶלַע	קלע|noun	
-4375	בדוי	adj	בָּדוּי	בדוי|verb	by hand: fictitious
-4376	טבל	verb	טָבַל	טבל|verb,טבל|noun	
-4377	סימם	verb	סִמֵּם	סימם|verb	
-4378	משי	noun	מֶשִׁי	משי|noun	
-4379	קנס	noun	קְנָס	קנס|noun	
-4380	עולל	verb	עוֹלֵל	עולל|verb	
-4381	התמוטטות	noun	הִתְמוֹטְטוּת	התמוטטות|noun	by hand: a collapse
-4382	מזח	noun	מֵזַח	מזח|noun	
-4383	מפל	noun	מַפָּל	מפל|noun	
-4384	מרקחת	noun	מִרְקַחַת	מרקחת|noun	by hand: a pharmacy (בית מרקחת)
-4385	פולש	noun	פּוֹלֵשׁ	פולש|noun	by hand: an intruder
-4386	מקולקל	adj	מְקֻלְקָל	מקולקל|adj	
-4387	מבוי	noun	מָבוֹי	מבוי|noun	by hand: an alley (מבוי סתום)
-4388	חוברת	noun	חוֹבֶרֶת	חוברת|noun	
-4389	נביא	noun	נָבִיא	נביא|noun	
-4390	רחבה	noun	רְחָבָה	רחבה|noun	
-4391	להוט	adj	לָהוּט	להוט|adj	
-4392	ייחל	verb	יִחֵל	ייחל|verb	
-4393	מצמץ	verb	מִצְמֵץ	מצמץ|verb,מיצמץ|verb	
-4394	תאווה	noun	תַּאֲוָה	תאווה|noun	
-4395	תוצרת	noun	תּוֹצֶרֶת	תוצרת|noun	
-4396	ניפץ	verb	נִפֵּץ	ניפץ|verb	
-4397	תזכורת	noun	תִּזְכֹּרֶת	תזכורת|noun	by hand: a reminder
-4398	מימש	verb	מִמֵּשׁ	מימש|verb	
-4399	הקיש	verb	הִקִּישׁ	הקיש|verb,הקיש|noun	
-4400	תקף~2	adj	תָּקֵף	תקף|adj	by hand: valid
-4401	הנחיה	noun	הַנְחָיָה	הנחיה|noun	by hand: an instruction
-4402	ירושה	noun	יְרֻשָּׁה	ירושה|noun	
-4403	בייחוד	adv	בְּיִחוּד	בייחוד|func	
-4404	פטמה	noun	פִּטְמָה	פטמה|noun	
-4405	נזקק	verb	נִזְקַק	נזקק|verb	
-4406	בייבי	noun	בֵּייבִּי	בייבי|func,בייבי|noun	by hand: baby
-4407	לוואי	noun	לְוַאי	לוואי|noun	by hand: side (תופעות לוואי)
-4408	פייה	noun	פֵיָה	פייה|noun	by hand: a fairy
-4409	מזוהם	adj	מְזֹהָם	מזוהם|adj	
-4410	נגד~2	noun	נַגָּד	נגד|noun	
-4411	לפיד	noun	לַפִּיד	לפיד|noun	
-4412	אטם	verb	אָטַם	אטם|verb	
-4413	סחרחורת	noun	סְחַרְחֹרֶת	סחרחורת|noun	
-4414	ילדון	noun	יַלְדוֹן	ילדון|noun	by hand: a little boy
-4415	אצטדיון	noun	אִצְטַדְיוֹן	אצטדיון|noun	
-4416	השכרה	noun	הַשְׂכָּרָה	השכרה|noun	
-4417	דר	verb	דָּר	דר|verb	
-4418	גפרור	noun	גַּפְרוּר	גפרור|noun	
-4419	יהיר	adj	יָהִיר	יהיר|adj	
-4420	ביסס	verb	בִּסֵּס	ביסס|verb	
-4421	מאפיין	noun	מְאַפְיֵן	מאפיין|noun	
-4422	ריבית	noun	רִבִּית	ריבית|noun,רבית|noun	
-4423	בכורה	noun	בְּכוֹרָה	בכורה|noun	by hand: a premiere
-4424	תיאם	verb	תֵּאֵם	תיאם|verb	
-4425	תמרן	verb	תִּמְרֵן	תמרן|verb	
-4426	איסור	noun	אִסּוּר	איסור|noun,אסור|noun	
-4427	טיפוסי	adj	טִיפּוּסִי	טיפוסי|adj	by hand: typical
-4428	פליט	noun	פָּלִיט	פליט|noun	
-4429	השתעשע	verb	הִשְׁתַּעְשֵׁעַ	השתעשע|verb	
-4430	חרמן	adj	חַרְמָן	חרמן|adj,חרמן|noun	
-4431	חיתוך	noun	חִתּוּךְ	חיתוך|noun	by hand: cutting
-4432	התעדכן	verb	הִתְעַדְכֵּן	התעדכן|verb	
-4433	מצגת	noun	מַצֶּגֶת	מצגת|noun	
-4434	כלוא	adj	כָּלוּא	כלוא|adj	
-4435	משנה~2	adv	מִשְׁנֶה	משנה|func	
-4436	רובע	noun	רֹבַע	רובע|noun	
-4437	השתווה	verb	הִשְׁתַּוָּה	השתווה|verb	
-4438	סכסוך	noun	סִכְסוּךְ	סכסוך|noun,סיכסוך|noun	
-4439	הובלה	noun	הוֹבָלָה	הובלה|noun	by hand: moving, transport
-4440	הרטיב	verb	הִרְטִיב	הרטיב|verb	
-4441	העיז	verb	הֵעִיז	העיז|verb	
-4442	ממד	noun	מֵמַד	ממד|noun,ממד|adj	
-4443	עישון	noun	עִשּׁוּן	עישון|noun	
-4444	רדיוס	noun	רַדְיוּס	רדיוס|noun	
-4445	עז~2	adj	עַז	עז|adj	
-4446	רימז	verb	רִמֵּז	רימז|verb	
-4447	חסוי	adj	חָסוּי	חסוי|adj	
-4448	סטרואיד	noun	סְטֵרוֹאִיד	סטרואיד|noun	by hand: a steroid
-4449	למעט	prep	לְמַעֵט	למעט|func	
-4450	חלבון	noun	חֶלְבּוֹן	חלבון|noun	
-4451	חרג	verb	חָרַג	חרג|verb	by hand: to exceed
-4452	משדר	noun	מַשְׁדֵּר	משדר|noun	by hand: a transmitter
-4453	ניקז	verb	נִקֵּז	ניקז|verb	
-4454	ביטחוני	adj	בִּטְחוֹנִי	ביטחוני|adj	
-4455	רוכב	noun	רוֹכֵב	רוכב|noun	
-4456	מוסכם	adj	מֻסְכָּם	הוסכם|verb	by hand: agreed
-4457	מוטציה	noun	מוּטַצְיָה	מוטציה|noun	
-4458	הרשיע	verb	הִרְשִׁיעַ	הרשיע|verb	
-4459	פנקס	noun	פִּנְקָס	פנקס|noun	
-4460	התפרסם	verb	הִתְפַּרְסֵם	התפרסם|verb	
-4461	משודר	adj	מְשֻׁדָּר	שודר|verb	by hand: broadcast
-4462	בטון	noun	בֵּטוֹן	בטון|noun	
-4463	חוג	noun	חוּג	חוג|noun	
-4464	פיראט	noun	פִּירָאט	פיראט|noun	by hand: a pirate
-4465	קדח	verb	קָדַח	קדח|verb	
-4466	אגרסיבי	adj	אַגְרֶסִיבִי	אגרסיבי|adj	by hand: aggressive
-4467	התגייס	verb	הִתְגַּיֵּס	התגייס|verb	
-4468	הדדי	adj	הֲדָדִי	הדדי|adj	
-4469	קטע~2	verb	קָטַע	קטע|verb	homographs: קָטַע קִטֵּעַ
-4470	ברז	noun	בֶּרֶז	ברז|noun	
-4471	דמוקרטיה	noun	דֵּמוֹקְרַטְיָה	דמוקרטיה|noun	
-4472	הובס	verb	הוּבַס	הובס|verb	
-4473	מספריים	noun	מִסְפָּרַיִם	מספריים|noun,מספרים|noun	
-4474	רמאות	noun	רַמָּאוּת	רמאות|noun	
-4475	הגירה	noun	הֲגִירָה	הגירה|noun	
-4476	נדל	noun	נָדָל	נדל|noun	
-4477	דולפין	noun	דּוֹלְפִין	דולפין|noun	
-4478	ריפוי	noun	רִפּוּי	ריפוי|noun	by hand: healing
-4479	אטמוספירה	noun	אַטְמוֹסְפֶרָה	אטמוספירה|noun	
-4480	תצהיר	noun	תַּצְהִיר	תצהיר|noun,תצהיר|adj	by hand: an affidavit
-4481	מאי	pron	מַאי	מאי|func	
-4482	סטרייט	adj	סְטְרֵייט	סטרייט|adj	by hand: straight (heterosexual)
-4483	פרצה	noun	פִּרְצָה	פרצה|noun	
-4484	נרתיק	noun	נַרְתִּיק	נרתיק|noun	
-4485	פיטורים	noun	פִּטּוּרִים	פיטורים|noun	by hand: dismissal
-4486	מרושש	adj	מְרוֹשָׁשׁ	רושש|verb	by hand: broke
-4487	אלגנטי	adj	אֶלֶגַנְטִי	אלגנטי|adj	by hand: elegant
-4488	הפיכה	noun	הֲפִיכָה	הפיכה|noun	by hand: a coup
-4489	מוגדר	adj	מֻגְדָּר	הוגדר|verb	by hand: defined
-4490	דוק	noun	דֹּק	דוק|noun	
-4491	מטוגן	adj	מְטֻגָּן	מטוגן|adj	
-4492	שריקה	noun	שְׁרִיקָה	שריקה|noun	
-4493	שחיתות	noun	שְׁחִיתוּת	שחיתות|noun	
-4494	הטבה	noun	הֲטָבָה	הטבה|noun	by hand: a benefit
-4495	נווד	noun	נַוָּד	נווד|noun	
-4496	מחא	verb	מָחָא	מחא|verb	
-4497	קדושה	noun	קְדֻשָּׁה	קדושה|noun	
-4498	גילם	verb	גִּלֵּם	גילם|verb	
-4499	מזלג	noun	מַזְלֵג	מזלג|noun	
-4500	ננעל	verb	נִנְעַל	ננעל|verb	
-4501	כפרי	adj	כַּפְרִי	כפרי|adj	
-4502	אלוהי	adj	אֱלוֹהִי	אלוהי|adj	
-4503	משאבה	noun	מַשְׁאֵבָה	משאבה|noun	
-4504	אפקט	noun	אֵפֶקְט	אפקט|noun	
-4505	הורדה	noun	הוֹרָדָה	הורדה|noun	by hand: lowering, a download
-4506	אחזקה	noun	אַחְזָקָה	אחזקה|noun	
-4507	תיעב	verb	תִּעֵב	תיעב|verb	
-4508	נפתר	verb	נִפְתַּר	נפתר|verb	
-4509	מכר~2	noun	מַכָּר	מכר|noun	by hand: an acquaintance
-4510	מרשל	noun	מַרְשָׁל	מרשל|noun	by hand: a marshal
-4511	קבלן	noun	קַבְּלָן	קבלן|noun	
-4512	התקיף	verb	הִתְקִיף	התקיף|verb	
-4513	מטה~2	noun	מַטֶּה	מטה|noun	by hand: headquarters
-4514	גיי	noun	גַּי	גיי|noun	
-4515	ילדותי	adj	יַלְדוּתִי	ילדותי|adj	
-4516	הפרש	noun	הֶפְרֵשׁ	הפרש|noun,הפרש|verb	
-4517	חפרפרת	noun	חֲפַרְפֶּרֶת	חפרפרת|noun	
-4518	סורג	noun	סוֹרֵג	סורג|noun	by hand: a bar (סורגים)
-4519	סטר	verb	סָטַר	סטר|verb	
-4520	תאורה	noun	תְּאוּרָה	תאורה|noun	
-4521	התנפח	verb	הִתְנַפֵּחַ	התנפח|verb	
-4522	השערה	noun	הַשְׁעָרָה	השערה|noun	by hand: a hypothesis
-4523	פרבר	noun	פַּרְבָּר	פרבר|noun	
-4524	שרץ	verb	שָׁרַץ	שרץ|verb	
-4525	לחמנייה	noun	לַחְמָנִיָּה	לחמנייה|noun	
-4526	ערבה	noun	עֲרָבָה	ערבה|noun	
-4527	ייעוד	noun	יִעוּד	ייעד|verb	by hand: a purpose
-4528	בולט	adj	בּוֹלֵט	בולט|adj	
-4529	מרבית	noun	מַרְבִּית	מרבית|noun	by hand: most of
-4530	מוקש	noun	מוֹקֵשׁ	מוקש|noun	
-4531	ספורטאי	noun	סְפּוֹרְטַאי	ספורטאי|noun	
-4532	סיכום	noun	סִכּוּם	סיכום|noun	
-4533	בונקר	noun	בּוּנְקֶר	בונקר|noun	by hand: a bunker
-4534	פשרה	noun	פְּשָׁרָה	פשרה|noun	by hand: a compromise
-4535	התמודדות	noun	הִתְמוֹדְדוּת	התמודדות|noun	
-4536	פגע~2	noun	פֶּגַע	פגע|noun	
-4537	חוקה	noun	חֻקָּה	חוקה|noun	
-4538	חריץ	noun	חָרִיץ	חריץ|noun	
-4539	סיבוך	noun	סִבּוּךְ	סיבוך|noun	
-4540	מונה	noun	מוֹנֶה	מונה|noun	
-4541	אוף	intj	אוּף	אוף|func	by hand: ugh
-4542	מילולי	adj	מִלּוּלִי	מילולי|adj	
-4543	מהדורה	noun	מַהֲדוּרָה	מהדורה|noun	
-4544	רעידה	noun	רְעִידָה	רעידת|noun	by hand: a quake (רעידת אדמה)
-4545	קישור	noun	קִשּׁוּר	קישור|noun	
-4546	נחמה	noun	נֶחָמָה	נחמה|noun	
-4547	ביניים	noun	בֵּינַיִם	ביניים|noun	by hand: between (ימי הביניים)
-4548	רתח	verb	רָתַח	רתח|verb	
-4549	החטיף	verb	הֶחֱטִיף	החטיף|verb	
-4550	טפיל	noun	טַפִּיל	טפיל|noun	
-4551	אופייני	adj	אׇפְיָנִי	אופייני|adj	
-4552	הקליד	verb	הִקְלִיד	הקליד|verb	
-4553	מקרי	adj	מִקְרִי	מקרי|adj	
-4554	בלט~2	noun	בָּלֵט	בלט|noun	
-4555	פסיכופת	noun	פְּסִיכוֹפָּת	פסיכופת|adj,פסיכופת|noun	by hand: a psychopath
-4556	צווארון	noun	צַוָּארוֹן	צווארון|noun,צוארון|noun	
-4557	קמע	noun	קָמֵעַ	קמע|noun	
-4558	עורף	noun	עֹרֶף	עורף|noun	
-4559	חסום	adj	חָסוּם	חסום|verb	by hand: blocked
-4560	התרגשות	noun	הִתְרַגְּשׁוּת	התרגשות|noun	
-4561	בלוטה	noun	בַּלּוּטָה	בלוטה|noun	
-4562	משלחת	noun	מִשְׁלַחַת	משלחת|noun	
-4563	כאחד	adv	כְּאֶחָד	כאחד|func	
-4564	מרפק	noun	מַרְפֵּק	מרפק|noun	
-4565	בתול	noun	בָּתוּל	בתול|noun	
-4566	הציף	verb	הֵצִיף	הציף|verb	
-4567	בבטחה	adv	בְּבִטְחָה	בטחה|noun	by hand: safely
-4568	שבי	noun	שֶׁבִי	שבי|noun	
-4569	הבריא	verb	הִבְרִיא	הבריא|verb	
-4570	ודאות	noun	וַדָּאוּת	ודאות|noun,ודאות|verb	
-4571	נכדה	noun	נֶכְדָּה	נכדה|noun	
-4572	יילל	verb	יִלֵּל	יילל|verb	
-4573	בייביסיטר	noun	בֵּייבִּיסִיטֶר	בייביסיטר|noun	by hand: a babysitter
-4574	פטפוט	noun	פִּטְפּוּט	פטפוט|noun	by hand: chatter
-4575	מוביל	adj	מוֹבִיל	מוביל|adj	
-4576	נבחן	verb	נִבְחַן	נבחן|verb	
-4577	ריר	noun	רִיר	ריר|noun	
-4578	שול	noun	שׁוּל	שול|noun	
-4579	כשיר	adj	כָּשִׁיר	כשיר|adj	by hand: fit
-4580	התמקם	verb	הִתְמַקֵּם	התמקם|verb	
-4581	באסה	noun	בָּאסָה	באסה|noun	
-4582	רמקול	noun	רַמְקוֹל	רמקול|noun	
-4583	פילגש	noun	פִּילֶגֶשׁ	פילגש|noun	
-4584	מגוון	noun	מִגְוָן	מגוון|noun	by hand: a variety
-4585	מכס	noun	מֶכֶס	מכס|noun	by hand: customs
-4586	פחמן	noun	פַּחְמָן	פחמן|noun	
-4587	מותן	noun	מֹתֶן	מותן|noun	
-4588	השחית	verb	הִשְׁחִית	השחית|verb	
-4589	הדרכה	noun	הַדְרָכָה	הדרכה|noun	
-4590	להט	noun	לַהַט	להט|noun	
-4591	מעורבות	noun	מְעוֹרָבוּת	מעורבות|noun	
-4592	נופש	noun	נֹפֶשׁ	נופש|noun	by hand: a vacation
-4593	מזרחה	adv	מִזְרָחָה	מזרחה|func	by hand: eastward
-4594	נשיכה	noun	נְשִׁיכָה	נשיכה|noun	
-4595	רומנטיקה	noun	רוֹמַנְטִיקָה	רומנטיקה|noun	by hand: romance
-4596	חגיגי	adj	חֲגִיגִי	חגיגי|adj	
-4597	ייצב	verb	יִצֵּב	ייצב|verb	
-4598	שוויון	noun	שִׁוְיוֹן	שוויון|noun	
-4599	גמיש	adj	גָּמִישׁ	גמיש|adj	
-4600	סיפוק	noun	סִפּוּק	סיפוק|noun	
-4601	האקר	noun	הָקֶר	האקר|noun	
-4602	שיפוץ	noun	שִׁפּוּץ	שיפוץ|noun	
-4603	מיתוס	noun	מִיתוֹס	מיתוס|noun	
-4604	ישות	noun	יֵשׁוּת	ישות|noun,יישות|noun	
-4605	שרט	verb	שָׂרַט	שרט|verb	by hand: to scratch
-4606	תום	noun	תֹּם	תום|noun	by hand: the end (בתום), innocence
-4607	משותק	adj	מְשֻׁתָּק	שותק|verb	by hand: paralyzed
-4608	קיפץ	verb	קִפֵּץ	קיפץ|verb	
-4609	דגדג	verb	דִּגְדֵּג	דגדג|verb	
-4610	אלתר	verb	אִלְתֵּר	אלתר|verb	
-4611	קדמון	adj	קַדְמוֹן	קדמון|adj	
-4612	חשפנות	noun	חַשְׂפָנוּת	חשפנות|noun	by hand: stripping
-4613	אוורור	noun	אִוְרוּר	אוורור|noun	by hand: ventilation
-4614	אלרגיה	noun	אָלֶרְגִּיָּה	אלרגיה|noun	
-4615	שפן	noun	שָׁפָן	שפן|noun	
-4616	התמכרות	noun	הִתְמַכְּרוּת	התמכרות|noun	
-4617	כיבס	verb	כִּבֵּס	כיבס|verb	
-4618	לילי	adj	לֵילִי	לילי|adj	
-4619	טיפח	verb	טִפֵּחַ	טיפח|verb	
-4620	אורגזמה	noun	אוֹרְגַּזְמָה	אורגזמה|noun	
-4621	אביזר	noun	אֲבִיזָר	אביזר|noun	
-4622	הנחית	verb	הִנְחִית	הנחית|verb	
-4623	ספא	noun	סְפָּא	ספא|noun	by hand: a spa
-4624	גורש	verb	גֹּרַשׁ	גורש|verb	
-4625	שוער	noun	שׁוֹעֵר	שוער|noun	
-4626	סטירה	noun	סְטִירָה	סטירה|noun	by hand: a slap
-4627	גרעין	noun	גַּרְעִין	גרעין|noun	
-4628	הצטבר	verb	הִצְטַבֵּר	הצטבר|verb	
-4629	עוני	noun	עֹנִי	עוני|noun	
-4630	קוקוס	noun	קוֹקוֹס	קוקוס|noun	
-4631	חרק~2	verb	חָרַק	חרק|verb	
-4632	בוז	noun	בּוּז	בוז|noun,בוז|func	
-4633	הרדמה	noun	הַרְדָּמָה	הרדמה|noun	by hand: anaesthesia
-4634	בוטה	adj	בּוֹטֶה	בוטה|adj	by hand: blunt
-4635	מוסח	adj	מֻסָּח	הוסח|verb	by hand: distracted
-4636	ביס	noun	בִּיס	ביס|noun	
-4637	לולאה	noun	לוּלָאָה	לולאה|noun	
-4638	זרע~2	verb	זָרַע	זרע|verb	
-4639	מרהיב	adj	מַרְהִיב	מרהיב|adj	by hand: spectacular
-4640	התמסטל	verb	הִתְמַסְטֵל	התמסטל|verb	
-4641	סתר	noun	סֵתֶר	סתר|noun	
-4642	התחזק	verb	הִתְחַזֵּק	התחזק|verb	
-4643	כינור	noun	כִּנּוֹר	כינור|noun,כנור|noun	
-4644	מנוצח	adj	מְנֻצָּח	נוצח|verb	by hand: defeated
-4645	הומוסקסואל	noun	הוֹמוֹסֶקְסוּאָל	הומוסקסואל|adj	by hand: a homosexual
-4646	משטח	noun	מִשְׁטָח	משטח|noun	
-4647	גלאי	noun	גַּלַּאי	גלאי|noun	by hand: a detector
-4648	כרוב	noun	כְּרוּב	כרוב|noun	
-4649	התכבד	verb	הִתְכַּבֵּד	התכבד|verb	
-4650	לובסטר	noun	לוֹבְּסְטֶר	לובסטר|noun	
-4651	בכור	noun	בְּכוֹר	בכור|noun	by hand: firstborn
-4652	הדפס	noun	הֶדְפֵּס	הדפס|noun	by hand: a print
-4653	לקה	verb	לָקָה	לקה|verb	
-4654	יאכטה	noun	יַכְטָה	יאכטה|noun	
-4655	פר	noun	פַּר	פר|noun	
-4656	תרגל	verb	תִּרְגֵּל	תרגל|verb	
-4657	הכניע	verb	הִכְנִיעַ	הכניע|verb	
-4658	סקר~2	verb	סָקַר	סקר|verb	
-4659	אירע	verb	אֵרֵעַ	אירע|verb	
-4660	משוואה	noun	מִשְׁוָאָה	משוואה|noun	
-4661	נרחב	adj	נִרְחָב	נרחב|adj	by hand: extensive
-4662	כביכול	adv	כִּבְיָכוֹל	כביכול|func	
-4663	בלוג	noun	בְּלוֹג	בלוג|noun	
-4664	חוזק	noun	חֹזֶק	חוזק|noun	
-4665	עלבון	noun	עֶלְבּוֹן	עלבון|noun,עלבון|adj	
-4666	פלסטי	adj	פְּלַסְטִי	פלסטי|adj	by hand: plastic (surgery)
-4667	קשיש	noun	קָשִׁישׁ	קשיש|noun	
-4668	התמיד	verb	הִתְמִיד	התמיד|verb	
-4669	משיח	noun	מָשִׁיחַ	משיח|noun,משיח|adj	
-4670	אכיפה	noun	אֲכִיפָה	אכיף|adj	by hand: enforcement
-4671	פרד	noun	פֶּרֶד	פרד|noun	by hand: a mule
-4672	תרשים	noun	תַּרְשִׁים	תרשים|noun	by hand: a chart
-4673	ויטמין	noun	וִיטָמִין	ויטמין|noun	
-4674	שעווה	noun	שַׁעֲוָה	שעווה|noun	
-4675	קיסרי	adj	קֵיסָרִי	קיסרי|adj	by hand: imperial
-4676	שילח	verb	שִׁלֵּחַ	שילח|verb	
-4677	משכנתה	noun	מַשְׁכַּנְתָּה	משכנתה|noun	
-4678	עודכן	verb	עֻדְכַּן	עודכן|verb	
-4679	גילוח	noun	גִּלּוּחַ	גילוח|noun	
-4680	החייאה	noun	הַחְיָאָה	החייאה|noun	by hand: resuscitation
-4681	עגן	verb	עָגַן	עגן|verb,עגן|noun	
-4682	גבה	verb	גָּבָה	גבה|verb,גבה|adj	by hand: to collect (money)
-4683	מתאגרף	noun	מִתְאַגְרֵף	מתאגרף|noun	
-4684	פירמידה	noun	פִּירָמִידָה	פירמידה|noun	
-4685	פדה	verb	פָּדָה	פדה|verb	
-4686	נתח	noun	נֵתַח	נתח|noun,נתח|verb	
-4687	פעמי	adj	פַּעֲמִי	פעמי|adj	by hand: -time (חד פעמי)
-4688	הפגנה	noun	הַפְגָּנָה	הפגנה|noun	by hand: a demonstration
-4689	אחרון~2	noun	אַחֲרוֹן	אחרון|noun	
-4690	שרק	verb	שָׁרַק	שרק|verb	
-4691	שיטה~2	verb	שִׁטָּה	שיטה|verb	by hand: to fool
-4692	גולה	noun	גֻּלָּה	גולה|noun,גולה|verb	by hand: a marble
-4693	התרחץ	verb	הִתְרַחֵץ	התרחץ|verb	
-4694	דל	adj	דַּל	דל|adj	
-4695	לווייתן	noun	לִוְיָתָן	לווייתן|noun	
-4696	מפית	noun	מַפִּית	מפית|noun	
-4697	ארכיון	noun	אַרְכִיּוֹן	ארכיון|noun	
-4698	ערף	verb	עָרַף	ערף|verb,ערף|noun	
-4699	עקום	adj	עָקוּם	עקום|adj	
-4700	אופטימי	adj	אוֹפְּטִימִי	אופטימי|adj,אופטימי|noun	
-4701	גנרטור	noun	גֶּנֶרָטוֹר	גנרטור|noun	by hand: a generator
-4702	דלעת	noun	דְּלַעַת	דלעת|noun	
-4703	נקבר	verb	נִקְבַּר	נקבר|verb	
-4704	דממה	noun	דְּמָמָה	דממה|noun	
-4705	עלילה	noun	עֲלִילָה	עלילה|noun	
-4706	עיסוק	noun	עִסּוּק	עיסוק|noun	
-4707	טקטיקה	noun	טַקְטִיקָה	טקטיקה|noun	by hand: tactics
-4708	נהפך	verb	נֶהֱפַךְ	נהפך|verb	
-4709	שחמט	noun	שַׁחְמָט	שחמט|noun	
-4710	נוסחה	noun	נֻסְחָה	נוסחה|noun	
-4711	פגיון	noun	פִּגְיוֹן	פגיון|noun,פיגיון|noun	
-4712	צריף	noun	צְרִיף	צריף|noun	
-4713	טקילה	noun	טֶקִילָה	טקילה|noun	
-4714	הגביל	verb	הִגְבִּיל	הגביל|verb	
-4715	אילף	verb	אִלֵּף	אילף|verb	
-4716	הוחזר	verb	הָחֳזַר	הוחזר|verb	
-4717	נוגדן	noun	נוֹגְדָן	נוגדן|noun	
-4718	הוליד	verb	הוֹלִיד	הוליד|verb	
-4719	נמחק	verb	נִמְחַק	נמחק|verb	
-4720	סקרן~2	verb	סִקְרֵן	סקרן|verb,סקרן|noun	
-4721	שמא	conj	שֶׁמָּא	שמא|func	by hand: lest
-4722	זכאי	adj	זַכַּאי	זכאי|noun	by hand: entitled
-4723	נלכד	verb	נִלְכַּד	נלכד|verb	
-4724	חומרה	noun	חֻמְרָה	חומרה|noun	by hand: severity
-4725	סייר	verb	סִיֵּר	סייר|verb	by hand: to patrol
-4726	הבקיע	verb	הִבְקִיעַ	הבקיע|verb	
-4727	מפוזר	adj	מְפֻזָּר	פוזר|verb	by hand: scattered
-4728	בלם~2	verb	בָּלַם	בלם|verb	
-4729	פודינג	noun	פּוּדִינְג	פודינג|noun	by hand: a pudding
-4730	מלמל	verb	מִלְמֵל	מלמל|verb	
-4731	החדיר	verb	הֶחְדִּיר	החדיר|verb	
-4732	בכבדות	adv	בִּכְבֵדוּת	כבדות|noun	by hand: heavily
-4733	נשר~2	noun	נֶשֶׁר	נשר|noun	
-4734	תגלית	noun	תַּגְלִית	תגלית|noun	
-4735	תנחומים	noun	תַּנְחוּמִים	תנחומים|noun	
-4736	גמל	noun	גָּמָל	גמל|noun	by hand: a camel
-4737	תמותה	noun	תְּמוּתָה	תמותה|noun	
-4738	אגדי	adj	אַגָּדִי	אגדי|adj	by hand: legendary
-4739	צמר	noun	צֶמֶר	צמר|noun	
-4740	כפית	noun	כַּפִּית	כפית|noun	
-4741	פתולוג	noun	פָּתוֹלוֹג	פתולוג|noun	
-4742	ייאוש	noun	יֵאוּשׁ	ייאש|verb	by hand: despair
-4743	שטני	adj	שְׂטָנִי	שטני|adj	by hand: satanic
-4744	מחברת	noun	מַחְבֶּרֶת	מחברת|noun	
-4745	שיבח	verb	שִׁבֵּחַ	שיבח|verb	
-4746	עסיסי	adj	עֲסִיסִי	עסיסי|adj	by hand: juicy
-4747	הובא	verb	הוּבָא	הובא|verb	
-4748	אטום	adj	אָטוּם	אטום|adj	
-4749	ריבה	noun	רִבָּה	ריבה|noun	
-4750	השתעמם	verb	הִשְׁתַּעְמֵם	השתעמם|verb	
-4751	ברציפות	adv	בִּרְצִיפוּת	ברציפות|func	
-4752	מוסלמי	adj	מֻסְלְמִי	מוסלמי|adj,מוסלמי|noun	
-4753	עיתוי	noun	עִתּוּי	עיתוי|noun	by hand: timing
-4754	טרק	verb	טָרַק	טרק|verb	
-4755	אנטיביוטיקה	noun	אַנְטִיבְּיוֹטִיקָה	אנטיביוטיקה|noun	
-4756	אפרסק	noun	אֲפַרְסֵק	אפרסק|noun,אפרסק|adj	
-4757	כאוס	noun	כָּאוֹס	כאוס|noun	
-4758	נשדד	verb	נִשְׁדַּד	נשדד|verb	
-4759	רעה~2	verb	רָעָה	רעה|verb	
-4760	מילוט	noun	מִלּוּט	מילוט|noun	by hand: escape
-4761	שיפץ	verb	שִׁפֵּץ	שיפץ|verb	
-4762	לבלב	noun	לַבְלַב	לבלב|noun	
-4763	אכזבה	noun	אַכְזָבָה	אכזבה|noun	
-4764	מוצדק	adj	מֻצְדָּק	הוצדק|verb	by hand: justified
-4765	עוצב	verb	עֻצַּב	עוצב|verb	
-4766	בגרות	noun	בַּגְרוּת	בגרות|noun	
-4767	טרול	noun	טְרוֹל	טרול|noun	
-4768	תבונה	noun	תְּבוּנָה	תבונה|noun	
-4769	מלאכה	noun	מְלָאכָה	מלאכה|noun	
-4770	אדרנלין	noun	אַדְרֵנָלִין	אדרנלין|noun	
-4771	גבה~2	noun	גַּבָּה	גבה|noun	by hand: an eyebrow
-4772	כבידה	noun	כְּבִידָה	כבידה|noun	
-4773	ערני	adj	עֵרָנִי	ערני|adj	by hand: alert
-4774	הרסני	adj	הַרְסָנִי	הרסני|adj	
-4775	כרסם	verb	כִּרְסֵם	כרסם|verb	
-4776	מוטל	noun	מוֹטֶל	מוטל|noun,מוטל|adj	
-4777	כשל	noun	כֶּשֶׁל	כשל|noun	
-4778	לבריאות	intj	לַבְּרִיאוּת	לבריאות|func	
-4779	מושיע	noun	מוֹשִׁיעַ	מושיע|noun	by hand: a saviour
-4780	מוצפן	adj	מֻצְפָּן	הוצפן|verb	by hand: encrypted
-4781	זנות	noun	זְנוּת	זנות|noun	
-4782	מיתר	noun	מֵיתָר	מיתר|noun,מיתר|adj	
-4783	תרבותי	adj	תַּרְבּוּתִי	תרבותי|adj	
-4784	אריזה	noun	אֲרִיזָה	אריזה|noun	
-4785	בייש	verb	בִּיֵּשׁ	בייש|verb	
-4786	השכלה	noun	הַשְׂכָּלָה	השכלה|noun	
-4787	החזר	noun	הֶחְזֵר	החזר|noun	
-4788	מועיל	adj	מוֹעִיל	מועיל|adj	
-4789	אגן	noun	אַגָּן	אגן|noun	
-4790	התפרנס	verb	הִתְפַּרְנֵס	התפרנס|verb	
-4791	התפרע	verb	הִתְפָּרֵעַ	התפרע|verb	
-4792	יוגורט	noun	יוֹגוּרְט	יוגורט|noun	
-4793	בטלן	noun	בַּטְלָן	בטלן|noun	by hand: a slacker
-4794	דאון	noun	דָּאוֹן	דאון|noun	
-4795	הקפה	noun	הַקָּפָה	הקפה|noun	
-4796	מובטל	adj	מֻבְטָל	מובטל|adj,מובטל|noun	
-4797	מחליף	noun	מַחֲלִיף	מחליף|noun	by hand: a substitute
-4798	מפונק	adj	מְפֻנָּק	פונק|verb	by hand: spoiled
-4799	מתווך	noun	מְתַוֵּךְ	מתווך|noun	
-4800	מרץ	noun	מֶרֶץ	מרץ|noun	
-4801	אפוד	noun	אֵפוֹד	אפוד|noun	
-4802	גולם	noun	גֹּלֶם	גולם|noun,גלם|noun,גלם|verb	
-4803	בנקאי	noun	בַּנְקַאי	בנקאי|noun	by hand: a banker
-4804	רודן	noun	רוֹדָן	רודן|noun	by hand: a tyrant
-4805	החשיך	verb	הֶחְשִׁיךְ	החשיך|verb	
-4806	אכזריות	noun	אַכְזָרִיּוּת	אכזריות|noun	
-4807	סגד	verb	סָגַד	סגד|verb	
-4808	אלפיים	num	אַלְפַּיִם	אלפיים|func	by hand: two thousand
-4809	רצחני	adj	רַצְחָנִי	רצחני|adj	by hand: murderous
-4810	קהילתי	adj	קְהִלָּתִי	קהילתי|adj	
-4811	מנוסה	noun	מְנוּסָה	מנוסה|noun	
-4812	פיגוע	noun	פִּגּוּעַ	פיגוע|noun	
-4813	גראס	noun	גְּרָאס	גראס|noun	by hand: grass (weed)
-4814	מגושם	adj	מְגֻשָּׁם	מגושם|adj	by hand: clumsy
-4815	החלמה	noun	הַחְלָמָה	החלמה|noun	by hand: recovery
-4816	הולנדי	adj	הוֹלַנְדִּי	הולנדי|adj,הולנדי|noun	
-4817	הגניב	verb	הִגְנִיב	הגניב|verb	
-4818	חיוג	noun	חִיּוּג	חיוג|noun	
-4819	עופרת	noun	עוֹפֶרֶת	עופרת|noun	
-4820	מותג	noun	מוּתָג	מותג|noun	
-4821	קצר~2	verb	קָצַר	קצר|verb	homographs: קָצַר קִצֵּר קֻצַּר
-4822	מזרק	noun	מַזְרֵק	מזרק|noun	
-4823	הקרין	verb	הִקְרִין	הקרין|verb	
-4824	ספגטי	noun	סְפָּגֶטִי	ספגטי|noun	
-4825	משומש	adj	מְשֻׁמָּשׁ	משומש|adj	by hand: used
-4826	הסדיר	verb	הִסְדִּיר	הסדיר|verb	
-4827	הקפיד	verb	הִקְפִּיד	הקפיד|verb	
-4828	התקפל	verb	הִתְקַפֵּל	התקפל|verb	
-4829	משקיע	noun	מַשְׁקִיעַ	משקיע|noun	
-4830	זינק	verb	זִנֵּק	זינק|verb	
-4831	וילה	noun	וִילָה	וילה|noun	
-4832	מעש	noun	מַעַשׂ	מעש|noun	
-4833	אומנת	noun	אוֹמֶנֶת	אומנת|noun	by hand: a nanny
-4834	פונדק	noun	פֻּנְדָּק	פונדק|noun	by hand: an inn
-4835	התרחב	verb	הִתְרַחֵב	התרחב|verb	
-4836	השוויץ	verb	הִשְׁוִיץ	השוויץ|verb	
-4837	עטיפה	noun	עֲטִיפָה	עטיפה|noun	
-4838	רשע~2	adj	רָשָׁע	רשע|adj	by hand: wicked, a villain
-4839	זריזות	noun	זְרִיזוּת	זריזות|noun	
-4840	סגירה	noun	סְגִירָה	סגירה|noun	by hand: closing
-4841	פינגווין	noun	פִּינְגְּוִין	פינגווין|noun,פינגוין|noun	
-4842	ממצא	noun	מִמְצָא	ממצא|noun	by hand: a finding
-4843	הזין	verb	הֵזִין	הזין|verb	
-4844	השמין	verb	הִשְׁמִין	השמין|verb	
-4845	זית	noun	זַיִת	זית|noun	
-4846	נץ	noun	נֵץ	נץ|noun	
-4847	עלי	prep	עֲלֵי	עלי|func,עלי|adj	
-4848	הקלטה	noun	הַקְלָטָה	הקלטה|noun	by hand: a recording
-4849	מוכח	adj	מוּכָח	הוכח|verb	by hand: proven
-4850	זוגי	adj	זוּגִי	זוגי|adj	
-4851	חגר	verb	חָגַר	חגר|verb	
-4852	מהות	noun	מַהוּת	מהות|noun	
-4853	אירוניה	noun	אִירוֹנְיָה	אירוניה|noun	by hand: irony
-4854	התרבה	verb	הִתְרַבָּה	התרבה|verb	
-4855	מרפא	noun	מַרְפֵּא	מרפא|noun,מרפא|adj	
-4856	נגדי	adj	נֶגְדִּי	נגדי|adj	by hand: counter-
-4857	ברון	noun	בָּרוֹן	ברון|adj,ברון|noun	by hand: a baron
-4858	וטרינר	noun	וֶטֶרִינָר	וטרינר|noun	
-4859	מהגר	noun	מְהַגֵּר	מהגר|noun	
-4860	כבול	adj	כָּבוּל	כבול|verb	by hand: chained
-4861	קיצר	verb	קִצֵּר	קיצר|verb	
-4862	פרנס	verb	פִּרְנֵס	פרנס|verb	
-4863	מינימום	noun	מִינִימוּם	מינימום|noun,מינימום|func	
-4864	ראפ	noun	רָאפּ	ראפ|noun	by hand: rap
-4865	התרברב	verb	הִתְרַבְרֵב	התרברב|verb	
-4866	סטנדרט	noun	סְטַנְדַּרְט	סטנדרט|noun	
-4867	הרשעה	noun	הַרְשָׁעָה	הרשעה|noun	by hand: a conviction
-4868	שהות	noun	שְׁהוּת	שהות|noun	by hand: a stay
-4869	מהודר	adj	מְהֻדָּר	הודר|verb	by hand: fancy
-4870	רועה	noun	רֹעֶה	רועה|noun	
-4871	הדף	verb	הָדַף	הדף|verb	
-4872	תיקו	noun	תֵּיקוּ	תיקו|noun	
-4873	תודעה	noun	תּוֹדָעָה	תודעה|noun,תודעה|adj	
-4874	סימון	noun	סִמּוּן	סימון|noun	by hand: a marking
-4875	שום~2	noun	שׁוּם	שום|noun	
-4876	סמרטוט	noun	סְמַרְטוּט	סמרטוט|noun	
-4877	הצליף	verb	הִצְלִיף	הצליף|verb	
-4878	קרחון	noun	קַרְחוֹן	קרחון|noun	
-4879	בס	noun	בָּס	בס|noun	
-4880	התדרדר	verb	הִתְדַּרְדֵּר	התדרדר|verb	
-4881	סיקר	verb	סִקֵּר	סיקר|verb	
-4882	עיווה	verb	עִוָּה	עיווה|verb,עוה|verb	
-4883	רעיה	noun	רַעְיָה	רעיה|noun	by hand: a wife
-4884	נאמר	verb	נֶאֱמַר	נאמר|verb	
-4885	מערבולת	noun	מְעַרְבֹּלֶת	מערבולת|noun	by hand: a whirlpool
-4886	מוטיבציה	noun	מוֹטִיבַצְיָה	מוטיבציה|noun	
-4887	שמרטף	noun	שְׁמַרְטַף	שמרטף|noun,שמרטף|verb	
-4888	התנקה	verb	הִתְנַקָּה	התנקה|verb	
-4889	לח	adj	לַח	לח|adj	
-4890	פלנטה	noun	פְּלָנֵטָה	פלנטה|noun	
-4891	פילוסופיה	noun	פִילוֹסוֹפְיָה	פילוסופיה|noun	
-4892	הסתכם	verb	הִסְתַּכֵּם	הסתכם|verb	
-4893	הערים	verb	הֶעֱרִים	הערים|verb	
-4894	לשווא	adv	לַשָּׁוְא	לשווא|func	
-4895	לטאה	noun	לְטָאָה	לטאה|noun	
-4896	קרע~2	noun	קֶרַע	קרע|noun	by hand: a tear, a rift
-4897	הודיה	noun	הוֹדָיָה	הודיה|noun	by hand: a confession
-4898	פרוץ	adj	פָּרוּץ	פרוץ|verb	by hand: open, broken into
-4899	איחולים	noun	אִחוּלִים	איחולי|noun	by hand: wishes
-4900	מתוסכל	adj	מְתֻסְכָּל	תוסכל|verb	by hand: frustrated
-4901	פאק	noun	פָאק	פאק|noun	
-4902	שטחי	adj	שִׁטְחִי	שטחי|adj	
-4903	מנקה	noun	מְנַקֶּה	מנקה|noun	
-4904	פשטידה	noun	פַּשְׁטִידָה	פשטידה|noun	
-4905	הלבין	verb	הִלְבִּין	הלבין|verb	
-4906	המריץ	verb	הִמְרִיץ	המריץ|verb	
-4907	הושעה	verb	הֻשְׁעָה	הושעה|verb	
-4908	מורשת	noun	מוֹרֶשֶׁת	מורשת|noun	by hand: heritage
-4909	שעיר	adj	שָׂעִיר	שעיר|adj	
-4910	מקודש	adj	מְקֻדָּשׁ	קודש|verb	by hand: sacred
-4911	אגודה	noun	אֲגֻדָּה	אגודה|noun	
-4912	ארנבת	noun	אַרְנֶבֶת	ארנבת|noun	
-4913	כיבוש	noun	כִּבּוּשׁ	כיבוש|noun	
-4914	מקפיא	noun	מַקְפִּיא	מקפיא|noun	
-4915	סולו	noun	סוֹלוֹ	סולו|noun	by hand: solo
-4916	יחי	intj	יְחִי	יחי|verb	by hand: long live
-4917	התאבק	verb	הִתְאַבֵּק	התאבק|verb	
-4918	הרהר	verb	הִרְהֵר	הרהר|verb	
-4919	סרג	verb	סָרַג	סרג|verb	
-4920	ריצה~2	verb	רִצָּה	ריצה|verb	
-4921	צרב	verb	צָרַב	צרב|verb	
-4922	אבדה	noun	אֲבֵדָה	אבדה|noun	
-4923	חייזרי	adj	חַיְזָרִי	חייזרי|adj	by hand: alien
-4924	מטושטש	adj	מְטֻשְׁטָשׁ	מטושטש|adj	
-4925	זמזום	noun	זִמְזוּם	זמזום|noun	by hand: buzzing
-4926	ענב	noun	עֵנָב	ענב|noun	
-4927	משולש~2	noun	מְשֻׁלָּשׁ	משולש|noun	
-4928	תריס	noun	תְּרִיס	תריס|noun	
-4929	התאפס	verb	הִתְאַפֵּס	התאפס|verb	
-4930	מצליח	adj	מַצְלִיחַ	מצליח|adj,מצליח|noun	
-4931	תחרותי	adj	תַּחֲרוּתִי	תחרותי|adj	by hand: competitive
-4932	מורפיום	noun	מוֹרְפְיוּם	מורפיום|noun	by hand: morphine
-4933	גונן	verb	גּוֹנֵן	גונן|verb	
-4934	צלה	verb	צָלָה	צלה|verb	
-4935	התכווץ	verb	הִתְכַּוֵּץ	התכווץ|verb	
-4936	דחייה	noun	דְּחִיָּה	דחייה|noun	by hand: rejection
-4937	חברותי	adj	חַבְרוּתִי	חברותי|adj	by hand: sociable
-4938	יזם	verb	יָזַם	יזם|verb	
-4939	משני	adj	מִשְׁנִי	משני|adj	by hand: secondary
-4940	עבדות	noun	עַבְדוּת	עבדות|noun	
-4941	בז	noun	בַּז	בז|noun	
-4942	הזיל	verb	הִזִּיל	הזיל|verb	
-4943	מפעיל	noun	מַפְעִיל	מפעיל|noun	by hand: an operator
-4944	התנקם	verb	הִתְנַקֵּם	התנקם|verb	
-4945	איכותי	adj	אֵיכוּתִי	איכותי|adj	by hand: quality
-4946	ועד	noun	וַעַד	ועד|noun	
-4947	מטאור	noun	מֵטֵאוֹר	מטאור|noun	
-4948	סקוטי	adj	סְקוֹטִי	סקוטים|noun	by hand: Scottish
-4949	גרוש~2	adj	גָּרוּשׁ	גרוש|adj	
-4950	כרוך	adj	כָּרוּךְ	כרוך|verb	by hand: involved, bound
-4951	נחות	adj	נָחוּת	נחות|adj	by hand: inferior
-4952	ניפח	verb	נִפֵּחַ	ניפח|verb	
-4953	מקדמה	noun	מִקְדָּמָה	מקדמה|noun	by hand: an advance payment
-4954	מארח	noun	מְאָרֵחַ	מארח|noun	by hand: a host
-4955	יציבות	noun	יַצִּיבוּת	יציבות|noun	
-4956	תשיעי	adj	תְּשִׁיעִי	תשיעי|adj	
-4957	שבת	noun	שַׁבָּת	שבת|noun	by hand: Saturday, Sabbath
-4958	זעק	verb	זָעַק	זעק|verb	
-4959	מופרע	adj	מֻפְרָע	מופרע|adj	
-4960	קיא	noun	קִיא	קיא|noun	by hand: vomit
-4961	שיווק	verb	שִׁוֵּק	שיווק|verb	
-4962	משטר	noun	מִשְׁטָר	משטר|noun	
-4963	מזרן	noun	מִזְרָן	מזרן|noun	
-4964	פסטה	noun	פַּסְטָה	פסטה|noun	by hand: pasta
-4965	הטריף	verb	הִטְרִיף	הטריף|verb	
-4966	סושי	noun	סוּשִׁי	סושי|noun	
-4967	מוזיקאי	noun	מוּזִיקַאי	מוזיקאי|noun	
-4968	מייסד	noun	מְיַסֵּד	מייסד|noun	
-4969	הוצע	verb	הֻצַּע	הוצע|verb	
-4970	חדירה	noun	חֲדִירָה	חדירה|noun	
-4971	חסימה	noun	חֲסִימָה	חסימה|noun	by hand: a block
-4972	געש	noun	גַּעַשׁ	געש|noun	by hand: eruption (הר געש)
-4973	נדיבות	noun	נְדִיבוּת	נדיבות|noun	
-4974	לחות	noun	לַחוּת	לחות|noun	
-4975	נכתב	verb	נִכְתַּב	נכתב|verb	
-4976	כתוב	adj	כָּתוּב	כתוב|adj	
-4977	טריטוריה	noun	טֶרִיטוֹרְיָה	טריטוריה|noun	by hand: a territory
-4978	נשיפה	noun	נְשִׁיפָה	נשיפה|noun	
-4979	חיק	noun	חֵיק	חיק|noun	
-4980	אסטרטגי	adj	אִסְטְרָטֶגִי	אסטרטגי|adj	by hand: strategic
-4981	קילוגרם	noun	קִילוֹגְרָם	קילוגרם|noun	by hand: a kilogram
-4982	מושך	adj	מוֹשֵׁךְ	מושך|adj,מושך|noun	by hand: attractive
-4983	חשק	noun	חֵשֶׁק	חשק|noun	
-4984	חטא~2	verb	חָטָא	חטא|verb	
-4985	קיבץ	verb	קִבֵּץ	קיבץ|verb	
-4986	שולם	verb	שֻׁלַּם	שולם|verb,שולם|noun	
-4987	הסחה	noun	הַסָּחָה	הסחה|noun	by hand: a distraction
-4988	קשירה	noun	קְשִׁירָה	קשירה|noun	by hand: tying (קשירת קשר)
-4989	דוור	noun	דַּוָּר	דוור|noun	by hand: a postman
-4990	פסיכולוגיה	noun	פְּסִיכוֹלוֹגְיָה	פסיכולוגיה|noun	
-4991	קומוניסט	noun	קוֹמוּנִיסְט	קומוניסט|noun	
-4992	סגר~2	noun	סֶגֶר	סגר|noun	
-4993	הוחלף	verb	הָחֳלַף	הוחלף|verb	
-4994	אפליקציה	noun	אַפְּלִיקַצְיָה	אפליקציה|noun	
-4995	מכונאי	noun	מְכוֹנַאי	מכונאי|noun	by hand: a mechanic
-4996	ברביקיו	noun	בַּרְבֶּקְיוּ	ברביקיו|noun	by hand: a barbecue
-4997	תחבולה	noun	תַּחְבּוּלָה	תחבולה|noun	
-4998	נאנס	verb	נֶאֱנַס	נאנס|verb,נאנס|adj	by hand: to be raped
-4999	באג	noun	בָּאג	באג|noun	
-5000	ליקוי	noun	לִקּוּי	ליקוי|noun	
-5001	ניחוח	noun	נִיחוֹחַ	ניחוח|noun	
-5002	אמצעי	adj	אֶמְצָעִי	אמצעי|adj	by hand: middle
-5003	שקוף	adj	שָׁקוּף	שקוף|adj	
-5004	מגנט	noun	מַגְנֵט	מגנט|noun	
-5005	מתרגם	noun	מְתַרְגֵּם	מתרגם|noun	
-5006	אנטי	prefix	אַנְטִי	אנטי|func,אנטי|noun,אנטי|adj	
-5007	סנדוויץ	noun	סֶנְדְוִויץ	סנדוויץ|noun	by hand: a sandwich
-5008	פעיל~2	noun	פָּעִיל	פעיל|noun	
-5009	דחיפות	noun	דְּחִיפוּת	דחיפות|noun	
-5010	כותנה	noun	כֻּתְנָה	כותנה|noun,כתנה|noun	
-5011	חרוז	noun	חָרוּז	חרוז|noun,חרוז|adj	
-5012	שיבוט	noun	שִׁבּוּט	שיבט|verb	by hand: cloning
-5013	פשיטה	noun	פְּשִׁיטָה	פשיטה|noun	by hand: a raid
-5014	התעודד	verb	הִתְעוֹדֵד	התעודד|verb	
-5015	אלמנט	noun	אֵלֵמֶנְט	אלמנט|noun	
-5016	יליד	noun	יָלִיד	יליד|noun	
-5017	הודו	noun	הֹדּוּ	הודו|noun	
-5018	פטריוט	noun	פַּטְרִיּוֹט	פטריוט|adj	by hand: a patriot
-5019	רדום	adj	רָדוּם	רדום|adj	
-5020	בצע	noun	בֶּצַע	בצע|noun	
-5021	צלב~2	verb	צָלַב	צלב|verb	
-5022	סוציאלי	adj	סוֹצְיָאלִי	סוציאלי|adj	by hand: social
-5023	איזן	verb	אִזֵּן	איזן|verb,אזן|verb	
-5024	קיטור	noun	קִיטוֹר	קיטור|noun	by hand: steam
-5025	חיצון	adj	חִיצוֹן	חיצון|adj	
-5026	התמזג	verb	הִתְמַזֵּג	התמזג|verb	
-5027	מדליק	adj	מַדְלִיק	מדליק|adj	
-5028	זומן	verb	זֻמַּן	זומן|verb	
-5029	יבול	noun	יְבוּל	יבול|noun	
-5030	תדירות	noun	תְּדִירוּת	תדירות|noun	
-5031	קנוניה	noun	קְנוּנְיָה	קנוניה|noun	by hand: a conspiracy
-5032	בהלה	noun	בֶּהָלָה	בהלה|noun	
-5033	תחזית	noun	תַּחֲזִית	תחזית|noun	
-5034	טואלט	noun	טוֹאָלֶט	טואלט|func	by hand: a toilet
-5035	גינה~2	verb	גִּנָּה	גינה|verb	
-5036	שבעים	num	שִׁבְעִים	שבעים|func	
-5037	התכחש	verb	הִתְכַּחֵשׁ	התכחש|verb	
-5038	צינוק	noun	צִינוֹק	צינוק|noun	by hand: solitary confinement
-5039	נקרע	verb	נִקְרַע	נקרע|verb	
-5040	הושפל	verb	הֻשְׁפַּל	הושפל|verb	
-5041	תבוסה	noun	תְּבוּסָה	תבוסה|noun	
-5042	גלגול	noun	גִּלְגּוּל	גלגול|noun	
-5043	מנוסה~2	adj	מְנֻסֶּה	מנוסה|adj	
-5044	סתר~2	verb	סָתַר	סתר|verb	
-5045	מחרוזת	noun	מַחְרֹזֶת	מחרוזת|noun	
-5046	ממולא	adj	מְמֻלָּא	מולא|verb,מולא|func,מולא|adj	by hand: stuffed
-5047	למידה	noun	לְמִידָה	למידה|noun	
-5048	חסיד	noun	חָסִיד	חסיד|noun	
-5049	השבית	verb	הִשְׁבִּית	השבית|verb	
-5050	בדיוני	adj	בִּדְיוֹנִי	בדיוני|adj	by hand: fictional
-5051	דיפלומטי	adj	דִיפְּלוֹמָטִי	דיפלומטי|adj	
-5052	סירופ	noun	סִירוֹפּ	סירופ|noun	by hand: syrup
-5053	נקשר	verb	נִקְשַׁר	נקשר|verb	
-5054	עריסה	noun	עֲרִיסָה	עריסה|noun	
-5055	קטף	verb	קָטַף	קטף|verb	
-5056	ייחס	verb	יִחֵס	ייחס|verb	
-5057	כיפי	adj	כֵּיפִי	כיפי|noun	by hand: fun
-5058	חפיסה	noun	חֲפִיסָה	חפיסה|noun	
-5059	עריכה	noun	עֲרִיכָה	עריכה|noun	
-5060	זמזם	verb	זִמְזֵם	זמזם|verb	
-5061	אידאלי	adj	אִידֵאָלִי	אידאלי|adj	by hand: ideal
-5062	מנגינה	noun	מַנְגִּינָה	מנגינה|noun	
-5063	מיוצר	adj	מְיֻצָּר	יוצר|verb	by hand: manufactured
-5064	הקסים	verb	הִקְסִים	הקסים|verb	
-5065	התפלא	verb	הִתְפַּלֵּא	התפלא|verb	
-5066	סולק	verb	סֻלַּק	סולק|verb	
-5067	רכס	noun	רֶכֶס	רכס|noun	
-5068	מסירות	noun	מְסִירוּת	מסירות|noun	by hand: devotion
-5069	הסוואה	noun	הַסְוָאָה	הסוואה|noun	
-5070	עשייה	noun	עֲשִׂיָּה	עשייה|noun	by hand: doing
-5071	נתלה	verb	נִתְלָה	נתלה|verb	
-5072	שיעשע	verb	שִׁעֲשַׁע	שיעשע|verb	
-5073	נשלט	verb	נִשְׁלַט	נשלט|verb	
-5074	דביל	noun	דֶּבִּיל	דביל|noun	
-5075	נרדף	verb	נִרְדַּף	נרדף|verb	
-5076	הסרה	noun	הֲסָרָה	הסרה|noun	
-5077	גנן	noun	גַּנָּן	גנן|noun,גנן|verb	
-5078	מדידה	noun	מְדִידָה	מדידה|noun	by hand: a measurement
-5079	אולטימטיבי	adj	אוּלְטִימָטִיבִי	אולטימטיבי|adj	
-5080	אשפז	verb	אִשְׁפֵּז	אשפז|verb	
-5081	הכשיל	verb	הִכְשִׁיל	הכשיל|verb,הכשיל|noun	
-5082	קליק	noun	קְלִיק	קליק|noun	
-5083	גזרה	noun	גִּזְרָה	גזרה|noun	by hand: a cut, a sector
-5084	מלתחה	noun	מֶלְתָּחָה	מלתחה|noun	
-5085	קרום	noun	קְרוּם	קרום|noun	
-5086	מצע	noun	מַצָּע	מצע|noun	
-5087	נחל	noun	נַחַל	נחל|noun	
-5088	מאורע	noun	מְאֹרָע	מאורע|noun	
-5089	נבלה	noun	נְבֵלָה	נבלה|noun	
-5090	מרתון	noun	מָרָתוֹן	מרתון|noun	
-5091	הערב	noun	הָעֶרֶב	הערב|noun	
-5092	ביולוגיה	noun	בִּיּוֹלוֹגְיָה	ביולוגיה|noun	
-5093	אומנותי	adj	אׇמָּנוּתִי	אומנותי|adj,אמנותי|adj	
-5094	נתעב	adj	נִתְעָב	נתעב|adj	by hand: despicable
-5095	תחקר	verb	תִּחְקֵר	תחקר|verb	
-5096	בקיצור	adv	בְּקִצּוּר	בקיצור|func	
-5097	סימפטום	noun	סִימְפְּטוֹם	סימפטום|noun	by hand: a symptom
-5098	מינון	noun	מִנּוּן	מינון|noun	by hand: a dose
-5099	קרס~2	noun	קֶרֶס	קרס|noun	
-5100	תקתק	verb	תִּקְתֵּק	תקתק|verb	
-5101	הפליץ	verb	הִפְלִיץ	הפליץ|verb	
-5102	אספן	noun	אַסְפָן	אספן|noun,אספן|verb	
-5103	מכני	adj	מֵכָנִי	מכני|adj	
-5104	מגבלה	noun	מִגְבָּלָה	מגבלה|noun	
-5105	עצמאות	noun	עַצְמָאוּת	עצמאות|noun	
-5106	סורק	noun	סוֹרֵק	סורק|verb	by hand: a scanner
-5107	אייל	noun	אַיָּל	אייל|noun	by hand: a deer
-5108	מינוס	noun	מִינוּס	מינוס|noun	by hand: minus
-5109	גדה	noun	גָּדָה	גדה|noun	
-5110	רופף	adj	רוֹפֵף	רופף|adj	by hand: loose
-5111	כבה	verb	כָּבָה	כבה|verb	
-5112	סמינר	noun	סֶמִינָר	סמינר|noun	by hand: a seminar
-5113	מנוח	adj	מָנוֹחַ	מנוח|adj	by hand: the late
-5114	ייסורים	noun	יִסּוּרִים	יסור|noun	by hand: suffering
-5115	מכוון	adj	מְכֻוָּן	מכוון|adj,מכוון|noun	by hand: intentional, aimed
-5116	שאיפה	noun	שְׁאִיפָה	שאיפה|noun	by hand: an aspiration
-5117	אמבט	noun	אַמְבָּט	אמבט|noun	
-5118	מקביל	adj	מַקְבִּיל	מקביל|adj	
-5119	חפץ~2	verb	חָפַץ	חפץ|verb	
-5120	לימונדה	noun	לִימוֹנָדָה	לימונדה|noun	
-5121	הצליב	verb	הִצְלִיב	הצליב|verb	
-5122	חנית	noun	חֲנִית	חנית|noun	
-5123	מברק	noun	מִבְרָק	מברק|noun	
-5124	חיפושית	noun	חִפּוּשִׁית	חיפושית|noun	
-5125	קישט	verb	קִשֵּׁט	קישט|verb	
-5126	מרד~2	verb	מָרַד	מרד|verb	
-5127	קליל	adj	קָלִיל	קליל|adj	
-5128	שיזוף	noun		שיזוף|noun	nikud?
-5129	בייקון	noun		בייקון|noun	nikud?
-5130	תיקייה	noun	תִּיקִיָּה	תיקייה|noun	
-5131	נדנד	verb	נִדְנֵד	נדנד|verb	
-5132	יוזמה	noun	יׇזְמָה	יוזמה|noun	
-5133	קטין	noun	קָטִין	קטין|noun	
-5134	פקח~2	noun	פַּקָּח	פקח|noun	homographs: פַּקָּח פִּקֵּחַ
-5135	משתמש	noun	מִשְׁתַּמֵּשׁ	משתמש|noun	
-5136	עקץ	verb	עָקַץ	עקץ|verb,עקץ|noun	
-5137	התלווה	verb	הִתְלַוָּה	התלווה|verb	
-5138	הוזכר	verb	הֻזְכַּר	הוזכר|verb	
-5139	שרימפ	noun		שרימפ|noun	nikud?
-5140	קרטון	noun	קַרְטוֹן	קרטון|noun	
-5141	התבטל	verb	הִתְבַּטֵּל	התבטל|verb	
-5142	עקר~2	adj	עָקָר	עקר|adj	
-5143	הפצה	noun	הֲפָצָה	הפצה|noun	
-5144	כספומט	noun	כַּסְפּוֹמָט	כספומט|noun	
-5145	סטנדרטי	adj	סְטַנְדַּרְטִי	סטנדרטי|adj	
-5146	גסות	noun	גַּסּוּת	גסות|noun	
-5147	התחפש	verb	הִתְחַפֵּשׂ	התחפש|verb	
-5148	פנינה	noun	פְּנִינָה	פנינה|noun	
-5149	יאה	adj	יָאֶה	יאה|adj,יאה|verb	
-5150	אושפז	verb	אֻשְׁפַּז	אושפז|verb,אושפז|adj	
-5151	תוהו	noun	תֹּהוּ	תוהו|noun,תהו|noun	
-5152	חכם~2	noun	חָכָם	חכם|noun	
-5153	בעוד	conj	בְּעוֹד	בעוד|func	
-5154	אקלים	noun	אַקְלִים	אקלים|noun	
-5155	ראווה	noun	רַאֲוָה	ראווה|noun	
-5156	שליחה	noun	שְׁלִיחָה	שליחה|noun	
-5157	שמר~2	noun	שֶׁמֶר	שמר|noun	homographs: שֶׁמֶר שֻׁמָּר
-5158	נמנם	verb	נִמְנֵם	נמנם|verb	
-5159	אירופאים	noun		אירופאים|noun	nikud?
-5160	מלפפון	noun	מְלָפְפוֹן	מלפפון|noun	
-5161	הזדמן	verb	הִזְדַּמֵּן	הזדמן|verb	
-5162	צג	noun	צָג	צג|noun	
-5163	צמרמורת	noun	צְמַרְמֹרֶת	צמרמורת|noun	
-5164	התנפל	verb	הִתְנַפֵּל	התנפל|verb	
-5165	סודר	verb		סודר|verb,סודר|func	nikud?
-5166	פולחן	noun	פֻּלְחָן	פולחן|noun	
-5167	התנסה	verb	הִתְנַסָּה	התנסה|verb	
-5168	הילל	verb	הִלֵּל	הילל|verb	
-5169	סנדק	noun	סַנְדָּק	סנדק|noun	
-5170	המראה	noun	הַמְרָאָה	המראה|noun	
-5171	תנומה	noun	תְּנוּמָה	תנומה|noun	
-5172	רענן~2	adj		רענן|adj	nikud?
-5173	כינה~2	noun	כִּנָּה	כינה|noun	
-5174	שפתון	noun	שְׂפָתוֹן	שפתון|noun	
-5175	צלי	noun	צָלִי	צלי|noun	
-5176	חרפה	noun	חֶרְפָּה	חרפה|noun	
-5177	טבק	noun	טַבָּק	טבק|noun	
-5178	קפאין	noun		קפאין|noun	nikud?
-5179	לגיטימי	adj	לֶגִיטִימִי	לגיטימי|adj	
-5180	סופסוף	adv	סוֹפְסוֹף	סופסוף|func	
-5181	מציצה	noun	מְצִיצָה	מציצה|noun	
-5182	איטלקי~2	noun	אִיטַלְקִי	איטלקי|noun	
-5183	יעילות	noun	יְעִילוּת	יעילות|noun	
-5184	מישור	noun	מִישׁוֹר	מישור|noun	
-5185	מאזניים	noun	מֹאזְנַיִם	מאזניים|noun	
-5186	דיור	noun		דיור|noun,דיור|adj	nikud?
-5187	שחזור	noun	שִׁחְזוּר	שחזור|noun	
-5188	נפיחות	noun		נפיחות|noun	nikud?
-5189	תחליף	noun		תחליף|noun	nikud?
-5190	מקיף	adj	מַקִּיף	מקיף|adj	
-5191	שוער~2	verb		שוער|verb	nikud?
-5192	הקטין	verb	הִקְטִין	הקטין|verb	
-5193	קונספירציה	noun	קוֹנְסְפִּירָצְיָה	קונספירציה|noun	
-5194	תדמית	noun		תדמית|noun	nikud?
-5195	שח	verb		שח|verb,שח|noun	nikud?
-5196	הסית	verb	הֵסִית	הסית|verb,הסית|noun	
-5197	הוצא	verb	הוּצָא	הוצא|verb	
-5198	גולש	noun	גּוֹלֵשׁ	גולש|noun	homographs: גּוֹלֵשׁ גּוּלָשׁ
-5199	כוורת	noun	כַּוֶּרֶת	כוורת|noun	
-5200	טריפ	noun	טְרִיפּ	טריפ|noun	
-5201	כגון	particle		כגון|func	pos?; nikud?
-5202	נודע	verb	נוֹדַע	נודע|verb	
-5203	אקזוטי	adj	אֵקְזוֹטִי	אקזוטי|adj,אקזוטי|noun	
-5204	נחלש	verb	נֶחֱלַשׁ	נחלש|verb	
-5205	פן	noun	פָּן	פן|noun	homographs: פָּן פֶן
-5206	מחנאות	noun		מחנאות|noun	nikud?
-5207	לוטננט	noun		לוטננט|noun	nikud?
-5208	מובחר	adj	מֻבְחָר	מובחר|adj	
-5209	מכל	noun	מְכָל	מכל|noun	
-5210	פליטה	noun		פליטה|noun	nikud?
-5211	פרוצה	noun		פרוצה|noun	nikud?
-5212	מוזיקלי	adj		מוזיקלי|adj	nikud?
-5213	כריתה	noun		כריתה|noun	nikud?
-5214	הוסר	verb	הוּסַר	הוסר|verb	
-5215	איל	noun	אַיִל	איל|noun	homographs: אַיִל אַיָּל אֱיָל
-5216	שדר	noun	שֶׁדֶר	שדר|noun,שדר|verb	homographs: שֶׁדֶר שַׁדָּר
-5217	אכסניה	noun		אכסניה|noun	nikud?
-5218	מזבלה	noun	מִזְבָּלָה	מזבלה|noun	
-5219	טפשי	adj		טפשי|adj	nikud?
-5220	גורילה	noun	גּוֹרִילָה	גורילה|noun	
-5221	פורץ	noun	פּוֹרֵץ	פורץ|noun,פורץ|verb	
-5222	מעסיק	noun	מַעֲסִיק	מעסיק|noun	
-5223	פיצל	verb	פִּצֵּל	פיצל|verb	
-5224	רטט	verb	רָטַט	רטט|verb	
-5225	שביר	adj	שָׁבִיר	שביר|adj	
-5226	החליש	verb	הֶחֱלִישׁ	החליש|verb	
-5227	נגיעה	noun	נְגִיעָה	נגיעה|noun	
-5228	שמנמן	adj	שְׁמַנְמַן	שמנמן|adj,שמנמן|noun	
-5229	מולד~2	adj		מולד|adj	nikud?
-5230	קביעות	noun	קְבִיעוּת	קביעות|noun	
-5231	פעלול	noun		פעלול|noun	nikud?
-5232	מעמקים	noun		מעמקים|noun	nikud?
-5233	סכר	noun	סֶכֶר	סכר|noun	homographs: סֶכֶר סֻכָּר
-5234	פיר	noun	פִּיר	פיר|noun,פיר|verb	
-5235	צויד	verb		צויד|verb	nikud?
-5236	רצוף	adj	רָצוּף	רצוף|adj	
-5237	הגעיל	verb	הִגְעִיל	הגעיל|verb	
-5238	עילה	noun		עילה|noun	nikud?
-5239	דירוג	noun		דירוג|noun	nikud?
-5240	עיסה	verb	עִסָּה	עיסה|verb	
-5241	זועזע	verb	זֻעְזַע	זועזע|verb	
-5242	תיל	noun	תַּיִל	תיל|noun	
-5243	צופה~2	verb	צֻפָּה	צופה|verb	
-5244	קליפ	noun	קְלִיפּ	קליפ|noun	
-5245	התנקש	verb	הִתְנַקֵּשׁ	התנקש|verb	
-5246	ניקב	verb	נִקֵּב	ניקב|verb	
-5247	חב	verb		חב|verb	nikud?
-5248	טוקסידו	noun		טוקסידו|noun	nikud?
-5249	כשף	noun	כַּשָּׁף	כשף|noun,כשף|verb	homographs: כַּשָּׁף כֶּשֶׁף
-5250	הפציר	verb	הִפְצִיר	הפציר|verb	
-5251	דוגמית	noun		דוגמית|noun	nikud?
-5252	התמזל	verb	הִתְמַזֵּל	התמזל|verb	
-5253	להיפך	adv		להיפך|func	nikud?
-5254	ברור~2	verb		ברור|verb	nikud?
-5255	טחן	verb	טָחַן	טחן|verb	
-5256	יארד	noun		יארד|noun	nikud?
-5257	צייץ	verb	צִיֵּץ	צייץ|verb,ציץ|verb	
-5258	שרץ~2	noun	שֶׁרֶץ	שרץ|noun	
-5259	מיעוט	noun	מִעוּט	מיעוט|noun	
-5260	יק	noun		יק|noun	nikud?
-5261	קרנבל	noun		קרנבל|noun	nikud?
-5262	בוער	verb		בוער|verb	nikud?
-5263	בולבול	noun	בֻּלְבּוּל	בולבול|noun	
-5264	תכלית	noun	תַּכְלִית	תכלית|noun	
-5265	התאכזב	verb	הִתְאַכְזֵב	התאכזב|verb	
-5266	סינן	verb	סִנֵּן	סינן|verb	
-5267	יתוש	noun	יַתּוּשׁ	יתוש|noun	
-5268	בחיי	particle		בחיי|func,בחיי|noun	pos?; nikud?
-5269	גבס	noun	גֶּבֶס	גבס|noun	
-5270	הרעיש	verb	הִרְעִישׁ	הרעיש|verb	
-5271	גזעי	adj	גִּזְעִי	גזעי|adj	
-5272	מבטח	noun		מבטח|noun	nikud?
-5273	אורווה	noun	אֻרְוָה	אורווה|noun	
-5274	שיווק~2	noun	שִׁוּוּק	שיווק|noun	
-5275	קוטר	noun	קֹטֶר	קוטר|noun	homographs: קֹטֶר קוּטֶר
-5276	קרקר	noun	קְרֶקֶר	קרקר|noun	
-5277	תמידי	adj	תְּמִידִי	תמידי|adj	
-5278	נם	verb	נָם	נם|verb	
-5279	הנעה	noun		הנעה|noun	nikud?
-5280	קצף	noun	קֶצֶף	קצף|noun	
-5281	כיפי~2	adj		כיפי|adj	nikud?
-5282	פסיכוטי	adj		פסיכוטי|adj	nikud?
-5283	חינך	verb	חִנֵּךְ	חינך|verb	
-5284	זוטר	adj	זוּטָר	זוטר|adj	
-5285	קוצר	noun	קֹצֶר	קוצר|noun	homographs: קֹצֶר קוֹצֵר
-5286	בינה	noun	בִּינָה	בינה|noun	
-5287	רותק	verb		רותק|verb	nikud?
-5288	חימש	verb	חִמֵּשׁ	חימש|verb	
-5289	וידה	verb		וידה|verb	nikud?
-5290	כזו	particle		כזו|func	pos?; nikud?
-5291	יתד	noun	יָתֵד	יתד|noun	
-5292	שיקף	verb	שִׁקֵּף	שיקף|verb	
-5293	הרע	verb	הֵרֵעַ	הרע|verb	
-5294	אונה	noun	אֻנָּה	אונה|noun	
-5295	טיגן	verb	טִגֵּן	טיגן|verb	
-5296	הרחקה	noun	הַרְחָקָה	הרחקה|noun	
-5297	אגר	verb	אָגַר	אגר|verb,אגר|noun	
-5298	הינה	verb	הִנָּה	הינה|verb,הינה|func	
-5299	מדיטציה	noun		מדיטציה|noun	nikud?
-5300	סיסמא	noun		סיסמא|noun	nikud?
+3839	סודה	noun	סוֹדָה	סודה|noun	
+3840	אגו	noun	אֶגוֹ	אגו|noun	
+3841	פגוע	adj	פָּגוּעַ	פגוע|verb,פגוע|adj,פגוע|noun	by hand: hurt
+3842	מדורה	noun	מְדוּרָה	מדורה|noun	
+3843	ציטט	verb	צִטֵּט	ציטט|verb	
+3844	הד	noun	הֵד	הד|noun	
+3845	כבוי	adj	כָּבוּי	כבוי|verb	by hand: off, extinguished
+3846	לסבי	adj	לֶסְבִּי	לסבי|adj,לסבי|noun	
+3847	שלמות	noun	שְׁלֵמוּת	שלמות|noun	
+3848	ספל	noun	סֵפֶל	ספל|noun	
+3849	טכנאי	noun	טֶכְנַאי	טכנאי|noun	
+3850	מתג	noun	מֶתֶג	מתג|noun,מתג|verb	
+3851	תספורת	noun	תִּסְפֹּרֶת	תספורת|noun	
+3852	הוליך	verb	הוֹלִיךְ	הוליך|verb	
+3853	הלבשה	noun	הַלְבָּשָׁה	הלבשה|noun	
+3854	מקולל	adj	מְקֻלָּל	קולל|verb	by hand: cursed
+3855	שביעי	adj	שְׁבִיעִי	שביעי|adj	
+3856	המום	adj	הָמוּם	המום|adj	by hand: stunned
+3857	רעה	noun	רָעָה	רעה|noun	by hand: evil, harm (לרעה)
+3858	תצפית	noun	תַּצְפִּית	תצפית|noun	
+3859	התרגז	verb	הִתְרַגֵּז	התרגז|verb	
+3860	הלם~2	verb	הָלַם	הלם|verb	
+3861	עיפרון	noun	עִפָּרוֹן	עיפרון|noun,עפרון|noun	
+3862	נענע	verb	נִעְנֵעַ	נענע|verb	
+3863	נלחץ	verb	נִלְחַץ	נלחץ|verb	
+3864	כופף	verb	כּוֹפֵף	כופף|verb	
+3865	ממוצע~2	noun	מְמֻצָּע	ממוצע|noun	
+3866	נרקב	verb	נִרְקַב	נרקב|verb	
+3867	פירט	verb	פֵּרֵט	פירט|verb	by hand: to detail
+3868	חתן	noun	חָתָן	חתן|noun,חתן|verb	by hand: a groom
+3869	לסת	noun	לֶסֶת	לסת|noun	
+3870	החנה	verb	הֶחְנָה	החנה|verb	
+3871	רוזן	noun	רוֹזֵן	רוזן|noun	by hand: a count
+3872	מוסמך	adj	מֻסְמָךְ	הוסמך|verb	by hand: certified
+3873	פיקניק	noun	פִּיקְנִיק	פיקניק|noun	
+3874	קדום	adj	קָדוּם	קדום|adj,קדום|noun	
+3875	מסורתי	adj	מָסׇרְתִּי	מסורתי|adj,מסרתי|adj	
+3876	מוערך	adj	מֻעֲרָךְ	הוערך|verb	by hand: appreciated
+3877	נטל~2	noun	נֵטֶל	נטל|noun	
+3878	לכוד	adj	לָכוּד	לכוד|adj,לכוד|noun	
+3879	קלוש	adj	קָלוּשׁ	קלוש|adj	by hand: faint
+3880	הידד	intj	הֵידָד	הידד|func,הידד|noun	by hand: hooray
+3881	הסדר	noun	הֶסְדֵּר	הסדר|noun	by hand: an arrangement
+3882	דלפק	noun	דֶּלְפֵּק	דלפק|noun	
+3883	נטול	adj	נָטוּל	נטול|adj,נטול|func	
+3884	מחאה	noun	מְחָאָה	מחאה|noun	
+3885	קשקש	verb	קִשְׁקֵשׁ	קשקש|verb	
+3886	עטלף	noun	עֲטַלֵּף	עטלף|noun	
+3887	ביים	verb	בִּיֵּם	ביים|verb	
+3888	זריחה	noun	זְרִיחָה	זריחה|noun	
+3889	אבד	verb	אָבַד	אבד|verb,אבד|adj	
+3890	חתיך~2	noun	חָתִיךְ	חתיך|noun	
+3891	יריד	noun	יָרִיד	יריד|noun	by hand: a fair
+3892	הסעה	noun	הַסָּעָה	הסעה|noun	
+3893	תומך	noun	תּוֹמֵךְ	תומך|noun,תומך|adj	by hand: a supporter
+3894	הידק	verb	הִדֵּק	הידק|verb	
+3895	סדק	noun	סֶדֶק	סדק|noun	
+3896	שווא	noun	שָׁוְא	שווא|noun	by hand: vain (לשווא)
+3897	עגיל	noun	עָגִיל	עגיל|noun	by hand: an earring
+3898	צאצא	noun	צֶאֱצָא	צאצא|noun	
+3899	סקי	noun	סְקִי	סקי|noun,סקי|adj	by hand: ski
+3900	מסור	adj	מָסוּר	מסור|adj	
+3901	דקירה	noun	דְּקִירָה	דקירה|noun	
+3902	השכיר	verb	הִשְׂכִּיר	השכיר|verb	
+3903	קשקוש	noun	קִשְׁקוּשׁ	קשקוש|noun	
+3904	לובי	noun	לוֹבִּי	לובי|noun,לובי|adj	
+3905	בינוני	adj	בֵּינוֹנִי	בינוני|adj	
+3906	לכלוך	noun	לִכְלוּךְ	לכלוך|noun	
+3907	זוועה	noun	זְוָעָה	זוועה|noun	
+3908	צומת	noun	צֹמֶת	צומת|noun,צמת|noun	
+3909	שליט	noun	שַׁלִּיט	שליט|noun,שליט|adj	
+3910	כימיה	noun	כִימְיָה	כימיה|noun	
+3911	הווה	noun	הוֹוֶה	הווה|noun	
+3912	צבר	verb	צָבַר	צבר|verb	
+3913	פוטנציאלי	adj	פּוֹטֶנְצְיָאלִי	פוטנציאלי|adj	
+3914	שטיפה	noun	שְׁטִיפָה	שטיפה|noun	
+3915	טוסט	noun	טוֹסְט	טוסט|noun	
+3916	משולש	adj	מְשֻׁלָּשׁ	משולש|adj	by hand: triangular, a triangle
+3917	תחבורה	noun	תַּחְבּוּרָה	תחבורה|noun	
+3918	גילח	verb	גִּלֵּחַ	גילח|verb	
+3919	פזיז	adj	פָּזִיז	פזיז|adj	by hand: reckless
+3920	התחייבות	noun	הִתְחַיְּבוּת	התחייבות|noun	
+3921	מבוהל	adj	מְבֹהָל	מבוהל|adj	by hand: frightened
+3922	צדפה	noun	צְדָפָה	צדפה|noun	by hand: a shell
+3923	שתוי	adj	שָׁתוּי	שתוי|verb,שתוי|adj	by hand: drunk
+3924	קש	noun	קַשׁ	קש|noun	
+3925	מחבל	noun	מְחַבֵּל	מחבל|noun	
+3926	מחלק	noun	מַחְלָק	מחלק|noun	by hand: a (police) division
+3927	נאחז	verb	נֶאֱחַז	נאחז|verb	
+3928	לבב	noun	לֵבָב	לבב|noun	
+3929	סנטימטר	noun	סֶנְטִימֵטֶר	סנטימטר|noun	
+3930	התעמלות	noun	הִתְעַמְּלוּת	התעמלות|noun	
+3931	מרד	noun	מֶרֶד	מרד|noun	
+3932	כוונת	noun	כַּוֶּנֶת	כוונת|noun	
+3933	חותם	noun	חוֹתָם	חותם|noun	by hand: a seal
+3934	מכדי	conj	מִכְּדֵי	מכדי|func,מכדי|verb	by hand: too … to
+3935	תנוחה	noun	תְּנוּחָה	תנוחה|noun	
+3936	מיקם	verb	מִקֵּם	מיקם|verb	
+3937	נגוע	adj	נָגוּעַ	נגוע|verb	by hand: infected
+3938	ממילא	adv	מִמֵּילָא	ממילא|func	by hand: anyway
+3939	אגודל	noun	אֲגוּדָל	אגודל|noun	
+3940	נבואה	noun	נְבוּאָה	נבואה|noun	
+3941	מומחיות	noun	מֻמְחִיּוּת	מומחיות|noun	
+3942	רמאי	noun	רַמַּאי	רמאי|noun,רמאי|verb	by hand: a cheat
+3943	קקי	noun	קָקִי	קקי|noun	
+3944	מעורב~2	adj	מְעֹרָב	מעורב|adj	
+3945	מאבטח	noun	מְאַבְטֵחַ	מאבטח|noun	by hand: a security guard
+3946	עגבנייה	noun	עַגְבָנִיָּה	עגבנייה|noun,עגבניה|noun	
+3947	כווייה	noun	כְּוִיָּה	כווייה|noun	by hand: a burn
+3948	גלריה	noun	גָּלֶרְיָה	גלריה|noun	
+3949	קשיח	adj	קָשִׁיחַ	קשיח|adj	
+3950	רימון	noun	רִמּוֹן	רימון|noun,רמון|noun	
+3951	שקוע	adj	שָׁקוּעַ	שקוע|verb	by hand: sunk, absorbed
+3952	נענש	verb	נֶעֱנַשׁ	נענש|verb,נענש|noun	
+3953	חסין	adj	חָסִין	חסין|adj	by hand: immune
+3954	מעוות	adj	מְעֻוָּת	מעוות|adj	by hand: distorted
+3955	נמכר	verb	נִמְכַּר	נמכר|verb	
+3956	התניע	verb	הִתְנִיעַ	התניע|verb	
+3957	נמלה	noun	נְמָלָה	נמלה|noun	
+3958	ליטר	noun	לִיטֶר	ליטר|noun	
+3959	מסווג	adj	מְסֻוָּג	מסווג|adj	by hand: classified
+3960	סנאט	noun	סֶנָאט	סנאט|noun	
+3961	שיתק	verb	שִׁתֵּק	שיתק|verb	
+3962	שמור	adj	שָׁמוּר	שמור|verb,שמור|adj	by hand: kept, reserved
+3963	פלוס	noun	פְּלוּס	פלוס|noun	by hand: plus
+3964	שט	verb	שָׁט	שט|verb	
+3965	המצאה	noun	הַמְצָאָה	המצאה|noun	
+3966	אומן~2	adj	אוֹמֵן	אומן|adj	
+3967	תחייה	noun	תְּחִיָּה	תחייה|noun	
+3968	רנטגן	noun	רֶנְטְגֶן	רנטגן|noun,רנטגן|adj	by hand: an X-ray
+3969	גרם~2	noun	גְּרָם	גרם|noun	
+3970	חולל	verb	חוֹלֵל	חולל|verb	
+3971	שובך	noun	שׁוֹבָךְ	שובך|noun	
+3972	תלש	verb	תָּלַשׁ	תלש|verb	
+3973	שניה	intj	שְׁנִיָּה	שניה|func,שניה|noun	
+3974	צנצנת	noun	צִנְצֶנֶת	צנצנת|noun	
+3975	יווני	adj	יְוָנִי	יווני|adj,יווני|noun,יוני|adj,יוני|noun	
+3976	שיעול	noun	שִׁעוּל	שיעול|noun	by hand: a cough
+3977	כלבלב	noun	כְּלַבְלַב	כלבלב|noun	
+3978	רפובליקה	noun	רֶפּוּבְּלִיקָה	רפובליקה|noun	
+3979	סיבך	verb	סִבֵּךְ	סיבך|verb	
+3980	שפל	noun	שֵׁפֶל	שפל|noun	by hand: a low point
+3981	כעבור	prep	כַּעֲבֹר	כעבור|func	by hand: after (a time)
+3982	התכנס	verb	הִתְכַּנֵּס	התכנס|verb	
+3983	הריע	verb	הֵרִיעַ	הריע|verb	
+3984	סנטר	noun	סַנְטֵר	סנטר|noun	
+3985	בזאת	adv	בָּזֹאת	בזאת|func	
+3986	עובר	noun	עֻבָּר	עובר|noun	by hand: a fetus
+3987	עורב	noun	עוֹרֵב	עורב|noun	
+3988	גלות	noun	גָּלוּת	גלות|noun	
+3989	מילט	verb	מִלֵּט	מילט|verb	
+3990	שלד	noun	שֶׁלֶד	שלד|noun	
+3991	משולב	adj	מְשֻׁלָּב	שולב|verb	by hand: combined
+3992	עתידי	adj	עֲתִידִי	עתידי|adj	
+3993	עבה	adj	עָבֶה	עבה|adj,עבה|verb	
+3994	התקלקל	verb	הִתְקַלְקֵל	התקלקל|verb	
+3995	מגש	noun	מַגָּשׁ	מגש|noun,מגש|verb	
+3996	מפסידן	noun	מַפְסִידָן	מפסידן|noun	
+3997	דביק	adj	דָּבִיק	דביק|adj	
+3998	תם	verb	תַּם	תם|verb,תם|adj	
+3999	קליפה	noun	קְלִפָּה	קליפה|noun	by hand: a peel
+4000	צחצח	verb	צִחְצֵחַ	צחצח|verb	
+4001	מרובה	adj	מְרֻבֶּה	מרובה|adj	by hand: multiple
+4002	תורה	noun	תּוֹרָה	תורה|noun	
+4003	הורעל	verb	הֻרְעַל	הורעל|verb	
+4004	הטרדה	noun	הַטְרָדָה	הטרדה|noun	
+4005	כרע	verb	כָּרַע	כרע|verb	
+4006	הניף	verb	הֵנִיף	הניף|verb	
+4007	תיכף	adv	תֵּכֶף	תיכף|func	by hand: soon
+4008	נשען	verb	נִשְׁעַן	נשען|verb	
+4009	שושלת	noun	שׁוֹשֶׁלֶת	שושלת|noun	by hand: a dynasty
+4010	מנגנון	noun	מַנְגָּנוֹן	מנגנון|noun	
+4011	פירש	verb	פֵּרֵשׁ	פירש|verb	
+4012	מסתורין	noun	מִסְתּוֹרִין	מסתורין|noun	by hand: mystery
+4013	מוטעה	adj	מֻטְעֶה	הוטעה|verb	by hand: mistaken
+4014	הלביש	verb	הִלְבִּישׁ	הלביש|verb,הלביש|noun	
+4015	אדיבות	noun	אֲדִיבוּת	אדיבות|noun	
+4016	מקושר	adj	מְקֻשָּׁר	קושר|verb	by hand: connected
+4017	ניצוץ	noun	נִיצוֹץ	ניצוץ|noun	
+4018	מזדמן	adj	מִזְדַּמֵּן	מזדמן|adj,מזדמן|noun	
+4019	ברק	noun	בָּרָק	ברק|noun	
+4020	מחיצה	noun	מְחִצָּה	מחיצה|noun	
+4021	סדין	noun	סָדִין	סדין|noun	
+4022	ביון	noun	בִּיּוּן	ביון|noun	by hand: intelligence (spying)
+4023	ליטף	verb	לִטֵּף	ליטף|verb	
+4024	ליהק	verb	לִהֵק	ליהק|verb	
+4025	אירוני	adj	אִירוֹנִי	אירוני|adj	
+4026	טרף~2	verb	טָרַף	טרף|verb	
+4027	רענן	verb	רִעְנֵן	רענן|verb	
+4028	חתלתול	noun	חֲתַלְתּוּל	חתלתול|noun,חתלתול|adj	
+4029	אינטימי	adj	אִינְטִימִי	אינטימי|adj	by hand: intimate
+4030	פעימה	noun	פְּעִימָה	פעימה|noun	
+4031	יישב	verb	יִשֵּׁב	יישב|verb	
+4032	אסטרונאוט	noun	אַסְטְרוֹנָאוּט	אסטרונאוט|noun,אסטרונאוט|adj	
+4033	התנקשות	noun	הִתְנַקְּשׁוּת	התנקשות|noun	
+4034	עגול	adj	עָגֹל	עגול|adj,עגול|noun	
+4035	הדוק	adj	הָדוּק	הדוק|adj	by hand: tight
+4036	קישוט	noun	קִשּׁוּט	קישוט|noun	
+4037	עיוור~2	noun	עִוֵּר	עיוור|noun	
+4038	צעיף	noun	צָעִיף	צעיף|noun	
+4039	מחילה	noun	מְחִילָה	מחילה|noun,מחילה|func	by hand: forgiveness
+4040	אוכלוסייה	noun	אֻכְלוּסִיָּה	אוכלוסייה|noun	
+4041	הגינות	noun	הֲגִינוּת	הגינות|noun,הגינות|adj	by hand: fairness
+4042	נגיף	noun	נְגִיף	נגיף|noun	
+4043	מילוי	noun	מִלּוּי	מילוי|noun	
+4044	שנתי	adj	שְׁנָתִי	שנתי|adj	
+4045	פיננסי	adj	פִינַנְסִי	פיננסי|adj	by hand: financial
+4046	צח	adj	צַח	צח|adj	
+4047	השקיף	verb	הִשְׁקִיף	השקיף|verb	
+4048	יוגה	noun	יוֹגָה	יוגה|noun	by hand: yoga
+4049	ראי	noun	רְאִי	ראי|noun	
+4050	הסתפק	verb	הִסְתַּפֵּק	הסתפק|verb	
+4051	רקדנית	noun	רַקְדָנִית	רקדנית|noun	
+4052	בפועל	adv	בְּפֹעַל	בפועל|noun,בפועל|func	by hand: in practice
+4053	חפירה	noun	חֲפִירָה	חפירה|noun	
+4054	תיאבון	noun	תֵּאָבוֹן	תיאבון|noun	
+4055	צבוע	adj	צָבוּעַ	צבוע|adj	
+4056	כס	noun	כֵּס	כס|noun	
+4057	חימום	noun	חִמּוּם	חימום|noun	
+4058	התמחות	noun	הִתְמַחוּת	התמחות|noun	by hand: specialization, an internship
+4059	לטיני	adj	לָטִינִי	לטינים|noun	by hand: Latin
+4060	קיצץ	verb	קִצֵּץ	קיצץ|verb	
+4061	רכישה	noun	רְכִישָׁה	רכישה|noun	
+4062	ספור	adj	סָפוּר	ספור|adj	by hand: few: ספורים
+4063	סקרנות	noun	סַקְרָנוּת	סקרנות|noun	
+4064	הסיט	verb	הֵסִיט	הסיט|verb	
+4065	מוצף	adj	מוּצָף	הוצף|verb	by hand: flooded
+4066	מטפל	noun	מְטַפֵּל	מטפל|noun,מטפל|verb	
+4067	מאפה	noun	מַאֲפֶה	מאפה|noun	
+4068	צבעוני	adj	צִבְעוֹנִי	צבעוני|adj	
+4069	מקסימום	noun	מַקְסִימוּם	מקסימום|noun,מקסימום|func	
+4070	חוסל	verb	חֻסַּל	חוסל|verb	by hand: was eliminated
+4071	התמלא	verb	הִתְמַלֵּא	התמלא|verb	
+4072	דגול	adj	דָּגוּל	דגול|verb	by hand: eminent
+4073	שכפל	verb	שִׁכְפֵּל	שכפל|verb	
+4074	כיפה	noun	כִּפָּה	כיפה|noun	
+4075	סטייה	noun	סְטִיָּה	סטייה|noun	by hand: a deviation
+4076	הסתער	verb	הִסְתַּעֵר	הסתער|verb	
+4077	זיעה	noun	זֵעָה	זיעה|noun,זעה|noun	
+4078	סצינה	noun	סְצֵנָה	סצינה|noun	by hand: a scene
+4079	זרימה	noun	זְרִימָה	זרימה|noun	by hand: a flow
+4080	האריך	verb	הֶאֱרִיךְ	האריך|verb	
+4081	פלפל	noun	פִּלְפֵּל	פלפל|noun	
+4082	גדוד	noun	גְּדוּד	גדוד|noun,גדוד|adj	by hand: a battalion
+4083	במו	prep	בְּמוֹ	במו|func	
+4084	השקה	verb	הִשְׁקָה	השקה|verb	
+4085	מסתור	noun	מִסְתּוֹר	מסתור|noun	by hand: a hiding place
+4086	חלקלק	adj	חֲלַקְלַק	חלקלק|adj	
+4087	כתום	adj	כָּתֹם	כתום|adj,כתום|noun	
+4088	מיסטי	adj	מִיסְטִי	מיסטי|adj,מיסטי|noun	by hand: mystic
+4089	סמסטר	noun	סֵמֶסְטֶר	סמסטר|noun	
+4090	נעלה	adj	נַעֲלֶה	נעלה|adj	
+4091	מוסתר	adj	מֻסְתָּר	הוסתר|verb	by hand: hidden
+4092	פיקח~2	adj	פִּקֵּחַ	פיקח|adj	
+4093	קיצור	noun	קִצּוּר	קיצור|noun	
+4094	עלות	noun	עֲלוּת	עלות|noun	
+4095	ערפל	noun	עֲרָפֶל	ערפל|noun	
+4096	הסתמך	verb	הִסְתַּמֵּךְ	הסתמך|verb	
+4097	עיסוי	noun	עִסּוּי	עיסוי|noun	by hand: a massage
+4098	נבע	verb	נָבַע	נבע|verb	
+4099	המוני	adj	הֲמוֹנִי	המוני|adj	
+4100	הרגל	noun	הֶרְגֵּל	הרגל|noun	
+4101	אסם	noun	אָסָם	אסם|noun	
+4102	שביתה	noun	שְׁבִיתָה	שביתה|noun	
+4103	חיוב	noun	חִיּוּב	חיוב|noun	
+4104	סטודיו	noun	סְטוּדְיוֹ	סטודיו|noun	by hand: a studio
+4105	שפיות	noun	שְׁפִיּוּת	שפיות|noun	
+4106	הגשה	noun	הַגָּשָׁה	הגשה|noun	
+4107	קונצרט	noun	קוֹנְצֵרְט	קונצרט|noun	
+4108	שיבש	verb	שִׁבֵּשׁ	שיבש|verb	
+4109	קנאי	adj	קַנַּאי	קנאי|adj	
+4110	מכולת	noun	מַכֹּלֶת	מכולת|noun	
+4111	התחלף	verb	הִתְחַלֵּף	התחלף|verb	
+4112	טרחה	noun	טִרְחָה	טרחה|noun	by hand: trouble
+4113	משובח	adj	מְשֻׁבָּח	משובח|adj	by hand: excellent
+4114	שעמם	verb	שִׁעְמֵם	שעמם|verb,שיעמם|verb	
+4115	טמן	verb	טָמַן	טמן|verb	
+4116	הונה	verb	הוֹנָה	הונה|verb	
+4117	אימוץ	noun	אִמּוּץ	אימוץ|noun	
+4118	קירר	verb	קֵרֵר	קירר|verb,קרר|verb	
+4119	ממוקם	adj	מְמֻקָּם	מוקם|verb	by hand: located
+4120	ממונה	noun	מְמֻנֶּה	ממונה|noun	by hand: a person in charge
+4121	פרס~2	verb	פָּרַס	פרס|verb	
+4122	הודי	adj	הוֹדִי	הודי|adj	by hand: Indian
+4123	רגישות	noun	רְגִישׁוּת	רגישות|noun	
+4124	התפזר	verb	הִתְפַּזֵּר	התפזר|verb	
+4125	קומדיה	noun	קוֹמֶדְיָה	קומדיה|noun	
+4126	סודיות	noun	סוֹדִיּוּת	סודיות|noun	
+4127	שגיאה	noun	שְׁגִיאָה	שגיאה|noun	
+4128	בידר	verb	בִּדֵּר	בידר|verb	by hand: to entertain
+4129	הודאג	verb	הֻדְאַג	הודאג|verb	
+4130	שרוול	noun	שַׁרְווּל	שרוול|noun	
+4131	נוקשה	adj	נֻקְשֶׁה	נוקשה|adj	by hand: rigid
+4132	נוסף~2	verb	נוֹסַף	נוסף|verb	
+4133	שבח	noun	שֶׁבַח	שבח|noun,שבח|verb	
+4134	צלול	adj	צָלוּל	צלול|adj	
+4135	אונייה	noun	אֳנִיָּה	אונייה|noun,אניה|noun	
+4136	פיזיקה	noun	פִיזִיקָה	פיזיקה|noun	
+4137	אינסופי	adj	אֵינְסוֹפִי	אינסופי|adj	
+4138	נחתך	verb	נֶחֱתַךְ	נחתך|verb	
+4139	כימיקל	noun	כִימִיקָל	כימיקל|noun	by hand: a chemical
+4140	שפעת	noun	שַׁפַּעַת	שפעת|noun	
+4141	התגאה	verb	הִתְגָּאָה	התגאה|verb	
+4142	קריין	noun	קַרְיָן	קריין|noun	
+4143	צדדי	adj	צְדָדִי	צדדי|adj	
+4144	גיס	noun	גִּיס	גיס|noun,גיס|verb	
+4145	נסבל	adj	נִסְבָּל	נסבל|verb,נסבל|adj	by hand: bearable
+4146	קיפל	verb	קִפֵּל	קיפל|verb	
+4147	אבחנה	noun	אַבְחָנָה	אבחנה|noun	
+4148	סעד	verb	סָעַד	סעד|verb	
+4149	חלופי	adj	חֲלוּפִי	חלופי|adj	by hand: alternative
+4150	שגשג	verb	שִׂגְשֵׂג	שגשג|verb	
+4151	הכעיס	verb	הִכְעִיס	הכעיס|verb	
+4152	פיפי	noun	פִּיפִּי	פיפי|noun	
+4153	מאכל	noun	מַאֲכָל	מאכל|noun,מאכל|adj	
+4154	שכירות	noun	שְׂכִירוּת	שכירות|noun	by hand: rent
+4155	התייעץ	verb	הִתְיַעֵץ	התייעץ|verb	
+4156	סרסור	noun	סַרְסוּר	סרסור|noun	by hand: a pimp
+4157	תוכן	noun	תֹּכֶן	תוכן|noun,תוכן|adj,תכן|noun	
+4158	הושפע	verb	הֻשְׁפַּע	הושפע|verb	
+4159	הבזק	noun	הֶבְזֵק	הבזק|noun	
+4160	שטוח	adj	שָׁטוּחַ	שטוח|adj	
+4161	ממשי	adj	מַמָּשִׁי	ממשי|adj	by hand: real
+4162	מנהג	noun	מִנְהָג	מנהג|noun	
+4163	חזקה	noun	חֲזָקָה	חזקה|noun	by hand: a presumption (בחזקת)
+4164	פוסטר	noun	פּוֹסְטֶר	פוסטר|noun	by hand: a poster
+4165	שישי	adj	שִׁשִּׁי	שישי|adj,ששי|adj	
+4166	אקס	noun	אֶקְס	אקס|noun,אקס|func	by hand: an ex
+4167	הנדסה	noun	הַנְדָּסָה	הנדסה|noun	
+4168	אחיזה	noun	אֲחִיזָה	אחיזה|noun	
+4169	אורגני	adj	אוֹרְגָּנִי	אורגני|adj	
+4170	סלולר	noun	סֶלוּלָר	סלולר|noun	
+4171	קירח	adj	קֵרֵחַ	קירח|adj,קירח|noun	
+4172	צבי	noun	צְבִי	צבי|noun	
+4173	גנגסטר	noun	גַּנְגְסְטֶר	גנגסטר|adj,גנגסטר|noun	by hand: a gangster
+4174	סחיטה	noun	סְחִיטָה	סחיטה|noun	by hand: extortion
+4175	רעם	noun	רַעַם	רעם|noun	
+4176	בדידות	noun	בְּדִידוּת	בדידות|noun	
+4177	נשיאות	noun	נְשִׂיאוּת	נשיאות|noun	
+4178	משמעת	noun	מִשְׁמַעַת	משמעת|noun	
+4179	הבדיל	verb	הִבְדִּיל	הבדיל|verb	
+4180	פנסיה	noun	פֶּנְסִיָּה	פנסיה|noun	
+4181	באולינג	noun	בָּאוּלִינְגּ	באולינג|noun	
+4182	מדור	noun	מָדוֹר	מדור|noun	by hand: a section
+4183	מאורה	noun	מְאוּרָה	מאורה|noun	by hand: a lair
+4184	מסומם	adj	מְסֻמָּם	מסומם|adj	
+4185	דובדבן	noun	דֻּבְדְּבָן	דובדבן|noun	
+4186	דיו	noun	דְּיוֹ	דיו|noun	
+4187	מסירה	noun	מְסִירָה	מסירה|noun	
+4188	קריר	adj	קָרִיר	קריר|adj	
+4189	נמס	verb	נָמַס	נמס|verb	
+4190	זוהר	adj	זוֹהֵר	זוהר|adj	
+4191	מיומן	adj	מְיֻמָּן	מיומן|adj	
+4192	אימייל	noun	אִימֵיְל	אימייל|noun	
+4193	שבוי	noun	שָׁבוּי	שבוי|noun,שבוי|adj	
+4194	התנתק	verb	הִתְנַתֵּק	התנתק|verb	
+4195	אלכוהוליסט	noun	אַלְכּוֹהוֹלִיסְט	אלכוהוליסט|adj,אלכוהוליסט|noun	by hand: an alcoholic
+4196	סעודה	noun	סְעוּדָה	סעודה|noun	
+4197	קריסטל	noun	קְרִיסְטָל	קריסטל|noun,קריסטל|adj	by hand: crystal
+4198	אספירין	noun	אַסְפִּירִין	אספירין|noun	
+4199	תערובת	noun	תַּעֲרֹבֶת	תערובת|noun	
+4200	ניזון	verb	נִזּוֹן	ניזון|verb	by hand: to feed on
+4201	היקף	noun	הֶקֵּף	היקף|noun	
+4202	תרחיש	noun	תַּרְחִישׁ	תרחיש|noun	
+4203	שיפור	noun	שִׁפּוּר	שיפור|noun	
+4204	שליש	noun	שְׁלִישׁ	שליש|noun	by hand: a third
+4205	מחבוא	noun	מַחְבּוֹא	מחבוא|noun	
+4206	אלמוני	adj	אַלְמוֹנִי	אלמוני|adj	
+4207	גאולה	noun	גְּאֻלָּה	גאולה|noun	
+4208	שמיני	adj	שְׁמִינִי	שמיני|adj	
+4209	עיין	verb	עִיֵּן	עיין|verb	
+4210	רקדן	noun	רַקְדָן	רקדן|noun	
+4211	סירנה	noun	סִירֶנָה	סירנה|noun	by hand: a siren
+4212	מצרך	noun	מִצְרָךְ	מצרך|noun	
+4213	דיגיטלי	adj	דִּיגִיטָלִי	דיגיטלי|adj	
+4214	נפנף	verb	נִפְנֵף	נפנף|verb	
+4215	הבעה	noun	הַבָּעָה	הבעה|noun	
+4216	סקר	noun	סֶקֶר	סקר|noun	
+4217	מיין	verb	מִיֵּן	מיין|verb	
+4218	סנאי	noun	סְנָאִי	סנאי|noun	
+4219	חוטף	noun	חוֹטֵף	חוטף|noun	by hand: a kidnapper
+4220	גלישה	noun	גְּלִישָׁה	גלישה|noun	
+4221	כיור	noun	כִּיּוֹר	כיור|noun	
+4222	מחסור	noun	מַחְסוֹר	מחסור|noun	
+4223	עמידה	noun	עֲמִידָה	עמידה|noun	
+4224	קלי	noun	קָלִי	קלי|noun	
+4225	התיש	verb	הִתִּישׁ	התיש|verb	
+4226	כרכרה	noun	כִּרְכָּרָה	כרכרה|noun	
+4227	נשר	verb	נָשַׁר	נשר|verb,נשר|adj	
+4228	נרקומן	noun	נַרְקוֹמָן	נרקומן|noun	
+4229	מופת	noun	מוֹפֵת	מופת|noun	
+4230	מרכיב	noun	מַרְכִּיב	מרכיב|noun	
+4231	סילון	noun	סִילוֹן	סילון|noun	
+4232	חיסרון	noun	חִסָּרוֹן	חיסרון|noun,חסרון|noun	
+4233	התאפק	verb	הִתְאַפֵּק	התאפק|verb	
+4234	מחיאות	noun	מְחִיאוֹת	מחיאות|noun	by hand: clapping (מחיאות כפיים)
+4235	יושר	noun	יֹשֶׁר	יושר|noun	
+4236	התנדנד	verb	הִתְנַדְנֵד	התנדנד|verb	
+4237	עדשה	noun	עֲדָשָׁה	עדשה|noun	
+4238	מחה	verb	מִחָה	מחה|verb	by hand: to protest
+4239	פריחה	noun	פְּרִיחָה	פריחה|noun	
+4240	תזמורת	noun	תִּזְמֹרֶת	תזמורת|noun	
+4241	נבדק	verb	נִבְדַּק	נבדק|verb	
+4242	מפוקפק	adj	מְפֻקְפָּק	מפוקפק|adj	by hand: dubious
+4243	פסק~2	verb	פָּסַק	פסק|verb	homographs: פָּסַק פִּסֵּק פֻּסַּק
+4244	תווית	noun	תָּוִית	תווית|noun	
+4245	תחזוקה	noun	תַּחְזוּקָה	תחזוקה|noun	
+4246	מסמר	noun	מַסְמֵר	מסמר|noun	
+4247	גוון	noun	גָּוֶן	גוון|noun	by hand: a shade
+4248	דום	noun	דּוֹם	דום|noun	by hand: standstill (דום לב, דום!)
+4249	טורניר	noun	טוּרְנִיר	טורניר|noun	by hand: a tournament
+4250	הצטלם	verb	הִצְטַלֵּם	הצטלם|verb	
+4251	נפוח	adj	נָפוּחַ	נפוח|adj	
+4252	פאזל	noun	פָּאזֶל	פאזל|noun	by hand: a puzzle
+4253	הלהיב	verb	הִלְהִיב	הלהיב|verb	
+4254	סגל	noun	סֶגֶל	סגל|noun,סגל|verb	by hand: staff
+4255	גבורה	noun	גְּבוּרָה	גבורה|noun	by hand: heroism
+4256	שיקוי	noun	שִׁקּוּי	שיקוי|noun	by hand: a potion
+4257	זעזוע	noun	זַעֲזוּעַ	זעזוע|noun	
+4258	משורר	noun	מְשׁוֹרֵר	משורר|noun	
+4259	שחט	verb	שָׁחַט	שחט|verb	
+4260	שיקום	noun	שִׁקּוּם	שיקום|noun	by hand: rehabilitation
+4261	מחיה	noun	מִחְיָה	מחיה|noun	
+4262	פופקורן	noun	פּוֹפְּקוֹרְן	פופקורן|noun	by hand: popcorn
+4263	צופן	noun	צֹפֶן	צופן|noun	by hand: a code
+4264	החתים	verb	הֶחְתִּים	החתים|verb	by hand: to have sign
+4265	גזעני	adj	גִּזְעָנִי	גזעני|adj	
+4266	רקוב	adj	רָקוּב	רקוב|adj,רקוב|noun	
+4267	נקלע	verb	נִקְלַע	נקלע|verb	
+4268	אגורה	noun	אֲגוֹרָה	אגורה|noun	
+4269	שחצן	adj	שַׁחֲצָן	שחצן|adj	by hand: arrogant
+4270	שבץ	noun	שָׁבָץ	שבץ|noun	
+4271	הושיב	verb	הוֹשִׁיב	הושיב|verb	
+4272	עיכל	verb	עִכֵּל	עיכל|verb	
+4273	סיב	noun	סִיב	סיב|noun	
+4274	טוראי	noun	טוּרַאי	טוראי|noun	
+4275	התייבש	verb	הִתְיַבֵּשׁ	התייבש|verb	
+4276	דיל	noun	דִּיל	דיל|noun	by hand: a deal
+4277	מעוצבן	adj	מְעֻצְבָּן	עוצבן|verb	by hand: annoyed
+4278	פרע	verb	פָּרַע	פרע|verb	
+4279	הפליא	verb	הִפְלִיא	הפליא|verb	
+4280	המחאה	noun	הַמְחָאָה	המחאה|noun	by hand: a cheque
+4281	מבוך	noun	מָבוֹךְ	מבוך|noun	
+4282	זירז	verb	זֵרֵז	זירז|verb	
+4283	אצילי	adj	אֲצִילִי	אצילי|adj	by hand: noble
+4284	כייף	verb	כִּיֵּף	כייף|verb	
+4285	לגם	verb	לָגַם	לגם|verb	
+4286	תחבושת	noun	תַּחְבֹּשֶׁת	תחבושת|noun	
+4287	המעיט	verb	הִמְעִיט	המעיט|verb	
+4288	הצילו	intj	הַצִּילוּ!	הצילו|func	
+4289	תיעד	verb	תִּעֵד	תיעד|verb	
+4290	דמיוני	adj	דִּמְיוֹנִי	דמיוני|adj	
+4291	הדגיש	verb	הִדְגִּישׁ	הדגיש|verb	
+4292	סבב	noun	סֶבֶב	סבב|noun	
+4293	קרש	noun	קֶרֶשׁ	קרש|noun	
+4294	פלוגה	noun	פְּלֻגָּה	פלוגה|noun,פלגה|noun	
+4295	ניצב	verb	נִצַּב	ניצב|verb,ניצב|adj,נצב|verb	
+4296	נגינה	noun	נְגִינָה	נגינה|noun	
+4297	תפקוד	noun	תִּפְקוּד	תפקוד|noun	by hand: functioning
+4298	מבולגן	adj	מְבֻלְגָּן	בולגן|verb	by hand: messy
+4299	המיר	verb	הֵמִיר	המיר|verb	
+4300	קבוצתי	adj	קְבוּצָתִי	קבוצתי|adj	
+4301	מגנטי	adj	מַגְנֵטִי	מגנטי|adj	
+4302	פחם	noun	פֶּחָם	פחם|noun	
+4303	ריגול	noun	רִגּוּל	ריגול|noun	
+4304	קומי	adj	קוֹמִי	קומי|adj,קומי|noun	
+4305	פוני	noun	פּוֹנִי	פוני|noun,פוני|adj	by hand: a pony
+4306	אווז	noun	אֲוָז	אווז|noun	
+4307	דקות	noun	דַּקּוּת	דקות|noun	
+4308	לאנשהו	adv	לְאָנְשֶׁהוּ	לאנשהו|func	by hand: (to) somewhere
+4309	צואה	noun	צוֹאָה	צואה|noun	
+4310	הרוג	noun	הָרוּג	הרוג|noun,הרוג|adj	
+4311	הורמון	noun	הוֹרְמוֹן	הורמון|noun	by hand: a hormone
+4312	תות	noun	תּוּת	תות|noun	
+4313	מום	noun	מוּם	מום|noun	
+4314	גרוטאה	noun	גְּרוּטָאָה	גרוטאה|noun	
+4315	חלקי	adj	חֶלְקִי	חלקי|adj	
+4316	חמלה	noun	חֶמְלָה	חמלה|noun	
+4317	נבח	verb	נָבַח	נבח|verb	
+4318	פיכח	adj	פִּכֵּחַ	פיכח|adj	by hand: sober
+4319	נשמר	verb	נִשְׁמַר	נשמר|verb	
+4320	ריסס	verb	רִסֵּס	ריסס|verb	
+4321	מצויר	adj	מְצֻיָּר	צויר|verb,צויר|adj	by hand: drawn, animated
+4322	שיירה	noun	שַׁיָּרָה	שיירה|noun	
+4323	מערך	noun	מַעֲרָךְ	מערך|noun	
+4324	פחדן~2	noun	פַּחְדָן	פחדן|noun	
+4325	הדליף	verb	הִדְלִיף	הדליף|verb	by hand: to leak
+4326	מפותח	adj	מְפֻתָּח	פותח|verb	by hand: developed
+4327	שכן~2	verb	שָׁכַן	שכן|verb	
+4328	קטטה	noun	קְטָטָה	קטטה|noun	
+4329	קנדי	adj	קָנָדִי	קנדים|noun	by hand: Canadian
+4330	אשך	noun	אֶשֶׁךְ	אשך|noun	
+4331	מזנון	noun	מִזְנוֹן	מזנון|noun	
+4332	ארונית	noun	אֲרוֹנִית	ארונית|noun	by hand: a cabinet
+4333	התעייף	verb	הִתְעַיֵּף	התעייף|verb	
+4334	קאובוי	noun	קָאוּבּוֹי	קאובוי|noun	by hand: a cowboy
+4335	לן	verb	לָן	לן|verb,לן|func	
+4336	יממה	noun	יְמָמָה	יממה|noun	
+4337	ידני	adj	יְדָנִי	ידני|adj	
+4338	יושב	noun	יוֹשֵׁב	יושב|noun	
+4339	טקטי	adj	טַקְטִי	טקטי|adj	by hand: tactical
+4340	עזר~2	noun	עֵזֶר	עזר|noun	
+4341	נהם	verb	נָהַם	נהם|verb	
+4342	חלוקה	noun	חֲלֻקָּה	חלוקה|noun	
+4343	נגנב	verb	נִגְנַב	נגנב|verb	
+4344	משחה	noun	מִשְׁחָה	משחה|noun	
+4345	לינה	noun	לִינָה	לינה|noun	
+4346	ממוקד	adj	מְמֻקָּד	מוקד|verb,מוקד|adj	by hand: focused
+4347	תזוזה	noun	תְּזוּזָה	תזוזה|noun	
+4348	נגרר	verb	נִגְרַר	נגרר|verb	
+4349	גריל	noun	גְּרִיל	גריל|noun	by hand: a grill
+4350	הזדהה	verb	הִזְדַּהָה	הזדהה|verb	
+4351	הזיה	noun	הֲזָיָה	הזיה|noun,הזיה|adj	by hand: a hallucination
+4352	חיוור	adj	חִוֵּר	חיוור|adj	
+4353	תנין	noun	תַּנִּין	תנין|noun	
+4354	רכילות	noun	רְכִילוּת	רכילות|noun	
+4355	רווקה	noun	רַוָּקָה	רווקה|noun,רוקה|noun	
+4356	תסמונת	noun	תִּסְמֹנֶת	תסמונת|noun	
+4357	התלהבות	noun	הִתְלַהֲבוּת	התלהבות|noun	
+4358	מאוחד	adj	מְאֻחָד	אוחד|verb	by hand: united
+4359	שתל~2	noun	שֶׁתֶל	שתל|noun	by hand: an implant
+4360	היעלמות	noun	הֵעָלְמוּת	היעלמות|noun	
+4361	פסולת	noun	פְּסֹלֶת	פסולת|noun	
+4362	מדבקה	noun	מַדְבֵּקָה	מדבקה|noun	
+4363	הכשר	noun	הֶכְשֵׁר	הכשר|noun,הכשר|verb	
+4364	פרשה	noun	פָּרָשָׁה	פרשה|noun	
+4365	קיצוץ	noun	קִצּוּץ	קיצוץ|noun,קצוץ|noun	
+4366	מערבה	adv	מַעֲרָבָה	מערבה|func	by hand: westward
+4367	שוטה	noun	שׁוֹטֶה	שוטה|noun	
+4368	מזהה	noun	מְזַהֶה	מזהה|noun	by hand: an identifier
+4369	עלון	noun	עָלוֹן	עלון|noun	by hand: a leaflet
+4370	פטפט	verb	פִּטְפֵּט	פטפט|verb	
+4371	חיקה	verb	חִקָּה	חיקה|verb	
+4372	נכבד	adj	נִכְבָּד	נכבד|adj	by hand: respected
+4373	קלע~2	noun	קֶלַע	קלע|noun	
+4374	בדוי	adj	בָּדוּי	בדוי|verb	by hand: fictitious
+4375	טבל	verb	טָבַל	טבל|verb,טבל|noun	
+4376	סימם	verb	סִמֵּם	סימם|verb	
+4377	משי	noun	מֶשִׁי	משי|noun	
+4378	קנס	noun	קְנָס	קנס|noun	
+4379	עולל	verb	עוֹלֵל	עולל|verb	
+4380	התמוטטות	noun	הִתְמוֹטְטוּת	התמוטטות|noun	by hand: a collapse
+4381	מזח	noun	מֵזַח	מזח|noun	
+4382	מפל	noun	מַפָּל	מפל|noun	
+4383	מרקחת	noun	מִרְקַחַת	מרקחת|noun	by hand: a pharmacy (בית מרקחת)
+4384	פולש	noun	פּוֹלֵשׁ	פולש|noun	by hand: an intruder
+4385	מקולקל	adj	מְקֻלְקָל	מקולקל|adj	
+4386	מבוי	noun	מָבוֹי	מבוי|noun	by hand: an alley (מבוי סתום)
+4387	חוברת	noun	חוֹבֶרֶת	חוברת|noun	
+4388	נביא	noun	נָבִיא	נביא|noun	
+4389	רחבה	noun	רְחָבָה	רחבה|noun	
+4390	להוט	adj	לָהוּט	להוט|adj	
+4391	ייחל	verb	יִחֵל	ייחל|verb	
+4392	מצמץ	verb	מִצְמֵץ	מצמץ|verb,מיצמץ|verb	
+4393	תאווה	noun	תַּאֲוָה	תאווה|noun	
+4394	תוצרת	noun	תּוֹצֶרֶת	תוצרת|noun	
+4395	ניפץ	verb	נִפֵּץ	ניפץ|verb	
+4396	תזכורת	noun	תִּזְכֹּרֶת	תזכורת|noun	by hand: a reminder
+4397	מימש	verb	מִמֵּשׁ	מימש|verb	
+4398	הקיש	verb	הִקִּישׁ	הקיש|verb,הקיש|noun	
+4399	תקף~2	adj	תָּקֵף	תקף|adj	by hand: valid
+4400	הנחיה	noun	הַנְחָיָה	הנחיה|noun	by hand: an instruction
+4401	ירושה	noun	יְרֻשָּׁה	ירושה|noun	
+4402	בייחוד	adv	בְּיִחוּד	בייחוד|func	
+4403	פטמה	noun	פִּטְמָה	פטמה|noun	
+4404	נזקק	verb	נִזְקַק	נזקק|verb	
+4405	בייבי	noun	בֵּייבִּי	בייבי|func,בייבי|noun	by hand: baby
+4406	לוואי	noun	לְוַאי	לוואי|noun	by hand: side (תופעות לוואי)
+4407	פייה	noun	פֵיָה	פייה|noun	by hand: a fairy
+4408	מזוהם	adj	מְזֹהָם	מזוהם|adj	
+4409	נגד~2	noun	נַגָּד	נגד|noun	
+4410	לפיד	noun	לַפִּיד	לפיד|noun	
+4411	אטם	verb	אָטַם	אטם|verb	
+4412	סחרחורת	noun	סְחַרְחֹרֶת	סחרחורת|noun	
+4413	ילדון	noun	יַלְדוֹן	ילדון|noun	by hand: a little boy
+4414	אצטדיון	noun	אִצְטַדְיוֹן	אצטדיון|noun	
+4415	השכרה	noun	הַשְׂכָּרָה	השכרה|noun	
+4416	דר	verb	דָּר	דר|verb	
+4417	גפרור	noun	גַּפְרוּר	גפרור|noun	
+4418	יהיר	adj	יָהִיר	יהיר|adj	
+4419	ביסס	verb	בִּסֵּס	ביסס|verb	
+4420	מאפיין	noun	מְאַפְיֵן	מאפיין|noun	
+4421	ריבית	noun	רִבִּית	ריבית|noun,רבית|noun	
+4422	בכורה	noun	בְּכוֹרָה	בכורה|noun	by hand: a premiere
+4423	תיאם	verb	תֵּאֵם	תיאם|verb	
+4424	תמרן	verb	תִּמְרֵן	תמרן|verb	
+4425	איסור	noun	אִסּוּר	איסור|noun,אסור|noun	
+4426	טיפוסי	adj	טִיפּוּסִי	טיפוסי|adj	by hand: typical
+4427	פליט	noun	פָּלִיט	פליט|noun	
+4428	השתעשע	verb	הִשְׁתַּעְשֵׁעַ	השתעשע|verb	
+4429	חרמן	adj	חַרְמָן	חרמן|adj,חרמן|noun	
+4430	חיתוך	noun	חִתּוּךְ	חיתוך|noun	by hand: cutting
+4431	התעדכן	verb	הִתְעַדְכֵּן	התעדכן|verb	
+4432	מצגת	noun	מַצֶּגֶת	מצגת|noun	
+4433	כלוא	adj	כָּלוּא	כלוא|adj	
+4434	משנה~2	adv	מִשְׁנֶה	משנה|func	
+4435	רובע	noun	רֹבַע	רובע|noun	
+4436	השתווה	verb	הִשְׁתַּוָּה	השתווה|verb	
+4437	סכסוך	noun	סִכְסוּךְ	סכסוך|noun,סיכסוך|noun	
+4438	הובלה	noun	הוֹבָלָה	הובלה|noun	by hand: moving, transport
+4439	הרטיב	verb	הִרְטִיב	הרטיב|verb	
+4440	העיז	verb	הֵעִיז	העיז|verb	
+4441	ממד	noun	מֵמַד	ממד|noun,ממד|adj	
+4442	עישון	noun	עִשּׁוּן	עישון|noun	
+4443	רדיוס	noun	רַדְיוּס	רדיוס|noun	
+4444	עז~2	adj	עַז	עז|adj	
+4445	רימז	verb	רִמֵּז	רימז|verb	
+4446	חסוי	adj	חָסוּי	חסוי|adj	
+4447	סטרואיד	noun	סְטֵרוֹאִיד	סטרואיד|noun	by hand: a steroid
+4448	למעט	prep	לְמַעֵט	למעט|func	
+4449	חלבון	noun	חֶלְבּוֹן	חלבון|noun	
+4450	חרג	verb	חָרַג	חרג|verb	by hand: to exceed
+4451	משדר	noun	מַשְׁדֵּר	משדר|noun	by hand: a transmitter
+4452	ניקז	verb	נִקֵּז	ניקז|verb	
+4453	ביטחוני	adj	בִּטְחוֹנִי	ביטחוני|adj	
+4454	רוכב	noun	רוֹכֵב	רוכב|noun	
+4455	מוסכם	adj	מֻסְכָּם	הוסכם|verb	by hand: agreed
+4456	מוטציה	noun	מוּטַצְיָה	מוטציה|noun	
+4457	הרשיע	verb	הִרְשִׁיעַ	הרשיע|verb	
+4458	פנקס	noun	פִּנְקָס	פנקס|noun	
+4459	התפרסם	verb	הִתְפַּרְסֵם	התפרסם|verb	
+4460	משודר	adj	מְשֻׁדָּר	שודר|verb	by hand: broadcast
+4461	בטון	noun	בֵּטוֹן	בטון|noun	
+4462	חוג	noun	חוּג	חוג|noun	
+4463	פיראט	noun	פִּירָאט	פיראט|noun	by hand: a pirate
+4464	קדח	verb	קָדַח	קדח|verb	
+4465	אגרסיבי	adj	אַגְרֶסִיבִי	אגרסיבי|adj	by hand: aggressive
+4466	התגייס	verb	הִתְגַּיֵּס	התגייס|verb	
+4467	הדדי	adj	הֲדָדִי	הדדי|adj	
+4468	קטע~2	verb	קָטַע	קטע|verb	homographs: קָטַע קִטֵּעַ
+4469	ברז	noun	בֶּרֶז	ברז|noun	
+4470	דמוקרטיה	noun	דֵּמוֹקְרַטְיָה	דמוקרטיה|noun	
+4471	הובס	verb	הוּבַס	הובס|verb	
+4472	מספריים	noun	מִסְפָּרַיִם	מספריים|noun,מספרים|noun	
+4473	רמאות	noun	רַמָּאוּת	רמאות|noun	
+4474	הגירה	noun	הֲגִירָה	הגירה|noun	
+4475	נדל	noun	נָדָל	נדל|noun	
+4476	דולפין	noun	דּוֹלְפִין	דולפין|noun	
+4477	ריפוי	noun	רִפּוּי	ריפוי|noun	by hand: healing
+4478	אטמוספירה	noun	אַטְמוֹסְפֶרָה	אטמוספירה|noun	
+4479	תצהיר	noun	תַּצְהִיר	תצהיר|noun,תצהיר|adj	by hand: an affidavit
+4480	מאי	pron	מַאי	מאי|func	
+4481	סטרייט	adj	סְטְרֵייט	סטרייט|adj	by hand: straight (heterosexual)
+4482	פרצה	noun	פִּרְצָה	פרצה|noun	
+4483	נרתיק	noun	נַרְתִּיק	נרתיק|noun	
+4484	פיטורים	noun	פִּטּוּרִים	פיטורים|noun	by hand: dismissal
+4485	מרושש	adj	מְרוֹשָׁשׁ	רושש|verb	by hand: broke
+4486	אלגנטי	adj	אֶלֶגַנְטִי	אלגנטי|adj	by hand: elegant
+4487	הפיכה	noun	הֲפִיכָה	הפיכה|noun	by hand: a coup
+4488	מוגדר	adj	מֻגְדָּר	הוגדר|verb	by hand: defined
+4489	דוק	noun	דֹּק	דוק|noun	
+4490	מטוגן	adj	מְטֻגָּן	מטוגן|adj	
+4491	שריקה	noun	שְׁרִיקָה	שריקה|noun	
+4492	שחיתות	noun	שְׁחִיתוּת	שחיתות|noun	
+4493	הטבה	noun	הֲטָבָה	הטבה|noun	by hand: a benefit
+4494	נווד	noun	נַוָּד	נווד|noun	
+4495	מחא	verb	מָחָא	מחא|verb	
+4496	קדושה	noun	קְדֻשָּׁה	קדושה|noun	
+4497	גילם	verb	גִּלֵּם	גילם|verb	
+4498	מזלג	noun	מַזְלֵג	מזלג|noun	
+4499	ננעל	verb	נִנְעַל	ננעל|verb	
+4500	כפרי	adj	כַּפְרִי	כפרי|adj	
+4501	אלוהי	adj	אֱלוֹהִי	אלוהי|adj	
+4502	משאבה	noun	מַשְׁאֵבָה	משאבה|noun	
+4503	אפקט	noun	אֵפֶקְט	אפקט|noun	
+4504	הורדה	noun	הוֹרָדָה	הורדה|noun	by hand: lowering, a download
+4505	אחזקה	noun	אַחְזָקָה	אחזקה|noun	
+4506	תיעב	verb	תִּעֵב	תיעב|verb	
+4507	נפתר	verb	נִפְתַּר	נפתר|verb	
+4508	מכר~2	noun	מַכָּר	מכר|noun	by hand: an acquaintance
+4509	מרשל	noun	מַרְשָׁל	מרשל|noun	by hand: a marshal
+4510	קבלן	noun	קַבְּלָן	קבלן|noun	
+4511	התקיף	verb	הִתְקִיף	התקיף|verb	
+4512	מטה~2	noun	מַטֶּה	מטה|noun	by hand: headquarters
+4513	גיי	noun	גַּי	גיי|noun	
+4514	ילדותי	adj	יַלְדוּתִי	ילדותי|adj	
+4515	הפרש	noun	הֶפְרֵשׁ	הפרש|noun,הפרש|verb	
+4516	חפרפרת	noun	חֲפַרְפֶּרֶת	חפרפרת|noun	
+4517	סורג	noun	סוֹרֵג	סורג|noun	by hand: a bar (סורגים)
+4518	סטר	verb	סָטַר	סטר|verb	
+4519	תאורה	noun	תְּאוּרָה	תאורה|noun	
+4520	התנפח	verb	הִתְנַפֵּחַ	התנפח|verb	
+4521	השערה	noun	הַשְׁעָרָה	השערה|noun	by hand: a hypothesis
+4522	פרבר	noun	פַּרְבָּר	פרבר|noun	
+4523	שרץ	verb	שָׁרַץ	שרץ|verb	
+4524	לחמנייה	noun	לַחְמָנִיָּה	לחמנייה|noun	
+4525	ערבה	noun	עֲרָבָה	ערבה|noun	
+4526	ייעוד	noun	יִעוּד	ייעד|verb	by hand: a purpose
+4527	בולט	adj	בּוֹלֵט	בולט|adj	
+4528	מרבית	noun	מַרְבִּית	מרבית|noun	by hand: most of
+4529	מוקש	noun	מוֹקֵשׁ	מוקש|noun	
+4530	ספורטאי	noun	סְפּוֹרְטַאי	ספורטאי|noun	
+4531	סיכום	noun	סִכּוּם	סיכום|noun	
+4532	בונקר	noun	בּוּנְקֶר	בונקר|noun	by hand: a bunker
+4533	פשרה	noun	פְּשָׁרָה	פשרה|noun	by hand: a compromise
+4534	התמודדות	noun	הִתְמוֹדְדוּת	התמודדות|noun	
+4535	פגע~2	noun	פֶּגַע	פגע|noun	
+4536	חוקה	noun	חֻקָּה	חוקה|noun	
+4537	חריץ	noun	חָרִיץ	חריץ|noun	
+4538	סיבוך	noun	סִבּוּךְ	סיבוך|noun	
+4539	מונה	noun	מוֹנֶה	מונה|noun	
+4540	אוף	intj	אוּף	אוף|func	by hand: ugh
+4541	מילולי	adj	מִלּוּלִי	מילולי|adj	
+4542	מהדורה	noun	מַהֲדוּרָה	מהדורה|noun	
+4543	רעידה	noun	רְעִידָה	רעידת|noun	by hand: a quake (רעידת אדמה)
+4544	קישור	noun	קִשּׁוּר	קישור|noun	
+4545	נחמה	noun	נֶחָמָה	נחמה|noun	
+4546	ביניים	noun	בֵּינַיִם	ביניים|noun	by hand: between (ימי הביניים)
+4547	רתח	verb	רָתַח	רתח|verb	
+4548	החטיף	verb	הֶחֱטִיף	החטיף|verb	
+4549	טפיל	noun	טַפִּיל	טפיל|noun	
+4550	אופייני	adj	אׇפְיָנִי	אופייני|adj	
+4551	הקליד	verb	הִקְלִיד	הקליד|verb	
+4552	מקרי	adj	מִקְרִי	מקרי|adj	
+4553	בלט~2	noun	בָּלֵט	בלט|noun	
+4554	פסיכופת	noun	פְּסִיכוֹפָּת	פסיכופת|adj,פסיכופת|noun	by hand: a psychopath
+4555	צווארון	noun	צַוָּארוֹן	צווארון|noun,צוארון|noun	
+4556	קמע	noun	קָמֵעַ	קמע|noun	
+4557	עורף	noun	עֹרֶף	עורף|noun	
+4558	חסום	adj	חָסוּם	חסום|verb	by hand: blocked
+4559	התרגשות	noun	הִתְרַגְּשׁוּת	התרגשות|noun	
+4560	בלוטה	noun	בַּלּוּטָה	בלוטה|noun	
+4561	משלחת	noun	מִשְׁלַחַת	משלחת|noun	
+4562	כאחד	adv	כְּאֶחָד	כאחד|func	
+4563	מרפק	noun	מַרְפֵּק	מרפק|noun	
+4564	בתול	noun	בָּתוּל	בתול|noun	
+4565	הציף	verb	הֵצִיף	הציף|verb	
+4566	בבטחה	adv	בְּבִטְחָה	בטחה|noun	by hand: safely
+4567	שבי	noun	שֶׁבִי	שבי|noun	
+4568	הבריא	verb	הִבְרִיא	הבריא|verb	
+4569	ודאות	noun	וַדָּאוּת	ודאות|noun,ודאות|verb	
+4570	נכדה	noun	נֶכְדָּה	נכדה|noun	
+4571	יילל	verb	יִלֵּל	יילל|verb	
+4572	בייביסיטר	noun	בֵּייבִּיסִיטֶר	בייביסיטר|noun	by hand: a babysitter
+4573	פטפוט	noun	פִּטְפּוּט	פטפוט|noun	by hand: chatter
+4574	מוביל	adj	מוֹבִיל	מוביל|adj	
+4575	נבחן	verb	נִבְחַן	נבחן|verb	
+4576	ריר	noun	רִיר	ריר|noun	
+4577	שול	noun	שׁוּל	שול|noun	
+4578	כשיר	adj	כָּשִׁיר	כשיר|adj	by hand: fit
+4579	התמקם	verb	הִתְמַקֵּם	התמקם|verb	
+4580	באסה	noun	בָּאסָה	באסה|noun	
+4581	רמקול	noun	רַמְקוֹל	רמקול|noun	
+4582	פילגש	noun	פִּילֶגֶשׁ	פילגש|noun	
+4583	מגוון	noun	מִגְוָן	מגוון|noun	by hand: a variety
+4584	מכס	noun	מֶכֶס	מכס|noun	by hand: customs
+4585	פחמן	noun	פַּחְמָן	פחמן|noun	
+4586	מותן	noun	מֹתֶן	מותן|noun	
+4587	השחית	verb	הִשְׁחִית	השחית|verb	
+4588	הדרכה	noun	הַדְרָכָה	הדרכה|noun	
+4589	להט	noun	לַהַט	להט|noun	
+4590	מעורבות	noun	מְעוֹרָבוּת	מעורבות|noun	
+4591	נופש	noun	נֹפֶשׁ	נופש|noun	by hand: a vacation
+4592	מזרחה	adv	מִזְרָחָה	מזרחה|func	by hand: eastward
+4593	נשיכה	noun	נְשִׁיכָה	נשיכה|noun	
+4594	רומנטיקה	noun	רוֹמַנְטִיקָה	רומנטיקה|noun	by hand: romance
+4595	חגיגי	adj	חֲגִיגִי	חגיגי|adj	
+4596	ייצב	verb	יִצֵּב	ייצב|verb	
+4597	שוויון	noun	שִׁוְיוֹן	שוויון|noun	
+4598	גמיש	adj	גָּמִישׁ	גמיש|adj	
+4599	סיפוק	noun	סִפּוּק	סיפוק|noun	
+4600	האקר	noun	הָקֶר	האקר|noun	
+4601	שיפוץ	noun	שִׁפּוּץ	שיפוץ|noun	
+4602	מיתוס	noun	מִיתוֹס	מיתוס|noun	
+4603	ישות	noun	יֵשׁוּת	ישות|noun,יישות|noun	
+4604	שרט	verb	שָׂרַט	שרט|verb	by hand: to scratch
+4605	תום	noun	תֹּם	תום|noun	by hand: the end (בתום), innocence
+4606	משותק	adj	מְשֻׁתָּק	שותק|verb	by hand: paralyzed
+4607	קיפץ	verb	קִפֵּץ	קיפץ|verb	
+4608	דגדג	verb	דִּגְדֵּג	דגדג|verb	
+4609	אלתר	verb	אִלְתֵּר	אלתר|verb	
+4610	קדמון	adj	קַדְמוֹן	קדמון|adj	
+4611	חשפנות	noun	חַשְׂפָנוּת	חשפנות|noun	by hand: stripping
+4612	אוורור	noun	אִוְרוּר	אוורור|noun	by hand: ventilation
+4613	אלרגיה	noun	אָלֶרְגִּיָּה	אלרגיה|noun	
+4614	שפן	noun	שָׁפָן	שפן|noun	
+4615	התמכרות	noun	הִתְמַכְּרוּת	התמכרות|noun	
+4616	כיבס	verb	כִּבֵּס	כיבס|verb	
+4617	לילי	adj	לֵילִי	לילי|adj	
+4618	טיפח	verb	טִפֵּחַ	טיפח|verb	
+4619	אורגזמה	noun	אוֹרְגַּזְמָה	אורגזמה|noun	
+4620	אביזר	noun	אֲבִיזָר	אביזר|noun	
+4621	הנחית	verb	הִנְחִית	הנחית|verb	
+4622	ספא	noun	סְפָּא	ספא|noun	by hand: a spa
+4623	גורש	verb	גֹּרַשׁ	גורש|verb	
+4624	שוער	noun	שׁוֹעֵר	שוער|noun	
+4625	סטירה	noun	סְטִירָה	סטירה|noun	by hand: a slap
+4626	גרעין	noun	גַּרְעִין	גרעין|noun	
+4627	הצטבר	verb	הִצְטַבֵּר	הצטבר|verb	
+4628	עוני	noun	עֹנִי	עוני|noun	
+4629	קוקוס	noun	קוֹקוֹס	קוקוס|noun	
+4630	חרק~2	verb	חָרַק	חרק|verb	
+4631	בוז	noun	בּוּז	בוז|noun,בוז|func	
+4632	הרדמה	noun	הַרְדָּמָה	הרדמה|noun	by hand: anaesthesia
+4633	בוטה	adj	בּוֹטֶה	בוטה|adj	by hand: blunt
+4634	מוסח	adj	מֻסָּח	הוסח|verb	by hand: distracted
+4635	ביס	noun	בִּיס	ביס|noun	
+4636	לולאה	noun	לוּלָאָה	לולאה|noun	
+4637	זרע~2	verb	זָרַע	זרע|verb	
+4638	מרהיב	adj	מַרְהִיב	מרהיב|adj	by hand: spectacular
+4639	התמסטל	verb	הִתְמַסְטֵל	התמסטל|verb	
+4640	סתר	noun	סֵתֶר	סתר|noun	
+4641	התחזק	verb	הִתְחַזֵּק	התחזק|verb	
+4642	כינור	noun	כִּנּוֹר	כינור|noun,כנור|noun	
+4643	מנוצח	adj	מְנֻצָּח	נוצח|verb	by hand: defeated
+4644	הומוסקסואל	noun	הוֹמוֹסֶקְסוּאָל	הומוסקסואל|adj	by hand: a homosexual
+4645	משטח	noun	מִשְׁטָח	משטח|noun	
+4646	גלאי	noun	גַּלַּאי	גלאי|noun	by hand: a detector
+4647	כרוב	noun	כְּרוּב	כרוב|noun	
+4648	התכבד	verb	הִתְכַּבֵּד	התכבד|verb	
+4649	לובסטר	noun	לוֹבְּסְטֶר	לובסטר|noun	
+4650	בכור	noun	בְּכוֹר	בכור|noun	by hand: firstborn
+4651	הדפס	noun	הֶדְפֵּס	הדפס|noun	by hand: a print
+4652	לקה	verb	לָקָה	לקה|verb	
+4653	יאכטה	noun	יַכְטָה	יאכטה|noun	
+4654	פר	noun	פַּר	פר|noun	
+4655	תרגל	verb	תִּרְגֵּל	תרגל|verb	
+4656	הכניע	verb	הִכְנִיעַ	הכניע|verb	
+4657	סקר~2	verb	סָקַר	סקר|verb	
+4658	אירע	verb	אֵרֵעַ	אירע|verb	
+4659	משוואה	noun	מִשְׁוָאָה	משוואה|noun	
+4660	נרחב	adj	נִרְחָב	נרחב|adj	by hand: extensive
+4661	כביכול	adv	כִּבְיָכוֹל	כביכול|func	
+4662	בלוג	noun	בְּלוֹג	בלוג|noun	
+4663	חוזק	noun	חֹזֶק	חוזק|noun	
+4664	עלבון	noun	עֶלְבּוֹן	עלבון|noun,עלבון|adj	
+4665	פלסטי	adj	פְּלַסְטִי	פלסטי|adj	by hand: plastic (surgery)
+4666	קשיש	noun	קָשִׁישׁ	קשיש|noun	
+4667	התמיד	verb	הִתְמִיד	התמיד|verb	
+4668	משיח	noun	מָשִׁיחַ	משיח|noun,משיח|adj	
+4669	אכיפה	noun	אֲכִיפָה	אכיף|adj	by hand: enforcement
+4670	פרד	noun	פֶּרֶד	פרד|noun	by hand: a mule
+4671	תרשים	noun	תַּרְשִׁים	תרשים|noun	by hand: a chart
+4672	ויטמין	noun	וִיטָמִין	ויטמין|noun	
+4673	שעווה	noun	שַׁעֲוָה	שעווה|noun	
+4674	קיסרי	adj	קֵיסָרִי	קיסרי|adj	by hand: imperial
+4675	שילח	verb	שִׁלֵּחַ	שילח|verb	
+4676	משכנתה	noun	מַשְׁכַּנְתָּה	משכנתה|noun	
+4677	עודכן	verb	עֻדְכַּן	עודכן|verb	
+4678	גילוח	noun	גִּלּוּחַ	גילוח|noun	
+4679	החייאה	noun	הַחְיָאָה	החייאה|noun	by hand: resuscitation
+4680	עגן	verb	עָגַן	עגן|verb,עגן|noun	
+4681	גבה	verb	גָּבָה	גבה|verb,גבה|adj	by hand: to collect (money)
+4682	מתאגרף	noun	מִתְאַגְרֵף	מתאגרף|noun	
+4683	פירמידה	noun	פִּירָמִידָה	פירמידה|noun	
+4684	פדה	verb	פָּדָה	פדה|verb	
+4685	נתח	noun	נֵתַח	נתח|noun,נתח|verb	
+4686	פעמי	adj	פַּעֲמִי	פעמי|adj	by hand: -time (חד פעמי)
+4687	הפגנה	noun	הַפְגָּנָה	הפגנה|noun	by hand: a demonstration
+4688	אחרון~2	noun	אַחֲרוֹן	אחרון|noun	
+4689	שרק	verb	שָׁרַק	שרק|verb	
+4690	שיטה~2	verb	שִׁטָּה	שיטה|verb	by hand: to fool
+4691	גולה	noun	גֻּלָּה	גולה|noun,גולה|verb	by hand: a marble
+4692	התרחץ	verb	הִתְרַחֵץ	התרחץ|verb	
+4693	דל	adj	דַּל	דל|adj	
+4694	לווייתן	noun	לִוְיָתָן	לווייתן|noun	
+4695	מפית	noun	מַפִּית	מפית|noun	
+4696	ארכיון	noun	אַרְכִיּוֹן	ארכיון|noun	
+4697	ערף	verb	עָרַף	ערף|verb,ערף|noun	
+4698	עקום	adj	עָקוּם	עקום|adj	
+4699	אופטימי	adj	אוֹפְּטִימִי	אופטימי|adj,אופטימי|noun	
+4700	גנרטור	noun	גֶּנֶרָטוֹר	גנרטור|noun	by hand: a generator
+4701	דלעת	noun	דְּלַעַת	דלעת|noun	
+4702	נקבר	verb	נִקְבַּר	נקבר|verb	
+4703	דממה	noun	דְּמָמָה	דממה|noun	
+4704	עלילה	noun	עֲלִילָה	עלילה|noun	
+4705	עיסוק	noun	עִסּוּק	עיסוק|noun	
+4706	טקטיקה	noun	טַקְטִיקָה	טקטיקה|noun	by hand: tactics
+4707	נהפך	verb	נֶהֱפַךְ	נהפך|verb	
+4708	שחמט	noun	שַׁחְמָט	שחמט|noun	
+4709	נוסחה	noun	נֻסְחָה	נוסחה|noun	
+4710	פגיון	noun	פִּגְיוֹן	פגיון|noun,פיגיון|noun	
+4711	צריף	noun	צְרִיף	צריף|noun	
+4712	טקילה	noun	טֶקִילָה	טקילה|noun	
+4713	הגביל	verb	הִגְבִּיל	הגביל|verb	
+4714	אילף	verb	אִלֵּף	אילף|verb	
+4715	הוחזר	verb	הָחֳזַר	הוחזר|verb	
+4716	נוגדן	noun	נוֹגְדָן	נוגדן|noun	
+4717	הוליד	verb	הוֹלִיד	הוליד|verb	
+4718	נמחק	verb	נִמְחַק	נמחק|verb	
+4719	סקרן~2	verb	סִקְרֵן	סקרן|verb,סקרן|noun	
+4720	שמא	conj	שֶׁמָּא	שמא|func	by hand: lest
+4721	זכאי	adj	זַכַּאי	זכאי|noun	by hand: entitled
+4722	נלכד	verb	נִלְכַּד	נלכד|verb	
+4723	חומרה	noun	חֻמְרָה	חומרה|noun	by hand: severity
+4724	סייר	verb	סִיֵּר	סייר|verb	by hand: to patrol
+4725	הבקיע	verb	הִבְקִיעַ	הבקיע|verb	
+4726	מפוזר	adj	מְפֻזָּר	פוזר|verb	by hand: scattered
+4727	בלם~2	verb	בָּלַם	בלם|verb	
+4728	פודינג	noun	פּוּדִינְג	פודינג|noun	by hand: a pudding
+4729	מלמל	verb	מִלְמֵל	מלמל|verb	
+4730	החדיר	verb	הֶחְדִּיר	החדיר|verb	
+4731	בכבדות	adv	בִּכְבֵדוּת	כבדות|noun	by hand: heavily
+4732	נשר~2	noun	נֶשֶׁר	נשר|noun	
+4733	תגלית	noun	תַּגְלִית	תגלית|noun	
+4734	תנחומים	noun	תַּנְחוּמִים	תנחומים|noun	
+4735	גמל	noun	גָּמָל	גמל|noun	by hand: a camel
+4736	תמותה	noun	תְּמוּתָה	תמותה|noun	
+4737	אגדי	adj	אַגָּדִי	אגדי|adj	by hand: legendary
+4738	צמר	noun	צֶמֶר	צמר|noun	
+4739	כפית	noun	כַּפִּית	כפית|noun	
+4740	פתולוג	noun	פָּתוֹלוֹג	פתולוג|noun	
+4741	ייאוש	noun	יֵאוּשׁ	ייאש|verb	by hand: despair
+4742	שטני	adj	שְׂטָנִי	שטני|adj	by hand: satanic
+4743	מחברת	noun	מַחְבֶּרֶת	מחברת|noun	
+4744	שיבח	verb	שִׁבֵּחַ	שיבח|verb	
+4745	עסיסי	adj	עֲסִיסִי	עסיסי|adj	by hand: juicy
+4746	הובא	verb	הוּבָא	הובא|verb	
+4747	אטום	adj	אָטוּם	אטום|adj	
+4748	ריבה	noun	רִבָּה	ריבה|noun	
+4749	השתעמם	verb	הִשְׁתַּעְמֵם	השתעמם|verb	
+4750	ברציפות	adv	בִּרְצִיפוּת	ברציפות|func	
+4751	מוסלמי	adj	מֻסְלְמִי	מוסלמי|adj,מוסלמי|noun	
+4752	עיתוי	noun	עִתּוּי	עיתוי|noun	by hand: timing
+4753	טרק	verb	טָרַק	טרק|verb	
+4754	אנטיביוטיקה	noun	אַנְטִיבְּיוֹטִיקָה	אנטיביוטיקה|noun	
+4755	אפרסק	noun	אֲפַרְסֵק	אפרסק|noun,אפרסק|adj	
+4756	כאוס	noun	כָּאוֹס	כאוס|noun	
+4757	נשדד	verb	נִשְׁדַּד	נשדד|verb	
+4758	רעה~2	verb	רָעָה	רעה|verb	
+4759	מילוט	noun	מִלּוּט	מילוט|noun	by hand: escape
+4760	שיפץ	verb	שִׁפֵּץ	שיפץ|verb	
+4761	לבלב	noun	לַבְלַב	לבלב|noun	
+4762	אכזבה	noun	אַכְזָבָה	אכזבה|noun	
+4763	מוצדק	adj	מֻצְדָּק	הוצדק|verb	by hand: justified
+4764	עוצב	verb	עֻצַּב	עוצב|verb	
+4765	בגרות	noun	בַּגְרוּת	בגרות|noun	
+4766	טרול	noun	טְרוֹל	טרול|noun	
+4767	תבונה	noun	תְּבוּנָה	תבונה|noun	
+4768	מלאכה	noun	מְלָאכָה	מלאכה|noun	
+4769	אדרנלין	noun	אַדְרֵנָלִין	אדרנלין|noun	
+4770	גבה~2	noun	גַּבָּה	גבה|noun	by hand: an eyebrow
+4771	כבידה	noun	כְּבִידָה	כבידה|noun	
+4772	ערני	adj	עֵרָנִי	ערני|adj	by hand: alert
+4773	הרסני	adj	הַרְסָנִי	הרסני|adj	
+4774	כרסם	verb	כִּרְסֵם	כרסם|verb	
+4775	מוטל	noun	מוֹטֶל	מוטל|noun,מוטל|adj	
+4776	כשל	noun	כֶּשֶׁל	כשל|noun	
+4777	לבריאות	intj	לַבְּרִיאוּת	לבריאות|func	
+4778	מושיע	noun	מוֹשִׁיעַ	מושיע|noun	by hand: a saviour
+4779	מוצפן	adj	מֻצְפָּן	הוצפן|verb	by hand: encrypted
+4780	זנות	noun	זְנוּת	זנות|noun	
+4781	מיתר	noun	מֵיתָר	מיתר|noun,מיתר|adj	
+4782	תרבותי	adj	תַּרְבּוּתִי	תרבותי|adj	
+4783	אריזה	noun	אֲרִיזָה	אריזה|noun	
+4784	בייש	verb	בִּיֵּשׁ	בייש|verb	
+4785	השכלה	noun	הַשְׂכָּלָה	השכלה|noun	
+4786	החזר	noun	הֶחְזֵר	החזר|noun	
+4787	מועיל	adj	מוֹעִיל	מועיל|adj	
+4788	אגן	noun	אַגָּן	אגן|noun	
+4789	התפרנס	verb	הִתְפַּרְנֵס	התפרנס|verb	
+4790	התפרע	verb	הִתְפָּרֵעַ	התפרע|verb	
+4791	יוגורט	noun	יוֹגוּרְט	יוגורט|noun	
+4792	בטלן	noun	בַּטְלָן	בטלן|noun	by hand: a slacker
+4793	דאון	noun	דָּאוֹן	דאון|noun	
+4794	הקפה	noun	הַקָּפָה	הקפה|noun	
+4795	מובטל	adj	מֻבְטָל	מובטל|adj,מובטל|noun	
+4796	מחליף	noun	מַחֲלִיף	מחליף|noun	by hand: a substitute
+4797	מפונק	adj	מְפֻנָּק	פונק|verb	by hand: spoiled
+4798	מתווך	noun	מְתַוֵּךְ	מתווך|noun	
+4799	מרץ	noun	מֶרֶץ	מרץ|noun	
+4800	אפוד	noun	אֵפוֹד	אפוד|noun	
+4801	גולם	noun	גֹּלֶם	גולם|noun,גלם|noun,גלם|verb	
+4802	בנקאי	noun	בַּנְקַאי	בנקאי|noun	by hand: a banker
+4803	רודן	noun	רוֹדָן	רודן|noun	by hand: a tyrant
+4804	החשיך	verb	הֶחְשִׁיךְ	החשיך|verb	
+4805	אכזריות	noun	אַכְזָרִיּוּת	אכזריות|noun	
+4806	סגד	verb	סָגַד	סגד|verb	
+4807	אלפיים	num	אַלְפַּיִם	אלפיים|func	by hand: two thousand
+4808	רצחני	adj	רַצְחָנִי	רצחני|adj	by hand: murderous
+4809	קהילתי	adj	קְהִלָּתִי	קהילתי|adj	
+4810	מנוסה	noun	מְנוּסָה	מנוסה|noun	
+4811	פיגוע	noun	פִּגּוּעַ	פיגוע|noun	
+4812	גראס	noun	גְּרָאס	גראס|noun	by hand: grass (weed)
+4813	מגושם	adj	מְגֻשָּׁם	מגושם|adj	by hand: clumsy
+4814	החלמה	noun	הַחְלָמָה	החלמה|noun	by hand: recovery
+4815	הולנדי	adj	הוֹלַנְדִּי	הולנדי|adj,הולנדי|noun	
+4816	הגניב	verb	הִגְנִיב	הגניב|verb	
+4817	חיוג	noun	חִיּוּג	חיוג|noun	
+4818	עופרת	noun	עוֹפֶרֶת	עופרת|noun	
+4819	מותג	noun	מוּתָג	מותג|noun	
+4820	קצר~2	verb	קָצַר	קצר|verb	homographs: קָצַר קִצֵּר קֻצַּר
+4821	מזרק	noun	מַזְרֵק	מזרק|noun	
+4822	הקרין	verb	הִקְרִין	הקרין|verb	
+4823	ספגטי	noun	סְפָּגֶטִי	ספגטי|noun	
+4824	משומש	adj	מְשֻׁמָּשׁ	משומש|adj	by hand: used
+4825	הסדיר	verb	הִסְדִּיר	הסדיר|verb	
+4826	הקפיד	verb	הִקְפִּיד	הקפיד|verb	
+4827	התקפל	verb	הִתְקַפֵּל	התקפל|verb	
+4828	משקיע	noun	מַשְׁקִיעַ	משקיע|noun	
+4829	זינק	verb	זִנֵּק	זינק|verb	
+4830	וילה	noun	וִילָה	וילה|noun	
+4831	מעש	noun	מַעַשׂ	מעש|noun	
+4832	אומנת	noun	אוֹמֶנֶת	אומנת|noun	by hand: a nanny
+4833	פונדק	noun	פֻּנְדָּק	פונדק|noun	by hand: an inn
+4834	התרחב	verb	הִתְרַחֵב	התרחב|verb	
+4835	השוויץ	verb	הִשְׁוִיץ	השוויץ|verb	
+4836	עטיפה	noun	עֲטִיפָה	עטיפה|noun	
+4837	רשע~2	adj	רָשָׁע	רשע|adj	by hand: wicked, a villain
+4838	זריזות	noun	זְרִיזוּת	זריזות|noun	
+4839	סגירה	noun	סְגִירָה	סגירה|noun	by hand: closing
+4840	פינגווין	noun	פִּינְגְּוִין	פינגווין|noun,פינגוין|noun	
+4841	ממצא	noun	מִמְצָא	ממצא|noun	by hand: a finding
+4842	הזין	verb	הֵזִין	הזין|verb	
+4843	השמין	verb	הִשְׁמִין	השמין|verb	
+4844	זית	noun	זַיִת	זית|noun	
+4845	נץ	noun	נֵץ	נץ|noun	
+4846	עלי	prep	עֲלֵי	עלי|func,עלי|adj	
+4847	הקלטה	noun	הַקְלָטָה	הקלטה|noun	by hand: a recording
+4848	מוכח	adj	מוּכָח	הוכח|verb	by hand: proven
+4849	זוגי	adj	זוּגִי	זוגי|adj	
+4850	חגר	verb	חָגַר	חגר|verb	
+4851	מהות	noun	מַהוּת	מהות|noun	
+4852	אירוניה	noun	אִירוֹנְיָה	אירוניה|noun	by hand: irony
+4853	התרבה	verb	הִתְרַבָּה	התרבה|verb	
+4854	מרפא	noun	מַרְפֵּא	מרפא|noun,מרפא|adj	
+4855	נגדי	adj	נֶגְדִּי	נגדי|adj	by hand: counter-
+4856	ברון	noun	בָּרוֹן	ברון|adj,ברון|noun	by hand: a baron
+4857	וטרינר	noun	וֶטֶרִינָר	וטרינר|noun	
+4858	מהגר	noun	מְהַגֵּר	מהגר|noun	
+4859	כבול	adj	כָּבוּל	כבול|verb	by hand: chained
+4860	קיצר	verb	קִצֵּר	קיצר|verb	
+4861	פרנס	verb	פִּרְנֵס	פרנס|verb	
+4862	מינימום	noun	מִינִימוּם	מינימום|noun,מינימום|func	
+4863	ראפ	noun	רָאפּ	ראפ|noun	by hand: rap
+4864	התרברב	verb	הִתְרַבְרֵב	התרברב|verb	
+4865	סטנדרט	noun	סְטַנְדַּרְט	סטנדרט|noun	
+4866	הרשעה	noun	הַרְשָׁעָה	הרשעה|noun	by hand: a conviction
+4867	שהות	noun	שְׁהוּת	שהות|noun	by hand: a stay
+4868	מהודר	adj	מְהֻדָּר	הודר|verb	by hand: fancy
+4869	רועה	noun	רֹעֶה	רועה|noun	
+4870	הדף	verb	הָדַף	הדף|verb	
+4871	תיקו	noun	תֵּיקוּ	תיקו|noun	
+4872	תודעה	noun	תּוֹדָעָה	תודעה|noun,תודעה|adj	
+4873	סימון	noun	סִמּוּן	סימון|noun	by hand: a marking
+4874	שום~2	noun	שׁוּם	שום|noun	
+4875	סמרטוט	noun	סְמַרְטוּט	סמרטוט|noun	
+4876	הצליף	verb	הִצְלִיף	הצליף|verb	
+4877	קרחון	noun	קַרְחוֹן	קרחון|noun	
+4878	בס	noun	בָּס	בס|noun	
+4879	התדרדר	verb	הִתְדַּרְדֵּר	התדרדר|verb	
+4880	סיקר	verb	סִקֵּר	סיקר|verb	
+4881	עיווה	verb	עִוָּה	עיווה|verb,עוה|verb	
+4882	רעיה	noun	רַעְיָה	רעיה|noun	by hand: a wife
+4883	נאמר	verb	נֶאֱמַר	נאמר|verb	
+4884	מערבולת	noun	מְעַרְבֹּלֶת	מערבולת|noun	by hand: a whirlpool
+4885	מוטיבציה	noun	מוֹטִיבַצְיָה	מוטיבציה|noun	
+4886	שמרטף	noun	שְׁמַרְטַף	שמרטף|noun,שמרטף|verb	
+4887	התנקה	verb	הִתְנַקָּה	התנקה|verb	
+4888	לח	adj	לַח	לח|adj	
+4889	פלנטה	noun	פְּלָנֵטָה	פלנטה|noun	
+4890	פילוסופיה	noun	פִילוֹסוֹפְיָה	פילוסופיה|noun	
+4891	הסתכם	verb	הִסְתַּכֵּם	הסתכם|verb	
+4892	הערים	verb	הֶעֱרִים	הערים|verb	
+4893	לשווא	adv	לַשָּׁוְא	לשווא|func	
+4894	לטאה	noun	לְטָאָה	לטאה|noun	
+4895	קרע~2	noun	קֶרַע	קרע|noun	by hand: a tear, a rift
+4896	הודיה	noun	הוֹדָיָה	הודיה|noun	by hand: a confession
+4897	פרוץ	adj	פָּרוּץ	פרוץ|verb	by hand: open, broken into
+4898	איחולים	noun	אִחוּלִים	איחולי|noun	by hand: wishes
+4899	מתוסכל	adj	מְתֻסְכָּל	תוסכל|verb	by hand: frustrated
+4900	פאק	noun	פָאק	פאק|noun	
+4901	שטחי	adj	שִׁטְחִי	שטחי|adj	
+4902	מנקה	noun	מְנַקֶּה	מנקה|noun	
+4903	פשטידה	noun	פַּשְׁטִידָה	פשטידה|noun	
+4904	הלבין	verb	הִלְבִּין	הלבין|verb	
+4905	המריץ	verb	הִמְרִיץ	המריץ|verb	
+4906	הושעה	verb	הֻשְׁעָה	הושעה|verb	
+4907	מורשת	noun	מוֹרֶשֶׁת	מורשת|noun	by hand: heritage
+4908	שעיר	adj	שָׂעִיר	שעיר|adj	
+4909	מקודש	adj	מְקֻדָּשׁ	קודש|verb	by hand: sacred
+4910	אגודה	noun	אֲגֻדָּה	אגודה|noun	
+4911	ארנבת	noun	אַרְנֶבֶת	ארנבת|noun	
+4912	כיבוש	noun	כִּבּוּשׁ	כיבוש|noun	
+4913	מקפיא	noun	מַקְפִּיא	מקפיא|noun	
+4914	סולו	noun	סוֹלוֹ	סולו|noun	by hand: solo
+4915	יחי	intj	יְחִי	יחי|verb	by hand: long live
+4916	התאבק	verb	הִתְאַבֵּק	התאבק|verb	
+4917	הרהר	verb	הִרְהֵר	הרהר|verb	
+4918	סרג	verb	סָרַג	סרג|verb	
+4919	ריצה~2	verb	רִצָּה	ריצה|verb	
+4920	צרב	verb	צָרַב	צרב|verb	
+4921	אבדה	noun	אֲבֵדָה	אבדה|noun	
+4922	חייזרי	adj	חַיְזָרִי	חייזרי|adj	by hand: alien
+4923	מטושטש	adj	מְטֻשְׁטָשׁ	מטושטש|adj	
+4924	זמזום	noun	זִמְזוּם	זמזום|noun	by hand: buzzing
+4925	ענב	noun	עֵנָב	ענב|noun	
+4926	משולש~2	noun	מְשֻׁלָּשׁ	משולש|noun	
+4927	תריס	noun	תְּרִיס	תריס|noun	
+4928	התאפס	verb	הִתְאַפֵּס	התאפס|verb	
+4929	מצליח	adj	מַצְלִיחַ	מצליח|adj,מצליח|noun	
+4930	תחרותי	adj	תַּחֲרוּתִי	תחרותי|adj	by hand: competitive
+4931	מורפיום	noun	מוֹרְפְיוּם	מורפיום|noun	by hand: morphine
+4932	גונן	verb	גּוֹנֵן	גונן|verb	
+4933	צלה	verb	צָלָה	צלה|verb	
+4934	התכווץ	verb	הִתְכַּוֵּץ	התכווץ|verb	
+4935	דחייה	noun	דְּחִיָּה	דחייה|noun	by hand: rejection
+4936	חברותי	adj	חַבְרוּתִי	חברותי|adj	by hand: sociable
+4937	יזם	verb	יָזַם	יזם|verb	
+4938	משני	adj	מִשְׁנִי	משני|adj	by hand: secondary
+4939	עבדות	noun	עַבְדוּת	עבדות|noun	
+4940	בז	noun	בַּז	בז|noun	
+4941	הזיל	verb	הִזִּיל	הזיל|verb	
+4942	מפעיל	noun	מַפְעִיל	מפעיל|noun	by hand: an operator
+4943	התנקם	verb	הִתְנַקֵּם	התנקם|verb	
+4944	איכותי	adj	אֵיכוּתִי	איכותי|adj	by hand: quality
+4945	ועד	noun	וַעַד	ועד|noun	
+4946	מטאור	noun	מֵטֵאוֹר	מטאור|noun	
+4947	סקוטי	adj	סְקוֹטִי	סקוטים|noun	by hand: Scottish
+4948	גרוש~2	adj	גָּרוּשׁ	גרוש|adj	
+4949	כרוך	adj	כָּרוּךְ	כרוך|verb	by hand: involved, bound
+4950	נחות	adj	נָחוּת	נחות|adj	by hand: inferior
+4951	ניפח	verb	נִפֵּחַ	ניפח|verb	
+4952	מקדמה	noun	מִקְדָּמָה	מקדמה|noun	by hand: an advance payment
+4953	מארח	noun	מְאָרֵחַ	מארח|noun	by hand: a host
+4954	יציבות	noun	יַצִּיבוּת	יציבות|noun	
+4955	תשיעי	adj	תְּשִׁיעִי	תשיעי|adj	
+4956	שבת	noun	שַׁבָּת	שבת|noun	by hand: Saturday, Sabbath
+4957	זעק	verb	זָעַק	זעק|verb	
+4958	מופרע	adj	מֻפְרָע	מופרע|adj	
+4959	קיא	noun	קִיא	קיא|noun	by hand: vomit
+4960	שיווק	verb	שִׁוֵּק	שיווק|verb	
+4961	משטר	noun	מִשְׁטָר	משטר|noun	
+4962	מזרן	noun	מִזְרָן	מזרן|noun	
+4963	פסטה	noun	פַּסְטָה	פסטה|noun	by hand: pasta
+4964	הטריף	verb	הִטְרִיף	הטריף|verb	
+4965	סושי	noun	סוּשִׁי	סושי|noun	
+4966	מוזיקאי	noun	מוּזִיקַאי	מוזיקאי|noun	
+4967	מייסד	noun	מְיַסֵּד	מייסד|noun	
+4968	הוצע	verb	הֻצַּע	הוצע|verb	
+4969	חדירה	noun	חֲדִירָה	חדירה|noun	
+4970	חסימה	noun	חֲסִימָה	חסימה|noun	by hand: a block
+4971	געש	noun	גַּעַשׁ	געש|noun	by hand: eruption (הר געש)
+4972	נדיבות	noun	נְדִיבוּת	נדיבות|noun	
+4973	לחות	noun	לַחוּת	לחות|noun	
+4974	נכתב	verb	נִכְתַּב	נכתב|verb	
+4975	כתוב	adj	כָּתוּב	כתוב|adj	
+4976	טריטוריה	noun	טֶרִיטוֹרְיָה	טריטוריה|noun	by hand: a territory
+4977	נשיפה	noun	נְשִׁיפָה	נשיפה|noun	
+4978	חיק	noun	חֵיק	חיק|noun	
+4979	אסטרטגי	adj	אִסְטְרָטֶגִי	אסטרטגי|adj	by hand: strategic
+4980	קילוגרם	noun	קִילוֹגְרָם	קילוגרם|noun	by hand: a kilogram
+4981	מושך	adj	מוֹשֵׁךְ	מושך|adj,מושך|noun	by hand: attractive
+4982	חשק	noun	חֵשֶׁק	חשק|noun	
+4983	חטא~2	verb	חָטָא	חטא|verb	
+4984	קיבץ	verb	קִבֵּץ	קיבץ|verb	
+4985	שולם	verb	שֻׁלַּם	שולם|verb,שולם|noun	
+4986	הסחה	noun	הַסָּחָה	הסחה|noun	by hand: a distraction
+4987	קשירה	noun	קְשִׁירָה	קשירה|noun	by hand: tying (קשירת קשר)
+4988	דוור	noun	דַּוָּר	דוור|noun	by hand: a postman
+4989	פסיכולוגיה	noun	פְּסִיכוֹלוֹגְיָה	פסיכולוגיה|noun	
+4990	קומוניסט	noun	קוֹמוּנִיסְט	קומוניסט|noun	
+4991	סגר~2	noun	סֶגֶר	סגר|noun	
+4992	הוחלף	verb	הָחֳלַף	הוחלף|verb	
+4993	אפליקציה	noun	אַפְּלִיקַצְיָה	אפליקציה|noun	
+4994	מכונאי	noun	מְכוֹנַאי	מכונאי|noun	by hand: a mechanic
+4995	ברביקיו	noun	בַּרְבֶּקְיוּ	ברביקיו|noun	by hand: a barbecue
+4996	תחבולה	noun	תַּחְבּוּלָה	תחבולה|noun	
+4997	נאנס	verb	נֶאֱנַס	נאנס|verb,נאנס|adj	by hand: to be raped
+4998	באג	noun	בָּאג	באג|noun	
+4999	ליקוי	noun	לִקּוּי	ליקוי|noun	
+5000	ניחוח	noun	נִיחוֹחַ	ניחוח|noun	
+5001	אמצעי	adj	אֶמְצָעִי	אמצעי|adj	by hand: middle
+5002	שקוף	adj	שָׁקוּף	שקוף|adj	
+5003	מגנט	noun	מַגְנֵט	מגנט|noun	
+5004	מתרגם	noun	מְתַרְגֵּם	מתרגם|noun	
+5005	אנטי	prefix	אַנְטִי	אנטי|func,אנטי|noun,אנטי|adj	
+5006	סנדוויץ	noun	סֶנְדְוִויץ	סנדוויץ|noun	by hand: a sandwich
+5007	פעיל~2	noun	פָּעִיל	פעיל|noun	
+5008	דחיפות	noun	דְּחִיפוּת	דחיפות|noun	
+5009	כותנה	noun	כֻּתְנָה	כותנה|noun,כתנה|noun	
+5010	חרוז	noun	חָרוּז	חרוז|noun,חרוז|adj	
+5011	שיבוט	noun	שִׁבּוּט	שיבט|verb	by hand: cloning
+5012	פשיטה	noun	פְּשִׁיטָה	פשיטה|noun	by hand: a raid
+5013	התעודד	verb	הִתְעוֹדֵד	התעודד|verb	
+5014	אלמנט	noun	אֵלֵמֶנְט	אלמנט|noun	
+5015	יליד	noun	יָלִיד	יליד|noun	
+5016	הודו	noun	הֹדּוּ	הודו|noun	
+5017	פטריוט	noun	פַּטְרִיּוֹט	פטריוט|adj	by hand: a patriot
+5018	רדום	adj	רָדוּם	רדום|adj	
+5019	בצע	noun	בֶּצַע	בצע|noun	
+5020	צלב~2	verb	צָלַב	צלב|verb	
+5021	סוציאלי	adj	סוֹצְיָאלִי	סוציאלי|adj	by hand: social
+5022	איזן	verb	אִזֵּן	איזן|verb,אזן|verb	
+5023	קיטור	noun	קִיטוֹר	קיטור|noun	by hand: steam
+5024	חיצון	adj	חִיצוֹן	חיצון|adj	
+5025	התמזג	verb	הִתְמַזֵּג	התמזג|verb	
+5026	מדליק	adj	מַדְלִיק	מדליק|adj	
+5027	זומן	verb	זֻמַּן	זומן|verb	
+5028	יבול	noun	יְבוּל	יבול|noun	
+5029	תדירות	noun	תְּדִירוּת	תדירות|noun	
+5030	קנוניה	noun	קְנוּנְיָה	קנוניה|noun	by hand: a conspiracy
+5031	בהלה	noun	בֶּהָלָה	בהלה|noun	
+5032	תחזית	noun	תַּחֲזִית	תחזית|noun	
+5033	טואלט	noun	טוֹאָלֶט	טואלט|func	by hand: a toilet
+5034	גינה~2	verb	גִּנָּה	גינה|verb	
+5035	שבעים	num	שִׁבְעִים	שבעים|func	
+5036	התכחש	verb	הִתְכַּחֵשׁ	התכחש|verb	
+5037	צינוק	noun	צִינוֹק	צינוק|noun	by hand: solitary confinement
+5038	נקרע	verb	נִקְרַע	נקרע|verb	
+5039	הושפל	verb	הֻשְׁפַּל	הושפל|verb	
+5040	תבוסה	noun	תְּבוּסָה	תבוסה|noun	
+5041	גלגול	noun	גִּלְגּוּל	גלגול|noun	
+5042	מנוסה~2	adj	מְנֻסֶּה	מנוסה|adj	
+5043	סתר~2	verb	סָתַר	סתר|verb	
+5044	מחרוזת	noun	מַחְרֹזֶת	מחרוזת|noun	
+5045	ממולא	adj	מְמֻלָּא	מולא|verb,מולא|func,מולא|adj	by hand: stuffed
+5046	למידה	noun	לְמִידָה	למידה|noun	
+5047	חסיד	noun	חָסִיד	חסיד|noun	
+5048	השבית	verb	הִשְׁבִּית	השבית|verb	
+5049	בדיוני	adj	בִּדְיוֹנִי	בדיוני|adj	by hand: fictional
+5050	דיפלומטי	adj	דִיפְּלוֹמָטִי	דיפלומטי|adj	
+5051	סירופ	noun	סִירוֹפּ	סירופ|noun	by hand: syrup
+5052	נקשר	verb	נִקְשַׁר	נקשר|verb	
+5053	עריסה	noun	עֲרִיסָה	עריסה|noun	
+5054	קטף	verb	קָטַף	קטף|verb	
+5055	ייחס	verb	יִחֵס	ייחס|verb	
+5056	כיפי	adj	כֵּיפִי	כיפי|noun	by hand: fun
+5057	חפיסה	noun	חֲפִיסָה	חפיסה|noun	
+5058	עריכה	noun	עֲרִיכָה	עריכה|noun	
+5059	זמזם	verb	זִמְזֵם	זמזם|verb	
+5060	אידאלי	adj	אִידֵאָלִי	אידאלי|adj	by hand: ideal
+5061	מנגינה	noun	מַנְגִּינָה	מנגינה|noun	
+5062	מיוצר	adj	מְיֻצָּר	יוצר|verb	by hand: manufactured
+5063	הקסים	verb	הִקְסִים	הקסים|verb	
+5064	התפלא	verb	הִתְפַּלֵּא	התפלא|verb	
+5065	סולק	verb	סֻלַּק	סולק|verb	
+5066	רכס	noun	רֶכֶס	רכס|noun	
+5067	מסירות	noun	מְסִירוּת	מסירות|noun	by hand: devotion
+5068	הסוואה	noun	הַסְוָאָה	הסוואה|noun	
+5069	עשייה	noun	עֲשִׂיָּה	עשייה|noun	by hand: doing
+5070	נתלה	verb	נִתְלָה	נתלה|verb	
+5071	שיעשע	verb	שִׁעֲשַׁע	שיעשע|verb	
+5072	נשלט	verb	נִשְׁלַט	נשלט|verb	
+5073	דביל	noun	דֶּבִּיל	דביל|noun	
+5074	נרדף	verb	נִרְדַּף	נרדף|verb	
+5075	הסרה	noun	הֲסָרָה	הסרה|noun	
+5076	גנן	noun	גַּנָּן	גנן|noun,גנן|verb	
+5077	מדידה	noun	מְדִידָה	מדידה|noun	by hand: a measurement
+5078	אולטימטיבי	adj	אוּלְטִימָטִיבִי	אולטימטיבי|adj	
+5079	אשפז	verb	אִשְׁפֵּז	אשפז|verb	
+5080	הכשיל	verb	הִכְשִׁיל	הכשיל|verb,הכשיל|noun	
+5081	קליק	noun	קְלִיק	קליק|noun	
+5082	גזרה	noun	גִּזְרָה	גזרה|noun	by hand: a cut, a sector
+5083	מלתחה	noun	מֶלְתָּחָה	מלתחה|noun	
+5084	קרום	noun	קְרוּם	קרום|noun	
+5085	מצע	noun	מַצָּע	מצע|noun	
+5086	נחל	noun	נַחַל	נחל|noun	
+5087	מאורע	noun	מְאֹרָע	מאורע|noun	
+5088	נבלה	noun	נְבֵלָה	נבלה|noun	
+5089	מרתון	noun	מָרָתוֹן	מרתון|noun	
+5090	הערב	noun	הָעֶרֶב	הערב|noun	
+5091	ביולוגיה	noun	בִּיּוֹלוֹגְיָה	ביולוגיה|noun	
+5092	אומנותי	adj	אׇמָּנוּתִי	אומנותי|adj,אמנותי|adj	
+5093	נתעב	adj	נִתְעָב	נתעב|adj	by hand: despicable
+5094	תחקר	verb	תִּחְקֵר	תחקר|verb	
+5095	בקיצור	adv	בְּקִצּוּר	בקיצור|func	
+5096	סימפטום	noun	סִימְפְּטוֹם	סימפטום|noun	by hand: a symptom
+5097	מינון	noun	מִנּוּן	מינון|noun	by hand: a dose
+5098	קרס~2	noun	קֶרֶס	קרס|noun	
+5099	תקתק	verb	תִּקְתֵּק	תקתק|verb	
+5100	הפליץ	verb	הִפְלִיץ	הפליץ|verb	
+5101	אספן	noun	אַסְפָן	אספן|noun,אספן|verb	
+5102	מכני	adj	מֵכָנִי	מכני|adj	
+5103	מגבלה	noun	מִגְבָּלָה	מגבלה|noun	
+5104	עצמאות	noun	עַצְמָאוּת	עצמאות|noun	
+5105	סורק	noun	סוֹרֵק	סורק|verb	by hand: a scanner
+5106	אייל	noun	אַיָּל	אייל|noun	by hand: a deer
+5107	מינוס	noun	מִינוּס	מינוס|noun	by hand: minus
+5108	גדה	noun	גָּדָה	גדה|noun	
+5109	רופף	adj	רוֹפֵף	רופף|adj	by hand: loose
+5110	כבה	verb	כָּבָה	כבה|verb	
+5111	סמינר	noun	סֶמִינָר	סמינר|noun	by hand: a seminar
+5112	מנוח	adj	מָנוֹחַ	מנוח|adj	by hand: the late
+5113	ייסורים	noun	יִסּוּרִים	יסור|noun	by hand: suffering
+5114	מכוון	adj	מְכֻוָּן	מכוון|adj,מכוון|noun	by hand: intentional, aimed
+5115	שאיפה	noun	שְׁאִיפָה	שאיפה|noun	by hand: an aspiration
+5116	אמבט	noun	אַמְבָּט	אמבט|noun	
+5117	מקביל	adj	מַקְבִּיל	מקביל|adj	
+5118	חפץ~2	verb	חָפַץ	חפץ|verb	
+5119	לימונדה	noun	לִימוֹנָדָה	לימונדה|noun	
+5120	הצליב	verb	הִצְלִיב	הצליב|verb	
+5121	חנית	noun	חֲנִית	חנית|noun	
+5122	מברק	noun	מִבְרָק	מברק|noun	
+5123	חיפושית	noun	חִפּוּשִׁית	חיפושית|noun	
+5124	קישט	verb	קִשֵּׁט	קישט|verb	
+5125	מרד~2	verb	מָרַד	מרד|verb	
+5126	קליל	adj	קָלִיל	קליל|adj	
+5127	שיזוף	noun		שיזוף|noun	nikud?
+5128	בייקון	noun		בייקון|noun	nikud?
+5129	תיקייה	noun	תִּיקִיָּה	תיקייה|noun	
+5130	נדנד	verb	נִדְנֵד	נדנד|verb	
+5131	יוזמה	noun	יׇזְמָה	יוזמה|noun	
+5132	קטין	noun	קָטִין	קטין|noun	
+5133	פקח~2	noun	פַּקָּח	פקח|noun	homographs: פַּקָּח פִּקֵּחַ
+5134	משתמש	noun	מִשְׁתַּמֵּשׁ	משתמש|noun	
+5135	עקץ	verb	עָקַץ	עקץ|verb,עקץ|noun	
+5136	התלווה	verb	הִתְלַוָּה	התלווה|verb	
+5137	הוזכר	verb	הֻזְכַּר	הוזכר|verb	
+5138	שרימפ	noun		שרימפ|noun	nikud?
+5139	קרטון	noun	קַרְטוֹן	קרטון|noun	
+5140	התבטל	verb	הִתְבַּטֵּל	התבטל|verb	
+5141	עקר~2	adj	עָקָר	עקר|adj	
+5142	הפצה	noun	הֲפָצָה	הפצה|noun	
+5143	כספומט	noun	כַּסְפּוֹמָט	כספומט|noun	
+5144	סטנדרטי	adj	סְטַנְדַּרְטִי	סטנדרטי|adj	
+5145	גסות	noun	גַּסּוּת	גסות|noun	
+5146	התחפש	verb	הִתְחַפֵּשׂ	התחפש|verb	
+5147	פנינה	noun	פְּנִינָה	פנינה|noun	
+5148	יאה	adj	יָאֶה	יאה|adj,יאה|verb	
+5149	אושפז	verb	אֻשְׁפַּז	אושפז|verb,אושפז|adj	
+5150	תוהו	noun	תֹּהוּ	תוהו|noun,תהו|noun	
+5151	חכם~2	noun	חָכָם	חכם|noun	
+5152	בעוד	conj	בְּעוֹד	בעוד|func	
+5153	אקלים	noun	אַקְלִים	אקלים|noun	
+5154	ראווה	noun	רַאֲוָה	ראווה|noun	
+5155	שליחה	noun	שְׁלִיחָה	שליחה|noun	
+5156	שמר~2	noun	שֶׁמֶר	שמר|noun	homographs: שֶׁמֶר שֻׁמָּר
+5157	נמנם	verb	נִמְנֵם	נמנם|verb	
+5158	אירופאים	noun		אירופאים|noun	nikud?
+5159	מלפפון	noun	מְלָפְפוֹן	מלפפון|noun	
+5160	הזדמן	verb	הִזְדַּמֵּן	הזדמן|verb	
+5161	צג	noun	צָג	צג|noun	
+5162	צמרמורת	noun	צְמַרְמֹרֶת	צמרמורת|noun	
+5163	התנפל	verb	הִתְנַפֵּל	התנפל|verb	
+5164	סודר	verb		סודר|verb,סודר|func	nikud?
+5165	פולחן	noun	פֻּלְחָן	פולחן|noun	
+5166	התנסה	verb	הִתְנַסָּה	התנסה|verb	
+5167	הילל	verb	הִלֵּל	הילל|verb	
+5168	סנדק	noun	סַנְדָּק	סנדק|noun	
+5169	המראה	noun	הַמְרָאָה	המראה|noun	
+5170	תנומה	noun	תְּנוּמָה	תנומה|noun	
+5171	רענן~2	adj		רענן|adj	nikud?
+5172	כינה~2	noun	כִּנָּה	כינה|noun	
+5173	שפתון	noun	שְׂפָתוֹן	שפתון|noun	
+5174	צלי	noun	צָלִי	צלי|noun	
+5175	חרפה	noun	חֶרְפָּה	חרפה|noun	
+5176	טבק	noun	טַבָּק	טבק|noun	
+5177	קפאין	noun		קפאין|noun	nikud?
+5178	לגיטימי	adj	לֶגִיטִימִי	לגיטימי|adj	
+5179	סופסוף	adv	סוֹפְסוֹף	סופסוף|func	
+5180	מציצה	noun	מְצִיצָה	מציצה|noun	
+5181	איטלקי~2	noun	אִיטַלְקִי	איטלקי|noun	
+5182	יעילות	noun	יְעִילוּת	יעילות|noun	
+5183	מישור	noun	מִישׁוֹר	מישור|noun	
+5184	מאזניים	noun	מֹאזְנַיִם	מאזניים|noun	
+5185	דיור	noun		דיור|noun,דיור|adj	nikud?
+5186	שחזור	noun	שִׁחְזוּר	שחזור|noun	
+5187	נפיחות	noun		נפיחות|noun	nikud?
+5188	תחליף	noun		תחליף|noun	nikud?
+5189	מקיף	adj	מַקִּיף	מקיף|adj	
+5190	שוער~2	verb		שוער|verb	nikud?
+5191	הקטין	verb	הִקְטִין	הקטין|verb	
+5192	קונספירציה	noun	קוֹנְסְפִּירָצְיָה	קונספירציה|noun	
+5193	תדמית	noun		תדמית|noun	nikud?
+5194	שח	verb		שח|verb,שח|noun	nikud?
+5195	הסית	verb	הֵסִית	הסית|verb,הסית|noun	
+5196	הוצא	verb	הוּצָא	הוצא|verb	
+5197	גולש	noun	גּוֹלֵשׁ	גולש|noun	homographs: גּוֹלֵשׁ גּוּלָשׁ
+5198	כוורת	noun	כַּוֶּרֶת	כוורת|noun	
+5199	טריפ	noun	טְרִיפּ	טריפ|noun	
+5200	כגון	particle		כגון|func	pos?; nikud?
+5201	נודע	verb	נוֹדַע	נודע|verb	
+5202	אקזוטי	adj	אֵקְזוֹטִי	אקזוטי|adj,אקזוטי|noun	
+5203	נחלש	verb	נֶחֱלַשׁ	נחלש|verb	
+5204	פן	noun	פָּן	פן|noun	homographs: פָּן פֶן
+5205	מחנאות	noun		מחנאות|noun	nikud?
+5206	לוטננט	noun		לוטננט|noun	nikud?
+5207	מובחר	adj	מֻבְחָר	מובחר|adj	
+5208	מכל	noun	מְכָל	מכל|noun	
+5209	פליטה	noun		פליטה|noun	nikud?
+5210	פרוצה	noun		פרוצה|noun	nikud?
+5211	מוזיקלי	adj		מוזיקלי|adj	nikud?
+5212	כריתה	noun		כריתה|noun	nikud?
+5213	הוסר	verb	הוּסַר	הוסר|verb	
+5214	איל	noun	אַיִל	איל|noun	homographs: אַיִל אַיָּל אֱיָל
+5215	שדר	noun	שֶׁדֶר	שדר|noun,שדר|verb	homographs: שֶׁדֶר שַׁדָּר
+5216	אכסניה	noun		אכסניה|noun	nikud?
+5217	מזבלה	noun	מִזְבָּלָה	מזבלה|noun	
+5218	טפשי	adj		טפשי|adj	nikud?
+5219	גורילה	noun	גּוֹרִילָה	גורילה|noun	
+5220	פורץ	noun	פּוֹרֵץ	פורץ|noun,פורץ|verb	
+5221	מעסיק	noun	מַעֲסִיק	מעסיק|noun	
+5222	פיצל	verb	פִּצֵּל	פיצל|verb	
+5223	רטט	verb	רָטַט	רטט|verb	
+5224	שביר	adj	שָׁבִיר	שביר|adj	
+5225	החליש	verb	הֶחֱלִישׁ	החליש|verb	
+5226	נגיעה	noun	נְגִיעָה	נגיעה|noun	
+5227	שמנמן	adj	שְׁמַנְמַן	שמנמן|adj,שמנמן|noun	
+5228	מולד~2	adj		מולד|adj	nikud?
+5229	קביעות	noun	קְבִיעוּת	קביעות|noun	
+5230	פעלול	noun		פעלול|noun	nikud?
+5231	מעמקים	noun		מעמקים|noun	nikud?
+5232	סכר	noun	סֶכֶר	סכר|noun	homographs: סֶכֶר סֻכָּר
+5233	פיר	noun	פִּיר	פיר|noun,פיר|verb	
+5234	צויד	verb		צויד|verb	nikud?
+5235	רצוף	adj	רָצוּף	רצוף|adj	
+5236	הגעיל	verb	הִגְעִיל	הגעיל|verb	
+5237	עילה	noun		עילה|noun	nikud?
+5238	דירוג	noun		דירוג|noun	nikud?
+5239	עיסה	verb	עִסָּה	עיסה|verb	
+5240	זועזע	verb	זֻעְזַע	זועזע|verb	
+5241	תיל	noun	תַּיִל	תיל|noun	
+5242	צופה~2	verb	צֻפָּה	צופה|verb	
+5243	קליפ	noun	קְלִיפּ	קליפ|noun	
+5244	התנקש	verb	הִתְנַקֵּשׁ	התנקש|verb	
+5245	ניקב	verb	נִקֵּב	ניקב|verb	
+5246	חב	verb		חב|verb	nikud?
+5247	טוקסידו	noun		טוקסידו|noun	nikud?
+5248	כשף	noun	כַּשָּׁף	כשף|noun,כשף|verb	homographs: כַּשָּׁף כֶּשֶׁף
+5249	הפציר	verb	הִפְצִיר	הפציר|verb	
+5250	דוגמית	noun		דוגמית|noun	nikud?
+5251	התמזל	verb	הִתְמַזֵּל	התמזל|verb	
+5252	להיפך	adv		להיפך|func	nikud?
+5253	ברור~2	verb		ברור|verb	nikud?
+5254	טחן	verb	טָחַן	טחן|verb	
+5255	יארד	noun		יארד|noun	nikud?
+5256	צייץ	verb	צִיֵּץ	צייץ|verb,ציץ|verb	
+5257	שרץ~2	noun	שֶׁרֶץ	שרץ|noun	
+5258	מיעוט	noun	מִעוּט	מיעוט|noun	
+5259	יק	noun		יק|noun	nikud?
+5260	קרנבל	noun		קרנבל|noun	nikud?
+5261	בוער	verb		בוער|verb	nikud?
+5262	בולבול	noun	בֻּלְבּוּל	בולבול|noun	
+5263	תכלית	noun	תַּכְלִית	תכלית|noun	
+5264	התאכזב	verb	הִתְאַכְזֵב	התאכזב|verb	
+5265	סינן	verb	סִנֵּן	סינן|verb	
+5266	יתוש	noun	יַתּוּשׁ	יתוש|noun	
+5267	בחיי	particle		בחיי|func,בחיי|noun	pos?; nikud?
+5268	גבס	noun	גֶּבֶס	גבס|noun	
+5269	הרעיש	verb	הִרְעִישׁ	הרעיש|verb	
+5270	גזעי	adj	גִּזְעִי	גזעי|adj	
+5271	מבטח	noun		מבטח|noun	nikud?
+5272	אורווה	noun	אֻרְוָה	אורווה|noun	
+5273	שיווק~2	noun	שִׁוּוּק	שיווק|noun	
+5274	קוטר	noun	קֹטֶר	קוטר|noun	homographs: קֹטֶר קוּטֶר
+5275	קרקר	noun	קְרֶקֶר	קרקר|noun	
+5276	תמידי	adj	תְּמִידִי	תמידי|adj	
+5277	נם	verb	נָם	נם|verb	
+5278	הנעה	noun		הנעה|noun	nikud?
+5279	קצף	noun	קֶצֶף	קצף|noun	
+5280	כיפי~2	adj		כיפי|adj	nikud?
+5281	פסיכוטי	adj		פסיכוטי|adj	nikud?
+5282	חינך	verb	חִנֵּךְ	חינך|verb	
+5283	זוטר	adj	זוּטָר	זוטר|adj	
+5284	קוצר	noun	קֹצֶר	קוצר|noun	homographs: קֹצֶר קוֹצֵר
+5285	בינה	noun	בִּינָה	בינה|noun	
+5286	רותק	verb		רותק|verb	nikud?
+5287	חימש	verb	חִמֵּשׁ	חימש|verb	
+5288	וידה	verb		וידה|verb	nikud?
+5289	כזו	particle		כזו|func	pos?; nikud?
+5290	יתד	noun	יָתֵד	יתד|noun	
+5291	שיקף	verb	שִׁקֵּף	שיקף|verb	
+5292	הרע	verb	הֵרֵעַ	הרע|verb	
+5293	אונה	noun	אֻנָּה	אונה|noun	
+5294	טיגן	verb	טִגֵּן	טיגן|verb	
+5295	הרחקה	noun	הַרְחָקָה	הרחקה|noun	
+5296	אגר	verb	אָגַר	אגר|verb,אגר|noun	
+5297	הינה	verb	הִנָּה	הינה|verb,הינה|func	
+5298	מדיטציה	noun		מדיטציה|noun	nikud?
+5299	סיסמא	noun		סיסמא|noun	nikud?
+5300	התפורר	verb	הִתְפּוֹרֵר	התפורר|verb	
