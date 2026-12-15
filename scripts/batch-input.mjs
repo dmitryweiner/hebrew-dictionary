@@ -8,7 +8,8 @@
 //   node scripts/batch-input.mjs --next 100   # the next 100 words without examples, by rank
 //   node scripts/batch-input.mjs --next 100 --skip 100   # the 100 after those, for batches side by side
 //
-// A line: rank, id, part of speech, the headword with nikud, gender, root,
+// A line: rank, id, part of speech, the headword with nikud, a person's note
+// of the list's pass ("person:", the word meant), gender, root,
 // Wiktionary's English glosses, the Russian a verb already has (hebrew-verbs:
 // keep it), its picture (hebrew-verbs: keep it), its forms with nikud (a
 // verb's tenses, a noun's plural and constructs, a preposition's table) and
@@ -76,7 +77,7 @@ const words = readFileSync(resolve(root, 'data/words.tsv'), 'utf8')
   .split('\n')
   .slice(1)
   .map((l) => l.split('\t'))
-  .map(([rank, id, pos, lemma]) => ({ rank: Number(rank), id, pos, lemma }))
+  .map(([rank, id, pos, lemma, , note]) => ({ rank: Number(rank), id, pos, lemma, note }))
   .filter((w) => (args.next ? !examplesDone.has(w.id) : w.rank >= Number(args.from) && w.rank <= Number(args.to)))
   .slice(args.next ? Number(args.skip) : 0, args.next ? Number(args.skip) + Number(args.next) : undefined);
 const from = words[0]?.rank ?? Number(args.from);
@@ -103,6 +104,9 @@ const lines = words.map((w) => {
   const v = verbs.get(w.id);
   const need = [];
   const parts = [`${w.rank}`, w.id, w.pos, v?.lemma?.nikud ?? w.lemma];
+  // A person's decision of the list's pass: which word the line is (מרשה, a lawyer's client).
+  const person = w.note?.match(/^by hand: (.+)$/u)?.[1];
+  if (person && person !== 'checked') parts.push(`person: ${person}`);
   const knownGender = hints.get(w.id)?.gender ?? wk.gender;
   if (knownGender) parts.push(`gender ${knownGender}`);
   const own = ownRoots.get(w.id);

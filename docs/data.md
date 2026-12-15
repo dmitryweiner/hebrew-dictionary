@@ -220,7 +220,8 @@ bookkeeping and the checking.
 1. Read only the section "The batches" of docs/data.md (the rules and the
    plain-text answer format), and the input <input>: its first line
    "# models:" (the models to choose from, if any word needs one), then a
-   line a word (rank | id | pos | headword | gender | root | en glosses
+   line a word (rank | id | pos | headword | person: a person's note on
+   which word it is | gender | root | en glosses
    (reference only) | forms: the word's own forms with nikud | "keep"
    fields a verb already has | model? Wiktionary's model, a hint | need:
    what to write).
@@ -257,6 +258,8 @@ bookkeeping and the checking.
      and plural construct with full nikud, one form each, empty where
      speech has none; fs:, mp:, fp: an adjective's forms with nikud.
    - stress: the headword in Cyrillic as said, one stress mark (ципо́р).
+   - A "person:" field is a person's decision on which word the line
+     is: write that word, never another reading of the spelling.
    - If the input's headword is clearly not the frequent word of that
      spelling (a rare homograph: e.g. מָנֶה "mina" where מָנָה "portion" is
      meant), write the frequent word's senses and examples and say so in
