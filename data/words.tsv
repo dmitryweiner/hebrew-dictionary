@@ -5517,8 +5517,8 @@ rank	id	pos	lemma	keys	note
 5516	בוהק	adj	בּוֹהֵק	בהק|verb	by hand: shining
 5517	יונק	noun	יוֹנֵק	יונק|noun	
 5518	מיקרוגל	noun	מִיקְרוֹגַל	מיקרוגל|noun	by hand: a microwave
-5519	ארס	noun	אֶרֶס	ארס|noun,ארס|verb	
-5520	אלונקה	noun	אלונקה / אֲלֻנְקָה	אלונקה|noun	
+5519	אלונקה	noun	אֲלֻנְקָה	אלונקה|noun	by hand: a stretcher
+5520	ארס	noun	אֶרֶס	ארס|noun,ארס|verb	
 5521	ופל	noun	וָפֶל	ופל|noun,וופל|noun	
 5522	רדאר	noun	רָדָאר	רדאר|noun	by hand: a radar
 5523	פקס	noun	פַקְס	פקס|noun	
@@ -5572,10 +5572,10 @@ rank	id	pos	lemma	keys	note
 5571	קריש	noun	קְרִישׁ	קריש|noun	
 5572	תגמול	noun	תַּגְמוּל	תגמול|noun	by hand: retaliation, a reward
 5573	רכרוכי	adj	רַכְרוּכִי	רכרוכי|adj	by hand: soft, wimpy
-5574	התחדש	verb	הִתְחַדֵּשׁ	התחדש|verb	
-5575	עגל	noun	עֵגֶל	עגל|noun,עגל|verb,עגל|adj	
-5576	זקף	verb	זָקַף	זקף|verb	
-5577	פז	noun	פַּז 	פז|noun	
+5574	פז	noun	פַּז	פז|noun	by hand: gold
+5575	התחדש	verb	הִתְחַדֵּשׁ	התחדש|verb	
+5576	עגל	noun	עֵגֶל	עגל|noun,עגל|verb,עגל|adj	
+5577	זקף	verb	זָקַף	זקף|verb	
 5578	ספוג	noun	סְפוֹג	ספוג|noun	
 5579	כולל	adj	כּוֹלֵל	כולל|adj,כולל|noun	
 5580	סנגור	noun	סָנֵגוֹר	סנגור|noun	
@@ -6080,8 +6080,8 @@ rank	id	pos	lemma	keys	note
 6079	דוקטורט	noun	דּוֹקְטוֹרָט	דוקטורט|noun	by hand: a doctorate
 6080	קופון	noun	קוּפּוֹן	קופון|noun	by hand: a coupon
 6081	מקצוען	noun	מִקְצוֹעָן	מקצוען|adj	by hand: a professional
-6082	קולה	noun	קוֹלָה	קולה|noun	
-6083	הרשאה	noun	הַרְשָׁאָה⁩	הרשאה|noun	
+6082	הרשאה	noun	הַרְשָׁאָה	הרשאה|noun	by hand: permission, authorization
+6083	קולה	noun	קוֹלָה	קולה|noun	
 6084	שרוך	noun	שְׂרוֹךְ	שרוך|noun	
 6085	חוצן	noun	חוּצָן	חוצן|noun	by hand: an alien
 6086	סקייטבורד	noun	סְקֵייטְבּוֹרְד	סקייטבורד|noun	by hand: a skateboard
