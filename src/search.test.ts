@@ -116,9 +116,12 @@ describe('search by transliteration', () => {
   });
 
   it('puts a translation that is the query first, then a headword that sounds so, then the starts of both', () => {
-    // «ад» is a Russian word and the sound of עַד.
-    expect(ids(search(index, 'ад')).slice(0, 2)).toEqual([first('ад').word.id, 'עד']);
-    expect(first('ад').word.id).not.toBe('עד');
+    // «ад» is a Russian word (גֵּיהִנּוֹם, תֹּפֶת) and the sound of עַד: every word
+    // translated so comes first, עַד right after them.
+    const hell = search(index, 'ад');
+    const sound = ids(hell).indexOf('עד');
+    expect(sound).toBeGreaterThan(0);
+    expect(hell.slice(0, sound).every((h) => h.word.senses.some((s) => s.ru.includes('ад')))).toBe(true);
     // No translation is «тов»: טוֹב first, then the words whose translation starts so (товарищ…).
     const good = search(index, 'тов');
     expect(good[0]?.word.id).toBe('טוב');
