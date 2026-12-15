@@ -109,6 +109,11 @@ describe('a form slot left empty', () => {
     expect(bareSlots({ id: 'יציבות' }, need, { plcons: 'יציבויות' })).toEqual(['plcons']);
   });
 
+  it("is told where Wiktionary's form lacks the first letter's vowel (אופַנּוֹעַן): no sound can be read from it", () => {
+    expect(bareSlots({ id: 'אופנוען', pl: '' }, need, { pl: 'אופַנּוֹעַנִים' })).toEqual(['pl']);
+    expect(bareSlots({ id: 'הוא', pl: '' }, need, { pl: 'אוֹתִים' })).toEqual([]);
+  });
+
   it('is not told where the writer wrote it, the input did not ask it or Wiktionary has none', () => {
     expect(bareSlots({ id: 'קוצר', plcons: 'קׇצְרֵי' }, need, { plcons: 'קוצרי' })).toEqual([]);
     expect(bareSlots({ id: 'קוצר', cons: '' }, need, { cons: 'קוצר' })).toEqual([]);

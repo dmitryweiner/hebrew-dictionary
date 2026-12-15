@@ -114,5 +114,14 @@ export function unknownEmoji(field, known) {
 export function bareSlots(x, need, wk) {
   return FORM_FIELDS.filter((slot) => slot !== 'gender' && slot !== 'stress')
     .filter((slot) => need?.has(slot) && !x[slot])
-    .filter((slot) => typeof wk?.[slot] === 'string' && wk[slot] !== '' && !/[ְ-ּ]/u.test(wk[slot]));
+    .filter((slot) => typeof wk?.[slot] === 'string' && wk[slot] !== '' && !vocalized(wk[slot]));
+}
+
+/**
+ * A form whose sound can be read: its first letter has a mark, or a vowel
+ * letter follows it (הוּא, אוֹתִי) — not Wiktionary's bare קוצרי or its
+ * half-pointed אופַנּוֹעַן.
+ */
+export function vocalized(form) {
+  return /^[\u05D0-\u05EA](?:[\u05B0-\u05C7]|\u05D5[\u05B9\u05BC])/u.test(form.normalize('NFD'));
 }

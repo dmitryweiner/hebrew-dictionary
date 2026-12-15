@@ -38,6 +38,7 @@ import { parseArgs } from 'node:util';
 import { parseDictionary } from '../src/dictionary.ts';
 import { canonical, fromWiktionary, strict } from './lib/models.mjs';
 import { plene, stressFrom, translit } from './lib/nikud.mjs';
+import { vocalized } from './lib/batch-answer.mjs';
 import { possessives } from './lib/nouns.mjs';
 
 const root = resolve(import.meta.dirname, '..');
@@ -130,9 +131,9 @@ for (const w of words) {
   const wk = wiktionary[w.id] ?? {};
   // A key form of data/forms.tsv wins over Wiktionary's (אֱנוֹשִׁיִּים, not its אֱנוֹשִׁים).
   // A person's or a batch's slot, else Wiktionary's; Wiktionary's form only with
-  // nikud: a bare one (קוצרי, יציבויות) has no sound, and a writer may leave the slot empty.
-  const keyForm = (slot) =>
-    hints.get(w.id)?.[slot] ?? (['gender', 'stress'].includes(slot) || /[ְ-ּ]/u.test(wk[slot] ?? '') ? wk[slot] : undefined);
+  // nikud its sound is read from: a bare one (קוצרי) or a half-pointed one (אופַנּוֹעַן)
+  // has none, and a writer may leave the slot empty.
+  const keyForm = (slot) => (['gender', 'stress'].includes(slot) || vocalized(wk[slot] ?? '') ? wk[slot] : undefined);
   const plain = w.id.replace(/~\d+$/u, '');
   const entry = { id: w.id, rank: w.rank, pos: w.pos };
   if (w.pos === 'verb') {
