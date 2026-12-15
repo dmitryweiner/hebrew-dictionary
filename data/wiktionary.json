@@ -5907,7 +5907,7 @@
 "הכיש": {"pos":"verb","nikud":"הִכִּישׁ","tr":"hikish","en":["to bite (of a snake)","to sting (of a scorpion)"]},
 "ניקוב": {"pos":"noun","nikud":"נִקּוּב","tr":"nikúv","gender":"m","pattern":"קִטּוּל","en":["puncture, piercing","a withdrawal of a fare's worth of funds from a public transportation debit card"]},
 "עתר": {"pos":"verb","nikud":"עָתַר","tr":"atár","en":["to pray, to entreat, to request (through prayer), to supplicate","to petition"]},
-"נישה": {"pos":"verb","nikud":"נִשָּׁה","tr":"nishá","root":["נ","שׁ","ה"],"en":["to cause to forget, make forget"]},
+"נישה": {"pos":"noun","nikud":"נִישָׁה","tr":"nísha","gender":"f","en":["a niche (cavity, hollow, or recess)","a niche (a position in an ecological system or market for which one is especially suited)"],"pl":"נִישׁוֹת","cons":"נִישַׁת","plcons":"נִישׁוֹת","f":"נִישָׁה"},
 "קשוב": {"pos":"adj","nikud":"קָשׁוּב","tr":"kashúv","en":["attentive"],"fs":"קְשׁוּבה","mp":"קְשׁוּבים","fp":"קְשׁוּבות"},
 "שרפרף": {"pos":"noun","nikud":"שְׁרַפְרַף","tr":"shrafráf","gender":"m","en":["stool (a seat, especially for one person and without armrests)"],"pl":"שְׁרַפְרַפִּים","cons":"שְׁרַפְרַף","plcons":"שְׁרַפְרַפֵּי","possSg":{"1s":"שְׁרַפְרַפִּי","1p":"שְׁרַפְרַפֵּנוּ","2ms":"שְׁרַפְרַפְּךָ","2fs":"שְׁרַפְרַפֵּךְ","2mp":"שְׁרַפְרַפְּכֶם","2fp":"שְׁרַפְרַפְּכֶן","3ms":"שְׁרַפְרַפּוֹ","3fs":"שְׁרַפְרַפָּהּ","3mp":"שְׁרַפְרַפָּם","3fp":"שְׁרַפְרַפָּן"},"possPl":{"1s":"שְׁרַפְרַפַּי","1p":"שְׁרַפְרַפֵּינוּ","2ms":"שְׁרַפְרַפֶּיךָ","2fs":"שְׁרַפְרַפַּיִךְ","2mp":"שְׁרַפְרַפֵּיכֶם","2fp":"שְׁרַפְרַפֵּיכֶן","3ms":"שְׁרַפְרַפָּיו","3fs":"שְׁרַפְרַפֶּיהָ","3mp":"שְׁרַפְרַפֵּיהֶם","3fp":"שְׁרַפְרַפֵּיהֶן"}},
 "לעולמים": {"pos":"adv","nikud":"לְעוֹלָמִים","tr":"l'olamím","en":["forever"]},
