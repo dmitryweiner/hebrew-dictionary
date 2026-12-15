@@ -5509,7 +5509,6 @@
 "סדרן": {"pos":"noun","nikud":"סַדְרָן","tr":"sadrán","gender":"m","en":["usher"],"f":"סַדְרָנִית","possSg":{"1s":"סַדְרָנִי","1p":"סַדְרָנֵנוּ","2ms":"סַדְרָנְךָ","2fs":"סַדְרָנֵךְ","2mp":"סַדְרַנְכֶם","2fp":"סַדְרַנְכֶן","3ms":"סַדְרָנוֹ","3fs":"סַדְרָנָהּ","3mp":"סַדְרָנָם","3fp":"סַדְרָנָן"},"possPl":{"1s":"סַדְרָנַי","1p":"סַדְרָנֵינוּ","2ms":"סַדְרָנֶיךָ","2fs":"סַדְרָנַיִךְ","2mp":"סַדְרָנֵיכֶם","2fp":"סַדְרָנֵיכֶן","3ms":"סַדְרָנָיו","3fs":"סַדְרָנֶיהָ","3mp":"סַדְרָנֵיהֶם","3fp":"סַדְרָנֵיהֶן"}},
 "נצרות": {"pos":"noun","nikud":"נַצְרוּת","tr":"natsrút","gender":"f","en":["Christianity"],"f":"נַצְרוּת"},
 "חולף": {"pos":"adj","nikud":"חוֹלֵף","tr":"kholéf","en":["transient, temporary"],"fs":"חוֹלֶפֶת","mp":"חוֹלְפִים","fp":"חוֹלְפוֹת"},
-"תל": {"pos":"noun","nikud":"תֵּל","tr":"tél","gender":"m","pattern":"קֵטֶל","root":["ת","ל","ל"],"en":["tell (a hill or mound, originally and especially in the Middle East, over or consisting of the ruins of ancient settlements)","heap, pile"],"pl":"תִּלִּים","cons":"תֵּל","plcons":"תִּלֵּי"},
 "הברה": {"pos":"noun","nikud":"הֲבָרָה","tr":"havará","gender":"f","pattern":"הַקְטָלָה","root":["ה","ב","ר"],"en":["syllable","phoneme","pronunciation"],"pl":"הֲבָרוֹת","cons":"הֲבָרַת","f":"הֲבָרָה"},
 "עממי": {"pos":"adj","nikud":"עֲמָמִי","tr":"amamí","en":["popular, common, folk, people's","inexpensive, low-priced"],"fs":"עֲמָמִית","mp":"עֲמָמִיִּים","fp":"עֲמָמִיּוֹת"},
 "ביזיון": {"pos":"noun","nikud":"בִּזָּיוֹן","tr":"bizayón","gender":"m","pattern":"קִטָּלוֹן","en":["disgrace, affront"],"pl":"בִּזְיוֹנוֹת","cons":"ביזיון","plcons":"ביזיונות","possSg":{"1s":"בִּזְיוֹנִי","1p":"בִּזְיוֹנֵנוּ","2ms":"בִּזְיוֹנְךָ","2fs":"בִּזְיוֹנֵךְ","2mp":"בִּזְיוֹנְכֶם","2fp":"בִּזְיוֹנְכֶן","3ms":"בִּזְיוֹנוֹ","3fs":"בִּזְיוֹנָהּ","3mp":"בִּזְיוֹנָם","3fp":"בִּזְיוֹנָן"},"possPl":{"1s":"בִּזְיוֹנוֹתַי","1p":"בִּזְיוֹנוֹתֵינוּ","2ms":"בִּזְיוֹנוֹתֶיךָ","2fs":"בִּזְיוֹנוֹתַיִךְ","2mp":"בִּזְיוֹנוֹתֵיכֶם","2fp":"בִּזְיוֹנוֹתֵיכֶן","3ms":"בִּזְיוֹנוֹתָיו","3fs":"בִּזְיוֹנוֹתֶיהָ","3mp":"בִּזְיוֹנוֹתָם","3fp":"בִּזְיוֹנוֹתָן"}},
@@ -5988,5 +5987,6 @@
 "פרה~2": {"pos":"verb","nikud":"פָּרָה","tr":"pará","root":["פ","ר","ה"],"en":["to bear fruit, be fruitful","to procreate, multiply, increase"]},
 "הופשט": {"pos":"verb","nikud":"הֻפְשַׁט","tr":"hufshat","en":["to be undressed"]},
 "מוקלט": {"pos":"adj","nikud":"מֻקְלָט","tr":"muklát","en":["recorded"]},
-"בירוקרטיה": {"pos":"noun","nikud":"בִּירוֹקְרַטְיָה","tr":"berokrátya","gender":"f","en":["Bureaucracy."],"f":"בִּירוֹקְרַטְיָה"}
+"בירוקרטיה": {"pos":"noun","nikud":"בִּירוֹקְרַטְיָה","tr":"berokrátya","gender":"f","en":["Bureaucracy."],"f":"בִּירוֹקְרַטְיָה"},
+"סאקה": {"pos":"noun","nikud":"סָאקֶה","tr":"sáke","gender":"m","en":["saké (rice wine; a drink made from filtered fermented rice)"]}
 }
