@@ -43,11 +43,18 @@ const VOWEL = /[\u05B0-\u05BB\u05C7]/u;
  * A form as the app shows it: NFC, no meteg or trailing maqaf. Wiktionary's
  * templates garble a few: a final letter inside the word (דִּמְיוֹןוֹ) turns
  * regular, a vowel written twice (הוֹרֵֵכֶם) once; a letter with two vowels
- * (מְקֻבִָּלים) is no form (undefined).
+ * (מְקֻבִָּלים) is no form (undefined); a plain spelling with its nikud
+ * (סוסיים<dwv:סוּסַיִם>) is the nikud; a question mark (הָלוֹ?) and a second
+ * spelling after a slash go.
  */
 const clean = (s) => {
   if (!s) return s;
+  // A plain spelling with its nikud after it (סוסיים<dwv:סוּסַיִם>, בינתיים \ בֵּינְתַיִם), a question mark (הָלוֹ?), a second spelling (קוֹלוֹנֶל/קוֹלוֹנֵל).
   const letters = s
+    .replace(/^.*<dwv:([^>]+)>$/u, '$1')
+    .replace(/^.*\\\s*/u, '')
+    .replace(/[?!]$/u, '')
+    .replace(/\/.*$/u, '')
     .normalize('NFD')
     .replace(/\u05BD/gu, '')
     .replace(/[־-]$/u, '')

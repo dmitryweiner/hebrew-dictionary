@@ -120,13 +120,16 @@ const lines = words.map((w) => {
   if (v && picture) parts.push(`picture (keep): ${picture.kind === 'emoji' ? picture.emoji : picture.kind}`);
   else need.push('emoji');
   if (w.pos === 'noun' && !wk.possSg) need.push('sg3ms');
-  // What Wiktionary lacks: the build takes it from data/forms.tsv.
-  const has = (slot) => Boolean(hints.get(w.id)?.[slot] ?? wk[slot]);
+  // What Wiktionary lacks, or gives without nikud (מילת): the build takes it from data/forms.tsv.
+  const has = (slot) => {
+    const value = hints.get(w.id)?.[slot] ?? wk[slot];
+    return Boolean(value) && (slot === 'gender' || NIKUD.test(value));
+  };
   if (w.pos === 'noun') {
     if (!has('gender')) need.push('gender');
     if (!has('pl') && !wk.dual) need.push('pl');
     if (!has('cons')) need.push('cons');
-    if (!hints.get(w.id)?.plcons && !(wk.plcons && NIKUD.test(wk.plcons))) need.push('plcons');
+    if (!has('plcons')) need.push('plcons');
   }
   if (w.pos === 'adj') for (const slot of ['fs', 'mp', 'fp']) if (!has(slot)) need.push(slot);
   if (!v && w.pos !== 'prefix' && !wk.tr && !hints.get(w.id)?.stress) need.push('stress');

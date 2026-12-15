@@ -84,7 +84,7 @@ A batch is 100 words: `node scripts/batch-input.mjs --from 1 --to 100` (or
 of speech, headword, gender, root, Wiktionary's English glosses, what a verb
 already has from hebrew-verbs (`keep`), its forms with nikud (`forms:`),
 Wiktionary's model where it is a question (`model?`) and `need:` — what to
-write, with what neither Wiktionary nor `data/forms.tsv` gives (a noun's
+write, with what neither Wiktionary nor `data/forms.tsv` gives with nikud (a noun's
 gender, plural and constructs, an adjective's forms, the headword's stress); when a word needs a model, the first line (`# models:`) lists the
 models to choose from, each with the dictionary's words of it. The writer
 answers in plain text,
@@ -278,7 +278,12 @@ bookkeeping and the checking.
 - a root of `data/roots.tsv` wins over Wiktionary's; a root's letters are
   normalized (no dot over ש, no final letters);
 - a key form of `data/forms.tsv` wins over Wiktionary's, for any slot
-  (אֱנוֹשִׁיִּים over its אֱנוֹשִׁים);
+  (אֱנוֹשִׁיִּים over its אֱנוֹשִׁים). Wiktionary gives some constructs
+  without nikud (מילת, סיבות): 219 of them have theirs in `data/forms.tsv`
+  (Dicta's nikud in a phrase, checked by hand), a batch is asked for such a
+  form as for a missing one, and a test of `build-dictionary.test.mjs`
+  fails on any form of the dictionary without nikud — its transliteration
+  would read the bare letters (מילת — «мйльт»);
 - a noun's gender and the headword's stress of `data/forms.tsv` (a batch's,
   where Wiktionary has none) win over Wiktionary's;
 - a noun without Wiktionary's possessive table gets one built from its
