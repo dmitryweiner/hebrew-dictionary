@@ -115,7 +115,8 @@ their results there. A fresh clone first runs `sh scripts/fetch-sources.sh`.
 - `scripts/extract-wiktionary.mjs` — what the build takes from Wiktionary for
   the list's words into `data/wiktionary.json` (headword, transcription with
   stress, gender, root, plural, constructs, possessive and preposition
-  tables, adjective forms, English glosses).
+  tables, adjective forms, English glosses); none for a word `data/forms.tsv`
+  marks `wiktionary other` (its spelling's entry is another word).
 - `scripts/batch-input.mjs` — a batch's input for a subagent: the words
   (`--from 1 --to 100`, or `--next 100` of those without examples, `--skip
 100` for the next batch side by side) with

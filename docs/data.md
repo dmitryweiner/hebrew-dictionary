@@ -34,7 +34,7 @@ runs from `data/` alone.
 | `data/examples.tsv`    | examples: id, Hebrew with nikud, Russian                                                                                            | batches                        |
 | `data/pictures.tsv`    | a word's emoji (up to three) or `none`                                                                                              | batches                        |
 | `data/roots.tsv`       | the roots Wiktionary does not give: id, letters or `-` (none); a verb no source conjugates: its binyan (and the conjugator's flags) | batches, a person              |
-| `data/forms.tsv`       | what Wiktionary lacks: id, slot, value — `sg3ms`, `pl`, `cons`, `plcons`, `fs`, `mp`, `fp`, `gender`, `stress`                      | batches, a person              |
+| `data/forms.tsv`       | what Wiktionary lacks: id, slot, value — `sg3ms`, `pl`, `cons`, `plcons`, `fs`, `mp`, `fp`, `gender`, `stress`; `wiktionary other`  | batches, a person              |
 | `data/review.tsv`      | the user's review of a sample: id, `ok` or `fix`, comment                                                                           | `review-words.mjs`             |
 | `data/models.tsv`      | a word's model: id, a pattern of `src/models.ts` or `-` (none), a note on one the strict check refutes                              | a person (wave 1), batches     |
 | `data/emoji.tsv`       | every emoji the dictionary shows and the Emoji version it came with (Unicode's `emoji-test.txt`)                                    | `fetch-emoji.mjs`              |
@@ -299,7 +299,14 @@ bookkeeping and the checking.
   fails on any form of the dictionary without nikud — its transliteration
   would read the bare letters (מילת — «мйльт»);
 - a noun's gender and the headword's stress of `data/forms.tsv` (a batch's,
-  where Wiktionary has none) win over Wiktionary's;
+  where Wiktionary has none) win over Wiktionary's; a test of
+  `build-dictionary.test.mjs` checks that every gender and key form of
+  `data/forms.tsv` reaches the dictionary;
+- a word whose spelling's Wiktionary entry is another word (מַפְרֵט «a
+  pick» for מִפְרָט «a specification»; `extract-wiktionary.mjs` takes the
+  entry with the list's headword, else the first) gets the line
+  `id wiktionary other` in `data/forms.tsv`: no entry is taken, and its
+  gender, stress, "his …" and constructs go in `data/forms.tsv`;
 - a noun without Wiktionary's possessive table gets one built from its
   "his …" (`scripts/lib/nouns.mjs`) on its plural (of `data/forms.tsv`, else
   Wiktionary's), not its dual; "my …s" and
