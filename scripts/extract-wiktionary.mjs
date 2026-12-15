@@ -9,10 +9,12 @@
 //
 // The entry is Wiktionary's of the word's spelling and part of speech whose
 // headword is the list's citation form (סֵפֶר, not סַפָּר); else its first.
+// None for a word data/forms.tsv marks "wiktionary other": a person found
+// that the entry of its spelling is another word (מַפְרֵט for מִפְרָט).
 //
 //   node scripts/extract-wiktionary.mjs
 //
-// Reads data/words.tsv and .cache/dl/kaikki-he.jsonl. Writes
+// Reads data/words.tsv, data/forms.tsv and .cache/dl/kaikki-he.jsonl. Writes
 // data/wiktionary.json (one word a line) and prints the words without an entry.
 // Example: node scripts/extract-wiktionary.mjs
 
@@ -77,6 +79,15 @@ const words = readFileSync(resolve(root, 'data/words.tsv'), 'utf8')
   .slice(1)
   .map((l) => l.split('\t'))
   .map(([, id, pos, lemma]) => ({ id, pos, lemma, plain: id.replace(/~\d+$/u, ''), kind: KIND[pos] ?? 'func' }));
+
+/** Ids whose spelling's entry is another word (data/forms.tsv: id, "wiktionary", "other"). */
+const other = new Set(
+  readFileSync(resolve(root, 'data/forms.tsv'), 'utf8')
+    .split('\n')
+    .map((l) => l.split('\t'))
+    .filter(([, slot, value]) => slot === 'wiktionary' && value === 'other')
+    .map(([id]) => id),
+);
 
 /** kaikki entries by plain spelling */
 const entries = new Map();
@@ -169,6 +180,7 @@ const out = {};
 const missing = [];
 const nfc = (s) => s.normalize('NFC').replace(/ֽ/gu, '');
 for (const w of words) {
+  if (other.has(w.id)) continue;
   const fits = (entries.get(w.plain) ?? []).filter((e) => (KIND[e.pos] ?? (FUNC.has(e.pos) ? 'func' : null)) === w.kind);
   const e = fits.find((x) => extract(x).nikud && nfc(extract(x).nikud) === nfc(w.lemma)) ?? fits[0];
   if (e) out[w.id] = extract(e);

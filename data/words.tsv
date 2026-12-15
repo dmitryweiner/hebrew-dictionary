@@ -1648,7 +1648,7 @@ rank	id	pos	lemma	keys	note
 1647	עלוב	adj	עָלוּב	עלוב|adj	
 1648	סיגריה	noun	סִיגַרְיָה	סיגריה|noun	
 1649	נהיה	verb	נִהְיָה	נהיה|verb	
-1650	מורד	noun	מוֹרָד	מורד|noun	by hand: a slope (במורד); מוֹרֵד (a rebel) is rarer
+1650	מורד	noun	מוֹרֵד	מורד|noun	by hand: a rebel
 1651	מלכות	noun	מַלְכוּת	מלכות|noun	
 1652	תקיפה	noun	תְּקִיפָה	תקיפה|noun	
 1653	השקיע	verb	הִשְׁקִיעַ	השקיע|verb	
@@ -2293,7 +2293,7 @@ rank	id	pos	lemma	keys	note
 2292	מיליארד	num	מִילְיַארְד	מיליארד|func	
 2293	גירד	verb	גֵּרֵד	גירד|verb,גרד|verb	
 2294	חמצן	noun	חַמְצָן	חמצן|noun,חמצן|adj	
-2295	חמד	noun	חֹמֶד	חמד|verb	by hand: darling, sweetie; the verb חָמַד is rare
+2295	חמד	noun	חֶמֶד	חמד|verb	by hand: a delight, a sweetie
 2296	הכרחי	adj	הֶכְרֵחִי	הכרחי|adj	
 2297	חשמלי	adj	חַשְׁמַלִּי	חשמלי|adj	
 2298	מניאק	noun	מַנְיָאק	מניאק|adj	by hand: a jerk (vulgar)
@@ -7869,10 +7869,10 @@ rank	id	pos	lemma	keys	note
 7868	דומיננטי	adj	דּוֹמִינַנְטִי	דומיננטי|adj	by hand: dominant
 7869	שמאי	noun	שַׁמַּאי	שמאי|noun	by hand: an appraiser
 7870	הרמוני	adj	הַרְמוֹנִי	הרמוני|adj	by hand: harmonious
-7871	אשכול	noun	אֶשְׁכּוֹל	אשכול|noun	
-7872	מרגמה	noun	מַרְגֵּמָה	מרגמה|noun	
-7873	העיב	verb	הֵעִיב	העיב|verb	
-7874	מפרט	noun	מַפְרֵט	מפרט|noun	
+7871	מפרט	noun	מִפְרָט	מפרט|noun	by hand: a specification
+7872	אשכול	noun	אֶשְׁכּוֹל	אשכול|noun	
+7873	מרגמה	noun	מַרְגֵּמָה	מרגמה|noun	
+7874	העיב	verb	הֵעִיב	העיב|verb	
 7875	תאנה	noun	תְּאֵנָה	תאנה|noun,תאנה|adj	
 7876	מיילדת	noun	מְיַלֶּדֶת	מיילדת|noun,מילדת|noun	
 7877	מחוון	noun	מַחְוָן	מחוון|noun	by hand: a gauge

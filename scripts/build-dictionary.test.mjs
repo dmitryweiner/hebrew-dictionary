@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
+const nfc = (s) => s?.normalize('NFC');
+
 describe('src/data/dictionary.json', () => {
   it('is what data/ builds (rerun scripts/build-dictionary.mjs after a change of data/)', () => {
     const script = resolve(import.meta.dirname, 'build-dictionary.mjs');
@@ -20,6 +22,28 @@ describe('src/data/dictionary.json', () => {
     };
     for (const w of words) for (const key of ['lemma', 'dict', 'forms']) walk(w.id, key, w[key]);
     expect(bare).toEqual([]);
+  });
+
+  it("takes data/forms.tsv's gender and key forms over Wiktionary's (a noun's gender, plural, construct; an adjective's feminine)", () => {
+    const { words } = JSON.parse(readFileSync(resolve(import.meta.dirname, '../src/data/dictionary.json'), 'utf8'));
+    const byId = new Map(words.map((w) => [w.id, w]));
+    const lost = [];
+    for (const [id, slot, value] of readFileSync(resolve(import.meta.dirname, '../data/forms.tsv'), 'utf8')
+      .split('\n')
+      .map((l) => l.split('\t'))) {
+      const w = byId.get(id);
+      if (!w || w.pos === 'verb') continue;
+      const got =
+        slot === 'gender' && w.pos === 'noun'
+          ? w.gender
+          : ['pl', 'cons', 'fs', 'mp', 'fp'].includes(slot) && w.forms?.[slot]
+            ? nfc(w.forms[slot].nikud)
+            : undefined;
+      const want = slot === 'gender' ? { m: 'm', f: 'f', mf: 'mf' }[value] : nfc(value);
+      if (got !== undefined && got !== want) lost.push(`${id} ${slot} ${value} (built: ${got})`);
+      if (slot === 'gender' && w.pos === 'noun' && got === undefined) lost.push(`${id} gender ${value} (built: none)`);
+    }
+    expect(lost).toEqual([]);
   });
 });
 
@@ -61,5 +85,15 @@ describe('data/wiktionary.json', () => {
       .filter(([, w]) => !w.mp.normalize('NFC').endsWith('יִּים'.normalize('NFC')))
       .map(([id, w]) => `${id} ${w.mp}`);
     expect(spoken).toEqual([]);
+  });
+
+  it('takes no entry of a word data/forms.tsv marks "wiktionary other": Wiktionary\'s entry of its spelling is another word (מַפְרֵט for מִפְרָט)', () => {
+    const other = readFileSync(resolve(import.meta.dirname, '../data/forms.tsv'), 'utf8')
+      .split('\n')
+      .map((l) => l.split('\t'))
+      .filter(([, slot, value]) => slot === 'wiktionary' && value === 'other')
+      .map(([id]) => id);
+    expect(other).toContain('מפרט');
+    expect(other.filter((id) => wiktionary[id])).toEqual([]);
   });
 });

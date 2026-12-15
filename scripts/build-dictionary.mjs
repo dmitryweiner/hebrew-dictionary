@@ -135,7 +135,8 @@ for (const w of words) {
   // A person's or a batch's slot, else Wiktionary's; Wiktionary's form only with
   // nikud its sound is read from: a bare one (קוצרי) or a half-pointed one (אופַנּוֹעַן)
   // has none, and a writer may leave the slot empty.
-  const keyForm = (slot) => (['gender', 'stress'].includes(slot) || vocalized(wk[slot] ?? '') ? wk[slot] : undefined);
+  const keyForm = (slot) =>
+    hints.get(w.id)?.[slot] ?? (['gender', 'stress'].includes(slot) || vocalized(wk[slot] ?? '') ? wk[slot] : undefined);
   const plain = w.id.replace(/~\d+$/u, '');
   const entry = { id: w.id, rank: w.rank, pos: w.pos };
   if (w.pos === 'verb') {
