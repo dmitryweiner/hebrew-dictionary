@@ -3714,7 +3714,6 @@
 "ריגול": {"pos":"noun","nikud":"רִגּוּל","tr":"rigúl","gender":"m","pattern":"קִטּוּל","en":["espionage"]},
 "קומי": {"pos":"adj","nikud":"קוֹמִי","tr":"kómi","root":["ק","ו","ם"],"en":["comic, comedic, comical (relating to comedy).","comical, ridiculous, absurd, pathetic"],"fs":"קוֹמִית","mp":"קוֹמִיִּים","fp":"קוֹמִיּוֹת"},
 "אווז": {"pos":"noun","nikud":"אֲוָז","tr":"aváz","gender":"m","pattern":"קַטָּל","en":["goose"],"pl":"אֲוָזִים","cons":"אווז","plcons":"אווזי","f":"אֲוָזָה","possSg":{"1s":"אֲוָזִי","1p":"אֲוָזֵנוּ","2ms":"אֲוָזְךָ","2fs":"אֲוָזֵךְ","2mp":"אֲוַזְכֶם","2fp":"אֲוַזְכֶן","3ms":"אֲוָזוֹ","3fs":"אֲוָזָהּ","3mp":"אֲוָזָם","3fp":"אֲוָזָן"},"possPl":{"1s":"אֲוָזַי","1p":"אֲוָזֵינוּ","2ms":"אֲוָזֶיךָ","2fs":"אֲוָזַיִךְ","2mp":"אֲוָזֵיכֶם","2fp":"אֲוָזֵיכֶן","3ms":"אֲוָזָיו","3fs":"אֲוָזֶיהָ","3mp":"אֲוָזֵיהֶם","3fp":"אֲוָזֵיהֶן"}},
-"דקות": {"pos":"noun","nikud":"דַּקּוּת","tr":"dakút","gender":"f","en":["minutia"],"pl":"דַּקֻּיּוֹת","f":"דַּקּוּת"},
 "צואה": {"pos":"noun","nikud":"צוֹאָה","tr":"tso'á","gender":"f","pattern":"קְטוֹלָה","en":["feces"],"pl":"צוֹאוֹת","cons":"צוֹאַת","f":"צוֹאָה"},
 "הרוג": {"pos":"noun","nikud":"הָרוּג","tr":"harúg","gender":"m","root":["ה","ר","ג"],"en":["a killed person, a slain person"],"pl":"הֲרוּגִים","cons":"הֲרוּג","plcons":"הֲרוּגֵי","f":"הֲרוּגָה","possSg":{"1s":"הֲרוּגִי","1p":"הֲרוּגֵנוּ","2ms":"הֲרוּגְךָ","2fs":"הֲרוּגֵךְ","2mp":"הֲרוּגְכֶם","2fp":"הֲרוּגְכֶן","3ms":"הֲרוּגוֹ","3fs":"הֲרוּגָהּ","3mp":"הֲרוּגָם","3fp":"הֲרוּגָן"},"possPl":{"1s":"הֲרוּגָתִי","1p":"הֲרוּגָתֵנוּ","2ms":"הֲרוּגָתְךָ","2fs":"הֲרוּגָתֵךְ","2mp":"הֲרוּגַתְכֶם","2fp":"הֲרוּגַתְכֶן","3ms":"הֲרוּגָתוֹ","3fs":"הֲרוּגָתָהּ","3mp":"הֲרוּגָתָם","3fp":"הֲרוּגָתָן"}},
 "תות": {"pos":"noun","nikud":"תּוּת","tr":"tút","gender":"m","root":["ת","ו","ת"],"en":["strawberry","mulberry"],"pl":"תּוּתִים","cons":"תּוּת","plcons":"תּוּתֵי"},
@@ -4380,5 +4379,6 @@
 "הרחקה": {"pos":"noun","nikud":"הַרְחָקָה","tr":"harkhaká","gender":"f","pattern":"הַקְטָלָה","en":["removal, expulsion, exclusion"],"f":"הַרְחָקָה"},
 "אגר": {"pos":"verb","nikud":"אָגַר","tr":"agár","en":["to hoard, to store, to accumulate, to gather"]},
 "הינה": {"pos":"verb","nikud":"הִנָּה","tr":"hiná","root":["ה","נ","ה"],"en":["to cause enjoyment"]},
-"התפורר": {"pos":"verb","nikud":"הִתְפּוֹרֵר","tr":"hitporér","en":["to disintegrate"]}
+"התפורר": {"pos":"verb","nikud":"הִתְפּוֹרֵר","tr":"hitporér","en":["to disintegrate"]},
+"קטגוריה": {"pos":"noun","nikud":"קָטֵגוֹרְיָה","tr":"kategórya","gender":"f","en":["category (group)","persecution"],"pl":"קָטֵגוֹרְיוֹת","f":"קָטֵגוֹרְיָה"}
 }
