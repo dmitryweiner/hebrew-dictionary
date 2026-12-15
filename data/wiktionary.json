@@ -3980,7 +3980,6 @@
 "פירמידה": {"pos":"noun","nikud":"פִּירָמִידָה","tr":"piramída","gender":"f","en":["pyramid","pyramid","A pyramid, hierarchy."],"pl":"פִּירָמִידוֹת","cons":"פִּירָמִידַת","f":"פִּירָמִידָה"},
 "פדה": {"pos":"verb","nikud":"פָּדָה","tr":"padá","root":["פ","ד","ה"],"en":["to redeem, ransom","to cash (such as a check)","to sell"]},
 "נתח": {"pos":"noun","nikud":"נֵתַח","tr":"nétakh","gender":"m","en":["piece, chunk, slice, share"],"pl":"נְתָחִים","cons":"נֵתַח","plcons":"נִתְחֵי","possSg":{"1s":"נִתְחִי","1p":"נִתְחֵנוּ","2ms":"נִתְחֲךָ","2fs":"נִתְחֵךְ","2mp":"נִתְחֲכֶם","2fp":"נִתְחֲכֶן","3ms":"נִתְחוֹ","3fs":"נִתְחָהּ","3mp":"נִתְחָם","3fp":"נִתְחָן"},"possPl":{"1s":"נְתָחַי","1p":"נְתָחֵינוּ","2ms":"נְתָחֶיךָ","2fs":"נְתָחַיִךְ","2mp":"נִתְחֵיכֶם","2fp":"נִתְחֵיכֶן","3ms":"נְתָחָיו","3fs":"נְתָחֶיהָ","3mp":"נִתְחֵיהֶם","3fp":"נִתְחֵיהֶן"}},
-"אחרון~2": {"pos":"noun","nikud":"אַחֲרוֹן","tr":"akharón","gender":"m","en":["One of the Acharonim, modern sages of Jewish law."],"pl":"אַחֲרוֹנִים"},
 "שרק": {"pos":"verb","nikud":"שָׁרַק","tr":"sharák","en":["to whistle"]},
 "גולה": {"pos":"noun","nikud":"גּוֹלָה","tr":"golá","gender":"f","root":["ג","ל","ה"],"en":["exile","diaspora","Land or country to which an exile has been banished."],"pl":"גּוֹלוֹת","cons":"גּוֹלַת","f":"גּוֹלָה"},
 "התרחץ": {"pos":"verb","nikud":"הִתְרַחֵץ","tr":"hitrakhéts","en":["to take a shower, to wash oneself","to go swimming"]},
