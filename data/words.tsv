@@ -9041,12 +9041,12 @@ rank	id	pos	lemma	keys	note
 9040	הגמון	noun	הֶגְמוֹן	הגמון|noun	by hand: a bishop
 9041	אלמותי	adj	אַלְמוֹתִי	אלמותי|adj	by hand: immortal
 9042	אחסון	noun	אִחְסוּן	אחסון|noun	by hand: storage
-9043	השחיר	verb	הִשְׁחִיר	השחיר|verb	
-9044	חסה~2	verb	חָסָה	חסה|verb	
-9045	אספלט	noun	אַסְפַלְט	אספלט|noun	
-9046	נעקץ	verb	נֶעֱקַץ	נעקץ|verb	
-9047	קבל	noun	קַבָּל	קבל|noun	
-9048	שיכול	noun	שִׂיכּוּל	שיכול|noun	
+9043	שיכול	noun	שִׂכּוּל	שיכול|noun	by hand: crossing (שיכול רגליים)
+9044	השחיר	verb	הִשְׁחִיר	השחיר|verb	
+9045	חסה~2	verb	חָסָה	חסה|verb	
+9046	אספלט	noun	אַסְפַלְט	אספלט|noun	
+9047	נעקץ	verb	נֶעֱקַץ	נעקץ|verb	
+9048	קבל	noun	קַבָּל	קבל|noun	
 9049	חרטט	verb	חִרְטֵט	חרטט|verb,חירטט|verb	
 9050	ממאיר	adj	מַמְאִיר	ממאיר|adj	by hand: malignant
 9051	אנדרדוג	noun	אַנְדֶּרְדּוֹג	אנדרדוג|noun	by hand: an underdog
@@ -9090,212 +9090,212 @@ rank	id	pos	lemma	keys	note
 9089	רטייה	noun	רְטִיָּה	רטייה|noun	by hand: an eye patch
 9090	כפיפות	noun	כְּפִיפוּת	כפיפות|noun	by hand: subordination
 9091	בכייני	adj	בַּכְיָנִי	בכייני|adj	by hand: whiny
-9092	קלה	verb	קָלָה	קלה|verb	
-9093	לאמה	noun	לָמָה	לאמה|noun	
-9094	שפנפן	noun	שְׁפַנְפַּן	שפנפן|noun	
-9095	מעדר	noun	מַעְדֵּר	מעדר|noun	
-9096	קינטר	verb	קִנְטֵר	קינטר|verb	
-9097	אנלוגיה	noun	אָנָלוֹגְיָה	אנלוגיה|noun	
-9098	רופא~2	verb	רֻפָּא	רופא|verb	
-9099	רשתית	noun	רִשְׁתִּית	רשתית|noun	
-9100	עגור	noun	עָגוּר	עגור|noun	
-9101	מלצר~2	verb	מִלְצֵר	מלצר|verb	
-9102	זכרי	adj	זִכְרִי	זכרי|adj	
-9103	אילך	adv	אֵילֵךְ	אילך|func	
-9104	שוקר	noun	שׁוֹקֶר	שוקר|noun	by hand: a taser
-9105	יהדות	noun	יַהֲדוּת	יהדות|noun	by hand: Judaism
-9106	אינפוזיה	noun	אִינְפוּזְיָה	אינפוזיה|noun	by hand: an infusion
-9107	מלהיב	adj	מַלְהִיב	מלהיב|adj	by hand: exciting
-9108	שפמנון	noun	שְׂפַמְנוּן	שפמנון|noun	
-9109	נשכב	verb	נִשְׁכַּב	נשכב|verb	
-9110	קרפ	noun	קְרֶפּ	קרפ|noun	
-9111	נורווגי	adj	נוֹרְבֶגִי	נורווגים|noun	by hand: Norwegian
-9112	תכיפות	noun	תְּכִיפוּת	תכיפות|noun	by hand: frequency
-9113	סהר	noun	סַהַר	סהר|noun	homographs: סַהַר סֹהַר
-9114	נאשם~2	verb	נֶאֱשַׁם	נאשם|verb	
-9115	נסח	verb	נָסַח	נסח|verb	homographs: נָסַח נִסֵּחַ
-9116	גישור	noun	גִּשּׁוּר	גישור|noun	
-9117	נקנה	verb	נִקְנָה	נקנה|verb,נקנה|adj	
-9118	קליד	noun	קְלִיד	קליד|noun	
-9119	שקיק	noun	שַׂקִּיק	שקיק|noun	
-9120	קדם~2	verb	קָדַם	קדם|verb	homographs: קָדַם קִדֵּם
-9121	נספר	verb	נִסְפַּר	נספר|verb	
-9122	טלגרף	noun	טֶלֶגְרָף	טלגרף|noun	
-9123	נעימה	noun	נְעִימָה	נעימה|noun	
-9124	הוזן	verb		הוזן|verb	nikud?
-9125	אלקטרוליט	noun		אלקטרוליט|noun	nikud?
-9126	פופולריות	noun		פופולריות|noun	nikud?
-9127	נקמני	adj		נקמני|adj	nikud?
-9128	דד	noun	דַּד	דד|noun	
-9129	התביית	verb	הִתְבַּיֵּת	התביית|verb	
-9130	קטורת	noun	קְטֹרֶת	קטורת|noun	
-9131	גורמה	noun		גורמה|noun	nikud?
-9132	שכמייה	noun		שכמייה|noun	nikud?
-9133	פיזז	verb	פִּזֵּז	פיזז|verb	
-9134	שמרן~2	adj		שמרן|adj	nikud?
-9135	מיסד	verb		מיסד|verb	nikud?
-9136	ממונע	adj		ממונע|adj	nikud?
-9137	אלוהות	noun	אֱלוֹהוּת	אלוהות|noun	
-9138	חצ	noun		חצ|noun	nikud?
-9139	מכווץ	adj		מכווץ|adj	nikud?
-9140	רחמן	adj		רחמן|adj	nikud?
-9141	שאנן	adj		שאנן|adj	nikud?
-9142	פוחלץ	verb		פוחלץ|verb	nikud?
-9143	אופר	verb		אופר|verb	nikud?
-9144	פוברק	verb		פוברק|verb	nikud?
-9145	הועף	verb	הוּעַף	הועף|verb	
-9146	מגבעת	noun	מִגְבַּעַת	מגבעת|noun	
-9147	פלצן	adj		פלצן|adj	nikud?
-9148	אומצה	noun		אומצה|noun	nikud?
-9149	סירוס	noun	סֵרוּס	סירוס|noun	
-9150	מצמד	noun		מצמד|noun	nikud?
-9151	חולם	noun	חוֹלָם	חולם|noun	
-9152	קסטה	noun		קסטה|noun	nikud?
-9153	עריצות	noun		עריצות|noun	nikud?
-9154	סנדלר	noun		סנדלר|noun	nikud?
-9155	העתקה	noun		העתקה|noun	nikud?
-9156	יצוא	noun		יצוא|noun	nikud?
-9157	מרגריט	noun		מרגריט|noun	nikud?
-9158	פאד	noun		פאד|noun	nikud?
-9159	אימפוטנט	adj		אימפוטנט|adj	nikud?
-9160	אוטוביוגרפיה	noun	אוֹטוֹבִּיּוֹגְרַפְיָה	אוטוביוגרפיה|noun	
-9161	קונוס	noun	קוֹנוּס	קונוס|noun	
-9162	מנוכר	adj		מנוכר|adj	nikud?
-9163	בדל~2	verb	בָּדַל	בדל|verb	homographs: בָּדַל בִּידֵּל
-9164	פצוע~2	verb		פצוע|verb	nikud?
-9165	ניבל	verb		ניבל|verb	nikud?
-9166	תגרה	noun		תגרה|noun	nikud?
-9167	רז	noun	רָז	רז|noun	
-9168	לע	particle		לע|func	pos?; nikud?
-9169	סוציאליסט	adj		סוציאליסט|adj	nikud?
-9170	תן	noun	תַּן	תן|noun	
-9171	פמיניסט	adj		פמיניסט|adj	nikud?
-9172	קיאק	noun		קיאק|noun	nikud?
-9173	תויג	verb		תויג|verb	nikud?
-9174	הצטנע	verb	הִצְטַנֵּעַ	הצטנע|verb	
-9175	חמוס	noun		חמוס|noun	nikud?
-9176	סחיט	adj		סחיט|adj	nikud?
-9177	פולימר	noun		פולימר|noun	nikud?
-9178	תמציתי	adj		תמציתי|adj	nikud?
-9179	שוטטות	noun		שוטטות|noun	nikud?
-9180	רשרוש	noun	רִשְׁרוּשׁ	רשרוש|noun	
-9181	רבא	adj		רבא|adj	nikud?
-9182	יגואר	noun	יָגוּאָר	יגואר|noun	
-9183	דובב	verb	דּוֹבֵב	דובב|verb	
-9184	סרר	verb	סָרַר	סרר|verb	
-9185	טימא	verb		טימא|verb	nikud?
-9186	כתיב	noun	כְּתִיב	כתיב|noun	
-9187	האציל	verb	הֶאֱצִיל	האציל|verb	
-9188	חשך	verb		חשך|verb,חשך|noun	nikud?
-9189	חורשה	noun	חֻרְשָׁה	חורשה|noun,חרשה|noun	
-9190	גומייה	noun		גומייה|noun	nikud?
-9191	נותב	verb		נותב|verb	nikud?
-9192	צנום	adj	צָנוּם	צנום|adj	
-9193	מקרקעים	noun		מקרקעים|noun	nikud?
-9194	פליז	noun	פְּלִיז	פליז|noun	homographs: פְּלִיז פְלִיז
-9195	גדם	noun	גֶּדֶם	גדם|noun	
-9196	אס	noun		אס|noun	nikud?
-9197	פולס	noun		פולס|noun	nikud?
-9198	גרניט	noun		גרניט|noun	nikud?
-9199	אספרגוס	noun		אספרגוס|noun	nikud?
-9200	קוקסינל	noun	קוֹקְסִינֶל	קוקסינל|noun	
-9201	התפלש	verb	הִתְפַּלֵּשׁ	התפלש|verb	
-9202	אפלטוני	adj		אפלטוני|adj	nikud?
-9203	סיאמים	noun		סיאמים|noun	nikud?
-9204	אופטימלי	adj	אוֹפְּטִימָלִי	אופטימלי|adj	
-9205	סאגה	noun		סאגה|noun	nikud?
-9206	מקוטע	adj	מְקֻטָּע	מקוטע|adj	
-9207	סניקרס	noun		סניקרס|noun	nikud?
-9208	גרף~2	noun	גְּרָף	גרף|noun	
-9209	אגרול	noun	אֶגְרוֹל	אגרול|noun	
-9210	מחצלת	noun	מַחֲצֶלֶת	מחצלת|noun	
-9211	מנגל	verb	מִנְגֵּל	מנגל|verb	homographs: מִנְגֵּל מֻנְגַּל
-9212	ייעל	verb	יִעֵל	ייעל|verb	
-9213	פשה	verb		פשה|verb	nikud?
-9214	שרבט	verb	שִׂרְבֵּט	שרבט|verb	
-9215	לוגיסטיקה	noun		לוגיסטיקה|noun	nikud?
-9216	ארח	verb	אָרַח	ארח|verb,ארח|noun	
-9217	שבתון	noun	שַׁבָּתוֹן	שבתון|noun	
-9218	שגשוג	noun	שִׂגְשׂוּג	שגשוג|noun	
-9219	אקורדיון	noun	אָקוֹרְדִּיּוֹן	אקורדיון|noun	
-9220	אנרגטי	adj		אנרגטי|adj	nikud?
-9221	אקוסטי	adj		אקוסטי|adj	nikud?
-9222	משרתת	noun		משרתת|noun	nikud?
-9223	לדעת	prep	לְדַעַת	לדעת|func	
-9224	בורגנים	noun		בורגנים|noun	nikud?
-9225	מקצועני	adj		מקצועני|adj	nikud?
-9226	דיירת	noun		דיירת|noun	nikud?
-9227	הסתייג	verb	הִסְתַּיֵּג	הסתייג|verb	
-9228	הורדם	verb		הורדם|verb	nikud?
-9229	החווה	verb	הֶחֱוָה	החווה|verb	
-9230	קרנית	noun	קַרְנִית	קרנית|noun	
-9231	בהתאמה	adv	בְּהַתְאָמָה	בהתאמה|func	
-9232	התמרמר	verb	הִתְמַרְמֵר	התמרמר|verb	
-9233	דילר	adj		דילר|adj	nikud?
-9234	מצולק	adj		מצולק|adj	nikud?
-9235	בגידה	noun		בגידה|noun	nikud?
-9236	קמרון	noun	קִמְרוֹן	קמרון|noun	
-9237	דביל~2	adj		דביל|adj	nikud?
-9238	זימה	noun		זימה|noun	nikud?
-9239	התחמש	verb	הִתְחַמֵּשׁ	התחמש|verb	
-9240	שובע	noun	שֹׂבַע	שובע|noun	
-9241	בכר	noun	בֶּכֶר	בכר|noun,בכר|verb	homographs: בֶּכֶר בְּכֹר
-9242	רחש~2	noun		רחש|noun	nikud?
-9243	סגולה	noun	סְגֻלָּה	סגולה|noun,סגלה|noun	
-9244	טרוריסט~2	adj		טרוריסט|adj	nikud?
-9245	מוקף~2	adj	מֻקָּף	מוקף|adj	
-9246	נעימות	noun	נְעִימוּת	נעימות|noun	
-9247	רבה	verb	רָבָה	רבה|verb,רבה|noun	
-9248	פאשה	noun		פאשה|noun	nikud?
-9249	רודנות	noun		רודנות|noun	nikud?
-9250	כתוב~2	noun	כָּתוּב	כתוב|noun	homographs: כָּתוּב כִּתּוּב
-9251	שפוך	verb		שפוך|verb	nikud?
-9252	ערבוב	noun	עִרְבּוּב	ערבוב|noun	
-9253	התגנבות	noun		התגנבות|noun	nikud?
-9254	פיגע	verb		פיגע|verb	nikud?
-9255	הרעיף	verb	הִרְעִיף	הרעיף|verb	
-9256	הוסט	verb	הוּסַט	הוסט|verb,הוסט|noun	
-9257	זיז	noun	זִיז	זיז|noun	
-9258	עלוב~2	verb		עלוב|verb	nikud?
-9259	קייס	noun		קייס|noun	nikud?
-9260	וויד	noun		וויד|noun	nikud?
-9261	הריסון	noun		הריסון|noun	nikud?
-9262	קונה	noun		קונה|noun	nikud?
-9263	לקוח~2	verb		לקוח|verb	nikud?
-9264	אמפר	noun	אַמְפֶּר	אמפר|noun	
-9265	הארחה	noun		הארחה|noun	nikud?
-9266	עתודה	noun		עתודה|noun	nikud?
-9267	המיס	verb		המיס|verb	nikud?
-9268	מזין	adj		מזין|adj	nikud?
-9269	לופט	noun		לופט|noun	nikud?
-9270	ידוען	noun	יְדוּעָן	ידוען|noun	
-9271	בידי~2	noun		בידי|noun	nikud?
-9272	גביר	noun		גביר|noun	nikud?
-9273	נורית	noun	נוּרִית	נורית|noun	
-9274	ברת	noun		ברת|noun	nikud?
-9275	רהוט	adj	רָהוּט	רהוט|adj,רהוט|noun	
-9276	לשם	noun	לֶשֶׁם	לשם|noun,לשם|func	
-9277	מיאו	intj	מְיָאוּ	מיאו|func,מיאו|noun	
-9278	מרדן	adj		מרדן|adj	nikud?
-9279	אוח	noun	אוֹחַ	אוח|noun	
-9280	נוי	noun	נוֹי	נוי|noun	
-9281	קורט	noun		קורט|noun	nikud?
-9282	אסטרולוג	noun		אסטרולוג|noun	nikud?
-9283	נובה	noun		נובה|noun	nikud?
-9284	מימייה	noun	מֵימִיָּה	מימייה|noun	
-9285	ריזוטו	noun		ריזוטו|noun	nikud?
-9286	צלצל~2	noun	צִלְצֵל	צלצל|noun	homographs: צִלְצֵל צְלָצַל
-9287	שרטון	noun		שרטון|noun	nikud?
-9288	סקסונים	noun		סקסונים|noun	nikud?
-9289	בדלן	noun	בַּדְלָן	בדלן|noun	
-9290	קמומיל	noun		קמומיל|noun	nikud?
-9291	נרגז	adj		נרגז|adj	nikud?
-9292	הצל	verb	הֵצֵל	הצל|verb	homographs: הֵצֵל הֻצַּל
-9293	משמעתי	adj		משמעתי|adj	nikud?
-9294	זירה~2	verb		זירה|verb	nikud?
-9295	סכיזופרניה	noun	סְכִיזוֹפְרֶנְיָה	סכיזופרניה|noun	
-9296	סרעפת	noun	סַרְעֶפֶת	סרעפת|noun	
-9297	הכרח	noun	הֶכְרֵחַ	הכרח|noun,הכרח|verb	
-9298	הזדקף	verb	הִזְדַּקֵּף	הזדקף|verb,הזדקף|noun	
-9299	בזה	verb	בִּזָּה	בזה|verb,בזה|noun,בזה|func	homographs: בִּזָּה בֻּזָּה
-9300	פייבוריט	adj		פייבוריט|adj	nikud?
+9092	לאמה	noun	לָמָה	לאמה|noun	
+9093	שפנפן	noun	שְׁפַנְפַּן	שפנפן|noun	
+9094	מעדר	noun	מַעְדֵּר	מעדר|noun	
+9095	קינטר	verb	קִנְטֵר	קינטר|verb	
+9096	אנלוגיה	noun	אָנָלוֹגְיָה	אנלוגיה|noun	
+9097	רשתית	noun	רִשְׁתִּית	רשתית|noun	
+9098	עגור	noun	עָגוּר	עגור|noun	
+9099	זכרי	adj	זִכְרִי	זכרי|adj	
+9100	אילך	adv	אֵילֵךְ	אילך|func	
+9101	שוקר	noun	שׁוֹקֶר	שוקר|noun	by hand: a taser
+9102	יהדות	noun	יַהֲדוּת	יהדות|noun	by hand: Judaism
+9103	אינפוזיה	noun	אִינְפוּזְיָה	אינפוזיה|noun	by hand: an infusion
+9104	מלהיב	adj	מַלְהִיב	מלהיב|adj	by hand: exciting
+9105	שפמנון	noun	שְׂפַמְנוּן	שפמנון|noun	
+9106	נשכב	verb	נִשְׁכַּב	נשכב|verb	
+9107	קרפ	noun	קְרֶפּ	קרפ|noun	
+9108	נורווגי	adj	נוֹרְבֶגִי	נורווגים|noun	by hand: Norwegian
+9109	תכיפות	noun	תְּכִיפוּת	תכיפות|noun	by hand: frequency
+9110	סהר	noun	סַהַר	סהר|noun	homographs: סַהַר סֹהַר
+9111	נאשם~2	verb	נֶאֱשַׁם	נאשם|verb	
+9112	נסח	verb	נָסַח	נסח|verb	homographs: נָסַח נִסֵּחַ
+9113	גישור	noun	גִּשּׁוּר	גישור|noun	
+9114	נקנה	verb	נִקְנָה	נקנה|verb,נקנה|adj	
+9115	קליד	noun	קְלִיד	קליד|noun	
+9116	שקיק	noun	שַׂקִּיק	שקיק|noun	
+9117	קדם~2	verb	קָדַם	קדם|verb	homographs: קָדַם קִדֵּם
+9118	נספר	verb	נִסְפַּר	נספר|verb	
+9119	טלגרף	noun	טֶלֶגְרָף	טלגרף|noun	
+9120	נעימה	noun	נְעִימָה	נעימה|noun	
+9121	הוזן	verb		הוזן|verb	nikud?
+9122	אלקטרוליט	noun		אלקטרוליט|noun	nikud?
+9123	פופולריות	noun		פופולריות|noun	nikud?
+9124	נקמני	adj		נקמני|adj	nikud?
+9125	דד	noun	דַּד	דד|noun	
+9126	התביית	verb	הִתְבַּיֵּת	התביית|verb	
+9127	קטורת	noun	קְטֹרֶת	קטורת|noun	
+9128	גורמה	noun		גורמה|noun	nikud?
+9129	שכמייה	noun		שכמייה|noun	nikud?
+9130	פיזז	verb	פִּזֵּז	פיזז|verb	
+9131	שמרן~2	adj		שמרן|adj	nikud?
+9132	מיסד	verb		מיסד|verb	nikud?
+9133	ממונע	adj		ממונע|adj	nikud?
+9134	אלוהות	noun	אֱלוֹהוּת	אלוהות|noun	
+9135	חצ	noun		חצ|noun	nikud?
+9136	מכווץ	adj		מכווץ|adj	nikud?
+9137	רחמן	adj		רחמן|adj	nikud?
+9138	שאנן	adj		שאנן|adj	nikud?
+9139	פוחלץ	verb		פוחלץ|verb	nikud?
+9140	אופר	verb		אופר|verb	nikud?
+9141	פוברק	verb		פוברק|verb	nikud?
+9142	הועף	verb	הוּעַף	הועף|verb	
+9143	מגבעת	noun	מִגְבַּעַת	מגבעת|noun	
+9144	פלצן	adj		פלצן|adj	nikud?
+9145	אומצה	noun		אומצה|noun	nikud?
+9146	סירוס	noun	סֵרוּס	סירוס|noun	
+9147	מצמד	noun		מצמד|noun	nikud?
+9148	חולם	noun	חוֹלָם	חולם|noun	
+9149	קסטה	noun		קסטה|noun	nikud?
+9150	עריצות	noun		עריצות|noun	nikud?
+9151	סנדלר	noun		סנדלר|noun	nikud?
+9152	העתקה	noun		העתקה|noun	nikud?
+9153	יצוא	noun		יצוא|noun	nikud?
+9154	מרגריט	noun		מרגריט|noun	nikud?
+9155	פאד	noun		פאד|noun	nikud?
+9156	אימפוטנט	adj		אימפוטנט|adj	nikud?
+9157	אוטוביוגרפיה	noun	אוֹטוֹבִּיּוֹגְרַפְיָה	אוטוביוגרפיה|noun	
+9158	קונוס	noun	קוֹנוּס	קונוס|noun	
+9159	מנוכר	adj		מנוכר|adj	nikud?
+9160	בדל~2	verb	בָּדַל	בדל|verb	homographs: בָּדַל בִּידֵּל
+9161	פצוע~2	verb		פצוע|verb	nikud?
+9162	ניבל	verb		ניבל|verb	nikud?
+9163	תגרה	noun		תגרה|noun	nikud?
+9164	רז	noun	רָז	רז|noun	
+9165	לע	particle		לע|func	pos?; nikud?
+9166	סוציאליסט	adj		סוציאליסט|adj	nikud?
+9167	תן	noun	תַּן	תן|noun	
+9168	פמיניסט	adj		פמיניסט|adj	nikud?
+9169	קיאק	noun		קיאק|noun	nikud?
+9170	תויג	verb		תויג|verb	nikud?
+9171	הצטנע	verb	הִצְטַנֵּעַ	הצטנע|verb	
+9172	חמוס	noun		חמוס|noun	nikud?
+9173	סחיט	adj		סחיט|adj	nikud?
+9174	פולימר	noun		פולימר|noun	nikud?
+9175	תמציתי	adj		תמציתי|adj	nikud?
+9176	שוטטות	noun		שוטטות|noun	nikud?
+9177	רשרוש	noun	רִשְׁרוּשׁ	רשרוש|noun	
+9178	רבא	adj		רבא|adj	nikud?
+9179	יגואר	noun	יָגוּאָר	יגואר|noun	
+9180	דובב	verb	דּוֹבֵב	דובב|verb	
+9181	סרר	verb	סָרַר	סרר|verb	
+9182	טימא	verb		טימא|verb	nikud?
+9183	כתיב	noun	כְּתִיב	כתיב|noun	
+9184	האציל	verb	הֶאֱצִיל	האציל|verb	
+9185	חשך	verb		חשך|verb,חשך|noun	nikud?
+9186	חורשה	noun	חֻרְשָׁה	חורשה|noun,חרשה|noun	
+9187	גומייה	noun		גומייה|noun	nikud?
+9188	נותב	verb		נותב|verb	nikud?
+9189	צנום	adj	צָנוּם	צנום|adj	
+9190	מקרקעים	noun		מקרקעים|noun	nikud?
+9191	פליז	noun	פְּלִיז	פליז|noun	homographs: פְּלִיז פְלִיז
+9192	גדם	noun	גֶּדֶם	גדם|noun	
+9193	אס	noun		אס|noun	nikud?
+9194	פולס	noun		פולס|noun	nikud?
+9195	גרניט	noun		גרניט|noun	nikud?
+9196	אספרגוס	noun		אספרגוס|noun	nikud?
+9197	קוקסינל	noun	קוֹקְסִינֶל	קוקסינל|noun	
+9198	התפלש	verb	הִתְפַּלֵּשׁ	התפלש|verb	
+9199	אפלטוני	adj		אפלטוני|adj	nikud?
+9200	סיאמים	noun		סיאמים|noun	nikud?
+9201	אופטימלי	adj	אוֹפְּטִימָלִי	אופטימלי|adj	
+9202	סאגה	noun		סאגה|noun	nikud?
+9203	מקוטע	adj	מְקֻטָּע	מקוטע|adj	
+9204	סניקרס	noun		סניקרס|noun	nikud?
+9205	גרף~2	noun	גְּרָף	גרף|noun	
+9206	אגרול	noun	אֶגְרוֹל	אגרול|noun	
+9207	מחצלת	noun	מַחֲצֶלֶת	מחצלת|noun	
+9208	מנגל	verb	מִנְגֵּל	מנגל|verb	homographs: מִנְגֵּל מֻנְגַּל
+9209	ייעל	verb	יִעֵל	ייעל|verb	
+9210	פשה	verb		פשה|verb	nikud?
+9211	שרבט	verb	שִׂרְבֵּט	שרבט|verb	
+9212	לוגיסטיקה	noun		לוגיסטיקה|noun	nikud?
+9213	ארח	verb	אָרַח	ארח|verb,ארח|noun	
+9214	שבתון	noun	שַׁבָּתוֹן	שבתון|noun	
+9215	שגשוג	noun	שִׂגְשׂוּג	שגשוג|noun	
+9216	אקורדיון	noun	אָקוֹרְדִּיּוֹן	אקורדיון|noun	
+9217	אנרגטי	adj		אנרגטי|adj	nikud?
+9218	אקוסטי	adj		אקוסטי|adj	nikud?
+9219	משרתת	noun		משרתת|noun	nikud?
+9220	לדעת	prep	לְדַעַת	לדעת|func	
+9221	בורגנים	noun		בורגנים|noun	nikud?
+9222	מקצועני	adj		מקצועני|adj	nikud?
+9223	דיירת	noun		דיירת|noun	nikud?
+9224	הסתייג	verb	הִסְתַּיֵּג	הסתייג|verb	
+9225	הורדם	verb		הורדם|verb	nikud?
+9226	החווה	verb	הֶחֱוָה	החווה|verb	
+9227	קרנית	noun	קַרְנִית	קרנית|noun	
+9228	בהתאמה	adv	בְּהַתְאָמָה	בהתאמה|func	
+9229	התמרמר	verb	הִתְמַרְמֵר	התמרמר|verb	
+9230	דילר	adj		דילר|adj	nikud?
+9231	מצולק	adj		מצולק|adj	nikud?
+9232	בגידה	noun		בגידה|noun	nikud?
+9233	קמרון	noun	קִמְרוֹן	קמרון|noun	
+9234	דביל~2	adj		דביל|adj	nikud?
+9235	זימה	noun		זימה|noun	nikud?
+9236	התחמש	verb	הִתְחַמֵּשׁ	התחמש|verb	
+9237	שובע	noun	שֹׂבַע	שובע|noun	
+9238	בכר	noun	בֶּכֶר	בכר|noun,בכר|verb	homographs: בֶּכֶר בְּכֹר
+9239	רחש~2	noun		רחש|noun	nikud?
+9240	סגולה	noun	סְגֻלָּה	סגולה|noun,סגלה|noun	
+9241	טרוריסט~2	adj		טרוריסט|adj	nikud?
+9242	מוקף~2	adj	מֻקָּף	מוקף|adj	
+9243	נעימות	noun	נְעִימוּת	נעימות|noun	
+9244	רבה	verb	רָבָה	רבה|verb,רבה|noun	
+9245	פאשה	noun		פאשה|noun	nikud?
+9246	רודנות	noun		רודנות|noun	nikud?
+9247	כתוב~2	noun	כָּתוּב	כתוב|noun	homographs: כָּתוּב כִּתּוּב
+9248	שפוך	verb		שפוך|verb	nikud?
+9249	ערבוב	noun	עִרְבּוּב	ערבוב|noun	
+9250	התגנבות	noun		התגנבות|noun	nikud?
+9251	פיגע	verb		פיגע|verb	nikud?
+9252	הרעיף	verb	הִרְעִיף	הרעיף|verb	
+9253	הוסט	verb	הוּסַט	הוסט|verb,הוסט|noun	
+9254	זיז	noun	זִיז	זיז|noun	
+9255	עלוב~2	verb		עלוב|verb	nikud?
+9256	קייס	noun		קייס|noun	nikud?
+9257	וויד	noun		וויד|noun	nikud?
+9258	הריסון	noun		הריסון|noun	nikud?
+9259	קונה	noun		קונה|noun	nikud?
+9260	לקוח~2	verb		לקוח|verb	nikud?
+9261	אמפר	noun	אַמְפֶּר	אמפר|noun	
+9262	הארחה	noun		הארחה|noun	nikud?
+9263	עתודה	noun		עתודה|noun	nikud?
+9264	המיס	verb		המיס|verb	nikud?
+9265	מזין	adj		מזין|adj	nikud?
+9266	לופט	noun		לופט|noun	nikud?
+9267	ידוען	noun	יְדוּעָן	ידוען|noun	
+9268	בידי~2	noun		בידי|noun	nikud?
+9269	גביר	noun		גביר|noun	nikud?
+9270	נורית	noun	נוּרִית	נורית|noun	
+9271	ברת	noun		ברת|noun	nikud?
+9272	רהוט	adj	רָהוּט	רהוט|adj,רהוט|noun	
+9273	לשם	noun	לֶשֶׁם	לשם|noun,לשם|func	
+9274	מיאו	intj	מְיָאוּ	מיאו|func,מיאו|noun	
+9275	מרדן	adj		מרדן|adj	nikud?
+9276	אוח	noun	אוֹחַ	אוח|noun	
+9277	נוי	noun	נוֹי	נוי|noun	
+9278	קורט	noun		קורט|noun	nikud?
+9279	אסטרולוג	noun		אסטרולוג|noun	nikud?
+9280	נובה	noun		נובה|noun	nikud?
+9281	מימייה	noun	מֵימִיָּה	מימייה|noun	
+9282	ריזוטו	noun		ריזוטו|noun	nikud?
+9283	צלצל~2	noun	צִלְצֵל	צלצל|noun	homographs: צִלְצֵל צְלָצַל
+9284	שרטון	noun		שרטון|noun	nikud?
+9285	סקסונים	noun		סקסונים|noun	nikud?
+9286	בדלן	noun	בַּדְלָן	בדלן|noun	
+9287	קמומיל	noun		קמומיל|noun	nikud?
+9288	נרגז	adj		נרגז|adj	nikud?
+9289	הצל	verb	הֵצֵל	הצל|verb	homographs: הֵצֵל הֻצַּל
+9290	משמעתי	adj		משמעתי|adj	nikud?
+9291	זירה~2	verb		זירה|verb	nikud?
+9292	סכיזופרניה	noun	סְכִיזוֹפְרֶנְיָה	סכיזופרניה|noun	
+9293	סרעפת	noun	סַרְעֶפֶת	סרעפת|noun	
+9294	הכרח	noun	הֶכְרֵחַ	הכרח|noun,הכרח|verb	
+9295	הזדקף	verb	הִזְדַּקֵּף	הזדקף|verb,הזדקף|noun	
+9296	בזה	verb	בִּזָּה	בזה|verb,בזה|noun,בזה|func	homographs: בִּזָּה בֻּזָּה
+9297	פייבוריט	adj		פייבוריט|adj	nikud?
+9298	ספרטנים	noun		ספרטנים|noun	nikud?
+9299	מרדים	adj		מרדים|adj	nikud?
+9300	דהוי	adj	דָּהוּי	דהוי|adj	
