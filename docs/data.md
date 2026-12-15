@@ -24,21 +24,21 @@ runs from `data/` alone.
 
 ## Files
 
-| File                   | What                                                                                                           | Made by                        |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| `data/words.tsv`       | the words by frequency: rank, id, part of speech, citation form, ranking keys, note                            | `word-list.mjs`, then a person |
-| `data/not-words.tsv`   | ranking keys that are no words of their own: dropped or merged, with the reason                                | a person                       |
-| `data/verbs.json`      | the verbs' binyan, root, forms and Russian (hebrew-verbs), the imperative                                      | `import-verbs.mjs`             |
-| `data/wiktionary.json` | Wiktionary's headword, transcription, gender, root, forms, glosses for the list                                | `extract-wiktionary.mjs`       |
-| `data/ru.tsv`          | senses: id, number, up to three Russian words, a note                                                          | batches                        |
-| `data/examples.tsv`    | examples: id, Hebrew with nikud, Russian                                                                       | batches                        |
-| `data/pictures.tsv`    | a word's emoji (up to three) or `none`                                                                         | batches                        |
-| `data/roots.tsv`       | the roots Wiktionary does not give: id, letters or `-` (none); a verb no source conjugates: its binyan         | batches, a person              |
-| `data/forms.tsv`       | what Wiktionary lacks: id, slot, value — `sg3ms`, `pl`, `cons`, `plcons`, `fs`, `mp`, `fp`, `gender`, `stress` | batches, a person              |
-| `data/review.tsv`      | the user's review of a sample: id, `ok` or `fix`, comment                                                      | `review-words.mjs`             |
-| `data/models.tsv`      | a word's model: id, a pattern of `src/models.ts` or `-` (none), a note on one the strict check refutes         | a person (wave 1), batches     |
-| `data/emoji.tsv`       | every emoji the dictionary shows and the Emoji version it came with (Unicode's `emoji-test.txt`)               | `fetch-emoji.mjs`              |
-| `public/twemoji.json`  | the Twemoji copies of the emoji of Emoji 12.0 and later: file name → SVG                                       | `fetch-emoji.mjs`              |
+| File                   | What                                                                                                                                | Made by                        |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| `data/words.tsv`       | the words by frequency: rank, id, part of speech, citation form, ranking keys, note                                                 | `word-list.mjs`, then a person |
+| `data/not-words.tsv`   | ranking keys that are no words of their own: dropped or merged, with the reason                                                     | a person                       |
+| `data/verbs.json`      | the verbs' binyan, root, forms and Russian (hebrew-verbs), the imperative                                                           | `import-verbs.mjs`             |
+| `data/wiktionary.json` | Wiktionary's headword, transcription, gender, root, forms, glosses for the list                                                     | `extract-wiktionary.mjs`       |
+| `data/ru.tsv`          | senses: id, number, up to three Russian words, a note                                                                               | batches                        |
+| `data/examples.tsv`    | examples: id, Hebrew with nikud, Russian                                                                                            | batches                        |
+| `data/pictures.tsv`    | a word's emoji (up to three) or `none`                                                                                              | batches                        |
+| `data/roots.tsv`       | the roots Wiktionary does not give: id, letters or `-` (none); a verb no source conjugates: its binyan (and the conjugator's flags) | batches, a person              |
+| `data/forms.tsv`       | what Wiktionary lacks: id, slot, value — `sg3ms`, `pl`, `cons`, `plcons`, `fs`, `mp`, `fp`, `gender`, `stress`                      | batches, a person              |
+| `data/review.tsv`      | the user's review of a sample: id, `ok` or `fix`, comment                                                                           | `review-words.mjs`             |
+| `data/models.tsv`      | a word's model: id, a pattern of `src/models.ts` or `-` (none), a note on one the strict check refutes                              | a person (wave 1), batches     |
+| `data/emoji.tsv`       | every emoji the dictionary shows and the Emoji version it came with (Unicode's `emoji-test.txt`)                                    | `fetch-emoji.mjs`              |
+| `public/twemoji.json`  | the Twemoji copies of the emoji of Emoji 12.0 and later: file name → SVG                                                            | `fetch-emoji.mjs`              |
 
 A row of `data/words.tsv` whose note starts with `by hand:` or `checked:` is
 a person's decision: `word-list.mjs` keeps it.

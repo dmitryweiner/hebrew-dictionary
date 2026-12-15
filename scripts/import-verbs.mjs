@@ -7,7 +7,8 @@
 // transliteration by rules. A verb hebrew-verbs lacks (it left out the
 // vulgar ones: זיין, הזדיין) is conjugated by its conjugator from the root
 // and binyan of Wiktionary's table, else of a person's row in data/roots.tsv
-// (id, letters, binyan: עירב ערב piel, whose Wiktionary page has no table).
+// (id, letters, binyan: עירב ערב piel, whose Wiktionary page has no table;
+// a fourth column, the conjugator's flags: הנחית נחת hifil noAssim).
 // The conjugator has no polel (בּוֹדֵד, Wiktionary's po and hitpo) nor a
 // five-letter root (פלרטט): such a
 // verb hebrew-verbs lacks is printed as missing, for a person to decide.
@@ -70,14 +71,30 @@ for (const line of readFileSync(resolve(root, '.cache/dl/woo-forms.txt'), 'utf8'
   if (tags.includes('ציווי')) hspellImperatives.add(form.replace(/\+$/u, ''));
 }
 
-/** A person's binyan and root of a verb no source conjugates (data/roots.tsv: id, letters, binyan). */
+/**
+ * A person's binyan and root of a verb no source conjugates (data/roots.tsv: id,
+ * letters, binyan, and the conjugator's flags by commas: הנחית נחת hifil noAssim).
+ */
 const ownTables = new Map(
   readFileSync(resolve(root, 'data/roots.tsv'), 'utf8')
     .split('\n')
     .filter((l) => l && !l.startsWith('#'))
     .map((l) => l.split('\t'))
     .filter((c) => c[2])
-    .map(([id, letters, binyan]) => [id, { binyan, root: [...letters], forms: [] }]),
+    .map(([id, letters, binyan, flags = '']) => [
+      id,
+      {
+        binyan,
+        root: [...letters],
+        flags: Object.fromEntries(
+          flags
+            .split(',')
+            .filter(Boolean)
+            .map((f) => [f, true]),
+        ),
+        forms: [],
+      },
+    ]),
 );
 
 const form = (nikud, plain = plene(nikud)) => ({ nikud, plain, translit: translit(nikud) });
@@ -107,7 +124,7 @@ const withImperative = (table, id) => {
 
 /** A verb hebrew-verbs lacks, from its conjugator. */
 function conjugated(table) {
-  const c = conjugate({ binyan: table.binyan, root: table.root });
+  const c = conjugate({ binyan: table.binyan, root: table.root, flags: table.flags });
   const pick = (prefix) =>
     Object.fromEntries(
       Object.entries(c)
