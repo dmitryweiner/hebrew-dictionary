@@ -220,6 +220,7 @@ describe('the about page', () => {
       'https://www.gnu.org/licenses/gpl-3.0.html',
       'https://github.com/dmitryweiner/hebrew-dictionary',
       'https://github.com/dmitryweiner/hebrew-dictionary/issues',
+      'mailto:dmitry.weiner@gmail.com',
     ]);
   });
 });

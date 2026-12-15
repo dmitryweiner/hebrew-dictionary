@@ -43,7 +43,7 @@ to 3 000, the next wave to 10 000.
   after a right answer, rude words in the games (off). The sound is the
   system's Hebrew voice; the settings tell how to install one.
 - **A mistake in a word?** The card's «Нашли ошибку?» opens a GitHub issue
-  with the word filled in.
+  or a letter with the word filled in.
 
 ## Use
 

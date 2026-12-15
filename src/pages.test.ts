@@ -187,12 +187,26 @@ describe("a word's card", () => {
   it('leads to a new GitHub issue about the word, its title and card filled in (decision 60)', async () => {
     stop = await start();
     await go(word('ספר'));
-    const link = $('.report a');
-    expect(link?.textContent).toBe(texts.card.report);
+    const link = $('.report a.issue');
+    expect(link?.textContent).toBe(texts.card.report.github);
     const url = new URL(link?.getAttribute('href') ?? '');
     expect(`${url.origin}${url.pathname}`).toBe('https://github.com/dmitryweiner/hebrew-dictionary/issues/new');
     expect(url.searchParams.get('title')).toBe('Ошибка в слове סֵפֶר (ספר)');
     expect(url.searchParams.get('body')).toContain(window.location.href);
+  });
+
+  it('or to a letter about it, its subject and card filled in (decision 76)', async () => {
+    stop = await start();
+    await go(word('ספר'));
+    expect(text('.report')).toBe('Нашли ошибку? Напишите на GitHub или на почту');
+    const href = $('.report a.mail')?.getAttribute('href') ?? '';
+    const [address, query] = href.split('?');
+    expect(address).toBe('mailto:dmitry.weiner@gmail.com');
+    // Spaces as %20: a mail client does not read + as a space.
+    expect(query).not.toContain('+');
+    const params = new URLSearchParams(query);
+    expect(params.get('subject')).toBe('Ошибка в слове סֵפֶר (ספר)');
+    expect(params.get('body')).toContain(window.location.href);
   });
 });
 

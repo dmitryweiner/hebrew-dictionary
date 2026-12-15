@@ -5,7 +5,7 @@
 // the code, the source code, where to report a mistake, the build's version.
 
 import { h } from '../dom';
-import { ISSUES, REPO } from '../links';
+import { ISSUES, MAIL, REPO } from '../links';
 import { counted, fill, formatNumber, texts } from '../texts';
 import type { AppContext } from './context';
 
@@ -84,7 +84,7 @@ export function aboutView(root: HTMLElement, ctx: AppContext): () => void {
       h('dt', {}, texts.about.repo),
       h('dd', {}, h('a', { href: REPO }, ...address(REPO))),
       h('dt', {}, texts.about.mistake),
-      h('dd', {}, h('a', { href: ISSUES }, texts.about.issues)),
+      h('dd', {}, h('a', { href: ISSUES }, texts.about.issues), texts.about.orMail, h('a', { href: `mailto:${MAIL}` }, MAIL)),
       h('dt', {}, texts.about.version),
       h('dd', { class: 'version' }, fill(texts.about.versionOf, { version: ctx.build.version, date: russianDate(ctx.build.date) })),
     ),

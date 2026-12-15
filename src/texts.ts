@@ -191,7 +191,7 @@ export const texts = {
     model: 'Модель',
     examples: 'Примеры',
     /** The link to a new GitHub issue about the word (decision 60), its title and text. */
-    report: 'Нашли ошибку? Напишите на GitHub',
+    report: { lead: 'Нашли ошибку? Напишите ', github: 'на GitHub', or: ' или ', mail: 'на почту' },
     reportTitle: 'Ошибка в слове {word} ({id})',
     reportBody: 'Карточка: {url}\n\nЧто не так:\n',
     groups: {
@@ -480,6 +480,7 @@ export const texts = {
     repo: 'Исходный код',
     mistake: 'Нашли ошибку?',
     issues: 'Напишите на GitHub',
+    orMail: ' или на почту: ',
     version: 'Версия',
     versionOf: '{version} от {date}',
   },

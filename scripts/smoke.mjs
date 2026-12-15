@@ -257,7 +257,11 @@ try {
     await copy.waitFor();
     const box = await copy.boundingBox();
     check(box !== null && box.width > 20 && (await copy.evaluate((img) => img.complete)), 'the copy of 🪟 is not shown');
-    check((await page.locator('.report a').getAttribute('href'))?.includes('/issues/new?'), 'the card has no link to report a mistake');
+    check(
+      (await page.locator('.report a.issue').getAttribute('href'))?.includes('/issues/new?'),
+      'the card has no link to report a mistake',
+    );
+    check((await page.locator('.report a.mail').getAttribute('href'))?.startsWith('mailto:'), 'the card has no letter to report a mistake');
     await noHorizontalScroll(page, phone, 'phone-emoji-copy');
 
     await page.goto(`${app.base}#/about`);

@@ -5,13 +5,14 @@
 // forms in tables with their sound, a noun's possessives folded; the
 // examples with their sound. The star adds it to the learner's cards; a word
 // marked "Уже знаю" says so, and the mark can be taken off (decision 52). At
-// the bottom, a link to report a mistake in it on GitHub (decision 60).
+// the bottom, links to report a mistake in it on GitHub or by mail
+// (decisions 60, 76).
 
 import { BINYAN_HEBREW } from '../binyanim';
 import type { Form, Word } from '../dictionary';
 import { h, withHebrew } from '../dom';
 import { formsOf, slotLabel, type Placed, type Table } from '../forms';
-import { newIssue } from '../links';
+import { newIssue, newLetter } from '../links';
 import { MODELS } from '../models';
 import type { SearchIndex } from '../search';
 import { hashOf } from '../routes';
@@ -29,12 +30,20 @@ const group = (title: string, ...content: HTMLElement[]) => h('section', { class
 /** A group of one table, none without rows. */
 const groupOf = (title: string, rows: HTMLElement[]) => (rows.length ? [group(title, table(rows))] : []);
 
-/** A new GitHub issue about the word: its headword and id in the title, this card's address in the text. */
-const reportUrl = (word: Word) =>
-  newIssue(
-    fill(texts.card.reportTitle, { word: word.lemma.nikud, id: word.id }),
-    fill(texts.card.reportBody, { url: window.location.href }),
+/** A new GitHub issue, or a letter, about the word: its headword and id in the title, this card's address in the text. */
+function report(word: Word): HTMLElement {
+  const title = fill(texts.card.reportTitle, { word: word.lemma.nikud, id: word.id });
+  const body = fill(texts.card.reportBody, { url: window.location.href });
+  const { lead, github, or, mail } = texts.card.report;
+  return h(
+    'p',
+    { class: 'report' },
+    lead,
+    h('a', { class: 'issue', href: newIssue(title, body) }, github),
+    or,
+    h('a', { class: 'mail', href: newLetter(title, body) }, mail),
   );
+}
 
 function facts(word: Word, index: SearchIndex): HTMLElement {
   const rows: [string, HTMLElement][] = [];
@@ -192,7 +201,7 @@ export function wordView(id: string) {
               ),
             ),
           ),
-        h('p', { class: 'report' }, h('a', { href: reportUrl(word) }, texts.card.report)),
+        report(word),
       ),
     );
     return stop;

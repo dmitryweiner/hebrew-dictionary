@@ -116,8 +116,9 @@ last search. The star adds the word to my cards; a word marked «Уже знаю
 says so, with «Снять» (`docs/games.md`). The transliteration and the nikud
 follow the settings; without nikud the headword is its plene spelling,
 and the examples keep their nikud (they have no plene spelling). At the
-bottom, «Нашли ошибку? Напишите на GitHub» opens a new GitHub issue with
-the word in its title and the card's address in its text (decision 60).
+bottom, «Нашли ошибку? Напишите на GitHub или на почту»: a new GitHub issue
+(decision 60) or a letter to the author (`mailto:`, decision 76), the word
+in its title and the card's address in its text.
 
 ## Pictures
 
@@ -156,4 +157,4 @@ language model, checked by scripts and, on a random hundred words, by a
 person —, the sources with what each gave and the license of each whose
 data ships (the build-only ones are marked so, Igor Markin's list is
 thanked), the licenses of the data and the code, the source code, the
-issues for a mistake, the version and its date.
+issues and the author's mail for a mistake, the version and its date.
