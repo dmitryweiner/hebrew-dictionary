@@ -1,51 +1,18 @@
 // The dictionary tab: the download panel until the dictionary is saved,
-// then the search (decisions 33–35): the field and the model under it, the
-// words found as one types, each a link to its card. Empty, with a hint,
-// until a query or a model is given. The query and the model stay in the
-// hash (#/?q=…&model=…) without a redraw.
+// then the search (decisions 33–35, 74–75): the field, the words found as
+// one types, each a link to its card. Empty, with a hint, until a query is
+// given. The query stays in the hash (#/?q=…) without a redraw.
 
-import { BINYAN_HEBREW } from '../binyanim';
-import { BINYANIM, type Word } from '../dictionary';
 import { h, withHebrew } from '../dom';
-import { MODELS, type ModelKind } from '../models';
 import { hashOf } from '../routes';
-import { describeHits, ofModel, search, type Found } from '../search';
+import { describeHits, search, type Found } from '../search';
 import { counted, fill, texts } from '../texts';
 import type { AppContext } from './context';
 import { downloadPanel } from './download';
 import { heOf, needsDictionary, pagedList, spellingOf, wordItem } from './items';
 
-const KINDS: readonly ModelKind[] = ['pattern', 'participle', 'suffix'];
-
-/** The model's choice: all words, the binyanim, then the models that have words, each with its count. */
-function modelSelect(words: readonly Word[], model: string): HTMLSelectElement {
-  const count = (m: string) => words.filter((w) => ofModel(w, m)).length;
-  const select = h(
-    'select',
-    { id: 'model', class: 'model-select' },
-    h('option', { value: '' }, texts.search.allWords),
-    h(
-      'optgroup',
-      { label: texts.search.binyanim },
-      ...BINYANIM.map((b) => h('option', { value: b }, `${texts.binyanim[b]} — ${BINYAN_HEBREW[b]} (${count(b)})`)),
-    ),
-    ...KINDS.map((kind) =>
-      h(
-        'optgroup',
-        { label: texts.models.kinds[kind] },
-        ...MODELS.filter((m) => m.kind === kind).flatMap((m) => {
-          const n = count(m.pattern);
-          return n === 0 ? [] : [h('option', { value: m.pattern }, `${m.translit} — ${m.pattern} (${n})`)];
-        }),
-      ),
-    ),
-  );
-  select.value = model;
-  return select;
-}
-
-export function dictionaryView(query: string, model: string) {
-  return needsDictionary((root, ctx: AppContext, { dictionary, index }) => {
+export function dictionaryView(query: string) {
+  return needsDictionary((root, ctx: AppContext, { index }) => {
     const he = heOf(ctx);
     const spelling = spellingOf(ctx);
     const input = h('input', {
@@ -61,7 +28,6 @@ export function dictionaryView(query: string, model: string) {
       placeholder: texts.search.placeholder,
     });
     input.value = query;
-    const select = modelSelect(dictionary.words, model);
     const results = h('div', { class: 'search-results', 'aria-live': 'polite' });
 
     const item = ({ word, prefix, hits }: Found) => {
@@ -84,12 +50,12 @@ export function dictionaryView(query: string, model: string) {
 
     function show() {
       const q = input.value.trim();
-      ctx.setLastSearch(hashOf({ page: 'dictionary', query: q, model: select.value }));
-      if (q === '' && select.value === '') {
+      ctx.setLastSearch(hashOf({ page: 'dictionary', query: q }));
+      if (q === '') {
         results.replaceChildren(h('p', { class: 'hint' }, ...withHebrew(texts.search.hint)));
         return;
       }
-      const found = search(index, q, select.value);
+      const found = search(index, q);
       results.replaceChildren(
         h(
           'p',
@@ -106,13 +72,11 @@ export function dictionaryView(query: string, model: string) {
       history.replaceState(history.state, '', ctx.lastSearch());
     };
     input.addEventListener('input', update);
-    select.addEventListener('change', update);
     const form = h(
       'form',
       { class: 'search-form', role: 'search' },
       h('label', { class: 'search-label', for: 'search' }, texts.search.label),
       input,
-      h('label', { class: 'model-label' }, h('span', {}, texts.search.model), select),
     );
     form.addEventListener('submit', (event) => {
       event.preventDefault();

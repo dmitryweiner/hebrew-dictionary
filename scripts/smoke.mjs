@@ -1,7 +1,7 @@
 // Browser smoke of the real app: the dictionary's download by the user's
 // click and its progress, the search field after it, the five tabs at the
 // bottom of a phone and in the header of a desktop, the dictionary kept over
-// a reload and removed in the settings; the search by a form and by a model,
+// a reload and removed in the settings; the search by a form and by its sound,
 // a word's card (a noun's possessives, a verb's tenses), a root's bush, the
 // models and a model's page; the menorah without the dictionary, its
 // flames over their arms, a binyan's card, an example leading to its card
@@ -122,9 +122,12 @@ try {
     await noHorizontalScroll(page, phone, 'phone-model');
 
     await page.goto(`${app.base}#/`);
-    await page.locator('#model').selectOption('מִקְטָל');
+    await page.locator('#search').fill('шалом');
     await page.locator('.results .word-item').first().waitFor();
-    check(decodeURIComponent(page.url()).endsWith('#/?model=מִקְטָל'), `the model is not in the address: ${page.url()}`);
+    check(
+      decodeURIComponent((await page.locator('.results .word-item').first().getAttribute('href')) ?? '') === '#/word/שלום',
+      'шалом does not find שָׁלוֹם first',
+    );
     await context.close();
   });
 

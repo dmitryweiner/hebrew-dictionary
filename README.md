@@ -16,8 +16,8 @@ to 3 000, the next wave to 10 000.
   then offline. A new version is offered, never downloaded silently: «Вышла
   новая версия словаря: 3 000 слов, из них 2 000 новых · [Обновить]».
 - **Search** by any Hebrew form, with or without nikud and after prefixes
-  (בבית finds בַּיִת, אכלתי finds לֶאֱכֹל), in Russian, or by root (כתב,
-  כ־ת־ב); narrowed to a binyan or a model.
+  (בבית finds בַּיִת, אכלתי finds לֶאֱכֹל), in Russian, by the sound in
+  Cyrillic (шалом, бевакаша) or by root (כתב, כ־ת־ב).
 - **A word's card**: the headword with nikud and in plene spelling, the
   transliteration and the sound; part of speech, gender, rank; the senses;
   the root, the binyan, the model (mishkal) with what it means; the forms —

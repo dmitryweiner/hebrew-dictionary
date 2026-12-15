@@ -44,21 +44,21 @@ Five tabs — Словарь, Карточки, Игры, Биньяны, Мод
 bottom of a phone's screen and as links in the header from 720 px; the
 settings (⚙) are in the header. Every page has its hash (`src/routes.ts`):
 
-| Hash                   | Page                               | Tab      |
-| ---------------------- | ---------------------------------- | -------- |
-| `#/`, `#/?q=…&model=…` | the search, its query and model    | Словарь  |
-| `#/word/<id>`          | a word's card                      | Словарь  |
-| `#/root/<letters>`     | a root's bush                      | Словарь  |
-| `#/binyan/<binyan>`    | a binyan's 100 most frequent verbs | Биньяны  |
-| `#/menorah`            | the menorah of the binyanim        | Биньяны  |
-| `#/menorah/<binyan>`   | the menorah and a binyan's card    | Биньяны  |
-| `#/models`             | the models by kind                 | Модели   |
-| `#/models/<pattern>`   | a model's page: its words by rank  | Модели   |
-| `#/cards`              | my cards                           | Карточки |
-| `#/games`              | the games: source, meeting, games  | Игры     |
-| `#/games/meet`         | the meeting with the words         | Игры     |
-| `#/games/<game>`       | a round of he-ru, ru-he or write   | Игры     |
-| `#/games/progress`     | each game's progress               | Игры     |
+| Hash                 | Page                               | Tab      |
+| -------------------- | ---------------------------------- | -------- |
+| `#/`, `#/?q=…`       | the search and its query           | Словарь  |
+| `#/word/<id>`        | a word's card                      | Словарь  |
+| `#/root/<letters>`   | a root's bush                      | Словарь  |
+| `#/binyan/<binyan>`  | a binyan's 100 most frequent verbs | Биньяны  |
+| `#/menorah`          | the menorah of the binyanim        | Биньяны  |
+| `#/menorah/<binyan>` | the menorah and a binyan's card    | Биньяны  |
+| `#/models`           | the models by kind                 | Модели   |
+| `#/models/<pattern>` | a model's page: its words by rank  | Модели   |
+| `#/cards`            | my cards                           | Карточки |
+| `#/games`            | the games: source, meeting, games  | Игры     |
+| `#/games/meet`       | the meeting with the words         | Игры     |
+| `#/games/<game>`     | a round of he-ru, ru-he or write   | Игры     |
+| `#/games/progress`   | each game's progress               | Игры     |
 
 The pages that need the dictionary show the download panel until it is
 saved; the menorah does not need it (`docs/menorah.md`). A game and the
@@ -81,15 +81,24 @@ One field; the kind of query is told by its letters (`src/search.ts`):
   each by rank. A word found by another form tells it small:
   «סְפָרִים · мн. ч.», «ב־ + בַּיִת».
 - **A root** with separators (כ־ת־ב, כ.ת.ב) — its words only.
-- **Russian** — by the start of a word of a translation, without case and
-  ё: a whole translation, then its start, then a word inside.
-- **The model** under the field narrows the query to a binyan's verbs or a
-  pattern's words; with an empty query it lists them all by rank. Without a
-  query and a model the page shows only the hint.
+- **Cyrillic** — Russian and a transliteration at once (decision 75). A
+  translation by the start of its words, without case and ё; a
+  transliteration compared loosely (`looseTranslit`: no stress, ь, ъ, й or
+  hyphen, ё and э as е, the Latin h of ה as х, a doubled letter once — so
+  «лихьот» and «лиhьо́т» are one). In order: a translation that is the
+  query; a headword, then a form, that sounds so (a form tells which, as
+  above); a translation that starts with it, then a word inside one; the
+  forms that start with it, by rank. A Russian word that is also a sound
+  («ад» — עַד, «рак» — רַק) shows the translation first.
+- Without a query the page shows only the hint. There is no model to choose
+  (decision 74): a model's words are on its page, a binyan's verbs on its own.
 
 The index (every form's spellings, the roots, the translations) is built
-once per downloaded dictionary, on the first page that needs it: ~58 ms for
-3000 words on an M1 Max (~25 ms for 1000). Lists show 50 words, «Показать ещё»
+once per downloaded dictionary, on the first page that needs it: ~65 ms for
+3000 words on an M1 Max (~25 ms for 1000); the transliterations' part at
+the first Cyrillic query, ~25 ms more.
+
+Lists show 50 words, «Показать ещё»
 the next 50.
 
 ## A word's card

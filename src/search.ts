@@ -1,12 +1,13 @@
-// The dictionary's search (plan, section 3; decisions 33–35): one field,
-// the kind of query told by its letters, and a model to narrow it. Hebrew
-// is found by any form's letters, without nikud and with final letters as
-// regular ones: first the words with that very form, then the same after
-// the prefixes ו ש/כש מ ל ב כ ה, then the words of that root, then the forms
-// that start with it — each by frequency. A root spelled with separators
-// (כ־ת־ב, כ.ת.ב) finds its words only; Russian is found by the start of a
-// word of a translation, without case and ё. A model is a binyan (its
-// verbs) or a pattern of src/models.ts.
+// The dictionary's search (plan, section 3; decisions 33–35, 74–75): one
+// field, the kind of query told by its letters. Hebrew is found by any
+// form's letters, without nikud and with final letters as regular ones:
+// first the words with that very form, then the same after the prefixes
+// ו ש/כש מ ל ב כ ה, then the words of that root, then the forms that start
+// with it — each by frequency. A root spelled with separators (כ־ת־ב, כ.ת.ב)
+// finds its words only. Cyrillic is Russian and a transliteration at once:
+// a translation that is the query, then a headword or form that sounds so,
+// then the translations that start with it or have a word that does, then
+// the transliterations that start with it.
 
 import type { Form, Word } from './dictionary.ts';
 import { formsOf, placeLabel, type Placed } from './forms.ts';
@@ -36,6 +37,8 @@ export interface SearchIndex {
   roots: Map<string, Word[]>;
   /** Each word's translations, as compared. */
   ru: Map<Word, string[]>;
+  /** Every form's transliteration as compared (`looseTranslit`) → its words; built at the first Cyrillic query. */
+  translit: () => Map<string, Entry[]>;
 }
 
 const HEBREW = /[א-ת]/u;
@@ -51,6 +54,20 @@ const russian = (text: string) => text.toLowerCase().replaceAll('ё', 'е').trim
 /** A form's spellings as compared: the plene one first, then the one without nikud where it differs (כתוב, כתב). */
 const spellings = (form: Form) => [...new Set([form.plain, stripNikud(form.nikud)].map(lettersOf))];
 const byRank = (a: { word: Word }, b: { word: Word }) => a.word.rank - b.word.rank;
+
+/**
+ * A transliteration as compared, the app's (лиhьо́т) and a learner's
+ * (лихиот, лихьот): no stress, case, ь, ъ, й, hyphen or space; ё and э as е,
+ * the Latin h of ה as х, a doubled letter once.
+ */
+export function looseTranslit(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[\u0301ьъй\-\s]/gu, '')
+    .replace(/[ёэ]/gu, 'е')
+    .replaceAll('h', 'х')
+    .replace(/(.)\1+/gu, '$1');
+}
 
 function add<T>(map: Map<string, T[]>, key: string, value: T) {
   const list = map.get(key);
@@ -75,7 +92,23 @@ export function searchIndex(words: readonly Word[]): SearchIndex {
     if (word.root) add(roots, word.root.join(''), word);
   }
   const ru = new Map(sorted.map((w) => [w, w.senses.flatMap((s) => s.ru.map(russian))]));
-  return { words: sorted, forms, roots, ru };
+  let translit: Map<string, Entry[]> | undefined;
+  return { words: sorted, forms, roots, ru, translit: () => (translit ??= translitIndex(sorted)) };
+}
+
+/** The words by their forms' transliterations: the headword's, then the others' (its past 3ms too). */
+function translitIndex(words: readonly Word[]): Map<string, Entry[]> {
+  const map = new Map<string, Entry[]>();
+  for (const word of words) {
+    add(map, looseTranslit(word.lemma.translit), { word, hit: null, level: 0 });
+    const others: Placed[] = [
+      ...(word.dict ? [{ place: { table: 'past' as const, slot: '3ms' }, form: word.dict }] : []),
+      ...formsOf(word),
+    ];
+    for (const placed of others)
+      if (placed.form.nikud !== word.lemma.nikud) add(map, looseTranslit(placed.form.translit), { word, hit: placed, level: 1 });
+  }
+  return map;
 }
 
 /**
@@ -95,6 +128,12 @@ function collect(entries: Iterable<Entry>, prefix = ''): Found[] {
   return [...found].toSorted(([a, x], [b, y]) => x.level - y.level || a.rank - b.rank).map(([word, { hits }]) => ({ word, prefix, hits }));
 }
 
+/** Each word once, where it first comes. */
+function once(found: Found[]): Found[] {
+  const seen = new Set<Word>();
+  return found.filter((f) => !seen.has(f.word) && Boolean(seen.add(f.word)));
+}
+
 function searchHebrew(index: SearchIndex, query: string): Found[] {
   const exact = collect(index.forms.get(query) ?? []);
   const prefixed: Found[] = [];
@@ -107,12 +146,7 @@ function searchHebrew(index: SearchIndex, query: string): Found[] {
   const starting: Entry[] = [];
   for (const [key, entries] of index.forms)
     if (key !== query && key.startsWith(query)) for (const { word } of entries) starting.push({ word, hit: null, level: 0 });
-  const seen = new Set<Word>();
-  return [...exact, ...prefixed.toSorted(byRank), ...byRoot, ...collect(starting)].filter((f) => {
-    if (seen.has(f.word)) return false;
-    seen.add(f.word);
-    return true;
-  });
+  return once([...exact, ...prefixed.toSorted(byRank), ...byRoot, ...collect(starting)]);
 }
 
 /** 0: a translation is the query, 1: starts with it, 2: a word inside starts with it; undefined: no match. */
@@ -133,38 +167,42 @@ function ruLevel(translations: readonly string[], query: string): number | undef
   return best;
 }
 
-function searchRussian(index: SearchIndex, query: string): Found[] {
+/** The words whose translation is the query (0), starts with it (1) or has a word that does (2), by level and rank. */
+function searchRussian(index: SearchIndex, query: string): { word: Word; level: number }[] {
   const levels: { word: Word; level: number }[] = [];
   for (const word of index.words) {
     const level = ruLevel(index.ru.get(word) ?? [], query);
     if (level !== undefined) levels.push({ word, level });
   }
-  return levels.toSorted((a, b) => a.level - b.level || byRank(a, b)).map(({ word }) => ({ word, prefix: '', hits: [] }));
+  return levels.toSorted((a, b) => a.level - b.level || byRank(a, b));
 }
 
-/** Whether a word is of a model: a binyan's verbs, a pattern's words; '' takes every word. */
-export function ofModel(word: Word, model: string): boolean {
-  return model === '' || word.model === model || (word.pos === 'verb' && word.binyan === model);
+/** Words found by themselves: no prefix, no form. */
+const plain = (list: readonly { word: Word }[]): Found[] => list.map(({ word }) => ({ word, prefix: '', hits: [] }));
+
+/** Cyrillic: a translation that is the query, a form that sounds so, the translations that start so, the forms that start so. */
+function searchCyrillic(index: SearchIndex, query: string): Found[] {
+  const ru = searchRussian(index, russian(query));
+  const key = looseTranslit(query);
+  const translit = index.translit();
+  const sounding = key === '' ? [] : collect(translit.get(key) ?? []);
+  const starting: Entry[] = [];
+  if (key !== '')
+    for (const [other, entries] of translit)
+      if (other !== key && other.startsWith(key)) for (const { word } of entries) starting.push({ word, hit: null, level: 0 });
+  return once([...plain(ru.filter((r) => r.level === 0)), ...sounding, ...plain(ru.filter((r) => r.level > 0)), ...collect(starting)]);
 }
 
-function find(index: SearchIndex, q: string): Found[] {
+/** The words the query finds, best first; an empty query finds nothing. */
+export function search(index: SearchIndex, query: string): Found[] {
+  const q = query.trim();
   if (ROOT.test(normalizeInput(q))) {
     const letters = lettersOf(q).replace(/[^א-ת]/gu, '');
     return (index.roots.get(letters) ?? []).map((word) => ({ word, prefix: '', hits: [] }));
   }
   if (HEBREW.test(q)) return searchHebrew(index, lettersOf(q));
-  if (CYRILLIC.test(q)) return searchRussian(index, russian(q));
+  if (CYRILLIC.test(q)) return searchCyrillic(index, q);
   return [];
-}
-
-/**
- * The words the query finds, best first, narrowed to a model. An empty
- * query lists the model's words by rank; without a model it finds nothing.
- */
-export function search(index: SearchIndex, query: string, model: string): Found[] {
-  const q = query.trim();
-  if (q === '') return model === '' ? [] : index.words.filter((w) => ofModel(w, model)).map((word) => ({ word, prefix: '', hits: [] }));
-  return find(index, q).filter((f) => ofModel(f.word, model));
 }
 
 /** A word's hits as shown: each form once, with all its places ("תִּכְתֹּב · буд., ты (м.), она"). */

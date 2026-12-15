@@ -50,7 +50,7 @@ Node.js — the version in `.node-version` (`fnm use`; check `node -v`).
 - `npm run smoke` — browser smoke on the dev server (port 5399): the download
   panel, its progress and the search on a phone, the five tabs at the bottom
   of a phone and in the header of a desktop, the dictionary kept over a
-  reload and removed in the settings; the search by a form and by a model, a
+  reload and removed in the settings; the search by a form and by its sound, a
   noun's and a verb's card, a root's bush, the models and a model's page;
   the menorah without the dictionary, its flames over their arms, a
   binyan's card, an example leading to its card; the games tab, the
@@ -172,7 +172,8 @@ model's load included. Probes: `probe/lemma-frequency.mjs` ~5 s,
 `probe/noun-forms.mjs` ~0.6 s. `npm run check` ~4 s (the tasks of all
 2 991 game words in both spellings ~0.5 s); `npm run smoke` ~6 s, `-- --preview`
 ~8 s with the build. In the app: the search index of
-3000 words ~58 ms (M1 Max; 1000 words ~25 ms), a query a few ms; measure
+3000 words ~65 ms (M1 Max; 1000 words ~25 ms), its transliterations ~25 ms
+more at the first Cyrillic query, a query a few ms; measure
 again on a phone before wave 3 (plan, section 5: a Worker above ~300 ms).
 
 ## Test-driven development is mandatory
@@ -198,7 +199,7 @@ browser (service worker, Cache Storage, layout) → a step in
 - `src/app.ts` — reads the saved dictionary, keeps the settings, the
   learner's cards and games and the last search, shows the view of the hash
   route and marks its tab, hides the tabs in a game and the meeting;
-  `src/routes.ts` — the routes (`#/`, `#/?q=…&model=…`, `#/word/<id>`,
+  `src/routes.ts` — the routes (`#/`, `#/?q=…`, `#/word/<id>`,
   `#/root/<letters>`, `#/binyan/<binyan>`, `#/models`, `#/models/<pattern>`,
   `#/menorah`, `#/menorah/<binyan>`, `#/cards`, `#/games`, `#/games/meet`,
   `#/games/<game>`, `#/games/progress`, `#/settings`, `#/about`) and the
@@ -214,7 +215,7 @@ browser (service worker, Cache Storage, layout) → a step in
   — the data, built by `scripts/build-dictionary.mjs` (3000 words since
   stage 7: 6.1 MB, 1 MB gzip).
 - `src/search.ts` — the search index and the search (Hebrew by any form and
-  after prefixes, a root, Russian, narrowed to a model); `src/forms.ts` — a
+  after prefixes, a root, Russian, the transliteration); `src/forms.ts` — a
   word's forms with their places and Russian labels; `src/hebrew.ts` — nikud,
   final letters, typed input; `src/binyanim.ts` — the binyanim: Hebrew
   names, the menorah's branches and pairs, the model forms on פ־ע־ל and the
@@ -230,8 +231,7 @@ browser (service worker, Cache Storage, layout) → a step in
   words to meet; `src/questions.ts` — a task and its distractors;
   `src/round.ts` — a round, its mistakes; `src/answer.ts` — a typed answer;
   `src/progress.ts` — a game's progress, the games a word is learned in.
-- `src/views/` — `dictionary.ts` (the download panel, then the search with
-  its model), `word.ts` (a word's card), `root.ts` (a root's bush),
+- `src/views/` — `dictionary.ts` (the download panel, then the search), `word.ts` (a word's card), `root.ts` (a root's bush),
   `binyan.ts` (a binyan's verbs), `models.ts` (the models tab and a model's
   page), `menorah.ts` (the menorah and a binyan's card), `items.ts` (a page
   that needs the dictionary, the index, a word's row, a list 50 at a time),

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // The dictionary's pages (plans/2026-12-10-stage3-dictionary.md): the
-// search with its model, a word's card, a root's bush, a binyan's verbs, the
+// search, a word's card, a root's bush, a binyan's verbs, the
 // models and a model's page; the menorah (plans/2026-12-10-stage4-menorah.md).
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BINYAN_HEBREW, MENORAH } from './binyanim';
@@ -12,12 +12,6 @@ import { counted, fill, texts } from './texts';
 
 const items = () => $$('.results .word-item');
 const itemIds = () => items().map((a) => decodeURIComponent(a.getAttribute('href') ?? '').replace('#/word/', ''));
-const select = (selector: string, value: string) => {
-  const el = document.querySelector<HTMLSelectElement>(selector);
-  if (!el) throw new Error(`no ${selector}`);
-  el.value = value;
-  el.dispatchEvent(new Event('change'));
-};
 const word = (id: string) => hashOf({ page: 'word', id });
 const examples = () => $$('.binyan-examples .word-item');
 
@@ -54,39 +48,28 @@ describe('the search', () => {
     expect(items()).toEqual([]);
   });
 
-  it('keeps the query and the model in the hash and puts them back', async () => {
+  it('finds a word by its transliteration and tells which form', async () => {
+    stop = await start();
+    type('#search', 'шалом');
+    expect(itemIds()[0]).toBe('שלום');
+    type('#search', 'сфарим');
+    expect(itemIds()[0]).toBe('ספר');
+    expect(text('.results .hit')).toBe('סְפָרִים · мн. ч.');
+  });
+
+  it('keeps the query in the hash and puts it back; there is no model to choose (decision 74)', async () => {
     stop = await start();
     type('#search', 'ספר ');
-    select('#model', 'קֵטֶל');
-    expect(window.location.hash).toBe(hashOf({ page: 'dictionary', query: 'ספר', model: 'קֵטֶל' }));
+    expect(window.location.hash).toBe(hashOf({ page: 'dictionary', query: 'ספר' }));
     stop();
     stop = await start();
     expect(field('#search')?.value).toBe('ספר');
-    expect(document.querySelector<HTMLSelectElement>('#model')?.value).toBe('קֵטֶל');
-  });
-
-  it("lists a model's words for an empty query and narrows a query to it", async () => {
-    stop = await start();
-    select('#model', 'מִקְטָל');
-    expect(itemIds()).toContain('משרד');
-    expect(text('.found')).toMatch(/^Найдено: \d+/u);
-    type('#search', 'כתב');
-    expect(itemIds()).toEqual(['מכתב']);
-    select('#model', 'paal');
-    expect(itemIds()).toEqual(['כתב']);
-  });
-
-  it('offers the binyanim and the models that have words, with their counts', async () => {
-    stop = await start();
-    const options = [...document.querySelectorAll<HTMLOptionElement>('#model option')];
-    expect(options[0]?.value).toBe('');
-    expect(options.map((o) => o.value)).toContain('piel');
-    expect(options.find((o) => o.value === 'מִקְטָל')?.textContent).toMatch(/^микта́ль — מִקְטָל \(\d+\)$/u);
+    expect($('#model')).toBeNull();
   });
 
   it('shows 50 words, then more on a button', async () => {
     stop = await start();
-    select('#model', 'paal');
+    type('#search', 'а');
     expect(items()).toHaveLength(50);
     click('button.more');
     expect(items().length).toBeGreaterThan(50);
@@ -171,7 +154,7 @@ describe("a word's card", () => {
     type('#search', 'книга');
     click('.results .word-item');
     await new Promise((r) => window.addEventListener('hashchange', r, { once: true }));
-    expect($('a.back')?.getAttribute('href')).toBe(hashOf({ page: 'dictionary', query: 'книга', model: '' }));
+    expect($('a.back')?.getAttribute('href')).toBe(hashOf({ page: 'dictionary', query: 'книга' }));
   });
 
   it('tells a word that is not in the dictionary', async () => {

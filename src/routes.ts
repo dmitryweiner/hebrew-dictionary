@@ -1,6 +1,6 @@
 // Hash routes (plan, section 3; plans/2026-12-10-stage3-dictionary.md):
-// #/ and #/?q=…&model=… — the search, its query and model (a binyan or a
-// pattern of src/models.ts); #/word/<id> — a word's card; #/root/<letters>
+// #/ and #/?q=… — the search and its query (an old link's model= is left
+// out, decision 74); #/word/<id> — a word's card; #/root/<letters>
 // — a root's bush; #/binyan/<binyan> — its frequent verbs; #/models and
 // #/models/<pattern>; #/menorah and #/menorah/<binyan> — the menorah of the
 // binyanim, with that binyan's card (plans/2026-12-10-stage4-menorah.md);
@@ -14,7 +14,7 @@ import { isGameId, type GameId } from './games.ts';
 import { isModel } from './models.ts';
 
 export type Route =
-  | { page: 'dictionary'; query: string; model: string }
+  | { page: 'dictionary'; query: string }
   | { page: 'word'; id: string }
   | { page: 'root'; root: string }
   | { page: 'binyan'; binyan: Binyan }
@@ -33,18 +33,12 @@ export const TABS = ['dictionary', 'cards', 'games', 'menorah', 'models'] as con
 export type Tab = (typeof TABS)[number];
 
 const isBinyan = (v: string): v is Binyan => BINYANIM.some((b) => b === v);
-/** A search's model: a binyan or a pattern of the list. */
-const modelOf = (v: string | null): string => {
-  const nfc = v?.normalize('NFC') ?? '';
-  return isBinyan(nfc) || isModel(nfc) ? nfc : '';
-};
 const FINAL: Readonly<Record<string, string>> = { ך: 'כ', ם: 'מ', ן: 'נ', ף: 'פ', ץ: 'צ' };
 
 export function hashOf(route: Route): string {
   if (route.page === 'dictionary') {
     const params = new URLSearchParams();
     if (route.query !== '') params.set('q', route.query);
-    if (route.model !== '') params.set('model', route.model);
     const search = params.toString();
     return search === '' ? '#/' : `#/?${search}`;
   }
@@ -58,7 +52,7 @@ export function hashOf(route: Route): string {
   return `#/${route.page}`;
 }
 
-const SEARCH: Route = { page: 'dictionary', query: '', model: '' };
+const SEARCH: Route = { page: 'dictionary', query: '' };
 
 function decoded(text: string): string | null {
   try {
@@ -75,7 +69,7 @@ export function routeOf(hash: string): Route {
     return { page: path };
   if (path.startsWith('?')) {
     const params = new URLSearchParams(path.slice(1));
-    return { page: 'dictionary', query: params.get('q') ?? '', model: modelOf(params.get('model')) };
+    return { page: 'dictionary', query: params.get('q') ?? '' };
   }
   const [page, rest, ...more] = path.split('/');
   const value = rest === undefined || more.length > 0 ? null : decoded(rest);

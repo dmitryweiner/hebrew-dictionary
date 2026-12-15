@@ -333,23 +333,6 @@ button.danger {
   font-size: 0.875rem;
 }
 
-/* The search's model, under the field (decision 35). */
-.model-label {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 10px;
-  margin-block-start: 10px;
-}
-.model-select {
-  flex: 1 1 12em;
-  min-inline-size: 0;
-  min-block-size: 44px;
-  padding: 6px 8px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface);
-}
 .found {
   color: var(--muted);
 }

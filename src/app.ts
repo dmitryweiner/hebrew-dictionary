@@ -57,7 +57,7 @@ function viewOf(route: Route): View {
   if (route.page === 'menorah') return menorahView(route.binyan);
   if (route.page === 'settings') return settingsView;
   if (route.page === 'about') return aboutView;
-  return dictionaryView(route.query, route.model);
+  return dictionaryView(route.query);
 }
 
 /** Starts the app on the current page; returns a function that clears it. */

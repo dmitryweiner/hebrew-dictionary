@@ -7,8 +7,8 @@ import { describeHits, search, searchIndex, type Found } from './search';
 const { words } = parseDictionary(JSON.parse(readFileSync(resolve(import.meta.dirname, 'data/dictionary.json'), 'utf8')));
 const index = searchIndex(words);
 const ids = (found: Found[]) => found.map((f) => f.word.id);
-const first = (query: string, model = '') => {
-  const [found] = search(index, query, model);
+const first = (query: string) => {
+  const [found] = search(index, query);
   if (!found) throw new Error(`nothing for ${query}`);
   return found;
 };
@@ -37,7 +37,7 @@ describe('search in Hebrew', () => {
   });
 
   it("finds a verb by its dictionary form, the past's он", () => {
-    const wrote = search(index, 'כתב', '').find((f) => f.word.id === 'כתב');
+    const wrote = search(index, 'כתב').find((f) => f.word.id === 'כתב');
     if (!wrote) throw new Error('no כתב');
     expect(hitLabels(wrote)).toEqual(['כָּתַב · прош., он']);
   });
@@ -53,17 +53,17 @@ describe('search in Hebrew', () => {
     expect(first('ומהבית')).toMatchObject({ prefix: 'ומה', word: { id: 'בית' } });
     expect(first('כשהוא')).toMatchObject({ prefix: 'כש', word: { id: 'הוא' } });
     expect(first('והספרים')).toMatchObject({ prefix: 'וה', word: { id: 'ספר' } });
-    const number = search(index, 'מספר', '');
+    const number = search(index, 'מספר');
     expect(number[0]).toMatchObject({ prefix: '', word: { id: 'מספר' } });
     expect(number.find((f) => f.word.id === 'ספר')?.prefix).toBe('מ');
   });
 
   it('then the words of the root, then the forms that start with the query, by frequency', () => {
     // The noun כְּתָב, whose headword it is, before the verb's past כָּתַב; then the root's מִכְתָּב.
-    const found = search(index, 'כתב', '');
+    const found = search(index, 'כתב');
     expect(ids(found).slice(0, 3)).toEqual(['כתב~2', 'כתב', 'מכתב']);
     // No word is ספו itself (ספ is: סַף), so all of them are forms that start with it.
-    const start = search(index, 'ספו', '');
+    const start = search(index, 'ספו');
     expect(start.length).toBeGreaterThan(3);
     const ranks = start.map((f) => f.word.rank);
     expect(ranks).toEqual(ranks.toSorted((a, b) => a - b));
@@ -72,14 +72,14 @@ describe('search in Hebrew', () => {
 
   it('finds only the words of a root spelled with separators, by frequency', () => {
     // The words of a root grow with each wave: those of the first are there, in order.
-    expect(ids(search(index, 'ס־פ־ר', ''))).toEqual(ofRoot('ספר'));
+    expect(ids(search(index, 'ס־פ־ר'))).toEqual(ofRoot('ספר'));
     expect(ofRoot('ספר')).toEqual(expect.arrayContaining(['סיפר', 'ספר', 'מספר', 'סיפור']));
-    expect(ids(search(index, 'כ.ת.ב', ''))).toEqual(ofRoot('כתב'));
+    expect(ids(search(index, 'כ.ת.ב'))).toEqual(ofRoot('כתב'));
     expect(ofRoot('כתב')).toEqual(expect.arrayContaining(['כתב', 'מכתב']));
   });
 
   it('finds nothing for letters no form has', () => {
-    expect(search(index, 'קקקק', '')).toEqual([]);
+    expect(search(index, 'קקקק')).toEqual([]);
   });
 });
 
@@ -87,36 +87,50 @@ describe('search in Russian', () => {
   it('finds a translation by the start of its words, without case and ё', () => {
     expect(first('книга').word.id).toBe('ספר');
     expect(first('КНИГ').word.id).toBe('ספר');
-    expect(ids(search(index, 'ещё', ''))).toEqual(ids(search(index, 'еще', '')));
+    expect(ids(search(index, 'ещё'))).toEqual(ids(search(index, 'еще')));
   });
 
   it('puts a whole translation before its start, and that before a word inside', () => {
-    const found = search(index, 'дом', '');
+    const found = search(index, 'дом');
     expect(found[0]?.word.id).toBe('בית');
   });
 });
 
-describe('search by model', () => {
-  it('lists all the words of a model by frequency for an empty query', () => {
-    const found = search(index, '', 'מִקְטָל');
-    expect(ids(found)).toContain('משרד');
-    expect(ids(found)).toContain('מכתב');
-    expect(found.every((f) => f.word.model === 'מִקְטָל')).toBe(true);
-    const ranks = found.map((f) => f.word.rank);
-    expect(ranks).toEqual(ranks.toSorted((a, b) => a - b));
+describe('search by transliteration', () => {
+  it("finds a word by its headword's Cyrillic, without stress, case and ё", () => {
+    expect(first('шалом').word.id).toBe('שלום');
+    expect(first('ШАЛО́М').word.id).toBe('שלום');
+    expect(first('шалом').hits).toEqual([]);
   });
 
-  it("takes a binyan for its verbs' model", () => {
-    const found = search(index, '', 'piel');
-    expect(ids(found)).toContain('סיפר');
-    expect(found.every((f) => f.word.pos === 'verb' && f.word.binyan === 'piel')).toBe(true);
+  it('reads х for ה (written h), and ь, й, a hyphen and a doubled letter as nothing', () => {
+    expect(first('ху').word.id).toBe('הוא');
+    expect(first('баит').word.id).toBe('בית');
+    expect(first('лихьот').word.id).toBe('היה');
   });
 
-  it('narrows what a query finds', () => {
-    expect(ids(search(index, 'כתב', 'מִקְטָל'))).toEqual(['מכתב']);
+  it('finds a word by any form and tells which', () => {
+    const books = first('сфарим');
+    expect(books.word.id).toBe('ספר');
+    expect(hitLabels(books)).toEqual(['סְפָרִים · мн. ч.']);
   });
 
-  it('finds nothing for an empty query without a model', () => {
-    expect(search(index, '  ', '')).toEqual([]);
+  it('puts a translation that is the query first, then a headword that sounds so, then the starts of both', () => {
+    // «ад» is a Russian word and the sound of עַד.
+    expect(ids(search(index, 'ад')).slice(0, 2)).toEqual([first('ад').word.id, 'עד']);
+    expect(first('ад').word.id).not.toBe('עד');
+    // No translation is «тов»: טוֹב first, then the words whose translation starts so (товарищ…).
+    const good = search(index, 'тов');
+    expect(good[0]?.word.id).toBe('טוב');
+    expect(good.length).toBeGreaterThan(1);
+  });
+
+  it('finds the forms that start with the query after the translations', () => {
+    const found = ids(search(index, 'шало'));
+    expect(found).toContain('שלום');
+  });
+
+  it('finds nothing for an empty query', () => {
+    expect(search(index, '  ')).toEqual([]);
   });
 });
