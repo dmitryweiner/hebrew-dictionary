@@ -5310,8 +5310,6 @@
 "חיטא": {"pos":"verb","nikud":"חִטֵּא","tr":"khité","en":["to disinfect, to sterilize (to destroy all spores or germs)"]},
 "קרחת": {"pos":"noun","nikud":"קָרַחַת","tr":"karákhat","gender":"f","pattern":"קַטֶּלֶת","en":["baldness, alopecia"],"f":"קָרַחַת"},
 "שיבה": {"pos":"noun","nikud":"שֵׂיבָה","tr":"sevá","gender":"f","pattern":"קַטְלָה","root":["שׂ","י","ב"],"en":["whiteness of hair (due to age)","old age"],"cons":"שֵׂיבַת","f":"שֵׂיבָה","possSg":{"1s":"שֵׂיבָתִי","1p":"שֵׂיבָתֵנוּ","2ms":"שֵׂיבָתְךָ","2fs":"שֵׂיבָתֵךְ","2mp":"שֵׂיבַתְכֶם","2fp":"שֵׂיבַתְכֶן","3ms":"שֵׂיבָתוֹ","3fs":"שֵׂיבָתָהּ","3mp":"שֵׂיבָתָם","3fp":"שֵׂיבָתָן"}},
-"שוטה~2": {"pos":"adj","nikud":"שׁוֹטֶה","tr":"shoté","gender":"m","en":["weed"]},
-"שליו": {"pos":"adj","nikud":"שָׁלֵו","tr":"shalév","en":["peaceful, calm, serene"],"fs":"שְׁלֵוָה","mp":"שְׁלֵוִים","fp":"שְׁלֵווֹת"},
 "קמפינג": {"pos":"noun","nikud":"קֶמְפִּינְג","tr":"kémping","gender":"m","en":["Camping."]},
 "מתון": {"pos":"adj","nikud":"מָתוּן","tr":"matún","pattern":"קָטוּל","root":["מ","ת","ן"],"en":["moderate"],"fs":"מְתוּנה","mp":"מְתוּנים","fp":"מְתוּנות"},
 "היסטריה": {"pos":"noun","nikud":"הִיסְטֶרְיָה","tr":"histérya","gender":"f","en":["Hysteria."],"f":"הִיסְטֶרְיָה"},
