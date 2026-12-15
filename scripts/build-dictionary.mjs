@@ -129,7 +129,10 @@ const built = [];
 for (const w of words) {
   const wk = wiktionary[w.id] ?? {};
   // A key form of data/forms.tsv wins over Wiktionary's (אֱנוֹשִׁיִּים, not its אֱנוֹשִׁים).
-  const keyForm = (slot) => hints.get(w.id)?.[slot] ?? wk[slot];
+  // A person's or a batch's slot, else Wiktionary's; Wiktionary's form only with
+  // nikud: a bare one (קוצרי, יציבויות) has no sound, and a writer may leave the slot empty.
+  const keyForm = (slot) =>
+    hints.get(w.id)?.[slot] ?? (['gender', 'stress'].includes(slot) || /[ְ-ּ]/u.test(wk[slot] ?? '') ? wk[slot] : undefined);
   const plain = w.id.replace(/~\d+$/u, '');
   const entry = { id: w.id, rank: w.rank, pos: w.pos };
   if (w.pos === 'verb') {
