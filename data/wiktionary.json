@@ -2853,7 +2853,6 @@
 "חיות": {"pos":"noun","nikud":"חִיּוּת","tr":"khiyút","gender":"f","root":["ח","י","ה"],"en":["life, lifespan","vitality, livelihood","pleasure"],"cons":"חִיּוּת","f":"חִיּוּת","possSg":{"1s":"חִיּוּתִי","1p":"חִיּוּתֵנוּ","2ms":"חִיּוּתְךָ","2fs":"חִיּוּתֵךְ","2mp":"חִיּוּתְכֶם","2fp":"חִיּוּתְכֶן","3ms":"חִיּוּתוֹ","3fs":"חִיּוּתָהּ","3mp":"חִיּוּתָם","3fp":"חִיּוּתָן"}},
 "ציווה": {"pos":"verb","nikud":"צִוָּה","tr":"tsivá","en":["to command"]},
 "אתן": {"pos":"pron","nikud":"אַתֶּן","tr":"atén","gender":"f-p","en":["You, y'all, you guys: the second-person feminine plural subject pronoun."]},
-"אוון": {"pos":"noun","nikud":"אָוֶן","tr":"áven","gender":"m","en":["evil, wickedness"],"cons":"אוֹן","possSg":{"1s":"אוֹנִי","1p":"אוֹנֵנוּ","2ms":"אוֹנְךָ","2fs":"אוֹנֵךְ","2mp":"אוֹנְכֶם","2fp":"אוֹנְכֶן","3ms":"אוֹנוֹ","3fs":"אוֹנָהּ","3mp":"אוֹנָם","3fp":"אוֹנָן"}},
 "יסודי": {"pos":"adj","nikud":"יְסוֹדִי","tr":"y'sodí","en":["fundamental, basic"],"fs":"יְסוֹדִית","mp":"יְסוֹדִיִּים"},
 "מתוכנן": {"pos":"adj","nikud":"מְתֻכְנָן","tr":"m'tukhnán","root":["ת","כ","נ","ן"],"en":["planned"],"fs":"מְתֻכְנֶנֶת","mp":"מְתֻכְנָנִים","fp":"מְתֻכְנָנוֹת"},
 "פרק~2": {"pos":"verb","nikud":"פָּרַק","tr":"parak","root":["פ","ר","ק"],"en":["to unload"]},
@@ -4383,5 +4382,6 @@
 "אונה": {"pos":"noun","nikud":"אֻנָּה","tr":"uná","gender":"f","en":["lobe of a lung"],"f":"אֻנָּה"},
 "טיגן": {"pos":"verb","nikud":"טִגֵּן","tr":"tigén","en":["To fry: to cook (food) in hot fat."]},
 "הרחקה": {"pos":"noun","nikud":"הַרְחָקָה","tr":"harkhaká","gender":"f","pattern":"הַקְטָלָה","en":["removal, expulsion, exclusion"],"f":"הַרְחָקָה"},
-"אגר": {"pos":"verb","nikud":"אָגַר","tr":"agár","en":["to hoard, to store, to accumulate, to gather"]}
+"אגר": {"pos":"verb","nikud":"אָגַר","tr":"agár","en":["to hoard, to store, to accumulate, to gather"]},
+"הינה": {"pos":"verb","nikud":"הִנָּה","tr":"hiná","root":["ה","נ","ה"],"en":["to cause enjoyment"]}
 }
