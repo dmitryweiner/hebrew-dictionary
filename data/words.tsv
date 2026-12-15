@@ -9316,10 +9316,10 @@ rank	id	pos	lemma	keys	note
 9315	מטס	noun	מַטָּס	מטס|noun	by hand: a flypast
 9316	מוקיון	noun	מוּקְיוֹן	מוקיון|noun	by hand: a clown
 9317	און	noun	אוֹן	און|noun	by hand: strength
-9318	רבד	noun	רֶבֶד	רבד|noun	
-9319	לימפה	noun	לִימְפָה	לימפה|noun	
-9320	אנציקלופדיה	noun	אֶנְצִיקְלוֹפֶּדְיָה	אנציקלופדיה|noun	
-9321	ערבית	noun	עַרְבִית	ערבית|noun	
+9318	ערבית	noun	עֲרָבִית	ערבית|noun	by hand: Arabic (the language)
+9319	רבד	noun	רֶבֶד	רבד|noun	
+9320	לימפה	noun	לִימְפָה	לימפה|noun	
+9321	אנציקלופדיה	noun	אֶנְצִיקְלוֹפֶּדְיָה	אנציקלופדיה|noun	
 9322	אלכסון	noun	אֲלַכְסוֹן	אלכסון|noun	
 9323	חגור	noun	חֲגוֹר	חגור|noun	
 9324	נימול	verb	נִמּוֹל	נימול|verb,נימול|adj	
@@ -9394,7 +9394,7 @@ rank	id	pos	lemma	keys	note
 9393	עקצוץ	noun	עִקְצוּץ	עקצוץ|noun	by hand: a tingle
 9394	מרומז	adj	מְרֻמָּז	מרומז|adj	by hand: implied
 9395	אודיטוריום	noun	אוֹדִיטוֹרְיוּם	אודיטוריום|noun	by hand: an auditorium
-9396	עוצמתי	adj	עָצְמָתִי	עוצמתית|adj	by hand: powerful
+9396	עוצמתי	adj	עׇצְמָתִי	עוצמתית|adj	by hand: powerful
 9397	אצטקי	adj	אַצְטֶקִי	אצטקים|noun	by hand: Aztec
 9398	מיתון	noun	מִתּוּן	מיתון|noun	
 9399	התנוון	verb	הִתְנַוֵּן	התנוון|verb	
