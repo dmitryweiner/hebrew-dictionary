@@ -180,7 +180,9 @@ lines of the sample ~1.5–3 h (slower while other work runs);
 `fetch-emoji.mjs` ~3 s with the downloads, ~0.1 s when nothing is new.
 A batch of 100 words: `batch-input.mjs` ~0.1 s; the lean subagent
 ~8–10 min and ~130–140k tokens (Opus, wave 2; Sonnet ~5 min, ~110k);
-Codex 30 words ~3 min (100 words: `.cache/batches/codex.log`);
+Codex 30 words ~3 min, 100 words ~6–7 min, two side by side (at
+busy hours up to ~45 min with no event in its log: not stalled, wait;
+`.cache/batches/codex.log`);
 `merge-batch.mjs --dry --words` ~0.7 s;
 `check-examples.mjs` with `vocalize.py` ~10 s for its 200 examples, the
 model's load included. Probes: `probe/lemma-frequency.mjs` ~5 s,
@@ -228,8 +230,8 @@ browser (service worker, Cache Storage, layout) → a step in
   shape check, so the data is read without casts); `src/models.ts` — the
   closed list of the words' models (mishkalim), their meanings in
   `src/texts.ts`; `src/data/dictionary.json`
-  — the data, built by `scripts/build-dictionary.mjs` (7113 words in
-  stage 8: 13.4 MB, 2.3 MB gzip; 3000 in stage 7: 6.1 MB, 1 MB).
+  — the data, built by `scripts/build-dictionary.mjs` (9114 words in
+  stage 8: 18.3 MB, 3.1 MB gzip; 3000 in stage 7: 6.1 MB, 1 MB).
 - `src/search.ts` — the search index and the search (Hebrew by any form and
   after prefixes, a root, Russian, the transliteration); `src/forms.ts` — a
   word's forms with their places and Russian labels; `src/hebrew.ts` — nikud,
