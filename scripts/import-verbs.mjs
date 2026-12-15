@@ -18,7 +18,8 @@
 // Reads data/words.tsv, ../hebrew-verbs/src/data/verbs.json and
 // scripts/lib/conjugate.mjs and wiktionary-flags.mjs there, .cache/dl/kaikki-he.jsonl and
 // woo-forms.txt. Writes data/verbs.json (one verb a line) and prints the
-// imperatives whose plain spelling Hspell does not know, for a person to look at.
+// imperatives whose plain spelling Hspell does not know and the conjugated
+// verbs whose past 3ms is not the list's headword, for a person to look at.
 // Example: node scripts/import-verbs.mjs
 
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -45,7 +46,7 @@ const words = readFileSync(resolve(root, 'data/words.tsv'), 'utf8')
   .slice(1)
   .map((l) => l.split('\t'))
   .filter((c) => c[2] === 'verb')
-  .map(([rank, id]) => ({ rank: Number(rank), id, plain: id.replace(/~\d+$/u, '') }));
+  .map(([rank, id, , headword]) => ({ rank: Number(rank), id, headword, plain: id.replace(/~\d+$/u, '') }));
 const known = new Map(JSON.parse(readFileSync(resolve(args.verbs, 'src/data/verbs.json'), 'utf8')).map((v) => [v.id, v]));
 
 /**
@@ -101,6 +102,8 @@ const ownTables = new Map(
 
 const form = (nikud, plain = plene(nikud)) => ({ nikud, plain, translit: translit(nikud) });
 const odd = [];
+/** Conjugated verbs whose past 3ms is not the list's headword: a flag the table lacks (noAssim, strong, a sin). */
+const differ = [];
 
 /** The imperative of a Wiktionary table: nikud forms, the plain one where the table gives it. */
 function imperative(table, id) {
@@ -161,6 +164,8 @@ for (const w of words) {
     });
   } else if (source) {
     const forms = conjugated(source);
+    const past = forms.past['3ms']?.nikud;
+    if (w.headword && past && past.normalize('NFC') !== w.headword.normalize('NFC')) differ.push(`${w.id} ${w.headword} → ${past}`);
     out.push({
       id: w.id,
       binyan: source.binyan,
@@ -176,4 +181,5 @@ writeFileSync(resolve(root, 'data/verbs.json'), `[\n${out.map((v) => JSON.string
 console.log(
   `data/verbs.json: ${out.length} verbs; with an imperative ${out.filter((v) => v.imperative).length}; missing: ${missing.join(' ') || 'none'}`,
 );
+if (differ.length) console.log(`conjugated past 3ms other than the list's headword (${differ.length}):\n${differ.join('\n')}`);
 if (odd.length) console.log(`imperatives Hspell does not know (${odd.length}):\n${odd.join('\n')}`);

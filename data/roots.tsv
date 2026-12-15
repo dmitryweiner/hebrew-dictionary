@@ -1366,12 +1366,12 @@
 פירט	פרט	piel
 חוסל	חסל	pual
 בידר	בדר	piel
-ניזון	זון	nifal
+ניזון	זון	nifal	nifalDagesh
 מחה	מחה	piel
 החתים	חתם	hifil
 הדליף	דלף	hifil
 חרג	חרג	paal
-שרט	שרט	paal
+שרט	שׂרט	paal
 הנחית	נחת	hifil	noAssim
 שיטה~2	שטה	piel
 סייר	סיר	piel
@@ -1839,3 +1839,5 @@
 ליבה	לבב
 צרחה	צרח
 מקהלה	קהל
+גווע	גוע	paal	strong
+השוויץ	שוץ	hifil	strong
