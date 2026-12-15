@@ -2999,3 +2999,103 @@ rank	id	pos	lemma	keys	note
 2998	טרגדיה	noun	טְרָגֶדְיָה	טרגדיה|noun	
 2999	סרן	noun	סֶרֶן	סרן|noun	
 3000	רקמה	noun	רִקְמָה	רקמה|noun	by hand: tissue (רקמה חיה), embroidery
+3001	אימפריה	noun	אִימְפֶּרְיָה	אימפריה|noun	
+3002	מוגזם	adj	מֻגְזָם	מוגזם|adj	
+3003	נטוש	adj	נָטוּשׁ	נטוש|adj,נטוש|noun	
+3004	תריסר	noun	תְּרֵיסָר	תריסר|noun,תריסר|func	
+3005	ציפייה	noun	צִפִּיָּה	ציפייה|noun	
+3006	מבטא	noun	מִבְטָא	מבטא|noun	
+3007	עני	adj	עָנִי	עני|adj	
+3008	דתי	adj	דָּתִי	דתי|adj	
+3009	חשיבה	noun	חֲשִׁיבָה	חשיבה|noun	
+3010	אבקה	noun	אַבְקָה	אבקה|noun	by hand: powder
+3011	ערער	verb	עִרְעֵר	ערער|verb	
+3012	נורה	verb	נוֹרָה	נורה|verb	
+3013	פעמיים	adv	פַּעֲמַיִם	פעמיים|func	
+3014	אדיב	adj	אָדִיב	אדיב|adj	
+3015	מונח~2	noun	מֻנָּח	מונח|noun	
+3016	נטרל	verb	נִטְרֵל	נטרל|verb	
+3017	פלסטיק	noun	פְּלָסְטִיק	פלסטיק|noun	
+3018	הרחיב	verb	הִרְחִיב	הרחיב|verb	
+3019	מצער	adj	מְצַעֵר	ציער|verb	by hand: regrettable; its tokens are מצער, מצערת
+3020	מעון	noun	מָעוֹן	מעון|noun	
+3021	מסגרת	noun	מִסְגֶּרֶת	מסגרת|noun,מסגרת|func	
+3022	מאהב	noun	מְאַהֵב	מאהב|noun	by hand: a lover
+3023	גילוי	noun	גִּלּוּי	גילוי|noun	
+3024	הטה	verb	הִטָּה	הטה|verb,הטה|noun,היטה|verb	
+3025	נבחר	verb	נִבְחַר	נבחר|verb	
+3026	אומנם	adv	אׇמְנָם	אומנם|func,אמנם|func	
+3027	קמפיין	noun	קַמְפֵּיְן	קמפיין|noun	
+3028	מודל	noun	מוֹדֵל	מודל|noun	
+3029	ביתי	adj	בֵּיתִי	ביתי|adj	by hand: homey, domestic; ביתי "my home" is בית
+3030	הגה	noun	הֶגֶה	הגה|noun	
+3031	איגוד	noun		איגוד|noun	nikud?
+3032	כישורים	noun	כִּשּׁוּרִים	כישורים|noun	
+3033	הטעה	verb	הִטְעָה	הטעה|verb,הטעה|noun	
+3034	שגריר	noun	שַׁגְרִיר	שגריר|noun	
+3035	לוחית	noun	לוּחִית	לוחית|noun	
+3036	נשי	adj	נָשִׁי	נשי|adj	
+3037	נציג	noun	נָצִיג	נציג|noun	
+3038	פנייה	noun	פְּנִיָּה	פנייה|noun	
+3039	כהה	adj	כֵּהֶה	כהה|adj	
+3040	סבבה	intj	סַבַּבָּה	סבבה|func,סבבה|adj	
+3041	משמע	noun		משמע|noun,משמע|verb,משמע|func	nikud?
+3042	מעבורת	noun	מַעְבֹּרֶת	מעבורת|noun,מעברת|noun	
+3043	בישול	noun	בִּשּׁוּל	בישול|noun	
+3044	מפרץ	noun	מִפְרָץ	מפרץ|noun	
+3045	התרומם	verb	הִתְרוֹמֵם	התרומם|verb	
+3046	באר	noun	בְּאֵר	באר|noun,באר|verb	homographs: בְּאֵר בָּאר
+3047	הטביע	verb	הִטְבִּיעַ	הטביע|verb	
+3048	פגיע	adj	פָּגִיעַ	פגיע|adj	
+3049	נוצרי	adj	נוֹצְרִי	נוצרי|adj,נוצרי|noun	
+3050	הומור	noun	הוּמוֹר	הומור|noun	
+3051	פין	noun	פִּין	פין|noun	
+3052	התעכב	verb	הִתְעַכֵּב	התעכב|verb	
+3053	חל	verb	חָל	חל|verb,חל|noun	
+3054	צלם	noun	צֶלֶם	צלם|noun,צלם|verb	homographs: צֶלֶם צַלָּם
+3055	בלעדי~2	adj	בִּלְעָדִי	בלעדי|adj	
+3056	עירייה	noun	עִירִיָּה	עירייה|noun	
+3057	חולני	adj	חוֹלָנִי	חולני|adj	
+3058	צמיד	noun	צָמִיד	צמיד|noun	
+3059	יתום	noun	יָתוֹם	יתום|noun	
+3060	פרא	noun	פֶּרֶא	פרא|noun	
+3061	סוודר	noun	סְוֶדֶר	סוודר|noun	
+3062	העלים	verb	הֶעֱלִים	העלים|verb	
+3063	דבורה	noun	דְּבוֹרָה	דבורה|noun	
+3064	בעיטה	noun	בְּעִיטָה	בעיטה|noun	
+3065	איחד	verb	אִחֵד	איחד|verb	
+3066	משונה	adj	מְשֻׁנֶּה	משונה|adj	
+3067	תכנון	noun		תכנון|noun	nikud?
+3068	הקשה	verb	הִקְשָׁה	הקשה|verb,הקשה|noun	
+3069	שתיכן	particle		שתיכן|func	pos?; nikud?
+3070	חתיך	adj	חָתִיךְ	חתיך|adj	
+3071	ניהול	noun		ניהול|noun	nikud?
+3072	בזמנו	particle		בזמנו|func	pos?; nikud?
+3073	ההם	particle		ההם|func	pos?; nikud?
+3074	הפעלה	noun	הַפְעָלָה	הפעלה|noun	
+3075	דגם	noun	דֶּגֶם	דגם|noun	
+3076	דרמטי	adj	דְּרָמָטִי	דרמטי|adj	
+3077	הודות	particle		הודות|func	pos?; nikud?
+3078	יחסית	adv	יַחֲסִית	יחסית|func	
+3079	פאי	noun	פַּאי	פאי|noun	
+3080	מהפכה	noun	מַהְפֵּכָה	מהפכה|noun	
+3081	טנק	noun	טַנְק	טנק|noun	
+3082	שכבה	noun	שִׁכְבָה	שכבה|noun	
+3083	הפציץ	verb	הִפְצִיץ	הפציץ|verb,הפציץ|noun	
+3084	חשד~2	noun	חֲשָׁד	חשד|noun	
+3085	שימר	verb	שִׁמֵּר	שימר|verb	
+3086	חבית	noun	חָבִית	חבית|noun	
+3087	האיץ	verb	הֵאִיץ	האיץ|verb	
+3088	מיותר	adj		מיותר|adj	nikud?
+3089	מעטפה	noun	מַעֲטָפָה	מעטפה|noun	
+3090	הרואין	noun		הרואין|noun	nikud?
+3091	סיכם	verb	סִכֵּם	סיכם|verb	
+3092	צפצוף	noun	צִפְצוּף	צפצוף|noun	
+3093	מחץ	verb	מָחַץ	מחץ|verb	
+3094	זוהה	verb	זֹהָה	זוהה|verb	
+3095	דיג	noun	דַּיִג	דיג|noun	homographs: דַּיִג דַּיָּג
+3096	שור	noun	שׁוֹר	שור|noun,שור|adj	
+3097	ציר	noun	צִיר	ציר|noun,ציר|verb	homographs: צִיר צַיָּר
+3098	אורז	noun	אֹרֶז	אורז|noun	homographs: אֹרֶז אוֹרֵז
+3099	נצר	verb	נָצַר	נצר|verb	
+3100	חזון	noun	חָזוֹן	חזון|noun	
