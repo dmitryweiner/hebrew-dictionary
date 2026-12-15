@@ -110,9 +110,9 @@ export function startApp({ storage, database, speaker, emoji, now = Date.now, ra
         save();
       },
       met: () => new Set(state.met),
-      meet(id) {
-        if (state.met.includes(id)) return;
-        state.met = [...state.met, id];
+      setMet(id, on) {
+        if (state.met.includes(id) === on) return;
+        state.met = on ? [...state.met, id] : state.met.filter((x) => x !== id);
         save();
       },
       known: () => new Set(state.known),

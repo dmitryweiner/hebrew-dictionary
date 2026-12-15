@@ -1,8 +1,9 @@
 // The meeting with the words (decision 48, after hebrew-verbs): the next
 // words by frequency the learner has not met, a card at a time — "Понятно"
 // meets a word, "Уже знаю" leaves it out of the games, the star adds it to
-// the cards; then the words met, "Проверить себя" (the first game), "Ещё 5"
-// and the way back.
+// the cards, "Назад" shows the word before, whose answer may change
+// (decision 73); then the words met, "Проверить себя" (the first game),
+// "Ещё 5" and the way back.
 
 import type { Word } from '../dictionary';
 import { h } from '../dom';
@@ -18,24 +19,37 @@ import { meetCard } from './meet-card';
 import { starButton } from './star';
 import { study } from './study';
 
-/** The buttons under a card met: "Понятно", "Уже знаю" and the star; `next` goes on after either answer. */
+/**
+ * The buttons under a card met: "Назад" where `back` is given, "Понятно",
+ * "Уже знаю" and the star. An answer replaces the word's answer before
+ * (a meeting shows only words neither met nor known); `next` goes on.
+ */
 export function meetActions(
   ctx: AppContext,
   word: Word,
   next: (known: boolean) => void,
+  back?: () => void,
 ): { actions: HTMLElement; first: HTMLButtonElement } {
+  const answer = (known: boolean) => {
+    ctx.learner.setMet(word.id, !known);
+    ctx.learner.setKnown(word.id, known);
+    next(known);
+  };
   const got = h('button', { type: 'button', class: 'meet-next primary' }, texts.meeting.got);
-  got.addEventListener('click', () => {
-    ctx.learner.meet(word.id);
-    next(false);
-  });
+  got.addEventListener('click', () => answer(false));
   const know = h('button', { type: 'button', class: 'meet-known' }, texts.meeting.know);
-  know.addEventListener('click', () => {
-    ctx.learner.setKnown(word.id, true);
-    next(true);
-  });
-  return { actions: h('div', { class: 'meet-actions' }, got, know, starButton(ctx, word)), first: got };
+  know.addEventListener('click', () => answer(true));
+  let before: HTMLButtonElement | undefined;
+  if (back) {
+    before = h('button', { type: 'button', class: 'meet-back' }, texts.meeting.back);
+    before.addEventListener('click', back);
+  }
+  return { actions: h('div', { class: 'meet-actions' }, got, before, know, starButton(ctx, word)), first: got };
 }
+
+/** A meeting's answers by the words' places: true for "Уже знаю", false for "Понятно", none yet. */
+export type Answers = readonly (boolean | undefined)[];
+export const withAnswer = (answers: Answers, i: number, known: boolean): Answers => answers.with(i, known);
 
 /** The way back to the games tab, after a meeting or a round. */
 export const backToGames = () => h('a', { class: 'button back', href: hashOf({ page: 'games' }) }, texts.summary.back);
@@ -46,11 +60,18 @@ export function meetingView() {
     const { listen, noVoice, stop } = listening(ctx);
     const games = study(ctx, dictionary);
 
-    function show(batch: readonly Word[], i: number, met: Word[], skipped: number) {
+    function show(batch: readonly Word[], i: number, answers: Answers) {
       const word = batch[i];
-      if (!word) return showDone(met, skipped);
-      const { actions, first } = meetActions(ctx, word, (known) =>
-        known ? show(batch, i + 1, met, skipped + 1) : show(batch, i + 1, [...met, word], skipped),
+      if (!word)
+        return showDone(
+          batch.filter((_, j) => answers[j] === false),
+          answers.filter(Boolean).length,
+        );
+      const { actions, first } = meetActions(
+        ctx,
+        word,
+        (known) => show(batch, i + 1, withAnswer(answers, i, known)),
+        i > 0 ? () => show(batch, i - 1, answers) : undefined,
       );
       root.replaceChildren(
         h(
@@ -98,7 +119,12 @@ export function meetingView() {
 
     function begin() {
       const batch = nextToMeet(games.pool(), ctx.learner.met());
-      if (batch.length > 0) return show(batch, 0, [], 0);
+      if (batch.length > 0)
+        return show(
+          batch,
+          0,
+          batch.map(() => undefined),
+        );
       root.replaceChildren(
         h(
           'section',

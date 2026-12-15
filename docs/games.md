@@ -66,7 +66,10 @@ first example with 🔊 and its Russian; under it:
 - «Понятно» — the word is met, the games may ask it;
 - «Уже знаю» — the word leaves the frequency pool (the mark comes off on
   the word's card);
-- the star — into my cards.
+- the star — into my cards;
+- «← Назад», from the second word — the word before again (decision 73);
+  a new answer replaces the one it had: «Понятно» takes the mark «Уже
+  знаю» off, «Уже знаю» takes the word out of the met.
 
 A round by frequency first shows the cards of its words not met yet («Новое
 слово · 1 из 3»). If one of them is marked «Уже знаю», the meeting goes on,

@@ -182,6 +182,28 @@ describe('the meeting (decision 48)', () => {
     expect(document.body.classList.contains('exercise')).toBe(false);
   });
 
+  it('goes back to the word before, and its answer may change (decision 73)', async () => {
+    const storage = storageWith();
+    stop = await start({ storage });
+    await go('#/games/meet');
+    expect($('button.meet-back')).toBeNull();
+    click('button.meet-next');
+    click('button.meet-back');
+    expect(text('.game-head .count')).toBe('1 / 10');
+    expect(text('.meet-card .big-word .he')).toBe(WORDS[0]?.lemma.nikud);
+    expect($('button.meet-back')).toBeNull();
+    click('button.meet-known');
+    expect(saved(storage).known).toEqual([WORDS[0]?.id]);
+    expect(saved(storage).met).toEqual([]);
+    click('button.meet-back');
+    click('button.meet-next');
+    expect(saved(storage).known).toEqual([]);
+    expect(saved(storage).met).toEqual([WORDS[0]?.id]);
+    for (let i = 1; i < 10; i++) click('button.meet-next');
+    expect(text('.summary .score')).toBe(fill(texts.meeting.met, { n: 10 }));
+    expect($('.summary .skipped')).toBeNull();
+  });
+
   it('leaves the rude words out unless the settings let them in (decision 55)', async () => {
     const rude = byId('חרא');
     const before = ids(gameWords(SAMPLE.words, true).filter((w) => w.rank < rude.rank));
@@ -205,6 +227,19 @@ describe('a round (decision 49)', () => {
     expect(saved(storage).met.toSorted()).toEqual(ids(WORDS.slice(0, 10)).toSorted());
     expect(text('.task')).toBe(texts.game.task['he-ru']);
     expect(options()).toHaveLength(4);
+  });
+
+  it("goes back in a round's meeting too; a word known after all picks the round again", async () => {
+    const storage = storageWith();
+    stop = await start({ storage });
+    await go('#/games/he-ru');
+    click('button.meet-next');
+    click('button.meet-back');
+    expect(text('.meet-label')).toBe(fill(texts.meeting.newWord, { n: 1, total: 10 }));
+    click('button.meet-known');
+    for (let i = 1; i < 10; i++) click('button.meet-next');
+    expect(saved(storage).known).toHaveLength(1);
+    expect(text('.meet-label')).toBe(fill(texts.meeting.newWord, { n: 1, total: 1 }));
   });
 
   it('picks the round again when a word of its meeting is known already', async () => {

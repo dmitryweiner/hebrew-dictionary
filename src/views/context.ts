@@ -28,7 +28,7 @@ export interface Learner {
   setCard(id: string, on: boolean): void;
   /** The words met ("Понятно", decision 48). */
   met(): ReadonlySet<string>;
-  meet(id: string): void;
+  setMet(id: string, on: boolean): void;
   /** The words the learner already knows ("Уже знаю"): the games skip them. */
   known(): ReadonlySet<string>;
   setKnown(id: string, on: boolean): void;

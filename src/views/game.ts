@@ -22,7 +22,7 @@ import { gameHead } from './head';
 import { needsDictionary, spellingOf } from './items';
 import { listening } from './listen';
 import { meetCard } from './meet-card';
-import { backToGames, meetActions } from './meeting';
+import { withAnswer, backToGames, meetActions, type Answers } from './meeting';
 import { picture } from './picture';
 import { starButton } from './star';
 import { study } from './study';
@@ -221,10 +221,15 @@ export function gameView(game: GameId) {
     }
 
     /** The round's words not met yet, a card at a time, then its first task; a word known picks the round again. */
-    function meet(words: readonly Word[], i = 0, picked = false) {
+    function meet(words: readonly Word[], i = 0, answers: Answers = words.map(() => undefined)) {
       const met = words[i];
-      if (!met) return picked ? begin() : showTask();
-      const { actions, first } = meetActions(ctx, met, (known) => meet(words, i + 1, picked || known));
+      if (!met) return answers.some(Boolean) ? begin() : showTask();
+      const { actions, first } = meetActions(
+        ctx,
+        met,
+        (known) => meet(words, i + 1, withAnswer(answers, i, known)),
+        i > 0 ? () => meet(words, i - 1, answers) : undefined,
+      );
       root.replaceChildren(
         h(
           'section',

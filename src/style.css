@@ -1154,6 +1154,10 @@ a.meet-link:hover {
 .meet-actions .meet-next {
   grid-column: 1 / -1;
 }
+/* From the second word: "Назад", "Уже знаю" and the star under "Понятно" (decision 73). */
+.meet-actions:has(.meet-back) {
+  grid-template-columns: auto 1fr 1fr;
+}
 
 /* The results of a round or a meeting. */
 .score {
