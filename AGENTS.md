@@ -190,9 +190,11 @@ model's load included. Probes: `probe/lemma-frequency.mjs` ~5 s,
 `probe/noun-forms.mjs` ~0.6 s. `npm run check` ~4 s (the tasks of all
 2 991 game words in both spellings ~0.5 s); `npm run smoke` ~6 s, `-- --preview`
 ~8 s with the build. In the app: the search index of
-3000 words ~65 ms (M1 Max; 1000 words ~25 ms), its transliterations ~25 ms
-more at the first Cyrillic query, a query a few ms; measure
-again on a phone before wave 3 (plan, section 5: a Worker above ~300 ms).
+10 104 words ~210 ms (M1 Max, Node; 3000 words ~65 ms, 1000 ~25 ms), its
+transliterations ~125 ms more at the first Cyrillic query, a query a few ms,
+the dictionary's parse ~55 ms. A phone is several times slower: above the
+plan's ~300 ms for a Worker (section 5); measure on a phone and decide
+before release 1.2.
 
 ## Test-driven development is mandatory
 
