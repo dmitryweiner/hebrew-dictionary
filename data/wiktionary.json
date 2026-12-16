@@ -6602,7 +6602,7 @@
 "קס": {"pos":"noun","nikud":"קֵס","tr":"qés","gender":"m","en":["kahen","any rabbi of Beta Israel origin"]},
 "ארטישוק": {"pos":"noun","nikud":"אַרְטִישׁוֹק","tr":"artishók","gender":"m","en":["artichoke (Cynara scolymus)"],"pl":"אַרְטִישׁוֹקִים"},
 "ענבר": {"pos":"noun","nikud":"עִנְבָּר","tr":"inbár","gender":"f","en":["amber"],"f":"עִנְבָּר"},
-"מצרית": {"pos":"adj","nikud":"מִצְרִיֹּת","tr":"mitzriyót","en":["defective spelling of מִצְרִיּוֹת."]},
+"פטה": {"pos":"noun","nikud":"פֶטָה","tr":"féta","gender":"f","en":["feta"],"f":"פֶטָה"},
 "הזדקנות": {"pos":"noun","nikud":"הִזְדַּקְּנוּת","tr":"hizdak'nút","gender":"f","pattern":"הִתְקַטְּלוּת","en":["Aging, ageing, growing old: the process of becoming elderly."],"pl":"הִזְדַּקְּנֻיּוֹת","cons":"הִזְדַּקְּנוּת","plcons":"הזדקנויות","f":"הִזְדַּקְּנוּת"},
 "חאקי": {"pos":"noun","nikud":"חָקִי","tr":"kháki","gender":"m","en":["khaki"]},
 "גנז": {"pos":"verb","nikud":"גָּנַז","tr":"ganáz","root":["ג","נ","ז"],"en":["to shelve, to store","to suppress (a book) as heretical"]},
@@ -6796,5 +6796,6 @@
 "שדכן": {"pos":"noun","nikud":"שַׁדְכָן","tr":"shadkhán","gender":"m","en":["A (male) matchmaker: one who introduces potential mates to each other, especially as a profession.","A stapler: a device for attaching papers together with a staple."],"f":"שַׁדְכָנִית"},
 "מקרא": {"pos":"noun","nikud":"מִקְרָא","tr":"mikrá","gender":"m","pattern":"מִקְטָל","en":["announcement, declaration","scripture, the Bible","a biblical verse","legend, key (such as of a map)"],"pl":"מִקְרָאִים","plcons":"מִקְרָאֵי","possSg":{"1s":"מִקְרָאִי","1p":"מִקְרָאֵנוּ","2ms":"מִקְרָאֲךָ","2fs":"מִקְרָאֵךְ","2mp":"מִקְרַאֲכֶם","2fp":"מִקְרַאֲכֶן","3ms":"מִקְרָאוֹ","3fs":"מִקְרָאָהּ","3mp":"מִקְרָאָם","3fp":"מִקְרָאָן"},"possPl":{"1s":"מִקְרָאַי","1p":"מִקְרָאֵינוּ","2ms":"מִקְרָאֶיךָ","2fs":"מִקְרָאַיִךְ","2mp":"מִקְרָאֵיכֶם","2fp":"מִקְרָאֵיכֶן","3ms":"מִקְרָאָיו","3fs":"מִקְרָאֶיהָ","3mp":"מִקְרָאֵיהֶם","3fp":"מִקְרָאֵיהֶן"}},
 "פגרה": {"pos":"noun","nikud":"פַּגְרָה","tr":"pagrá","gender":"f","pattern":"קַטְלָה","root":["פ","ג","ר"],"en":["a holiday, a vacation"],"pl":"פְּגָרוֹת","cons":"פַּגְרַת","plcons":"פַּגְרוֹת","f":"פַּגְרָה","possSg":{"1s":"פַּגְרָתִי","1p":"פַּגְרָתֵנוּ","2ms":"פַּגְרָתְךָ","2fs":"פַּגְרָתֵךְ","2mp":"פַּגְרַתְכֶם","2fp":"פַּגְרַתְכֶן","3ms":"פַּגְרָתוֹ","3fs":"פַּגְרָתָהּ","3mp":"פַּגְרָתָם","3fp":"פַּגְרָתָן"},"possPl":{"1s":"פַּגְרוֹתַי","1p":"פַּגְרוֹתֵינוּ","2ms":"פַּגְרוֹתֶיךָ","2fs":"פַּגְרוֹתַיִךְ","2mp":"פַּגְרוֹתֵיכֶם","2fp":"פַּגְרוֹתֵיכֶן","3ms":"פַּגְרוֹתָיו","3fs":"פַּגְרוֹתֶיהָ","3mp":"פַּגְרוֹתָם","3fp":"פַּגְרוֹתָן"}},
-"וולקן": {"pos":"noun","nikud":"ווּלְקָן","tr":"vulkán","gender":"m","en":["A volcano"]}
+"וולקן": {"pos":"noun","nikud":"ווּלְקָן","tr":"vulkán","gender":"m","en":["A volcano"]},
+"סייעת": {"pos":"noun","nikud":"סַיַּעַת","tr":"sayá'at","gender":"f","en":["assistant, helper"],"f":"סַיַּעַת"}
 }
