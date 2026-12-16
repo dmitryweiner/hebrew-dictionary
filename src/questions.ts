@@ -30,10 +30,21 @@ function sortedByRank(words: readonly Word[]): readonly Word[] {
   return sorted;
 }
 
+/** The index of the first word of `sorted` with a rank of at least `rank`, by halves: a task is asked of every word. */
+function firstFrom(rank: number, sorted: readonly Word[]): number {
+  let lo = 0;
+  let hi = sorted.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if ((sorted[mid]?.rank ?? Infinity) < rank) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}
+
 /** The words of a kind nearest to `word` in frequency first, a tie to the more frequent. */
 function* nearest(word: Word, sorted: readonly Word[], ofKind: (w: Word) => boolean): Generator<Word> {
-  let hi = sorted.findIndex((w) => w.rank >= word.rank);
-  if (hi < 0) hi = sorted.length;
+  let hi = firstFrom(word.rank, sorted);
   let lo = hi - 1;
   while (lo >= 0 || hi < sorted.length) {
     const below = sorted[lo];
