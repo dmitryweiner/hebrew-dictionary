@@ -45,6 +45,10 @@ The shared conventions behind this setup are in `~/projects/CLAUDE.md` and
 - `plans/2026-12-15-stage8-wave3.md` — stage 8, wave 3 (up to 10 000
   words, release 1.2): Codex writes the batches (compared with Sonnet), the
   list's pass, verbs the conjugator lacks; decisions 80–82.
+- `plans/2026-12-16-search-speed.md` — the search's start on 10 000 words:
+  the measurements, what costs what, the possible solutions (lighter keys,
+  a one-pass transliteration, a prebuilt index, building in parts, a
+  Worker) and their order.
 
 ## Commands
 
@@ -172,6 +176,10 @@ their results there. A fresh clone first runs `sh scripts/fetch-sources.sh`.
   `hebrew-verbs`, Wiktionary's titles, Hspell and Wiktionary's transcription.
 - `scripts/probe/noun-forms.mjs` — `lib/nouns.mjs` against Wiktionary's
   possessive tables, with and without the 3ms hint.
+- `scripts/probe/search-speed.mjs` — the search's start on the built
+  dictionary part by part (JSON.parse, parseDictionary, the forms' keys as
+  the index makes them and light, the Map, the transliterations, the whole
+  index, the first queries; `--rounds 3`).
 
 What costs what: `fetch-sources.sh` ~11 s (network, 80 MB);
 `fetch-subtitle-sample.sh` ~2 min (network, streams 956 MB);
@@ -196,7 +204,8 @@ model's load included. Probes: `probe/lemma-frequency.mjs` ~5 s,
 transliterations ~125 ms more at the first Cyrillic query, a query a few ms,
 the dictionary's parse ~55 ms. A phone is several times slower: above the
 plan's ~300 ms for a Worker (section 5); measure on a phone and decide
-before release 1.2.
+before release 1.2 (`plans/2026-12-16-search-speed.md`);
+`probe/search-speed.mjs` ~3 s for 3 rounds.
 
 ## Test-driven development is mandatory
 
