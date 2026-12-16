@@ -41,7 +41,7 @@ for (let round = 0; round < Number(args.rounds); round++) {
   const keys = forms.map((f) => [...new Set([heavy(f.plain), heavy(f.nikud)])]);
   row.keysInput = ms(t);
   t = performance.now();
-  for (const f of forms) new Set([light(f.plain), light(f.nikud)]);
+  const lightKeys = forms.map((f) => [...new Set([light(f.plain), light(f.nikud)])]);
   row.keysLight = ms(t);
   t = performance.now();
   const map = new Map();
@@ -69,7 +69,7 @@ for (let round = 0; round < Number(args.rounds); round++) {
   search(index, 'книга');
   row.russian = ms(t);
   if (round === 0) {
-    const differ = forms.filter((f) => heavy(f.plain) !== light(f.plain) || heavy(f.nikud) !== light(f.nikud)).length;
+    const differ = keys.filter((ks, i) => ks.join() !== lightKeys[i].join()).length;
     console.log(`${words.length} words, ${forms.length} forms, ${map.size} keys; light keys differ: ${differ}`);
   }
   console.log(
