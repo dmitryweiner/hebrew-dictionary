@@ -7,12 +7,12 @@ frequent words of film and series subtitles, with nikud, forms, roots,
 models, examples and pictures. The interface is in Russian only. A static
 app that works offline (PWA): <https://dmitryweiner.github.io/hebrew-dictionary/>.
 
-Version 1.0 has the first thousand words; version 1.1 (in progress) brings it
-to 3 000, the next wave to 10 000.
+Version 1.0 had the first thousand words; version 1.2 has 10 108 (the 3 000
+planned for 1.1 went out with it).
 
 ## What is inside
 
-- **The dictionary**, downloaded once with its size shown (about 330 KB),
+- **The dictionary**, downloaded once with its size shown (about 3.3 MB),
   then offline. A new version is offered, never downloaded silently: «Вышла
   новая версия словаря: 3 000 слов, из них 2 000 новых · [Обновить]».
 - **Search** by any Hebrew form, with or without nikud and after prefixes

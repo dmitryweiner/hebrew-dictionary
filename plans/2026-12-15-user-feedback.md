@@ -7,8 +7,8 @@
 
 Статус: сделано (2026-12-15), ветка `user-feedback`: все семь пунктов
 (разделы 1–6а), `npm run check`, смоук и смоук с `--preview` проходят.
-Ждёт вашего просмотра (скриншоты `npm run smoke -- --shots`: `phone-card`,
-`phone-verb`, `desktop-card`, `phone-install`) и PR. Отступления от плана
+Влито в `main`, вышло в 1.2 (скриншоты `npm run smoke -- --shots`: `phone-card`,
+`phone-verb`, `desktop-card`, `phone-install`). Отступления от плана
 — в разделе 9.
 
 ## 1. Транслитерация форм — ошибка данных

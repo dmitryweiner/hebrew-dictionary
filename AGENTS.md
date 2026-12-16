@@ -35,13 +35,13 @@ The shared conventions behind this setup are in `~/projects/CLAUDE.md` and
 - `plans/2026-12-10-stage6-release.md` — stage 6, release 1.0: the about
   page, a new version's words, the storage kept, the emoji copies, «Нашли
   ошибку?», the README; decisions 56–62.
-- `plans/2026-12-15-user-feedback.md` — the users' requests before 1.1:
+- `plans/2026-12-15-user-feedback.md` — the users' requests (released in 1.2):
   constructs' nikud, the card's layout, «Назад» in the meeting, the search
   by sound without the model, «Нашли ошибку?» by mail, the offer to
   install, the logo; decisions 71–79.
 - `plans/2026-12-10-stage7-wave2.md` — stage 7, wave 2 (up to 3000 words,
-  release 1.1): the list's pass, the forms batches write where Wiktionary
-  has none, the batches; decisions 63–67.
+  planned as 1.1, released in 1.2): the list's pass, the forms batches
+  write where Wiktionary has none, the batches; decisions 63–67.
 - `plans/2026-12-15-stage8-wave3.md` — stage 8, wave 3 (up to 10 000
   words, release 1.2): Codex writes the batches (compared with Sonnet), the
   list's pass, verbs the conjugator lacks; decisions 80–82.
@@ -198,13 +198,14 @@ busy hours up to ~45 min with no event in its log: not stalled, wait;
 model's load included. Probes: `probe/lemma-frequency.mjs` ~5 s,
 `probe/wiktionary-coverage.mjs` ~1 s, `probe/nikud-rules.mjs` ~1.5 s,
 `probe/noun-forms.mjs` ~0.6 s. `npm run check` ~4 s (the tasks of all
-2 991 game words in both spellings ~0.5 s); `npm run smoke` ~6 s, `-- --preview`
-~8 s with the build. In the app: the search index of
-10 104 words ~210 ms (M1 Max, Node; 3000 words ~65 ms, 1000 ~25 ms), its
+10 061 game words in both spellings ~0.7 s, the word's place among the
+ranks found by halves: a scan took 3.3 s, over vitest's 5 s in CI);
+`npm run smoke` ~6 s, `-- --preview` ~8 s with the build. In the app: the
+search index of 10 104 words ~210 ms (M1 Max, Node; 3000 words ~65 ms, 1000 ~25 ms), its
 transliterations ~125 ms more at the first Cyrillic query, a query a few ms,
 the dictionary's parse ~55 ms. A phone is several times slower: above the
-plan's ~300 ms for a Worker (section 5); measure on a phone and decide
-before release 1.2 (`plans/2026-12-16-search-speed.md`);
+plan's ~300 ms for a Worker (section 5); measure on a phone and decide (1.2
+went out before it; `plans/2026-12-16-search-speed.md`);
 `probe/search-speed.mjs` ~3 s for 3 rounds.
 
 ## Test-driven development is mandatory
@@ -243,7 +244,7 @@ browser (service worker, Cache Storage, layout) → a step in
   shape check, so the data is read without casts); `src/models.ts` — the
   closed list of the words' models (mishkalim), their meanings in
   `src/texts.ts`; `src/data/dictionary.json`
-  — the data, built by `scripts/build-dictionary.mjs` (10104 words in
+  — the data, built by `scripts/build-dictionary.mjs` (10108 words in
   stage 8: 20.0 MB, 3.4 MB gzip; 3000 in stage 7: 6.1 MB, 1 MB).
 - `src/search.ts` — the search index and the search (Hebrew by any form and
   after prefixes, a root, Russian, the transliteration); `src/forms.ts` — a

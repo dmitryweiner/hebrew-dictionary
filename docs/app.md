@@ -105,9 +105,11 @@ One field; the kind of query is told by its letters (`src/search.ts`):
   (decision 74): a model's words are on its page, a binyan's verbs on its own.
 
 The index (every form's spellings, the roots, the translations) is built
-once per downloaded dictionary, on the first page that needs it: ~65 ms for
-3000 words on an M1 Max (~25 ms for 1000); the transliterations' part at
-the first Cyrillic query, ~25 ms more.
+once per downloaded dictionary, on the first page that needs it: ~210 ms
+for 10 104 words on an M1 Max (~65 ms for 3000, ~25 ms for 1000); the
+transliterations' part at the first Cyrillic query, ~125 ms more. A phone
+is several times slower; what to do about it is
+`plans/2026-12-16-search-speed.md`.
 
 Lists show 50 words, «Показать ещё»
 the next 50.

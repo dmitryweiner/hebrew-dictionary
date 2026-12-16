@@ -16,15 +16,16 @@ games and opened to every part of speech.
 - a word whose first sense is only an explanation in brackets (אֵת —
   «(вин. падеж)»);
 - a rude word, unless the settings let it in (decision 55): its first sense
-  is marked «груб.», or most of its senses are — 18 of the 3000: the first
-  thousand's 7 (חָרָא, זוֹנָה, תַּחַת, זַיִן, הִזְדַּיֵּן, זִיֵּן, מְזֻיָּן) and
-  wave 2's (מַמְזֵר, שְׁמוֹק, מַנְיָאק, כּוּסִית…). A word with one
+  is marked «груб.», or most of its senses are — 32 of the 10 108: the
+  first thousand's 7 (חָרָא, זוֹנָה, תַּחַת, לְהִזְדַּיֵּן, זַיִן, לְזַיֵּן,
+  מְזֻיָּן), wave 2's 11 (מַמְזֵר, שְׁמוֹק, מַנְיָאק, כּוּסִית…) and wave 3's
+  14 (דֶּבִּיל, פְּרוּצָה, שַׁרְמוּטָה, זַנְזוֹנֶת…). A word with one
   rude sense among others (כֶּלֶב — «собака» and «сволочь», בֵּיצָה,
   כַּלְבָּה) stays; its rude sense is not shown in the games and the meeting
   (`gameSenses`). The dictionary shows everything.
 
-2 991 of the 3000 words with rude words, 2 973 without (992 and 985 of the
-first thousand). A word's
+10 093 of the 10 108 words with rude words, 10 061 without (992 and 985
+of the first thousand). A word's
 translation in a game is its first sense, «есть, имеется». Translations are
 compared without an explanation in brackets, case and ё, over every sense:
 «знать (кого-то)» of לְהַכִּיר is «знать» of לָדַעַת.
