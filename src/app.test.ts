@@ -257,7 +257,8 @@ describe('the about page', () => {
   it('says how the dictionary was made: who wrote the translations and how they were checked (decision 56)', async () => {
     stop = await start();
     await go('#/about');
-    expect(text('.about-made')).toContain('языковая модель Claude');
+    // The first 3000 words by Claude, wave 3 (decision 80) by Codex: both named.
+    expect(text('.about-made')).toContain('языковые модели Claude и GPT (Codex)');
     expect(text('.about-made')).toContain('случайную сотню');
   });
 

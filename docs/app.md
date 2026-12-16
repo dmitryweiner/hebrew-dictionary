@@ -174,8 +174,8 @@ lives in one versioned key of `localStorage` (`src/storage.ts`,
 decision 56): what the app is and how many words the dictionary has, how
 it was made — the words and their order from the subtitles' frequencies,
 nikud and forms from Wiktionary and hebrew-verbs checked against Hspell,
-the translations, examples, pictures and models written by the Claude
-language model, checked by scripts and, on a random hundred words, by a
+the translations, examples, pictures and models written by the language
+models Claude and GPT (Codex), checked by scripts and, on a random hundred words, by a
 person —, the sources with what each gave and the license of each whose
 data ships (the build-only ones are marked so, Igor Markin's list is
 thanked), the licenses of the data and the code, the source code, the

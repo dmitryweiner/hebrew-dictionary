@@ -72,8 +72,8 @@ decisions behind it.
 
 The words and their order come from the frequencies of subtitles; nikud and
 forms from Wiktionary and hebrew-verbs, checked against Hspell. The
-translations, examples, pictures and models are written by the Claude
-language model, checked by scripts against the words' forms, and a person
+translations, examples, pictures and models are written by language models
+(Claude, and GPT through Codex for the words after 3 000), checked by scripts against the words' forms, and a person
 reviewed a random hundred words (the verbs' translations and pictures come
 from hebrew-verbs). How: [docs/data.md](docs/data.md).
 

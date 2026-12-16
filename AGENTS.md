@@ -230,8 +230,8 @@ browser (service worker, Cache Storage, layout) → a step in
   shape check, so the data is read without casts); `src/models.ts` — the
   closed list of the words' models (mishkalim), their meanings in
   `src/texts.ts`; `src/data/dictionary.json`
-  — the data, built by `scripts/build-dictionary.mjs` (9114 words in
-  stage 8: 18.3 MB, 3.1 MB gzip; 3000 in stage 7: 6.1 MB, 1 MB).
+  — the data, built by `scripts/build-dictionary.mjs` (10104 words in
+  stage 8: 20.0 MB, 3.4 MB gzip; 3000 in stage 7: 6.1 MB, 1 MB).
 - `src/search.ts` — the search index and the search (Hebrew by any form and
   after prefixes, a root, Russian, the transliteration); `src/forms.ts` — a
   word's forms with their places and Russian labels; `src/hebrew.ts` — nikud,

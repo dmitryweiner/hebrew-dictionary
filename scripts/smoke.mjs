@@ -54,7 +54,8 @@ try {
     const { page, context } = await app.open({ viewport: VIEWPORTS.phone });
     await page.locator('.download-panel').waitFor();
     check((await page.locator('h1').textContent()) === 'Словарь ещё не скачан', 'no download panel');
-    check(/слов, файл \d/u.test((await page.locator('.download-size').textContent()) ?? ''), 'no word count and size');
+    // «10 104 слова», «3 000 слов»: any plural form.
+    check(/слов[оа]?, файл \d/u.test((await page.locator('.download-size').textContent()) ?? ''), 'no word count and size');
     await noHorizontalScroll(page, VIEWPORTS.phone, 'phone-download');
     await download(page);
     check((await page.locator('.hint').textContent())?.includes('Ищите слово'), 'no search hint under an empty query');
@@ -74,7 +75,7 @@ try {
 
     // The settings remove it after asking.
     await page.locator('.settings-link').click();
-    check((await page.locator('.db-info').textContent()).includes('слов на этом устройстве'), 'the settings do not tell the dictionary');
+    check((await page.locator('.db-info').textContent()).match(/слов[оа]? на этом устройстве/u), 'the settings do not tell the dictionary');
     await noHorizontalScroll(page, VIEWPORTS.phone, 'phone-settings');
     await page.locator('.db-remove button.reset').click();
     await page.locator('.db-remove button.reset-yes').click();
@@ -270,7 +271,7 @@ try {
     const offer = page.locator('.download-panel.outdated');
     await offer.waitFor();
     const told = (await offer.locator('p').first().textContent()) ?? '';
-    check(/^Вышла новая версия словаря: \d[\d\s]* слов · /u.test(told), `the offer does not tell the words: ${told}`);
+    check(/^Вышла новая версия словаря: \d[\d\s]* слов[оа]? · /u.test(told), `the offer does not tell the words: ${told}`);
     await noHorizontalScroll(page, phone, 'phone-update');
     await offer.locator('button.download').click();
     await offer.waitFor({ state: 'detached' });
