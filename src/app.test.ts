@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { VOICE_SAMPLE } from './speech';
 import { loadState } from './storage';
 import {
   $,
@@ -30,6 +31,15 @@ beforeEach(async () => {
   await go('#/');
 });
 afterEach(() => stop());
+
+/** Apple's one Hebrew voice in its two qualities. */
+const CARMIT = {
+  compact: { lang: 'he-IL', name: 'Carmit', voiceURI: 'com.apple.voice.compact.he-IL.Carmit' },
+  enhanced: { lang: 'he-IL', name: 'Carmit', voiceURI: 'com.apple.voice.enhanced.he-IL.Carmit' },
+};
+
+/** The settings' choice of a voice. */
+const voiceSelect = () => document.querySelector<HTMLSelectElement>('select[name="voice"]');
 
 /** The answer to the offer to install, as saved. */
 const saved = (storage: MemoryStorage) => loadState(storage).install;
@@ -203,13 +213,61 @@ describe('the settings', () => {
     expect(loadState(storage).settings.translit).toBe(false);
   });
 
-  it('name the Hebrew voice, or tell how to install one', async () => {
+  it('come in groups: the view, the voice, the games, the dictionary (decision 87)', async () => {
+    stop = await start();
+    await go('#/settings');
+    expect($$('.settings-group > h2').map((el) => el.textContent)).toEqual(['Вид', 'Озвучка', 'Игры', 'Словарь']);
+    expect($$('.settings-group input[type="checkbox"]').map((el) => el.getAttribute('name'))).toEqual([
+      'translit',
+      'nikud',
+      'autoNext',
+      'rude',
+    ]);
+    expect($('.settings-games .progress-link')).not.toBeNull();
+    expect($('.settings-dictionary .db-info')).not.toBeNull();
+  });
+
+  it('tell how to install a Hebrew voice, then name the one that loads', async () => {
     const fake = fakeSpeaker(null);
     stop = await start({ speaker: fake.speaker });
     await go('#/settings');
     expect(text('.voice-status')).toContain(texts.settings.voiceMissing);
-    fake.voices('Carmit');
-    expect(text('.voice-status')).toBe('Голос иврита: Carmit.');
+    expect($('.voice-sample')).toBeNull();
+    fake.voices([CARMIT.compact]);
+    expect(text('.voice-name')).toBe('Carmit — стандартный');
+    expect($('select[name="voice"]')).toBeNull();
+    expect(text('.voice-status')).not.toContain(texts.settings.voiceMissing);
+  });
+
+  it('choose among the Hebrew voices, the best first; the choice speaks and is kept (decisions 83–84)', async () => {
+    const storage = new MemoryStorage();
+    const fake = fakeSpeaker([CARMIT.compact, CARMIT.enhanced]);
+    stop = await start({ storage, speaker: fake.speaker });
+    await go('#/settings');
+    expect([...(voiceSelect()?.options ?? [])].map((o) => o.textContent)).toEqual(['Carmit — улучшенный', 'Carmit — стандартный']);
+    expect(voiceSelect()?.value).toBe(CARMIT.enhanced.voiceURI);
+    voiceSelect()!.value = CARMIT.compact.voiceURI;
+    voiceSelect()!.dispatchEvent(new Event('change'));
+    expect(loadState(storage).settings.voice).toBe(CARMIT.compact.voiceURI);
+    click('.voice-sample');
+    expect(fake.synth.spoken.at(-1)).toMatchObject({ text: VOICE_SAMPLE, voice: CARMIT.compact });
+    stop();
+
+    const again = fakeSpeaker([CARMIT.compact, CARMIT.enhanced]);
+    stop = await start({ storage, speaker: again.speaker });
+    await go('#/');
+    await go('#/settings');
+    expect(voiceSelect()?.value).toBe(CARMIT.compact.voiceURI);
+    expect(again.speaker.voice()?.id).toBe(CARMIT.compact.voiceURI);
+  });
+
+  it('offer a better voice while only the standard one is there (decision 85)', async () => {
+    const fake = fakeSpeaker([CARMIT.compact]);
+    stop = await start({ speaker: fake.speaker });
+    await go('#/settings');
+    expect(text('.voice-better')).toContain(texts.settings.voiceBetter);
+    fake.voices([CARMIT.compact, CARMIT.enhanced]);
+    expect($('.voice-better')).toBeNull();
   });
 
   it('remove the dictionary after asking under the button, then offer the download again', async () => {
@@ -217,14 +275,14 @@ describe('the settings', () => {
     stop = await start({ db: fake.db });
     await go('#/settings');
     expect(text('.db-info')).toBe(`${counted(SAMPLE.words.length, texts.words)} на этом устройстве.`);
-    click('button.reset');
-    expect($('.reset-confirm')?.hidden).toBe(false);
-    expect(text('.reset-confirm p')).toBe(texts.settings.removeAsk);
-    click('button.reset-yes');
+    click('.db-remove button.reset');
+    expect($('.db-remove .reset-confirm')?.hidden).toBe(false);
+    expect(text('.db-remove .reset-confirm p')).toBe(texts.settings.removeAsk);
+    click('.db-remove button.reset-yes');
     await settle();
     expect(fake.remove).toHaveBeenCalledOnce();
     expect(text('.db-info')).toBe(texts.settings.dbMissing);
-    expect(button('button.reset')).toHaveProperty('disabled', true);
+    expect(button('.db-remove button.reset')).toHaveProperty('disabled', true);
     await go('#/');
     expect(text('h1')).toBe(texts.db.missing);
   });

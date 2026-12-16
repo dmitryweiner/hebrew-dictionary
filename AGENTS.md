@@ -45,6 +45,9 @@ The shared conventions behind this setup are in `~/projects/CLAUDE.md` and
 - `plans/2026-12-15-stage8-wave3.md` — stage 8, wave 3 (up to 10 000
   words, release 1.2): Codex writes the batches (compared with Sonnet), the
   list's pass, verbs the conjugator lacks; decisions 80–82.
+- `plans/2026-12-16-voice-settings.md` — the voice's choice the iPhone's
+  users asked for (the best voice by default, a choice, a better one to
+  download) and the settings in groups; decisions 83–87.
 - `plans/2026-12-16-search-speed.md` — the search's start on 10 000 words:
   the measurements, what costs what, the possible solutions (lighter keys,
   a one-pass transliteration, a prebuilt index, building in parts, a
@@ -62,7 +65,9 @@ Node.js — the version in `.node-version` (`fnm use`; check `node -v`).
   panel, its progress and the search on a phone, the offer to install on
   the browser's prompt and «Не сейчас» kept, the five tabs at the bottom
   of a phone and in the header of a desktop, the dictionary kept over a
-  reload and removed in the settings; the search by a form and by its sound, a
+  reload and removed in the settings; the settings in groups with two
+  Carmit voices faked, the enhanced one first, a choice that speaks and is
+  kept over a reload (phone and desktop); the search by a form and by its sound, a
   noun's and a verb's card, a root's bush, the models and a model's page;
   the menorah without the dictionary, its flames over their arms, a
   binyan's card, an example leading to its card; the games tab, the
@@ -200,7 +205,7 @@ model's load included. Probes: `probe/lemma-frequency.mjs` ~5 s,
 `probe/noun-forms.mjs` ~0.6 s. `npm run check` ~4 s (the tasks of all
 10 061 game words in both spellings ~0.7 s, the word's place among the
 ranks found by halves: a scan took 3.3 s, over vitest's 5 s in CI);
-`npm run smoke` ~6 s, `-- --preview` ~8 s with the build. In the app: the
+`npm run smoke` ~9 s, `-- --preview` ~16 s with the build (M1 Max, 2026-12-16). In the app: the
 search index of 10 104 words ~210 ms (M1 Max, Node; 3000 words ~65 ms, 1000 ~25 ms), its
 transliterations ~125 ms more at the first Cyrillic query, a query a few ms,
 the dictionary's parse ~55 ms. A phone is several times slower: above the
@@ -252,7 +257,7 @@ browser (service worker, Cache Storage, layout) → a step in
   final letters, typed input; `src/binyanim.ts` — the binyanim: Hebrew
   names, the menorah's branches and pairs, the model forms on פ־ע־ל and the
   cards' examples, all without the dictionary (`docs/menorah.md`);
-  `src/speech.ts` — the Hebrew voice; `src/emoji.ts` — a picture's emoji,
+  `src/speech.ts` — the Hebrew voices best first, the chosen one; `src/emoji.ts` — a picture's emoji,
   the canvas check whether the font draws one, the Twemoji copies
   (decision 59); `src/links.ts` — the repository, its issues, a new issue.
 - The cards and games (`docs/games.md`): `src/games.ts` — the three games,
@@ -272,8 +277,8 @@ browser (service worker, Cache Storage, layout) → a step in
   that needs the dictionary, the index, a word's row, a list 50 at a time),
   `listen.ts` (🔊), `picture.ts` (a word's emoji, a copy where the font
   lacks one), `download.ts` (the panel, a new version's offer),
-  `settings.ts` (with the voice, the dictionary's update and the games'
-  reset), `about.ts` (the sources and licenses, decision 56), `reset.ts`
+  `settings.ts` (in groups: the view, the voice and its choice, the games
+  with their reset, the dictionary with its update), `about.ts` (the sources and licenses, decision 56), `reset.ts`
   (an action asked again under its button); `cards.ts` (my cards), `star.ts` (the star of a
   card), `games.ts` (the games tab), `meeting.ts` and `meet-card.ts` (the
   meeting), `game.ts` (a round and its results), `head.ts` (a game's head),
@@ -282,13 +287,14 @@ browser (service worker, Cache Storage, layout) → a step in
   `context.ts` — what a view gets from the app; `src/dom.ts` — element
   builder, a Hebrew word and the Hebrew runs of a Russian text isolated.
 - `src/testing.ts` — what the jsdom tests share: index.html, the real
-  dictionary, fakes of the storage, database, speech and emoji support, a
-  fixed clock and seeded randomness, navigation.
+  dictionary, fakes of the storage, database, speech (`src/fake-speech.ts`,
+  also for the node tests) and emoji support, a fixed clock and seeded
+  randomness, navigation.
 - `src/texts.ts` — every interface text (Russian), Russian plurals, sizes.
 - `src/storage.ts` — the versioned, validated state in localStorage
-  (version 3: the settings, the games' source, cards, words met and known,
-  statistics, the answer to the offer to install; version 2 is kept whole,
-  version 1's settings).
+  (version 4: the settings with the chosen voice, the games' source,
+  cards, words met and known, statistics, the answer to the offer to
+  install; versions 3 and 2 are kept whole, version 1's settings).
 - `src/install.ts` — the offer to install the app: Chrome's
   `beforeinstallprompt`, an iPhone's or iPad's way, none in the installed
   app (decision 77); `src/views/install.ts` — its panel on the dictionary

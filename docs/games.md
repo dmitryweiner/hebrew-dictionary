@@ -120,19 +120,21 @@ then the round is picked again (and meets its new words).
   the frequency pool, how many known), each game's tiles — learned of open,
   open of the pool, the share of right answers, the answers — and its five
   hardest words, «Сбросить статистику игры» asked under the button.
-- **Settings**: «Огласовки» (the whole app: lists, the card, the forms, the
-  games; without them the plene spelling; the examples and the menorah keep
-  their nikud), «После верного ответа — сразу к следующему заданию»,
-  «Показывать грубые слова в играх» (off), «Сбросить прогресс игр» (the
-  statistics, the words met and known; the cards stay).
+- **Settings** (the group «Игры»; «Огласовки» is in «Вид»): «Огласовки» (the
+  whole app: lists, the card, the forms, the games; without them the plene
+  spelling; the examples and the menorah keep their nikud), «Сразу к
+  следующему заданию», «Грубые слова» (off), the progress page,
+  «Сбросить прогресс игр» (the statistics, the words met and known; the
+  cards stay).
 
 ## Storage
 
-`src/storage.ts`, one key `hebrew-dictionary`, version 3: `settings`
-(`translit`, `nikud`, `autoNext`, `rude`), `source`, `cards`, `met`,
+`src/storage.ts`, one key `hebrew-dictionary`, version 4: `settings`
+(`translit`, `nikud`, `autoNext`, `rude`, `voice` — the chosen voice's id,
+null for the best), `source`, `cards`, `met`,
 `known` (word ids, in the order added), `stats` (by game), `install` (the
 answer to the offer to install the app: `dismissed`, `installed` or null;
 `docs/app.md`). Every field is checked on load and replaced alone when bad:
 a stat whose counts do not add up, an unknown game, a repeated or
-non-string id. Version 2 (without `install`) is kept whole, version 1 (the
-settings only) keeps its settings.
+non-string id. Versions 3 (without `voice`) and 2 (without `install` too)
+are kept whole, version 1 (the settings only) keeps its settings.

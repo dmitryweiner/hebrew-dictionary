@@ -2,7 +2,9 @@
 // click and its progress, the search field after it, the offer to install
 // on the browser's prompt and «Не сейчас» kept, the five tabs at the
 // bottom of a phone and in the header of a desktop, the dictionary kept over
-// a reload and removed in the settings; the search by a form and by its sound,
+// a reload and removed in the settings; the settings in groups, two Hebrew
+// voices with the enhanced one first and a choice kept; the search by a form
+// and by its sound,
 // a word's card (a noun's possessives, a verb's tenses), a root's bush, the
 // models and a model's page; the menorah without the dictionary, its
 // flames over their arms, a binyan's card, an example leading to its card
@@ -76,7 +78,6 @@ try {
     // The settings remove it after asking.
     await page.locator('.settings-link').click();
     check((await page.locator('.db-info').textContent()).match(/слов[оа]? на этом устройстве/u), 'the settings do not tell the dictionary');
-    await noHorizontalScroll(page, VIEWPORTS.phone, 'phone-settings');
     await page.locator('.db-remove button.reset').click();
     await page.locator('.db-remove button.reset-yes').click();
     await page.locator('.db-info', { hasText: 'Словарь не скачан.' }).waitFor();
@@ -116,6 +117,51 @@ try {
     });
     check((await page.locator('.install-offer').count()) === 0, 'the offer comes back after «Не сейчас»');
     await context.close();
+  });
+
+  await step('the settings in groups; the enhanced voice first, a choice that speaks and is kept (phone, desktop)', async () => {
+    for (const name of ['phone', 'desktop']) {
+      const viewport = VIEWPORTS[name];
+      const { page, context } = await app.open({ viewport });
+      // Apple's Carmit in both qualities, as headless Chromium has no Hebrew voice; what is said is recorded.
+      await page.addInitScript(() => {
+        const voices = ['compact', 'enhanced'].map((quality) => ({
+          lang: 'he-IL',
+          name: 'Carmit',
+          voiceURI: `com.apple.voice.${quality}.he-IL.Carmit`,
+          localService: true,
+          default: false,
+        }));
+        window.spoken = [];
+        Object.defineProperty(speechSynthesis, 'getVoices', { value: () => voices });
+        Object.defineProperty(speechSynthesis, 'speak', { value: (u) => window.spoken.push(u.voice.voiceURI) });
+        // A plain object: the real utterance takes a real SpeechSynthesisVoice only.
+        // oxlint-disable-next-line unicorn/consistent-function-scoping -- runs in the page: no outer scope to move it to
+        window.SpeechSynthesisUtterance = function Utterance(text) {
+          return { text };
+        };
+      });
+      await page.goto(`${app.base}#/settings`);
+      await page.reload();
+      const select = page.locator('select[name="voice"]');
+      await select.waitFor();
+      const groups = await page.locator('.settings-group > h2').allTextContents();
+      check(groups.join(',') === 'Вид,Озвучка,Игры,Словарь', `the settings' groups: ${groups.join(', ')}`);
+      check((await select.inputValue()).includes('.enhanced.'), 'the enhanced voice is not the first choice');
+      const sizes = await page.locator('.toggle input').evaluateAll((boxes) => boxes.map((b) => b.getBoundingClientRect().width));
+      check(new Set(sizes).size === 1, `the switches differ in size: ${sizes.join(', ')}`);
+      await noHorizontalScroll(page, viewport, `${name}-settings`);
+      await select.selectOption('com.apple.voice.compact.he-IL.Carmit');
+      await page.locator('.voice-sample').click();
+      check(
+        (await page.evaluate(() => window.spoken.at(-1))) === 'com.apple.voice.compact.he-IL.Carmit',
+        'the chosen voice does not speak',
+      );
+      await page.reload();
+      await select.waitFor();
+      check((await select.inputValue()).includes('.compact.'), 'the chosen voice is not kept over a reload');
+      await context.close();
+    }
   });
 
   await step('the search, a card, a root, the models; five tabs fit (phone)', async () => {

@@ -41,7 +41,9 @@ planned for 1.1 went out with it).
   game's accuracy and its hardest words.
 - **Settings**: nikud or plene spelling, Cyrillic transliteration, moving on
   after a right answer, rude words in the games (off). The sound is the
-  system's Hebrew voice; the settings tell how to install one.
+  system's Hebrew voice, the best one by default (an iPhone's downloaded
+  enhanced Carmit over the standard one) or the one chosen; the settings
+  tell how to install one or download a better one.
 - **A mistake in a word?** The card's «Нашли ошибку?» opens a GitHub issue
   or a letter with the word filled in.
 

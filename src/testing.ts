@@ -1,6 +1,7 @@
 // What the jsdom tests of the app share: the real index.html and
-// dictionary, fakes of the storage, the database and the speech, and
-// helpers to start the app and move between its pages.
+// dictionary, fakes of the storage, the database and the speech (from
+// src/fake-speech.ts), and helpers to start the app and move between its
+// pages.
 
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -11,8 +12,11 @@ import { parseDictionary, type Dictionary } from './dictionary';
 import type { EmojiSupport } from './emoji';
 import type { Installer, InstallWay } from './install';
 import { seededRandom, type Random } from './selection';
+import { fakeSpeaker } from './fake-speech';
 import type { Speaker } from './speech';
 import type { KeyValueStorage } from './storage';
+
+export { fakeSpeaker };
 
 const html = readFileSync(resolve(import.meta.dirname, '../index.html'), 'utf8');
 /** The body of index.html, what the app starts on. */
@@ -63,29 +67,6 @@ export function fakeDatabase({
     remove,
   };
   return { db, remove, progress: (loaded: number) => progress.at(-1)?.(loaded, 1000), finish: (ok: boolean) => finish(ok) };
-}
-
-/** A speaker with a Hebrew voice or without one; `voices()` changes it and tells the listeners. */
-export function fakeSpeaker(voice: string | null = 'Carmit') {
-  let current = voice;
-  const listeners = new Set<() => void>();
-  const say = vi.fn<(text: string) => void>();
-  const speaker: Speaker = {
-    voice: () => current,
-    say,
-    watch(listener) {
-      listeners.add(listener);
-      return () => listeners.delete(listener);
-    },
-  };
-  return {
-    speaker,
-    say,
-    voices(next: string | null) {
-      current = next;
-      for (const l of listeners) l();
-    },
-  };
 }
 
 /** A browser's way to install the app; `arrive` is its prompt coming later, `accepted` the user's answer to it. */

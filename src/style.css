@@ -338,17 +338,141 @@ button.danger {
   unicode-bidi: plaintext;
 }
 
-/* Settings. */
+/* Settings: groups as a phone's settings (decision 87), rows apart by a line. */
+.settings-group {
+  margin-block: 16px;
+  padding: 4px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.settings-group > h2 {
+  margin-block: 12px 4px;
+  font-size: 1.125rem;
+}
+.settings-group > :not(h2) {
+  padding-block: 10px;
+}
+.settings-group > :not(h2) + * {
+  border-block-start: 1px solid var(--line);
+}
+.settings-group p {
+  margin: 0;
+}
+.settings-group button.reset {
+  color: var(--bad);
+}
+.settings-group .download-panel.outdated {
+  margin: 0;
+  padding-inline: 0;
+  border: 0;
+  border-radius: 0;
+}
+/* A switch: the label and its hint, the switch at the end of the row, always the same size. */
 .toggle {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-block-size: 44px;
+  justify-content: space-between;
+  gap: 16px;
+  min-block-size: 52px;
+  cursor: pointer;
+}
+.toggle-text {
+  display: flex;
+  flex-direction: column;
+}
+.toggle-text .hint {
+  font-size: 0.875rem;
 }
 .toggle input {
-  inline-size: 20px;
-  block-size: 20px;
-  accent-color: var(--accent);
+  appearance: none;
+  flex: none;
+  position: relative;
+  inline-size: 46px;
+  block-size: 28px;
+  margin: 0;
+  border-radius: 14px;
+  background: var(--line);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.toggle input::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 3px;
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 30%);
+  transition: inset-inline-start 0.15s;
+}
+.toggle input:checked {
+  background: var(--accent);
+}
+.toggle input:checked::before {
+  inset-inline-start: 21px;
+}
+/* A link to a page of its own, a row with › at its end. */
+.row-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-block-size: 48px;
+  color: inherit;
+  text-decoration: none;
+}
+.row-link::after {
+  content: '›';
+  color: var(--muted);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+/* The voice: its name or a choice, «Послушать», a better voice or how to install one. */
+.voice-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  min-block-size: 48px;
+}
+.voice-choice select {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.voice-name {
+  color: var(--muted);
+}
+.voice-sample {
+  margin-block: 4px 8px;
+}
+.voice-better,
+.voice-missing {
+  margin-block-start: 8px;
+  padding-block-start: 10px;
+  border-block-start: 1px solid var(--line);
+}
+.voice-better ul,
+.voice-missing ul {
+  margin-block: 8px;
+  padding-inline-start: 20px;
+}
+.voice-better li + li,
+.voice-missing li + li {
+  margin-block-start: 6px;
+}
+.voice-missing:first-child {
+  margin-block-start: 0;
+  padding-block-start: 0;
+  border: 0;
 }
 .reset-confirm p {
   margin-block: 12px 8px;

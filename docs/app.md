@@ -159,12 +159,27 @@ An older emoji the font lacks stays as text.
 `src/speech.ts`). Without one the buttons are disabled, a line leads to the
 settings, and the settings tell how to install a voice on each system.
 
+The Hebrew voices are listed best first (decisions 83–84,
+`plans/2026-12-16-voice-settings.md`): Apple's premium and enhanced voices,
+a natural (online) one, an unknown one, Apple's standard (compact) one.
+Apple has one Hebrew voice, Carmit, in a standard quality and a downloaded
+enhanced one, told apart by the `voiceURI` only
+(`com.apple.voice.enhanced.he-IL.Carmit`). The best speaks unless the
+learner chose another in the settings; a chosen voice that is gone gives
+way to the best. While only a standard voice is there, the settings tell
+how to download the enhanced Carmit on an iPhone, an iPad or a Mac
+(decision 85).
+
 ## Settings and storage
 
-The settings (⚙): the transliteration, the nikud (the whole app but the
-menorah and the examples), moving on after a right answer, the rude words
-in the games (off), the Hebrew voice, the downloaded dictionary and its
-removal, the games' progress reset. Everything the learner does — the
+The settings (⚙, decision 87) are groups, as a phone's settings: «Вид» (the
+transliteration, the nikud — the whole app but the menorah and the
+examples), «Озвучка» (the voice: a choice when there are several, its name
+and quality when one; «🔊 Послушать»; a better voice or how to install
+one), «Игры» (moving on after a right answer, the rude words, off; the
+progress page; the games' progress reset), «Словарь» (the word count, a new
+version's offer, the removal). A switch is a row: its label and a hint,
+the switch at the end. Everything the learner does — the
 settings, the cards, the words met and known, the games' statistics, the
 answer to the offer to install —
 lives in one versioned key of `localStorage` (`src/storage.ts`,
@@ -172,7 +187,7 @@ lives in one versioned key of `localStorage` (`src/storage.ts`,
 
 ## The about page
 
-`#/about` (the footer's «Источники и лицензии», a link in the settings;
+`#/about` (the footer's «Источники и лицензии»;
 decision 56): what the app is and how many words the dictionary has, how
 it was made — the words and their order from the subtitles' frequencies,
 nikud and forms from Wiktionary and hebrew-verbs checked against Hspell,

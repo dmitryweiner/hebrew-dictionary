@@ -76,6 +76,7 @@ export function startApp({
   const root = required('#app', HTMLElement);
   const tabs = [...document.querySelectorAll<HTMLAnchorElement>('.tabs a[data-tab]')];
   const state = loadState(storage);
+  speaker.choose(state.settings.voice);
   const save = () => saveState(storage, state);
   let dictionary: Dictionary | null = null;
   let status: DatabaseStatus = 'missing';
@@ -128,6 +129,7 @@ export function startApp({
     settings: () => state.settings,
     saveSettings(next) {
       state.settings = next;
+      speaker.choose(next.voice);
       save();
     },
     learner: {
