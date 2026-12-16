@@ -111,7 +111,9 @@ their results there. A fresh clone first runs `sh scripts/fetch-sources.sh`.
   verb hebrew-verbs lacks, by its conjugator from Wiktionary's root and
   binyan (read by hebrew-verbs' `wiktionary-flags.mjs`: flags, polel as
   piel), a person's row of `data/roots.tsv` (id, root, binyan, flags)
-  winning; a poal or a five-letter root is listed as missing.
+  winning (`geminate` for a geminate paal or nifal: תַּם, נָמַס; a root with
+  rafe for a foreign פ: פֿלרטט); a poal or a five-letter root of another
+  shape is listed as missing.
 - `scripts/extract-wiktionary.mjs` — what the build takes from Wiktionary for
   the list's words into `data/wiktionary.json` (headword, transcription with
   stress, gender, root, plural, constructs, possessive and preposition

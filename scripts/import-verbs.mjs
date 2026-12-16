@@ -11,7 +11,8 @@
 // הנחה נחה hifil noAssim, where Wiktionary's table assimilates the נ), else
 // from Wiktionary's table, read by hebrew-verbs' wiktionary-flags.mjs (binyan,
 // root, flags; polel as piel: בּוֹדֵד). A verb none of them gives (a poal, a
-// five-letter root: פלרטט) is printed as missing, for a person to decide.
+// five-letter root other than a cluster's: סנכרן) is printed as missing, for
+// a person to decide.
 //
 //   node scripts/import-verbs.mjs [--verbs ../hebrew-verbs]
 //
